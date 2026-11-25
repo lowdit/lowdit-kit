@@ -188,3 +188,71 @@
   outline: 2px solid var(--lowdit-color-focus);
   outline-offset: 2px;
 }
+
+/* Menu replié sur petit écran (≤ 48rem). Le bouton est posé par le gabarit de
+   base avec `hidden` ; js/nav-toggle.js l'affiche et ajoute `.has-nav-toggle`
+   à l'en-tête. Sans JS : rien n'est replié, la navigation reste visible. */
+.nav-toggle[hidden] {
+  display: none;
+}
+@media (min-width: 48.01rem) {
+  .nav-toggle {
+    display: none;
+  }
+}
+@media (max-width: 48rem) {
+  .lowdit-header.has-nav-toggle {
+    position: relative;
+  }
+  .lowdit-header.has-nav-toggle .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    color: var(--lowdit-color-text);
+    background: var(--lowdit-color-surface);
+    border: 1px solid var(--lowdit-color-border-component);
+    border-radius: var(--lowdit-radius-sm, 4px);
+    cursor: pointer;
+  }
+  .nav-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .nav-toggle:focus-visible {
+    outline: 2px solid var(--lowdit-color-focus);
+    outline-offset: 2px;
+  }
+  .lowdit-header.has-nav-toggle .lowdit-nav {
+    display: none;
+  }
+  .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: var(--lowdit-space-4, 1rem);
+    background: var(--lowdit-color-surface);
+    border-block-end: 1px solid var(--lowdit-color-border-component);
+  }
+  .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav a {
+    display: block;
+    padding: 0.65rem 0.5rem;
+    color: var(--lowdit-color-text);
+  }
+}
