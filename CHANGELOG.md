@@ -9,6 +9,15 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Ordre des feuilles** : `product-doc` → `charte-premium` → `zones` →
+  `utils` (les utilitaires en dernier, ITCSS), puis les feuilles du site.
+  Où : un site qui comptait sur l'ancien ordre. Migrer : rien en général ;
+  sinon, augmenter la spécificité dans la feuille du site.
+- **`.lowdit-main` a une marge haute par défaut** (`--lowdit-space-5`) : le
+  contenu ne touche plus l'en-tête. Un modèle la règle (ex. publisher).
+- **Galerie de rubrique** (`catalog/section-gallery`) : titres de cartes en
+  `h2` (plus de saut de niveau), `aria-label` sur la grille ; tri et résumé
+  réglables par le modèle (`gallerySort = "date"`, `gallerySummary = false`).
 - **Les feuilles du kit lisent des rôles, plus la palette** (`--lowdit-night`,
   `--lowdit-violet`… ne sont plus lus hors `tokens/`). Même rendu pour
   Lowdit. Les familles de polices (`--lowdit-font-*`) passent
@@ -66,6 +75,19 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Points d'accroche = registres.** `lowdit/hooks/{head,header,footer,body-end}`
+  appellent les partials inscrits dans `[params.lowdit.hooks.<point>]`
+  (`head`, `header`, `footer`, `bodyEnd`) : `nom = "partial.html"`. Hugo
+  fusionne ces tables : plusieurs modules et le site occupent la même
+  accroche sans recopier de fichier. Nouveau point `footer` (contenu par
+  défaut du bloc `footer`).
+- **`[params.lowdit] styles`** : feuilles du site chargées après celles du kit
+  (défaut `["site-overrides"]`).
+- **Menu replié sur petit écran** (≤ 48rem) : bouton `nav-toggle` dans
+  l'en-tête, `js/nav-toggle.js`, styles dans `components/navigation.css`.
+  Amélioration progressive : sans JS, la navigation reste visible. Libellé
+  `nav-menu`.
+- Contrôle `scripts/check-cascade-baseof.mjs` (venu de Brand).
 - **Décliner une marque par un seul fichier : `assets/css/marque.css`** du
   site (absent du kit), chargé juste après les jetons. Rôles nouveaux :
   `--lowdit-color-text-subtle`, `-accent`, `-highlight`, `-brand`, `-line`,

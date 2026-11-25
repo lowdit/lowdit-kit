@@ -7,11 +7,17 @@
   Points d'accroche (partials vides dans le kit, à redéfinir par un module) :
     lowdit/hooks/head.html      dans <head>, avant les feuilles du module
     lowdit/hooks/header.html    fin de l'en-tête (recherche, sélecteur…)
+    lowdit/hooks/footer.html    pied de page (si aucun bloc « footer »)
     lowdit/hooks/body-end.html  fin de <body> (scripts du module)
+  Ce sont des registres : un module ou un site y inscrit ses partials dans
+  sa config ([params.lowdit.hooks.<point>] nom = "partial.html").
+  Feuilles du site, après celles du kit : [params.lowdit] styles = ["…"]
+  (défaut : site-overrides).
   Blocs (à redéfinir par un gabarit de page) : title, head, main, footer, script.
 
-  Cascade : tête du kit (jetons → overgo → compositions) → vues → coque →
-  composants → utilitaires → documentation → zones → site-overrides (site).
+  Cascade : tête du kit (jetons → marque → overgo → compositions) → modèle →
+  coque → composants → documentation → charte → zones → utilitaires →
+  feuilles du site ([params.lowdit] styles, défaut site-overrides).
 */ -}}
 <html lang="{{ site.Language.Lang | default "fr" }}">
 <head>
@@ -20,7 +26,12 @@
   {{ partial "lowdit/diagrams.html" . }}
   {{ partial "lowdit/hooks/head.html" . }}
   {{ partial "lowdit/view-styles.html" . }}
-  {{- range slice "lowdit-shell" "components/forms" "components/buttons" "components/navigation" "components/card" "components/accordion" "components/disclosure" "charte-premium" "utils" "product-doc" "zones" "site-overrides" }}
+  {{- range slice "lowdit-shell" "components/forms" "components/buttons" "components/navigation" "components/card" "components/accordion" "components/disclosure" "product-doc" "charte-premium" "zones" "utils" }}
+    {{- with resources.Get (printf "css/%s.css" .) }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- end }}
+  {{- end }}
+  {{- range site.Params.lowdit.styles | default (slice "site-overrides") }}
     {{- with resources.Get (printf "css/%s.css" .) }}
   <link rel="stylesheet" href="{{ .RelPermalink }}">
     {{- end }}
@@ -35,6 +46,9 @@
   <header class="lowdit-header">
     <div class="lowdit-header__inner">
       <a class="lowdit-logo" href="{{ "" | relLangURL }}">{{ partial "lowdit/logo.html" . }}</a>
+      {{- /* Menu replié sur petit écran : le bouton n'apparaît que si le script
+             tourne (sans JS, la navigation reste visible). */}}
+      <button class="nav-toggle" type="button" hidden aria-expanded="false" aria-controls="main-nav" aria-label="{{ i18n "nav-menu" }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       {{ partial "lowdit/main-nav.html" . }}
       {{ partial "lowdit/hooks/header.html" . }}
     </div>
@@ -42,7 +56,10 @@
   <main id="main" class="lowdit-main">
     {{ block "main" . }}{{ end }}
   </main>
-  {{ block "footer" . }}{{ end }}
+  {{ block "footer" . }}{{ partial "lowdit/hooks/footer.html" . }}{{ end }}
+  {{- with resources.Get "js/nav-toggle.js" | minify }}
+  <script src="{{ .RelPermalink }}" defer></script>
+  {{- end }}
   {{ partial "lowdit/hooks/body-end.html" . }}
   {{ block "script" . }}{{ end }}
   {{- if eq (getenv "HUGO_ENV") "dev" }}

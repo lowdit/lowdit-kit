@@ -1,4 +1,9 @@
-{{/* Liste section en galerie (pages = RegularPages ou Sections). */}}
+{{/* Liste de rubrique en galerie (pages = RegularPages, ou Sections s'il y en a).
+     Réglages du modèle ([params.lowdit.models.<nom>]) :
+       gallerySort    = "title" (défaut) | "date" (récentes d'abord)
+       gallerySummary = true (défaut) | false */}}
+{{- $model := partial "lowdit/resolve-model.html" . -}}
+{{- $opts := index (site.Params.lowdit.models | default dict) $model | default dict -}}
 <div class="lowdit-page-header">
   <h1>{{ .Title }}</h1>
   {{ with .Description }}<p class="lowdit-desc">{{ . }}</p>{{ end }}
@@ -8,10 +13,16 @@
 {{- if gt (len .Sections) 0 -}}
   {{- $pages = .Sections -}}
 {{- end -}}
-{{- $pages = $pages.ByTitle -}}
-<section class="catalog-grid">
+{{- if eq ($opts.gallerysort | default "title") "date" -}}
+  {{- $pages = $pages.ByDate.Reverse -}}
+{{- else -}}
+  {{- $pages = $pages.ByTitle -}}
+{{- end -}}
+{{- $summary := true -}}
+{{- if isset $opts "gallerysummary" }}{{ $summary = $opts.gallerysummary }}{{ end -}}
+<section class="catalog-grid" aria-label="{{ .Title }}">
   {{- range $i, $p := $pages -}}
-    {{ partial "catalog/card.html" (dict "page" $p "index" $i "showSummary" true) }}
+    {{ partial "catalog/card.html" (dict "page" $p "index" $i "showSummary" $summary) }}
   {{- end -}}
 </section>
 {{ partial "catalog/styles.html" . }}

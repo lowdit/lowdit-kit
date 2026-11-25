@@ -1,1 +1,9 @@
-{{- /* Point d'accroche vide : un module le redéfinit (voir _default/baseof.html). */ -}}
+{{- /* Point d'accroche « head » : registre. Un module ou un site y inscrit ses
+       partials dans sa config, sans recopier ce fichier :
+         [params.lowdit.hooks.head]
+           <nom> = "chemin/du/partial.html"
+       Hugo fusionne ces tables (minigo, Brand, le site…). Ordre : par nom. */ -}}
+{{- $ctx := . -}}
+{{- range $name, $partial := index (site.Params.lowdit.hooks | default dict) "head" | default dict -}}
+  {{- partial $partial $ctx -}}
+{{- end -}}

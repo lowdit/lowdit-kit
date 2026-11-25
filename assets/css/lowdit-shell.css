@@ -175,7 +175,9 @@ body[class*="lowdit--view-"] .lowdit-header__inner {
 .lowdit-main {
   max-width: var(--lowdit-content-default, 64rem);
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2rem) 3rem;
+  /* Marge haute par défaut : le contenu ne touche pas l'en-tête (un modèle
+     peut la régler, ex. publisher). */
+  padding: var(--lowdit-space-5, 1.5rem) clamp(1rem, 4vw, 2rem) 3rem;
 }
 
 .lowdit-main > h2 {
