@@ -12,7 +12,7 @@ const repos = process.argv.slice(2).length ? process.argv.slice(2) : ["."];
 // `hugo gen chromastyles` : syntax.css) : hors périmètre de la marque.
 const skip = /\/(debug|vendor)\/|\/marque\.css$|checka11y\.css$|debug[^/]*\.css$|mermaid\.css$|syntax\.css$|\.min\.css$/;
 // Exception documentée : feuilles que le blog personnel lit sans le kit (il
-// charge repogo et resugo par nom de thème, sans marque.css). Là seulement,
+// charge repogo et resugo par nom de thème, sans la marque du kit). Là seulement,
 // une valeur d'origine est tolérée comme repli d'un rôle : var(--lowdit-color-x, #hex).
 // À retirer quand le blog importe le kit (resugo/layouts/_partials/lowdit/favicon.html).
 const sansKit = /repogo\/assets\/css\/pagejs(-screen)?\.css$|resugo\/assets\/css\/components\/resume-gallery\.css$/;

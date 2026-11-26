@@ -1,0 +1,32 @@
+{{- /*
+  Feuilles de la marque générées depuis la marque du site (lowdit/marque :
+  data/lowdit/marque.yaml du kit + data/marque.yaml du site).
+  dict "part" "identite"|"rythme" → ressource css/marque.css ou css/rythme.css.
+  Un rôle vaut un nom de teinte (→ var(--lowdit-<teinte>)), une valeur
+  hexadécimale ou une expression CSS.
+*/ -}}
+{{- $m := partialCached "lowdit/marque.html" "marque" -}}
+{{- partialCached "lowdit/marque-contraste.html" "contraste" -}}
+{{- $out := false -}}
+{{- with $m -}}
+  {{- $pal := .palette | default dict -}}
+  {{- $lines := slice -}}
+  {{- if eq $.part "identite" -}}
+    {{- $lines = $lines | append (printf "  color-scheme: %s;" (index . "color-scheme" | default "light")) -}}
+    {{- range $k, $v := $pal }}{{ $lines = $lines | append (printf "  --lowdit-%s: %s;" $k $v) }}{{ end -}}
+    {{- range $group, $prefix := dict "roles" "color" "accents" "accent" "polices" "font" -}}
+      {{- range $k, $v := index $m $group | default dict -}}
+        {{- $v = cond (isset $pal $v) (printf "var(--lowdit-%s)" $v) $v -}}
+        {{- $lines = $lines | append (printf "  --lowdit-%s-%s: %s;" $prefix $k $v) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- range $k, $v := .rythme | default dict }}{{ $lines = $lines | append (printf "  --lowdit-%s: %s;" $k $v) }}{{ end -}}
+  {{- end -}}
+  {{- if $lines -}}
+    {{- $name := cond (eq $.part "identite") "css/marque.css" "css/rythme.css" -}}
+    {{- $css := printf "/* Généré depuis data/marque.yaml (%s) — ne pas éditer. */\n:root {\n%s\n}\n" (.nom | default "marque") (delimit $lines "\n") -}}
+    {{- $out = resources.FromString $name $css -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

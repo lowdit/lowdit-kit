@@ -15,8 +15,7 @@ les fichiers se nomment par couche et par rôle.
 
 | Couche | Fichier du kit | Chargé par |
 | --- | --- | --- |
-| Marque | `assets/css/marque.css` (palette, rôles, polices) | `lowdit/view-tokens.html` |
-| Rythme | `assets/css/rythme.css` (échelle, espacements, rayons, durées) | `lowdit/view-tokens.html` |
+| Marque (identité et rythme) | générée depuis `data/lowdit/marque.yaml` + `data/marque.yaml` du site (`docs/MARQUE.md`) | `lowdit/marque-css`, en tête de la feuille « base » |
 | Jetons dérivés | `assets/css/tokens/*.css` (pas d'espacement, transitions, largeurs, ombres) | `lowdit/view-tokens.html` |
 | Base | `assets/css/overgo/` (`reset`, `elements`, `prose`) | `lowdit/overgo.html` |
 | Compositions | `assets/css/compositions.css` | `lowdit/head.html` |
@@ -52,7 +51,7 @@ Avant de créer une classe : relation entre éléments → composition ; minuscu
 exception transverse → utilitaire ; contrat réutilisable → composant ; propre à
 un modèle ou un module → exception ; sinon, **pas de classe** : HTML et structure.
 Une valeur répétée à trois endroits devient un jeton ; une marque ne s'écrit
-qu'en `marque.css`.
+que dans la marque (`data/marque.yaml`).
 
 ## 3. Nommage
 

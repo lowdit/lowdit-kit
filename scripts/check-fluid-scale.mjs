@@ -71,8 +71,13 @@ function collectSteps(css, pattern) {
   return steps.sort((a, b) => a.token.localeCompare(b.token, undefined, { numeric: true }));
 }
 
-// Valeurs brutes du rythme (rythme.css) + pas dérivés (tokens/layout.css).
-const typography = readFileSync(join(root, "assets/css/rythme.css"), "utf8");
+// Valeurs brutes du rythme (data/lowdit/marque.yaml, clé « rythme ») + pas
+// dérivés (tokens/layout.css). Le YAML est relu ligne à ligne (format fixe :
+// « clé: "valeur" » sous « rythme: »), sans dépendance npm.
+const yaml = readFileSync(join(root, "data/lowdit/marque.yaml"), "utf8");
+const rythmeBlock = yaml.split(/^rythme:\s*$/m)[1]?.split(/^\S/m)[0] ?? "";
+const typography = [...rythmeBlock.matchAll(/^\s+([\w-]+):\s*"([^"]*)"/gm)]
+  .map(([, k, v]) => `--lowdit-${k}: ${v};`).join("\n");
 const layout = typography + readFileSync(join(root, "assets/css/tokens/layout.css"), "utf8");
 
 const TYPE_ORDER = [
@@ -103,6 +108,10 @@ const SPACE_ORDER = [
 ];
 
 let failed = 0;
+if (typeSteps.length !== TYPE_ORDER.length) {
+  console.error(`rythme : ${typeSteps.length}/${TYPE_ORDER.length} pas d'échelle lus dans data/lowdit/marque.yaml`);
+  failed++;
+}
 
 function resolveSpace(token, css) {
   if (token === "--lowdit-space-unit") {

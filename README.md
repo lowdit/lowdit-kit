@@ -19,8 +19,8 @@ service tiers (partage, commentaires, statistiques) → non fourni.
 
 | Dossier | Contenu |
 | --- | --- |
-| `assets/css/marque.css` | **la marque par défaut, Lowdit** : palette, rôles de couleur (chacun déclaré une fois), familles de polices |
-| `assets/css/tokens/` | rythme et structure : échelle typographique, espacements, gabarits, mouvement, élévation (ne lisent que des rôles) |
+| `data/lowdit/marque.yaml` | **la marque par défaut, Lowdit**, en données : palette, rôles de couleur, accents de module, polices, rythme (schéma : `docs/MARQUE.md`) ; le kit en génère la feuille à la construction et contrôle les contrastes (`data/lowdit/contraste.yaml`) |
+| `assets/css/tokens/` | jetons dérivés du rythme : pas d'espacement, largeurs, gabarits, transitions, élévation (ne lisent que des rôles) |
 | `assets/css/overgo/` | **Overgo**, la base de base, sans aucune classe : `reset`, `elements`, `prose` (la prose ne stylise que les éléments sans classe) |
 | `assets/css/compositions.css` | compositions Every Layout (`stack`, `cluster`, `grid`, …) via `data-*` |
 | `assets/css/components/` | composants `lowdit-*` |
@@ -49,34 +49,32 @@ défaut dans sa propre config (c'est ce que fait minigo).
 
 ## Décliner une marque
 
-Le kit porte **une marque par défaut, Lowdit**, dans un seul fichier :
-`assets/css/marque.css`. Les feuilles du kit et des modules lisent des
-**rôles**, jamais la palette. Une autre marque **remplace** ce fichier : le
-site (ou un module placé avant le kit) fournit le même chemin
-`assets/css/marque.css` et y déclare **tous** les rôles. Partir d'une copie
-de celui du kit et changer les valeurs, par exemple :
+Le kit porte **une marque par défaut, Lowdit**, en données :
+`data/lowdit/marque.yaml`. Les feuilles du kit et des modules lisent des
+**rôles**, jamais la palette. Un site décline la marque dans **son**
+`data/marque.yaml`, fusionné clé par clé par-dessus celle du kit : il n'écrit
+que ce qui change (schéma `lowdit-marque/1`, `docs/MARQUE.md`). Par exemple :
 
-```css
-:root {
-  --lowdit-color-text: #1f2d1a;          /* texte, encre */
-  --lowdit-color-text-muted: #4a5a44;    /* texte secondaire */
-  --lowdit-color-text-subtle: #5d6b55;   /* dates, légendes */
-  --lowdit-color-background: #f4f1e6;    /* fond de page */
-  --lowdit-color-surface: #fffdf6;       /* cartes, blocs */
-  --lowdit-color-accent: #3a7d44;        /* accent principal */
-  --lowdit-color-highlight: #c07a00;     /* second accent, survol */
-  --lowdit-color-brand: #3a7d44;         /* filets de marque */
-  --lowdit-color-action: #2f6b39;        /* boutons (contraste ≥ 4.5:1 avec action-foreground) */
-  --lowdit-color-line: #ddd6c4;          /* traits */
-  --lowdit-font-reading: "Literata", Georgia, serif;
-  --lowdit-font-display: "Literata", Georgia, serif;
-}
+```yaml
+nom: Potager
+palette:
+  encre: "#1f2d1a"
+  lin: "#f4f1e6"
+  feuille: "#2f6b39"
+roles:
+  text: encre
+  background: lin
+  accent: feuille
+  action: feuille           # contraste ≥ 4,5:1 avec action-foreground
+polices:
+  reading: '"Literata", Georgia, serif'
+  display: '"Literata", Georgia, serif'
 ```
 
-- Le **rythme** (échelle, espacements, rayons) se redéfinit de la même façon
-  (`--lowdit-type-*`, `--lowdit-space-*`, `--lowdit-radius-*`).
-- Le rythme n'est pas encore dans `marque.css` : un site le règle en
-  fournissant le même chemin qu'un fichier de `assets/css/tokens/`.
+- Le **rythme** (échelle, espacements, rayons, durées) est la clé `rythme` :
+  une marque qui ne l'écrit pas garde celui de Lowdit.
+- Les **contrastes** des rôles sont mesurés à chaque construction : sous le
+  seuil, la construction échoue en nommant la paire.
 - Pas de mode sombre (retiré le 2026-11-26 : jamais activé). Une vue ne
   redéclare jamais un rôle : `bin/check-color-roles.mjs`.
 - Ce qui manque de vocabulaire va en CSS « candidat » (règles de l'univers).
@@ -99,7 +97,8 @@ version est épinglée par `go.mod`.
 ## Contrôles
 
 ```sh
-node scripts/check-contrast.mjs          # contraste mesuré sur les jetons réels ; échec si un jeton est déclaré deux fois
+# contraste des rôles : mesuré à chaque construction (data/lowdit/contraste.yaml)
+node scripts/check-css-budget.mjs <public> <site>   # budget CSS par page (scripts/css-budget.json)
 node scripts/check-css-layers.mjs        # base sans composant, pas de li + li global, pas de doublon
 node scripts/check-component-contract.mjs
 node scripts/check-fluid-scale.mjs

@@ -5,8 +5,9 @@
   Argument : "fonts" · "tokens" · "overgo" · "base" (les trois, puis
   compositions) · "system" · "model" · "shell" · "site" · "page" (system →
   model → shell → site).
-  Retourne une liste de ressources (absentes ignorées : un module ou un site
-  remplace une feuille en fournissant le même chemin).
+  Retourne une liste de ressources. « marque » et « rythme » sont générées
+  depuis la marque du site (lowdit/marque-css) ; les autres sont lues par
+  resources.Get (un module ou un site remplace une feuille au même chemin).
 */ -}}
 {{- $names := dict
   "fonts"  (slice "fonts")
@@ -26,7 +27,13 @@
 {{- $out := slice -}}
 {{- range index $groups .which | default (slice .which) -}}
   {{- range index $names . | default (slice .) -}}
-    {{- with resources.Get (printf "css/%s.css" .) }}{{ $out = $out | append . }}{{ end -}}
+    {{- if eq . "marque" -}}
+      {{- with partial "lowdit/marque-css.html" (dict "part" "identite") }}{{ $out = $out | append . }}{{ end -}}
+    {{- else if eq . "rythme" -}}
+      {{- with partial "lowdit/marque-css.html" (dict "part" "rythme") }}{{ $out = $out | append . }}{{ end -}}
+    {{- else -}}
+      {{- with resources.Get (printf "css/%s.css" .) }}{{ $out = $out | append . }}{{ end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return $out -}}
