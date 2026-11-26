@@ -1,10 +1,8 @@
 {{/* Jetons (settings), chargés AVANT overgo (reset, éléments, prose) :
-     d'abord la marque, en deux fichiers de données — `marque.css` (identité :
-     palette, rôles, polices) et `rythme.css` (échelle, espacements, rayons,
-     durées) —, puis les jetons dérivés (`tokens/*`), qui ne lisent que ces
-     valeurs. Lus par `resources.Get` : un site ou un module remplace l'un ou
-     l'autre en fournissant le même chemin (`assets/css/marque.css`,
-     `assets/css/rythme.css`). */}}
+     d'abord la marque, générée depuis ses données (lowdit/marque-css :
+     identité puis rythme, data/lowdit/marque.yaml + data/marque.yaml du
+     site), puis les jetons dérivés (`tokens/*`), qui ne lisent que ces
+     valeurs. Liste : lowdit/css-sheets. */}}
 {{- /* Liens séparés, gardés pour les gabarits qui les appellent encore
        (lowtus) ; la coque du kit charge la feuille assemblée lowdit/css-bundle. */ -}}
 {{- range partial "lowdit/css-sheets.html" (dict "which" "tokens" "page" .) }}

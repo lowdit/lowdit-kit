@@ -57,7 +57,7 @@ Un site peut ajuster un modèle sans le recopier :
 ```
 
 `sheet = "none"` : aucune feuille de modèle (un site à l'identité propre,
-comme work-maraichage, porte ses styles dans son `marque.css` et sa feuille de
+comme work-maraichage, porte ses styles dans son `data/marque.yaml` et sa feuille de
 site). Contrôle : `bin/lint-hugo-variations.py` (dans `test-all.sh`) refuse les
 anciennes clés `siteProfile`, `view`, `skin`, `theme`, `surface`, `homeLayout`.
 
@@ -70,7 +70,7 @@ Le rédacteur ne choisit pas une feuille CSS. Il choisit :
 3. des **blocs** existants (régions vides ou pleines, `zones.css`).
 
 Ne pas créer de modèle pour une différence de couleur, de taille de titre ou
-de marge : une autre identité, c'est un autre `assets/css/marque.css`.
+de marge : une autre identité, c'est un autre `data/marque.yaml`.
 
 À ne pas écrire : `model = "lowtus-editorial"`, `model = "campagne-noel"`.
 Ces valeurs font de chaque campagne un pseudo-thème.

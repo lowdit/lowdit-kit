@@ -78,6 +78,17 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **La marque devient une donnée** : `data/lowdit/marque.yaml` (schéma
+  `lowdit-marque/1`, `docs/MARQUE.md`) remplace `assets/css/marque.css` et
+  `assets/css/rythme.css`, retirés. Le kit génère la feuille à la construction
+  (`lowdit/marque-css`) et mesure les contrastes des rôles
+  (`data/lowdit/contraste.yaml`, échec de construction sous le seuil) ;
+  `scripts/check-contrast.mjs` et `contrast-pairs.mjs` sont retirés. Les 41
+  entrées de palette qu'aucun rôle ne lisait (gammes `color-mix`, alias) sont
+  retirées. Où : un site qui fournissait `assets/css/marque.css` ou
+  `rythme.css`, ou qui lisait une gamme (`--lowdit-night-200`…). Migrer :
+  écrire `data/marque.yaml` avec seulement ce qui change ; lire des rôles.
+  Rôles et rythme effectifs inchangés sur nos 12 sites.
 - **Le rythme rejoint la marque** : `assets/css/rythme.css` porte les valeurs
   brutes (échelle typographique, mesure, unité d'espacement, gouttières,
   rayons, interlignage, approche, courbes et durées). `tokens/*` ne garde que

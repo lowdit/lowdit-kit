@@ -1,0 +1,28 @@
+# Paires de contraste (WCAG 2.2 : 1.4.3 texte 4.5, 1.4.11 interface 3),
+# déclarées par rôles. Contrôlées à la construction de tout site (lowdit/marque-contraste).
+texte: 4.5
+interface: 3
+paires:
+  - [text, background, texte]
+  - [text, surface, texte]
+  - [text-muted, background, texte]
+  - [text-muted, surface, texte]
+  - [link, background, texte]
+  - [link, surface, texte]
+  - [link-hover, background, texte]
+  - [link-hover, surface, texte]
+  - [action, background, interface]
+  - [action-foreground, action, texte]
+  - [action-foreground, action-hover, texte]
+  - [focus, background, interface]
+  - [focus, surface, interface]
+  - [line-control, background, interface]
+  - [line-control, surface, interface]
+  - [success, surface, texte]
+  - [success-line, surface, interface]
+  - [warning, surface, texte]
+  - [warning-line, surface, interface]
+  - [error, surface, texte]
+  - [error-line, surface, interface]
+  - [info, surface, texte]
+  - [info-line, surface, interface]

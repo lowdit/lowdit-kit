@@ -50,6 +50,9 @@
     "debug/test-assist"
   ],
   "internal": [
+    "lowdit/marque",
+    "lowdit/marque-contraste",
+    "lowdit/marque-css",
     "lowdit/css-bundle",
     "lowdit/css-sheets",
     "debug/debuglist",

@@ -1,0 +1,31 @@
+{{- /* Contraste des rôles de la marque du site, à la construction (sans npm).
+       Échoue (errorf) si une paire de data/lowdit/contraste.yaml passe sous
+       son seuil, ou si un rôle de la paire n'est pas mesurable (hexadécimal). */ -}}
+{{- $m := partialCached "lowdit/marque.html" "marque" -}}
+{{- $c := site.Data.lowdit.contraste -}}
+{{- $pal := $m.palette | default dict -}}
+{{- $lum := dict -}}
+{{- range $p := $c.paires -}}
+  {{- $vals := slice -}}
+  {{- range $role := first 2 $p -}}
+    {{- $v := index ($m.roles | default dict) $role | default "" -}}
+    {{- $v = index $pal $v | default $v -}}
+    {{- if not (findRE `^#[0-9a-fA-F]{6}$` $v) -}}
+      {{- errorf "Lowdit marque : rôle %s non mesurable (%s) — contraste impossible" $role $v -}}
+    {{- end -}}
+    {{- $l := 0.0 -}}
+    {{- range $i, $w := slice 0.2126 0.7152 0.0722 -}}
+      {{- $ch := div (float (int (printf "0x%s" (substr $v (add 1 (mul $i 2)) 2)))) 255.0 -}}
+      {{- $ch = cond (le $ch 0.04045) (div $ch 12.92) (math.Pow (div (add $ch 0.055) 1.055) 2.4) -}}
+      {{- $l = add $l (mul $w $ch) -}}
+    {{- end -}}
+    {{- $vals = $vals | append $l -}}
+  {{- end -}}
+  {{- $hi := math.Max (index $vals 0) (index $vals 1) -}}
+  {{- $lo := math.Min (index $vals 0) (index $vals 1) -}}
+  {{- $r := div (add $hi 0.05) (add $lo 0.05) -}}
+  {{- $min := index $c (index $p 2) -}}
+  {{- if lt $r (sub $min 0.0001) -}}
+    {{- errorf "Lowdit marque : contraste %s / %s = %.2f, sous %v (data/marque.yaml)" (index $p 0) (index $p 1) $r $min -}}
+  {{- end -}}
+{{- end -}}
