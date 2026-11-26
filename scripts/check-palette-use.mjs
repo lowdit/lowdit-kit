@@ -8,8 +8,15 @@ import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, resolve, relative } from "node:path";
 
 const repos = process.argv.slice(2).length ? process.argv.slice(2) : ["."];
-// Outils de débogage et rendus tiers : hors périmètre de la marque.
-const skip = /\/(debug|vendor)\/|\/marque\.css$|checka11y\.css$|debug[^/]*\.css$|mermaid\.css$|\.min\.css$/;
+// Outils de débogage et rendus tiers (mermaid, thèmes Chroma générés par
+// `hugo gen chromastyles` : syntax.css) : hors périmètre de la marque.
+const skip = /\/(debug|vendor)\/|\/marque\.css$|checka11y\.css$|debug[^/]*\.css$|mermaid\.css$|syntax\.css$|\.min\.css$/;
+// Exception documentée : feuilles que le blog personnel lit sans le kit (il
+// charge repogo et resugo par nom de thème, sans marque.css). Là seulement,
+// une valeur d'origine est tolérée comme repli d'un rôle : var(--lowdit-color-x, #hex).
+// À retirer quand le blog importe le kit (resugo/layouts/_partials/lowdit/favicon.html).
+const sansKit = /repogo\/assets\/css\/pagejs(-screen)?\.css$|resugo\/assets\/css\/components\/resume-gallery\.css$/;
+const roleFallback = /var\(--lowdit-(?:color|accent)-[\w-]+,\s*#[0-9a-fA-F]{3,8}\)/g;
 const palette = /var\(--lowdit-(night|turquoise|coral|cream|sage|gold|ember|violet|repogo|white|neutral)(-\d+)?\b/;
 const hex = /#[0-9a-fA-F]{3,8}\b/;
 
@@ -28,7 +35,8 @@ for (const repo of repos) {
     if (skip.test(f)) continue;
     readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "))
       .split("\n").forEach((line, i) => {
-        if (palette.test(line) || hex.test(line)) {
+        const seen = sansKit.test(f) ? line.replace(roleFallback, "") : line;
+        if (palette.test(seen) || hex.test(seen)) {
           hits.push(`${relative(process.cwd(), f)}:${i + 1}: ${line.trim().slice(0, 110)}`);
         }
       });
