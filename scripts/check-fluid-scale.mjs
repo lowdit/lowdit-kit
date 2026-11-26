@@ -71,8 +71,9 @@ function collectSteps(css, pattern) {
   return steps.sort((a, b) => a.token.localeCompare(b.token, undefined, { numeric: true }));
 }
 
-const typography = readFileSync(join(root, "assets/css/tokens/typography.css"), "utf8");
-const layout = readFileSync(join(root, "assets/css/tokens/layout.css"), "utf8");
+// Valeurs brutes du rythme (rythme.css) + pas dérivés (tokens/layout.css).
+const typography = readFileSync(join(root, "assets/css/rythme.css"), "utf8");
+const layout = typography + readFileSync(join(root, "assets/css/tokens/layout.css"), "utf8");
 
 const TYPE_ORDER = [
   "--lowdit-type-xs",

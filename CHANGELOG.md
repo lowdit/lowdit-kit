@@ -26,6 +26,13 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Le rythme rejoint la marque** : `assets/css/rythme.css` porte les valeurs
+  brutes (échelle typographique, mesure, unité d'espacement, gouttières,
+  rayons, interlignage, approche, courbes et durées). `tokens/*` ne garde que
+  les jetons dérivés. `tokens/typography.css` est retiré (contenu passé dans
+  `rythme.css`). Où : un site qui remplaçait `tokens/typography.css` ou
+  redéclarait ces valeurs dans `tokens/layout.css` / `motion.css`. Migrer :
+  fournir `assets/css/rythme.css` au même chemin. Valeurs inchangées.
 - **Vocabulaire retiré** (`lowdit-brand/docs/GRAMMAIRE.md`) :
   - classe de modèle `lowdit--view-<feuille>` → `lowdit--model-<feuille>` sur `<body>` ;
   - régions `.zone-slots` / `.zone-slot` → `.lowdit-regions` / `.lowdit-region`

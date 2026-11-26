@@ -1,19 +1,7 @@
-/* Lowdit — mouvement (respect prefers-reduced-motion)
-   Cadrage : docs/MOUVEMENT.md
-   Spéc : docs/MOUVEMENT.md · prompt IA : context/PROMPT-MOTION-IA.md
-   Familles : actions, navigation, saisie, disclosure, feedback (lot 1) */
-:root {
-  --lowdit-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --lowdit-ease-control: cubic-bezier(0.2, 0, 0, 1);
-  /* Micro-interaction UI (≤ 250 ms) */
-  --lowdit-duration-micro: 120ms;
-  --lowdit-duration-ui: 200ms;
-  --lowdit-duration-fast: 150ms;
-  --lowdit-duration-error: 300ms;
-  /* Disposition / cartes / vues — ne pas utiliser sur hover bouton */
-  --lowdit-duration-medium: 250ms;
-  --lowdit-duration-slow: 450ms;
-}
+/* Lowdit — transitions dérivées du rythme (courbes et durées : rythme.css),
+   respect de prefers-reduced-motion. Cadrage : lowdit-brand/docs/MOUVEMENT.md.
+   Durées : micro-interaction ≤ 250 ms ; medium et slow pour la disposition,
+   jamais pour le survol d’un bouton. */
 
 @media (prefers-reduced-motion: no-preference) {
   :root {
