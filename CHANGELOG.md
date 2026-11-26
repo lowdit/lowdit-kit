@@ -31,6 +31,50 @@ reçoivent les sites qui suivent `main`. Politique :
 - Partials `lowdit/image`, `lowdit/image-background`, `lowdit/typo-fr`
   (typographie française) et `components/previous-next` (repris de Brand :
   le kit portait déjà sa feuille `lowdit-prev-next`).
+- **Points d'accroche = registres.** `lowdit/hooks/{head,header,footer,body-end}`
+  appellent les partials inscrits dans `[params.lowdit.hooks.<point>]`
+  (`head`, `header`, `footer`, `bodyEnd`) : `nom = "partial.html"`. Hugo
+  fusionne ces tables : plusieurs modules et le site occupent la même
+  accroche sans recopier de fichier. Nouveau point `footer` (contenu par
+  défaut du bloc `footer`).
+- **`[params.lowdit] styles`** : feuilles du site chargées après celles du kit
+  (défaut `["site-overrides"]`).
+- **Menu replié sur petit écran** (≤ 48rem) : bouton `nav-toggle` dans
+  l'en-tête, `js/nav-toggle.js`, styles dans `components/navigation.css`.
+  Amélioration progressive : sans JS, la navigation reste visible. Libellé
+  `nav-menu`.
+- Contrôle `scripts/check-cascade-baseof.mjs` (venu de Brand).
+- **Décliner une marque par un seul fichier : `assets/css/marque.css`** du
+  site (absent du kit), chargé juste après les jetons. Rôles nouveaux :
+  `--lowdit-color-text-subtle`, `-accent`, `-highlight`, `-brand`, `-line`,
+  `-line-strong` (valeurs Lowdit inchangées). Voir README « Décliner une
+  marque ».
+- **Un modèle, un mot : `[params.lowdit] model`.** Le module qui sert un
+  modèle le déclare dans sa config : `[params.lowdit.models.<nom>]` avec
+  `home` (accueil, facultatif) et `sheet` (feuille `css/views/`, facultatif).
+  Hugo fusionne ces tables : plusieurs modules complètent le même modèle.
+  Partial `lowdit/resolve-model` (nom du modèle) ; `lowdit/resolve-view`
+  renvoie la feuille du modèle.
+- **Gabarit de base** `_default/baseof.html` : la coque commune (tête,
+  en-tête, navigation, contenu, débogage). Blocs `title`, `head`, `main`,
+  `footer`, `script`.
+- **Points d'accroche** vides `lowdit/hooks/{head,header,body-end}` : un module
+  les redéfinit au lieu de réécrire le gabarit.
+- **Replis** `_default/single`, `_default/list`, `_default/single.product`,
+  `section/installation` : un module seul reste navigable ; une rubrique
+  `layout: gallery` affiche la galerie de catalogue.
+- `lowdit/main-nav` (venu de minigo) : rubrique courante marquée
+  `aria-current` sur ses sous-pages ; `id="main-nav"`.
+- `lowdit/display-flags` : surcharge par page ou rubrique (front matter
+  `lowdit:`), contexte page ou dict.
+- `lowdit/deprecated` : annonce d'une dépréciation au build (`warnidf`).
+- `i18n/` : libellés de la coque (lien d'évitement, liens d'export).
+- `assets/js/` (Mermaid, css-doodle, outils de débogage) et shortcodes
+  `mermaid`, `css-doodle`, venus de minigo : `lowdit/diagrams` et
+  `debug/*` les appelaient déjà ; sans minigo, aucun schéma ne se dessinait.
+- Contrat `contract/api.json` et contrôle `scripts/check-public-api.mjs`.
+- **Page introuvable** `404.html` commune (libellés `404-*`) : les modules
+  n'en fournissent plus chacun une.
 
 ### Cassé
 
@@ -152,53 +196,6 @@ reçoivent les sites qui suivent `main`. Politique :
   `[params.lowdit.models.<nom>] home = "…" sheet = "…"`.
 - **`[params.lowdit] skin`** → `view`. Warning `lowdit-params-skin` ;
   retrait en v0.4.0.
-
-### Ajouté
-
-- **Points d'accroche = registres.** `lowdit/hooks/{head,header,footer,body-end}`
-  appellent les partials inscrits dans `[params.lowdit.hooks.<point>]`
-  (`head`, `header`, `footer`, `bodyEnd`) : `nom = "partial.html"`. Hugo
-  fusionne ces tables : plusieurs modules et le site occupent la même
-  accroche sans recopier de fichier. Nouveau point `footer` (contenu par
-  défaut du bloc `footer`).
-- **`[params.lowdit] styles`** : feuilles du site chargées après celles du kit
-  (défaut `["site-overrides"]`).
-- **Menu replié sur petit écran** (≤ 48rem) : bouton `nav-toggle` dans
-  l'en-tête, `js/nav-toggle.js`, styles dans `components/navigation.css`.
-  Amélioration progressive : sans JS, la navigation reste visible. Libellé
-  `nav-menu`.
-- Contrôle `scripts/check-cascade-baseof.mjs` (venu de Brand).
-- **Décliner une marque par un seul fichier : `assets/css/marque.css`** du
-  site (absent du kit), chargé juste après les jetons. Rôles nouveaux :
-  `--lowdit-color-text-subtle`, `-accent`, `-highlight`, `-brand`, `-line`,
-  `-line-strong` (valeurs Lowdit inchangées). Voir README « Décliner une
-  marque ».
-- **Un modèle, un mot : `[params.lowdit] model`.** Le module qui sert un
-  modèle le déclare dans sa config : `[params.lowdit.models.<nom>]` avec
-  `home` (accueil, facultatif) et `sheet` (feuille `css/views/`, facultatif).
-  Hugo fusionne ces tables : plusieurs modules complètent le même modèle.
-  Partial `lowdit/resolve-model` (nom du modèle) ; `lowdit/resolve-view`
-  renvoie la feuille du modèle.
-- **Gabarit de base** `_default/baseof.html` : la coque commune (tête,
-  en-tête, navigation, contenu, débogage). Blocs `title`, `head`, `main`,
-  `footer`, `script`.
-- **Points d'accroche** vides `lowdit/hooks/{head,header,body-end}` : un module
-  les redéfinit au lieu de réécrire le gabarit.
-- **Replis** `_default/single`, `_default/list`, `_default/single.product`,
-  `section/installation` : un module seul reste navigable ; une rubrique
-  `layout: gallery` affiche la galerie de catalogue.
-- `lowdit/main-nav` (venu de minigo) : rubrique courante marquée
-  `aria-current` sur ses sous-pages ; `id="main-nav"`.
-- `lowdit/display-flags` : surcharge par page ou rubrique (front matter
-  `lowdit:`), contexte page ou dict.
-- `lowdit/deprecated` : annonce d'une dépréciation au build (`warnidf`).
-- `i18n/` : libellés de la coque (lien d'évitement, liens d'export).
-- `assets/js/` (Mermaid, css-doodle, outils de débogage) et shortcodes
-  `mermaid`, `css-doodle`, venus de minigo : `lowdit/diagrams` et
-  `debug/*` les appelaient déjà ; sans minigo, aucun schéma ne se dessinait.
-- Contrat `contract/api.json` et contrôle `scripts/check-public-api.mjs`.
-- **Page introuvable** `404.html` commune (libellés `404-*`) : les modules
-  n'en fournissent plus chacun une.
 
 ### Corrigé
 
