@@ -202,6 +202,12 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Corrigé
 
+- **Échelle typographique déclarée deux fois** : `overgo/elements.css`
+  redéclarait `--lowdit-type-*` et `--lowdit-measure` après `rythme.css`, et
+  l'emportait : une marque qui changeait son échelle était écrasée. Retiré ;
+  `rythme.css` porte la mesure effective (`68ch`, le `clamp()` n'a jamais
+  été appliqué). Rendu inchangé.
+
 - Schémas Mermaid rendus sur un site sans minigo (le script manquait).
 - `<body>` n'affiche plus `ZgotmplZ` quand aucun attribut `data-*` n'est
   réglé (`safeHTMLAttr`).
