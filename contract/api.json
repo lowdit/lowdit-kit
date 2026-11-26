@@ -52,6 +52,8 @@
   "internal": [
     "lowdit/marque",
     "lowdit/marque-contraste",
+    "lowdit/marque-hex",
+    "lowdit/contraste-ratio",
     "lowdit/marque-css",
     "lowdit/css-bundle",
     "lowdit/css-sheets",
