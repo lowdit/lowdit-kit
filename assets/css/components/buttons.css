@@ -43,7 +43,7 @@
 }
 
 .lowdit-btn--ghost {
-  border-color: var(--lowdit-color-border-component);
+  border-color: var(--lowdit-color-line-control);
   color: var(--lowdit-color-text);
   background: var(--lowdit-color-surface);
 }

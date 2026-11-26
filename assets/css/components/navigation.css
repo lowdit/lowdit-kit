@@ -66,7 +66,7 @@
 .lowdit-breadcrumb__item + .lowdit-breadcrumb__item::before {
   content: "/";
   margin-inline-end: 0.5rem;
-  color: var(--lowdit-color-border-component);
+  color: var(--lowdit-color-line-control);
 }
 
 .lowdit-breadcrumb a {
@@ -88,7 +88,7 @@
 .lowdit-prev-next {
   margin-block-start: var(--lowdit-space-7, 2.5rem);
   padding-block-start: var(--lowdit-space-4, 1rem);
-  border-top: 1px solid var(--lowdit-border-subtle);
+  border-top: 1px solid var(--lowdit-color-line);
 }
 
 .lowdit-prev-next__list {
@@ -115,7 +115,7 @@
   flex-direction: column;
   gap: 0.25rem;
   padding: var(--lowdit-space-3, 0.75rem) var(--lowdit-space-4, 1rem);
-  border: 1px solid var(--lowdit-color-border-component);
+  border: 1px solid var(--lowdit-color-line-control);
   border-radius: var(--lowdit-radius-md, 8px);
   color: var(--lowdit-color-text);
   text-decoration: none;
@@ -166,7 +166,7 @@
   min-width: 2.5rem;
   min-height: 2.5rem;
   padding: 0 0.75rem;
-  border: 1px solid var(--lowdit-color-border-component, currentColor);
+  border: 1px solid var(--lowdit-color-line-control, currentColor);
   border-radius: var(--lowdit-radius-sm, 4px);
   color: var(--lowdit-color-link);
   text-decoration: none;
@@ -215,7 +215,7 @@
     padding: 0;
     color: var(--lowdit-color-text);
     background: var(--lowdit-color-surface);
-    border: 1px solid var(--lowdit-color-border-component);
+    border: 1px solid var(--lowdit-color-line-control);
     border-radius: var(--lowdit-radius-sm, 4px);
     cursor: pointer;
   }
@@ -244,7 +244,7 @@
     z-index: 100;
     padding: var(--lowdit-space-4, 1rem);
     background: var(--lowdit-color-surface);
-    border-block-end: 1px solid var(--lowdit-color-border-component);
+    border-block-end: 1px solid var(--lowdit-color-line-control);
   }
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav__list {
     flex-direction: column;

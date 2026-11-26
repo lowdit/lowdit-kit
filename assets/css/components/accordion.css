@@ -22,7 +22,7 @@
 
 details.lowdit-accordion,
 .lowdit-accordion > details {
-  border: 1px solid var(--lowdit-color-border-component);
+  border: 1px solid var(--lowdit-color-line-control);
   border-radius: var(--lowdit-radius-md, 6px);
   background: var(--lowdit-color-surface);
   margin-bottom: var(--lowdit-space-2, 0.5rem);

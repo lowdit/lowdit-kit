@@ -2,8 +2,8 @@
    Les jetons, y compris surfaces, bordures et accents de module, sont dans
    tokens/ et chargés en amont par lowdit/view-tokens.html. */
 .lowdit-surface-raised {
-  background: var(--lowdit-surface-raised);
-  border: 1px solid var(--lowdit-color-border);
+  background: var(--lowdit-color-surface);
+  border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-lg, 14px);
   box-shadow: var(--lowdit-shadow-card);
 }
@@ -30,7 +30,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: var(--lowdit-surface-page);
+  background: var(--lowdit-color-background);
 }
 
 .lowdit-page-bg--plain::before,
