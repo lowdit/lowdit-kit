@@ -9,6 +9,14 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Une feuille par couche** : la coque charge deux feuilles assemblées
+  (`lowdit/css-bundle`, `resources.Concat` + minification + empreinte) au lieu
+  de 22 à 26 liens : « base » (polices → jetons → overgo → compositions) et
+  « page » (system → modèle → coque et composants → feuilles du site). Ordre
+  de la cascade inchangé (vérifié règle par règle sur 12 sites), 30 % de
+  poids en moins. Liste unique : `lowdit/css-sheets`. Budget par page :
+  `scripts/check-css-budget.mjs` + `scripts/css-budget.json` (cible 60 Ko,
+  plafonds par site qui ne font que baisser).
 - **Logo et favicons Lowdit** dans le kit (`assets/logos/lowdit.png`,
   `assets/favicons/lowdit/`) : identité de la marque par défaut. Fabriqués par
   Brand, vérifiés par `lowdit-brand/scripts/check-logos.mjs`. Un site les

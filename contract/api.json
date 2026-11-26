@@ -50,6 +50,8 @@
     "debug/test-assist"
   ],
   "internal": [
+    "lowdit/css-bundle",
+    "lowdit/css-sheets",
     "debug/debuglist",
     "debug/debuglist-element",
     "debug/debugprint",

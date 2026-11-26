@@ -14,9 +14,4 @@
 <link rel="canonical" href="{{ .Permalink }}">
 {{ partial "lowdit/social-meta.html" . }}
 {{ partial "lowdit/favicon.html" . }}
-<link rel="stylesheet" href="{{ "assets/css/fonts.css" | relURL }}">
-{{ partial "lowdit/view-tokens.html" . }}
-{{ partial "lowdit/overgo.html" . }}
-{{- with resources.Get "css/compositions.css" }}
-<link rel="stylesheet" href="{{ .RelPermalink }}">
-{{- end }}
+{{ partial "lowdit/css-bundle.html" (dict "which" "base" "page" .) }}

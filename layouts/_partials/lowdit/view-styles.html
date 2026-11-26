@@ -3,14 +3,9 @@
      La feuille `css/views/<nom>.css` appartient au module qui sert le modèle
      (repogo, sligo, minigo…) : Hugo la trouve dans le module importé. Sans
      module qui la fournit, aucune feuille n'est liée (pas de lien cassé). */}}
-{{- with resources.Get "css/lowdit-system.css" }}
+{{- /* Liens séparés, gardés pour les gabarits qui les appellent encore
+       (lowtus, sligo slides-showcase) ; la coque du kit charge la feuille
+       assemblée lowdit/css-bundle « page ». */ -}}
+{{- range partial "lowdit/css-sheets.html" (dict "which" "system" "page" .) | append (partial "lowdit/css-sheets.html" (dict "which" "model" "page" .)) }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{- end }}
-{{- $view := partial "lowdit/resolve-view.html" . -}}
-{{- with $view -}}
-  {{- with resources.Get (printf "css/views/%s.css" .) -}}
-    {{- with . | minify -}}
-      <link rel="stylesheet" href="{{ .RelPermalink }}">
-    {{- end -}}
-  {{- end -}}
-{{- end -}}

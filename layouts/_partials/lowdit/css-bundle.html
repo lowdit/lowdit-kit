@@ -1,0 +1,15 @@
+{{- /*
+  Une feuille assemblée (resources.Concat), minifiée et empreinte, à partir
+  d'un groupe de lowdit/css-sheets : "base" (polices → marque → rythme →
+  jetons → overgo → compositions) ou "page" (system → modèle → coque et
+  composants → feuilles du site). L'ordre de la cascade est celui des
+  feuilles séparées. Budget : scripts/check-css-budget.mjs.
+  dict "page" . "which" "base"|"page"
+*/ -}}
+{{- $sheets := partial "lowdit/css-sheets.html" (dict "which" .which "page" .page) -}}
+{{- with $sheets -}}
+  {{- $name := printf "css/lowdit-%s.css" $.which -}}
+  {{- with resources.Concat $name . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end -}}
+{{- end -}}

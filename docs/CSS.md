@@ -24,7 +24,18 @@ les fichiers se nomment par couche et par rôle.
 | Coque, composants, documentation, zones, utilitaires | `lowdit-shell.css`, `components/*.css`, `product-doc.css`, `charte-premium.css`, `zones.css`, `utils.css` | `_default/baseof.html` |
 | Site | `[params.lowdit] styles` (défaut `site-overrides`) | `_default/baseof.html` |
 
-Ordre contrôlé par `scripts/check-cascade-baseof.mjs` et `check-css-layers.mjs`.
+La liste et l'ordre vivent dans `layouts/_partials/lowdit/css-sheets.html`.
+La coque ne lie pas ces fichiers un à un : `lowdit/css-bundle` les assemble
+(`resources.Concat`, minifiées, empreinte) en **deux feuilles** — « base »
+(polices → marque → rythme → jetons → overgo → compositions) dans
+`lowdit/head.html`, puis « page » (system → modèle → coque, composants,
+documentation, zones, utilitaires → feuilles du site) après les accroches
+`head`. Entre les deux : les accroches (Pagefind, coloration du code…) ;
+après : le bloc `head` d'une page. Ordre contrôlé par
+`scripts/check-cascade-baseof.mjs` et `check-css-layers.mjs` ; budget par page
+par `scripts/check-css-budget.mjs` (`scripts/css-budget.json`, dans
+`test-all.sh`). Les partials `view-tokens`, `overgo`, `view-styles` émettent
+encore des liens séparés pour les gabarits qui les appellent (lowtus).
 Chaque fichier existe une fois ; `config.toml` l'expose aussi sous
 `static/assets/css/` pour les liens directs.
 
