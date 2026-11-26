@@ -26,6 +26,17 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Vocabulaire retiré** (`lowdit-brand/docs/GRAMMAIRE.md`) :
+  - classe de modèle `lowdit--view-<feuille>` → `lowdit--model-<feuille>` sur `<body>` ;
+  - régions `.zone-slots` / `.zone-slot` → `.lowdit-regions` / `.lowdit-region`
+    (`zones.css`), région `--spotlight` → `--band` ;
+  - jeton `--lowdit-font-premium` retiré : `--lowdit-font-expressive` porte la valeur.
+  Où : CSS d'un site qui cible ces classes ou ce jeton. Pas d'erreur au build :
+  le style ne s'applique plus. Migrer : renommer à l'identique.
+  Le pont `siteProfile` / `view` de `resolve-model` et `resolve-view` reste pour
+  lowtus seul (gelé) ; nos autres sites écrivent `model`
+  (`bin/lint-hugo-variations.py`). `charte-premium.css` garde son nom tant que
+  lowtus le charge par son nom.
 - **La marque Lowdit tient dans un seul fichier, `assets/css/marque.css`**
   (ex-`tokens/colors.css`, plus les familles de polices venues de
   `tokens/typography.css`). Une autre marque **remplace** ce fichier au même

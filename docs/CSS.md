@@ -50,7 +50,7 @@ qu'en `marque.css`.
 | Composant | `.lowdit-<nom>` | `.lowdit-btn` |
 | Variante | `.lowdit-<nom>--<variante>` | `.lowdit-btn--ghost` |
 | Partie | `.lowdit-<nom>__<partie>`, seulement si la structure ne suffit pas | `.lowdit-card__title` |
-| Modèle | `.lowdit--view-<modèle>` sur `body` (à renommer, GRAMMAIRE) | `.lowdit--view-thinktank` |
+| Modèle | `.lowdit--model-<feuille>` sur `body` | `.lowdit--model-thinktank` |
 
 Les enfants d'un composant se ciblent par la structure avant d'ajouter une
 classe : `.lowdit-field > label`, `.lowdit-field:has(input:user-invalid)`.

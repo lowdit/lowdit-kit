@@ -1,7 +1,7 @@
 /* Vue observatoire (/status/) — cycle O · lignée Lowtus.
    Sobriété lowtech : lisibilité des tableaux, pas de skin Repogo publisher. */
 
-.lowdit--view-catalog .status-observatory,
+.lowdit--model-catalog .status-observatory,
 .status-observatory {
   max-width: var(--lowdit-content-wide, 72rem);
   margin-inline: auto;

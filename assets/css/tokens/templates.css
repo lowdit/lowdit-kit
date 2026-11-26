@@ -9,7 +9,7 @@
 }
 
 /* --- Compositions de largeur -------------------------------------------
-   Les anciennes classes `lowdit-layout-*` sont retirées : la posture se lit sur `data-layout` (`.lowdit-product[data-layout]`). Utiliser
+   Les anciennes classes `lowdit-layout-*` sont retirées : la largeur d’une page Brand se lit sur `.lowdit-product[data-width]` (lecture · page · large). Utiliser
    `.wrapper` avec `data-width="reading|wide|full"`. *//* --- Container queries ------------------------------------------------ */
 
 .lowdit-cq {

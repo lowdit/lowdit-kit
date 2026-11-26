@@ -2,7 +2,7 @@
 
 > **Statut : canon** (2026-11-26). Partie commune de l'ex-`lowdit-brand/brand/VUES-PREMIUM.md` ;
 > chaque modèle est décrit dans le module qui le sert (`<module>/docs/MODELES.md`).
-> Le mot « vue » est en cours de remplacement par « modèle » (GRAMMAIRE §2).
+> Vocabulaire : `lowdit-brand/docs/GRAMMAIRE.md` (modèle, largeur, région).
 
 ## ADN commun Lowdit
 
@@ -26,118 +26,58 @@ Les skills XIAS servent à **vérifier** tokens, contrastes et hiérarchie ; ils
 
 ---
 
-## Choisir une vue sur un site combiné
+## Choisir un modèle
 
-| Accueil raconte surtout… | Vue |
-|--------------------------|-----|
-| Publications / PDF | `publisher` ou `thinktank` |
-| Decks et formation | `deck-studio` |
-| Profils CV | `cv-vitrine` |
-| Enquêtes | `inquiry` |
-| Drill / QCM révision | `drill` |
-| Portail neutre multi-sections | `catalog` ou `thinktank` |
+Un site choisit son modèle par un mot (`lowtech-dev-method/docs/REGLES-UNIVERS-LOWDIT.md` §5) :
 
-Le moteur (Repogo, Sligo…) ne change pas la vue : **`view` est un choix éditorial** du site.
+```toml
+[params.lowdit]
+  model = "publisher"
+```
 
-## Pour le rédacteur — faire varier les styles sans fragiliser Hugo
+| L'accueil raconte surtout… | `model` | Servi par | Feuille |
+| --- | --- | --- | --- |
+| Portail neutre multi-sections | `catalog` | minigo | `catalog` |
+| Hub éditorial, observatoire | `hub` | minigo | `thinktank` |
+| Démo du design system | `showroom` | minigo | `thinktank` |
+| Publications, PDF | `publisher` | repogo | `publisher` |
+| Decks et formation | `decks` | minigo + sligo | `deck-studio` |
+| Profils CV | `cv` | resugo | `cv-vitrine` |
+| Enquêtes | `inquiry` | fromago | `inquiry` |
+| Drill, QCM de révision | `drill` | quizago | `drill` |
+| Parcours e-learning | `parcours` | pedago | aucune |
 
-> Ex-`lowdit-brand/brand/GUIDE-VARIATIONS-STYLES-REDACTEUR.md`.
+Le module déclare le modèle dans sa config (`[params.lowdit.models.<nom>]`,
+clés `home` et `sheet`) ; le kit pose `lowdit--model-<feuille>` sur `<body>`.
+Un site peut ajuster un modèle sans le recopier :
 
-### Règle courte
+```toml
+[params.lowdit.models.hub]
+  sheet = "catalog"     # le hub de minigo, avec la feuille catalog
+```
 
-**Vocabulaire CSS** : préférer `lowdit-*` (coque `lowdit-shell.css`, boutons
-`lowdit-btn`) ; les alias `minigo-*` restent valides sur les sites non resyncés.
+`sheet = "none"` : aucune feuille de modèle (un site à l'identité propre,
+comme work-maraichage, porte ses styles dans son `marque.css` et sa feuille de
+site). Contrôle : `bin/lint-hugo-variations.py` (dans `test-all.sh`) refuse les
+anciennes clés `siteProfile`, `view`, `skin`, `theme`, `surface`, `homeLayout`.
+
+## Pour le rédacteur — varier sans fragiliser Hugo
 
 Le rédacteur ne choisit pas une feuille CSS. Il choisit :
 
-1. le profil fonctionnel du site ;
-2. la posture visuelle globale ;
-3. une composition éditoriale existante ;
-4. éventuellement un accent fermé.
+1. le **modèle** du site (ci-dessus) ;
+2. la **largeur** d'une page, quand le modèle la propose (`lecture` · `page` · `large`) ;
+3. des **blocs** existants (régions vides ou pleines, `zones.css`).
 
-La variation doit rester rare, nommée et durable.
+Ne pas créer de modèle pour une différence de couleur, de taille de titre ou
+de marge : une autre identité, c'est un autre `assets/css/marque.css`.
 
-### Les quatre niveaux
-
-| Niveau | Question | Exemple | Où le déclarer |
-| --- | --- | --- | --- |
-| Profil | Que fait le site ? | `publisher`, `hub`, `atelier` | `config/_default/hugo.toml` |
-| Vue | Quelle posture visuelle ? | `publisher`, `catalog`, `none` | `params.lowdit.view` |
-| Composition | Quelle structure de page ? | `kiosk`, `reading`, `document` | contenu ou layout documenté |
-| Accent | Quel détail éditorial ? | `turquoise` | métadonnée fermée |
-
-### Exemple de site
-
-```toml
-[params.lowdit]
-  siteProfile = "hub"
-  view = "publisher"
-```
-
-Lecture : le site est fonctionnellement un hub, mais sa posture visuelle est
-éditoriale. Cette différence doit être expliquée dans la fiche univers.
-
-### Exemple d’univers autonome
-
-```toml
-[params.lowdit]
-  siteProfile = "atelier"
-  view = "none"
-```
-
-`none` signifie : aucune vue Lowdit chargée. L’univers doit alors posséder sa
-propre composition et sa propre feuille documentée.
-
-### Choisir une composition
-
-Utiliser en priorité l’une de ces valeurs :
-
-- `standard` : page courante ;
-- `landing` : entrée forte ;
-- `kiosk` : sélection de numéros ou contenus ;
-- `reading` : lecture longue ;
-- `dashboard` : indicateurs ou états ;
-- `document` : contenu lié à une sortie print/PDF ;
-- `atelier` : outil ou parcours métier autonome.
-
-Ne pas créer une nouvelle valeur pour une simple différence de couleur, de
-taille de titre ou de marge.
-
-### Ce qu’il ne faut pas écrire
-
-```yaml
-view: lowtus-editorial
-view: maraichage
-view: campagne-noel
-```
-
-Ces valeurs transforment chaque univers ou campagne en pseudo-thème et rendent
-la configuration difficile à maintenir.
-
-### Fiche univers minimale
-
-```yaml
-universe:
-  id: mon-univers
-  siteProfile: publisher
-  view: publisher
-  reason: "Pourquoi cette posture est choisie"
-  compositions: [standard, reading]
-  outputs: [HTML]
-```
-
-La fiche explique la décision. La configuration Hugo reste la source effective
-de résolution.
+À ne pas écrire : `model = "lowtus-editorial"`, `model = "campagne-noel"`.
+Ces valeurs font de chaque campagne un pseudo-thème.
 
 ### Contrôle avant publication
 
-- Le profil décrit-il bien le parcours dominant ?
-- La vue est-elle réellement différente de la valeur par défaut ?
-- La composition existe-t-elle déjà ?
+- Le modèle décrit-il bien le parcours dominant de l'accueil ?
 - La différence est-elle structurelle, et non simplement colorée ?
-- Le contenu réel confirme-t-il la posture choisie ?
-- L’accessibilité, la performance et le SEO ont-ils été vérifiés ?
-- La variation fonctionne-t-elle en HTML, mobile et print si nécessaire ?
-- La nouvelle valeur est-elle réutilisable par plusieurs pages ?
-
-Si la réponse est non, garder la page dans la composition existante.
+- Le contenu réel confirme-t-il le modèle choisi ?
+- Accessibilité, performance et SEO vérifiés ; HTML, mobile et impression si nécessaire.

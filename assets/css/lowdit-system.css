@@ -1,4 +1,4 @@
-/* Lowdit design system — fondations (surfaces communes).
+/* Lowdit — base commune (surfaces).
    Les jetons, y compris surfaces, bordures et accents de module, sont dans
    tokens/ et chargés en amont par lowdit/view-tokens.html. */
 .lowdit-surface-raised {
