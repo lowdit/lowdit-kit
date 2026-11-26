@@ -119,10 +119,10 @@
 
 .lowdit-error-summary {
   padding: var(--lowdit-space-4, 1rem) var(--lowdit-space-4, 1rem) var(--lowdit-space-3, 0.75rem);
-  border: 2px solid var(--lowdit-color-error-line, #b42318);
+  border: 2px solid var(--lowdit-color-error-line);
   background: color-mix(
     in srgb,
-    var(--lowdit-color-error-line, #b42318) 8%,
+    var(--lowdit-color-error-line) 8%,
     var(--lowdit-color-surface)
   );
 }
@@ -142,7 +142,7 @@
 }
 
 .lowdit-error-summary__list a {
-  color: var(--lowdit-color-error, #b42318);
+  color: var(--lowdit-color-error);
   text-decoration-thickness: 0.08em;
 }
 
@@ -182,7 +182,7 @@
   font: inherit;
   line-height: 1.35;
   color: var(--lowdit-color-text);
-  background: var(--lowdit-color-surface, #fff);
+  background: var(--lowdit-color-surface);
   border: 1px solid var(--lowdit-color-line-control);
   border-radius: var(--lowdit-radius-md, 8px);
 }
@@ -226,7 +226,7 @@
 }
 
 .lowdit-field--error .lowdit-field__hint--error {
-  color: var(--lowdit-color-error, #b42318);
+  color: var(--lowdit-color-error);
   font-weight: 600;
 }
 

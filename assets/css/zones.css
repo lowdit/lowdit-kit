@@ -129,8 +129,8 @@
 .zone-slot--spotlight:not(:empty) {
   padding: var(--lowdit-space-4, 1.5rem);
   border-radius: var(--lowdit-radius-md, 8px);
-  background: var(--lowdit-color-surface, var(--lowdit-color-white, #fff));
-  border: 1px solid var(--lowdit-color-line, #dfe3ea);
+  background: var(--lowdit-color-surface);
+  border: 1px solid var(--lowdit-color-line);
 }
 
 /* Hero asymétrique (titre + lead vs zone visuelle optionnelle) */
@@ -171,7 +171,7 @@
   padding: var(--lowdit-space-5, 1.5rem);
   border: 1px solid color-mix(in srgb, var(--lowdit-color-brand) 26%, transparent);
   border-radius: var(--lowdit-radius-md, 8px);
-  background: color-mix(in srgb, var(--lowdit-color-brand) 12%, var(--lowdit-color-background, #f1efeb));
+  background: color-mix(in srgb, var(--lowdit-color-brand) 12%, var(--lowdit-color-background));
 }
 
 .hub-shell__hero-visual > :first-child { margin-block-start: 0; }

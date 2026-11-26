@@ -68,7 +68,7 @@
   border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-md, 0.5rem);
   background: var(--lowdit-color-surface);
-  color: var(--lowdit-ink, var(--lowdit-color-text));
+  color: var(--lowdit-color-text);
   font: inherit;
   line-height: var(--lowdit-line-body, 1.5);
   cursor: pointer;
@@ -88,13 +88,13 @@
 }
 
 .lowdit-quiz-choice.is-correct {
-  border-color: var(--lowdit-success-border, #238636);
-  background: var(--lowdit-success-bg, #eaf7ed);
+  border-color: var(--lowdit-color-success-line);
+  background: color-mix(in srgb, var(--lowdit-color-success) 10%, var(--lowdit-color-surface));
 }
 
 .lowdit-quiz-choice.is-wrong {
-  border-color: var(--lowdit-danger, var(--lowdit-coral));
-  background: color-mix(in srgb, var(--lowdit-danger, var(--lowdit-coral)) 12%, var(--lowdit-color-surface));
+  border-color: var(--lowdit-color-error-line);
+  background: color-mix(in srgb, var(--lowdit-color-error-line) 12%, var(--lowdit-color-surface));
 }
 
 .lowdit-quiz-choice:disabled {
