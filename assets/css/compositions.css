@@ -3,7 +3,7 @@
    les composants métier et n'impose pas de classes aux éléments HTML.
    Couche : après elements, avant components et vues.
 
-   Source de vérité : docs/CSS-CUBE-CONVENTIONS.md et docs/CSS-COMPOSITION.md.
+   Source de vérité : lowdit-kit/docs/CSS.md et lowdit-kit/docs/CSS.md.
    Les variantes passent par un attribut data-* peu nombreux, jamais par une
    classe de marge. Les alias historiques `lowdit-*` sont retirés. */
 
