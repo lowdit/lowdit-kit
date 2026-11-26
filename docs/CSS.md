@@ -16,7 +16,8 @@ les fichiers se nomment par couche et par rôle.
 | Couche | Fichier du kit | Chargé par |
 | --- | --- | --- |
 | Marque | `assets/css/marque.css` (palette, rôles, polices) | `lowdit/view-tokens.html` |
-| Rythme et structure | `assets/css/tokens/*.css` | `lowdit/view-tokens.html` |
+| Rythme | `assets/css/rythme.css` (échelle, espacements, rayons, durées) | `lowdit/view-tokens.html` |
+| Jetons dérivés | `assets/css/tokens/*.css` (pas d'espacement, transitions, largeurs, ombres) | `lowdit/view-tokens.html` |
 | Base | `assets/css/overgo/` (`reset`, `elements`, `prose`) | `lowdit/overgo.html` |
 | Compositions | `assets/css/compositions.css` | `lowdit/head.html` |
 | Modèle | `assets/css/views/<modèle>.css` du module qui le sert | `lowdit/view-styles.html` |

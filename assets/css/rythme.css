@@ -1,0 +1,51 @@
+/* Rythme de la marque Lowdit — ce qui reste constant d'une page à l'autre :
+   échelle typographique, mesure, espacements, rayons, interlignage, approche,
+   durées de mouvement. Donnée de marque, comme marque.css (identité) : une
+   autre marque garde ce fichier ou le remplace au même chemin
+   (assets/css/rythme.css). Les jetons dérivés (space-1…9, transitions,
+   largeurs de page) restent dans tokens/*.css et ne lisent que ces valeurs.
+   Contrôle : scripts/check-fluid-scale.mjs. */
+
+:root {
+  /* Échelle typographique fluide et mesure de lecture */
+  --lowdit-type-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --lowdit-type-sm: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
+  --lowdit-type-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --lowdit-type-md: clamp(1.0625rem, 1.02rem + 0.25vw, 1.1875rem);
+  --lowdit-type-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --lowdit-type-xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --lowdit-type-2xl: clamp(1.875rem, 1.5rem + 1.9vw, 2.75rem);
+  --lowdit-type-3xl: clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);
+  --lowdit-type-4xl: clamp(2.75rem, 1.7rem + 5vw, 4.75rem);
+  --lowdit-measure: clamp(34ch, 32ch + 2vw, 68ch);
+
+  /* Espacement : unité fluide (Utopia), gouttière, gouttières de grille */
+  --lowdit-space-unit: clamp(0.25rem, 0.2rem + 0.25vw, 0.3125rem);
+  --lowdit-page-gutter: clamp(1rem, 0.65rem + 1.75vw, 2.5rem);
+  --lowdit-grid-gap: clamp(1rem, 0.85rem + 0.75vw, 1.25rem);
+  --lowdit-grid-gap-lg: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
+
+  /* Rayons */
+  --lowdit-radius-sm: 4px;
+  --lowdit-radius-md: 8px;
+  --lowdit-radius-lg: 14px;
+  --lowdit-radius-xl: 22px;
+
+  /* Interlignage et approche (Atkinson Hyperlegible : capitales ≤ 0.1em) */
+  --lowdit-line-tight: 1.12;
+  --lowdit-line-body: 1.55;
+  --lowdit-tracking-tight: -0.02em;
+  --lowdit-tracking-display: -0.015em;
+  --lowdit-tracking-eyebrow: 0.06em;
+  --lowdit-tracking-label: 0.04em;
+
+  /* Mouvement : courbes ; micro-interaction ≤ 250 ms ; disposition au-delà */
+  --lowdit-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --lowdit-ease-control: cubic-bezier(0.2, 0, 0, 1);
+  --lowdit-duration-micro: 120ms;
+  --lowdit-duration-ui: 200ms;
+  --lowdit-duration-fast: 150ms;
+  --lowdit-duration-error: 300ms;
+  --lowdit-duration-medium: 250ms;
+  --lowdit-duration-slow: 450ms;
+}

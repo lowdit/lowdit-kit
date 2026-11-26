@@ -1,9 +1,11 @@
 {{/* Jetons (settings), chargés AVANT overgo (reset, éléments, prose) :
-     d'abord la marque (`marque.css` : palette, rôles, polices), puis le
-     rythme et la structure (`tokens/*`), qui ne lisent que des rôles. Lus par
-     `resources.Get` : un site ou un module remplace la marque en fournissant
-     le même chemin `assets/css/marque.css`. */}}
-{{- range slice "marque" "tokens/typography" "tokens/layout" "tokens/templates" "tokens/motion" "tokens/elevation" }}
+     d'abord la marque, en deux fichiers de données — `marque.css` (identité :
+     palette, rôles, polices) et `rythme.css` (échelle, espacements, rayons,
+     durées) —, puis les jetons dérivés (`tokens/*`), qui ne lisent que ces
+     valeurs. Lus par `resources.Get` : un site ou un module remplace l'un ou
+     l'autre en fournissant le même chemin (`assets/css/marque.css`,
+     `assets/css/rythme.css`). */}}
+{{- range slice "marque" "rythme" "tokens/layout" "tokens/templates" "tokens/motion" "tokens/elevation" }}
   {{- with resources.Get (printf "css/%s.css" .) }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{- end }}
