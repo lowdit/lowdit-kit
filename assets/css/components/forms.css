@@ -119,10 +119,10 @@
 
 .lowdit-error-summary {
   padding: var(--lowdit-space-4, 1rem) var(--lowdit-space-4, 1rem) var(--lowdit-space-3, 0.75rem);
-  border: 2px solid var(--lowdit-role-status-error-border, #b42318);
+  border: 2px solid var(--lowdit-color-error-line, #b42318);
   background: color-mix(
     in srgb,
-    var(--lowdit-role-status-error-border, #b42318) 8%,
+    var(--lowdit-color-error-line, #b42318) 8%,
     var(--lowdit-color-surface)
   );
 }
@@ -142,7 +142,7 @@
 }
 
 .lowdit-error-summary__list a {
-  color: var(--lowdit-role-status-error-text, #b42318);
+  color: var(--lowdit-color-error, #b42318);
   text-decoration-thickness: 0.08em;
 }
 
@@ -183,7 +183,7 @@
   line-height: 1.35;
   color: var(--lowdit-color-text);
   background: var(--lowdit-color-surface, #fff);
-  border: 1px solid var(--lowdit-color-border-component);
+  border: 1px solid var(--lowdit-color-line-control);
   border-radius: var(--lowdit-radius-md, 8px);
 }
 
@@ -226,7 +226,7 @@
 }
 
 .lowdit-field--error .lowdit-field__hint--error {
-  color: var(--lowdit-role-status-error-text, #b42318);
+  color: var(--lowdit-color-error, #b42318);
   font-weight: 600;
 }
 
@@ -236,7 +236,7 @@
 .lowdit-input[aria-invalid="true"]:focus-visible,
 .lowdit-form input[aria-invalid="true"]:focus-visible,
 .lowdit-form textarea[aria-invalid="true"]:focus-visible {
-  border-color: var(--lowdit-role-status-error-border);
+  border-color: var(--lowdit-color-error-line);
   outline-color: var(--lowdit-color-focus);
 }
 
@@ -244,7 +244,7 @@
 .lowdit-form textarea[aria-invalid="true"],
 .lowdit-form select[aria-invalid="true"],
 .lowdit-input[aria-invalid="true"] {
-  border-color: var(--lowdit-role-status-error-border);
+  border-color: var(--lowdit-color-error-line);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -283,5 +283,5 @@
 .lowdit-form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
 .lowdit-form select,
 .lowdit-form textarea {
-  border: 1px solid var(--lowdit-color-border-component);
+  border: 1px solid var(--lowdit-color-line-control);
 }

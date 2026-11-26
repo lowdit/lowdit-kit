@@ -48,7 +48,7 @@
   gap: var(--lowdit-space-3);
   padding: var(--lowdit-space-5);
   background: var(--lowdit-color-surface);
-  border: 1px solid var(--lowdit-color-border);
+  border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-lg, 14px);
   box-shadow: var(--lowdit-shadow-card);
   transition:
@@ -121,7 +121,7 @@
 
   .lowdit-card__title a:hover,
   .lowdit-card h3 a:hover {
-    color: var(--lowdit-role-accent-repogo-text);
+    color: var(--lowdit-color-link-hover);
   }
 }
 

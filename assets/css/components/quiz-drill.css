@@ -33,9 +33,9 @@
   gap: var(--lowdit-space-3, 0.75rem);
   margin: 0 0 var(--lowdit-space-5, 1.5rem);
   padding: var(--lowdit-space-4, 1rem);
-  border: 1px solid var(--lowdit-border-subtle);
+  border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-md, 0.5rem);
-  background: var(--lowdit-surface-raised);
+  background: var(--lowdit-color-surface);
 }
 
 .lowdit-quiz-stats dt {
@@ -65,7 +65,7 @@
   width: 100%;
   text-align: left;
   padding: 0.85rem 1rem;
-  border: 1px solid var(--lowdit-border-subtle);
+  border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-md, 0.5rem);
   background: var(--lowdit-color-surface);
   color: var(--lowdit-ink, var(--lowdit-color-text));
@@ -127,7 +127,7 @@
   padding: 0.65rem 1.1rem;
   border: none;
   border-radius: var(--lowdit-radius-md, 0.5rem);
-  background: var(--view-accent, var(--lowdit-accent-quizago, var(--lowdit-color-accent)));
+  background: var(--lowdit-color-accent);
   color: var(--lowdit-color-surface);
   font: inherit;
   font-weight: 600;

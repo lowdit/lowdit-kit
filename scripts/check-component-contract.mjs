@@ -13,13 +13,13 @@ const nav = readFileSync(join(root, "assets/css/components/navigation.css"), "ut
 
 const checks = [
   [buttons, "--lowdit-color-action"],
-  [buttons, "--lowdit-color-border-component"],
+  [buttons, "--lowdit-color-line-control"],
   [buttons, "--lowdit-color-focus"],
   [buttons, "@media (hover: hover)"],
   [buttons, "border-color: var(--lowdit-color-action)"],
-  [forms, "--lowdit-color-border-component"],
+  [forms, "--lowdit-color-line-control"],
   [forms, "--lowdit-color-focus"],
-  [forms, "--lowdit-role-status-error-border"],
+  [forms, "--lowdit-color-error-line"],
   [forms, 'aria-invalid="true"'],
   [nav, "aria-current"],
   [nav, "text-decoration: underline"],

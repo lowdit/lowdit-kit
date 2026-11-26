@@ -19,7 +19,7 @@ service tiers (partage, commentaires, statistiques) → non fourni.
 
 | Dossier | Contenu |
 | --- | --- |
-| `assets/css/tokens/` | jetons : couleurs (rôles, clair/sombre), typographie, espacements, gabarits, mouvement, élévation |
+| `assets/css/tokens/` | jetons : couleurs (palette + rôles, chacun déclaré une fois), typographie, espacements, gabarits, mouvement, élévation |
 | `assets/css/overgo/` | **Overgo**, la base de base, sans aucune classe : `reset`, `elements`, `prose` (la prose ne stylise que les éléments sans classe) |
 | `assets/css/compositions.css` | compositions Every Layout (`stack`, `cluster`, `grid`, …) via `data-*` |
 | `assets/css/components/` | composants `lowdit-*` |
@@ -74,7 +74,8 @@ autre marque redéfinit ces rôles dans **un seul fichier** du site,
   (`--lowdit-type-*`, `--lowdit-space-*`, `--lowdit-radius-*`).
 - Pour tout remplacer, un site fournit le même chemin qu'un fichier de jetons
   (`assets/css/tokens/colors.css`…).
-- Mode sombre : redéfinir les rôles sous `:root[data-theme="dark"]`.
+- Pas de mode sombre (retiré le 2026-11-26 : jamais activé). Une vue ne
+  redéclare jamais un rôle : `bin/check-color-roles.mjs`.
 - Ce qui manque de vocabulaire va en CSS « candidat » (règles de l'univers).
 
 ## Utiliser le kit
@@ -95,7 +96,7 @@ version est épinglée par `go.mod`.
 ## Contrôles
 
 ```sh
-node scripts/check-contrast.mjs          # contraste mesuré sur les jetons réels, clair + sombre
+node scripts/check-contrast.mjs          # contraste mesuré sur les jetons réels ; échec si un jeton est déclaré deux fois
 node scripts/check-css-layers.mjs        # base sans composant, pas de li + li global, pas de doublon
 node scripts/check-component-contract.mjs
 node scripts/check-fluid-scale.mjs

@@ -9,6 +9,21 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Une seule couche de couleur** (`tokens/colors.css`) : palette + rôles
+  `--lowdit-color-*`, chacun déclaré une fois. Retirés : `--lowdit-role-*`,
+  `--lowdit-charte-*`, `--lowdit-surface-*`, `--lowdit-border-subtle|strong`,
+  `--lowdit-muted`, `--lowdit-color-border`, `--lowdit-color-border-component`,
+  le thème sombre (`data-theme`, jamais activé). Les vues ne redéclarent plus
+  de rôle (`--view-accent`, `--view-surface-page`, `--catalog-accent` de vue).
+  Où : tout site ou module qui lisait ces noms. Migrer : `border-subtle` →
+  `--lowdit-color-line` ; `border-strong` → `line-strong` ;
+  `color-border-component` → `line-control` ; `muted` → `text-subtle` ;
+  `surface-page` → `color-background` ; `surface-raised` → `color-surface` ;
+  `charte-accent` → `color-brand` ; `charte-gradient` → `color-signature` ;
+  `charte-shadow` → `--lowdit-shadow-signature` ; `role-status-<s>-text|border`
+  → `--lowdit-color-<s>` / `-line` ; `role-accent-repogo-text` →
+  `color-link-hover`. Contrôle : `bin/check-color-roles.mjs`.
+
 - **Ordre des feuilles** : `product-doc` → `charte-premium` → `zones` →
   `utils` (les utilitaires en dernier, ITCSS), puis les feuilles du site.
   Où : un site qui comptait sur l'ancien ordre. Migrer : rien en général ;

@@ -118,7 +118,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: var(--lowdit-composition-gap, var(--lowdit-grid-gap));
-  border-block: 1px solid var(--lowdit-composition-border, var(--lowdit-color-border));
+  border-block: 1px solid var(--lowdit-composition-border, var(--lowdit-color-line));
   padding-block: var(--lowdit-space-4);
 }
 

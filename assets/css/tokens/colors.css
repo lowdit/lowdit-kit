@@ -1,5 +1,15 @@
+/* Couleurs de la marque Lowdit (par défaut du kit).
+
+   Deux couches, pas une de plus (docs/GRAMMAIRE.md de lowdit-brand) :
+   1. la palette : donnée de la marque, lue seulement par les rôles ci-dessous ;
+   2. les rôles `--lowdit-color-*` : la seule couche que lisent les feuilles du
+      kit, des modules et des sites. Chaque rôle est déclaré une fois.
+   Une autre marque redéfinit les rôles dans assets/css/marque.css du site.
+   Pas de thème sombre : il n'a jamais été activé (aucune page ne posait
+   data-theme) ; il se redéfinira en un seul bloc s'il est décidé. */
+
 :root {
-  /* Planche — teintes fixes (nuancier 500) */
+  /* Palette — teintes fixes (nuancier 500) */
   --lowdit-night: #0B2545;
   --lowdit-turquoise: #14C6B1;
   --lowdit-coral: #FF5B5B;
@@ -10,7 +20,6 @@
   --lowdit-violet: #5B3DF5;
   --lowdit-repogo: #2F6BFF;
   --lowdit-white: #ffffff;
-  --lowdit-muted: #687280;
 
   /* Gammes tonales (OKLCH via color-mix, ancrées sur la planche — pas de changement des 500) */
   --lowdit-night-50: color-mix(in oklch, var(--lowdit-night) 8%, white);
@@ -89,140 +98,56 @@
   --lowdit-neutral-700: #5c6471;
   --lowdit-neutral-800: #3d4550;
   --lowdit-neutral-900: #252b33;
+}
 
-  /* Rôles d'interface — clair (contraste vérifié : scripts/check-contrast.mjs) */
-  --lowdit-role-text: var(--lowdit-night-500);
-  --lowdit-role-text-secondary: #4a5c75; /* ink-soft banc polices — lisibilité longue */
-  --lowdit-role-surface-page: var(--lowdit-cream);
-  --lowdit-role-surface-elevated: var(--lowdit-white);
-
-  --lowdit-role-accent-repogo-text: var(--lowdit-repogo-700);
-  --lowdit-role-accent-violet-text: var(--lowdit-violet-600);
-  --lowdit-role-accent-turquoise-text: var(--lowdit-sage-900); /* marque sage — turquoise planche = modules */
-
-  --lowdit-role-action: var(--lowdit-sage-800);
-  --lowdit-role-action-foreground: var(--lowdit-white);
-  --lowdit-role-action-hover: var(--lowdit-sage-900);
-  --lowdit-role-focus-ring: var(--lowdit-sage-700);
-  --lowdit-role-border-component: var(--lowdit-neutral-600);
-
-  --lowdit-role-status-success-text: #1a7a52;
-  --lowdit-role-status-success-border: #239159; /* Botanic Jade — veille MP260, proche turquoise marque */
-  --lowdit-role-status-warning-text: #8a5a00;
-  --lowdit-role-status-warning-border: #c47f00;
-  --lowdit-role-status-error-text: var(--lowdit-ember);
-  --lowdit-role-status-error-border: var(--lowdit-ember);
-  --lowdit-role-status-info-text: #1d5bb8;
-  --lowdit-role-status-info-border: #3b7fdb;
-
-  /* Contrat sémantique — clair par défaut. Alias vers rôles (incrément Brand Core v2-01). */
+/* Rôles. Contrastes vérifiés : scripts/check-contrast.mjs. */
+:root {
   color-scheme: light;
-  --lowdit-color-background: var(--lowdit-role-surface-page);
-  --lowdit-color-surface: var(--lowdit-role-surface-elevated);
-  --lowdit-color-text: var(--lowdit-role-text);
-  --lowdit-color-text-muted: var(--lowdit-role-text-secondary);
-  --lowdit-color-link: var(--lowdit-role-text);
-  --lowdit-color-border: var(--lowdit-neutral-300);
-  --lowdit-color-action: var(--lowdit-role-action);
-  --lowdit-color-action-foreground: var(--lowdit-role-action-foreground);
-  --lowdit-color-focus: var(--lowdit-role-focus-ring);
-  --lowdit-color-border-component: var(--lowdit-role-border-component);
 
-  /* Rôles d'accent (Lowdit). Les feuilles du kit lisent ces rôles, jamais la
-     palette : une autre marque les redéfinit (assets/css/marque.css). */
-  --lowdit-color-text-subtle: var(--lowdit-muted);
+  --lowdit-color-background: var(--lowdit-cream);
+  --lowdit-color-surface: var(--lowdit-white);
+
+  --lowdit-color-text: var(--lowdit-night);
+  --lowdit-color-text-muted: #4a5c75; /* lisibilité longue (banc polices) */
+  --lowdit-color-text-subtle: var(--lowdit-neutral-600); /* dates, légendes */
+  --lowdit-color-link: var(--lowdit-night);
+  --lowdit-color-link-hover: var(--lowdit-repogo-700);
+
   --lowdit-color-accent: var(--lowdit-violet);
   --lowdit-color-highlight: var(--lowdit-turquoise);
-  --lowdit-color-brand: var(--lowdit-sage);
-  --lowdit-color-line: var(--lowdit-neutral-300);
-  --lowdit-color-line-strong: var(--lowdit-neutral-600);
+  --lowdit-color-brand: var(--lowdit-sage); /* filets et signature de marque */
+  --lowdit-color-signature: linear-gradient(
+    165deg,
+    var(--lowdit-turquoise) 0%,
+    var(--lowdit-violet) 55%,
+    var(--lowdit-night) 100%
+  );
+
+  --lowdit-color-action: var(--lowdit-sage-800); /* texte clair ≥ 4.5:1 */
+  --lowdit-color-action-foreground: var(--lowdit-white);
+  --lowdit-color-action-hover: var(--lowdit-sage-900);
+  --lowdit-color-focus: var(--lowdit-sage-700);
+
+  --lowdit-color-line: var(--lowdit-neutral-300); /* traits, cartes */
+  --lowdit-color-line-strong: color-mix(in srgb, var(--lowdit-night) 22%, transparent);
+  --lowdit-color-line-control: var(--lowdit-neutral-600); /* bord de champ ≥ 3:1 */
+
+  --lowdit-color-success: #1a7a52;
+  --lowdit-color-success-line: #239159;
+  --lowdit-color-warning: #8a5a00;
+  --lowdit-color-warning-line: #c47f00;
+  --lowdit-color-error: var(--lowdit-ember);
+  --lowdit-color-error-line: var(--lowdit-ember);
+  --lowdit-color-info: #1d5bb8;
+  --lowdit-color-info-line: #3b7fdb;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --lowdit-role-text: #f7f6f2;
-  --lowdit-role-text-secondary: #b8c5d6;
-  --lowdit-role-surface-page: #071a33;
-  --lowdit-role-surface-elevated: #0c2748;
-  --lowdit-role-accent-repogo-text: #8cb4ff;
-  --lowdit-role-accent-violet-text: #b8a8ff;
-  --lowdit-role-accent-turquoise-text: #63ded0;
-  --lowdit-role-action: #63ded0;
-  --lowdit-role-action-foreground: #071a33;
-  --lowdit-role-action-hover: #4fd4c4;
-  --lowdit-role-focus-ring: #63ded0;
-  --lowdit-role-border-component: #587a9e;
-
-  --lowdit-color-background: var(--lowdit-role-surface-page);
-  --lowdit-color-surface: var(--lowdit-role-surface-elevated);
-  --lowdit-color-text: var(--lowdit-role-text);
-  --lowdit-color-text-muted: var(--lowdit-role-text-secondary);
-  --lowdit-color-link: var(--lowdit-role-accent-turquoise-text);
-  --lowdit-color-border: var(--lowdit-role-border-component);
-  --lowdit-color-action: var(--lowdit-role-action);
-  --lowdit-color-action-foreground: var(--lowdit-role-action-foreground);
-  --lowdit-color-focus: var(--lowdit-role-focus-ring);
-  --lowdit-color-border-component: var(--lowdit-role-border-component);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="auto"] {
-    color-scheme: dark;
-    --lowdit-role-text: #f7f6f2;
-    --lowdit-role-text-secondary: #b8c5d6;
-    --lowdit-role-surface-page: #071a33;
-    --lowdit-role-surface-elevated: #0c2748;
-    --lowdit-role-accent-repogo-text: #8cb4ff;
-    --lowdit-role-accent-violet-text: #b8a8ff;
-    --lowdit-role-accent-turquoise-text: #63ded0;
-    --lowdit-role-action: #63ded0;
-    --lowdit-role-action-foreground: #071a33;
-    --lowdit-role-action-hover: #4fd4c4;
-    --lowdit-role-focus-ring: #63ded0;
-    --lowdit-role-border-component: #587a9e;
-
-    --lowdit-color-background: var(--lowdit-role-surface-page);
-    --lowdit-color-surface: var(--lowdit-role-surface-elevated);
-    --lowdit-color-text: var(--lowdit-role-text);
-    --lowdit-color-text-muted: var(--lowdit-role-text-secondary);
-    --lowdit-color-link: var(--lowdit-role-accent-turquoise-text);
-    --lowdit-color-border: var(--lowdit-role-border-component);
-    --lowdit-color-action: var(--lowdit-role-action);
-    --lowdit-color-action-foreground: var(--lowdit-role-action-foreground);
-    --lowdit-color-focus: var(--lowdit-role-focus-ring);
-    --lowdit-color-border-component: var(--lowdit-role-border-component);
-  }
-}
-
-/* Surfaces, bordures et accents de module (anciennement dans lowdit-system.css :
-   ce sont des jetons, ils vivent ici pour tout module qui ne charge que les jetons). */
+/* Accents de module : donnée de la marque Lowdit (quel module porte quelle
+   teinte). Lus par la feuille de modèle du module, jamais redéfinis. */
 :root {
-  --lowdit-surface-page: var(--lowdit-cream);
-  --lowdit-surface-raised: var(--lowdit-white);
-  --lowdit-surface-accent: color-mix(in srgb, var(--lowdit-violet) 6%, var(--lowdit-cream));
-  --lowdit-border-subtle: color-mix(in srgb, var(--lowdit-night) 10%, transparent);
-  --lowdit-border-strong: color-mix(in srgb, var(--lowdit-night) 22%, transparent);
   --lowdit-accent-sligo: var(--lowdit-violet);
   --lowdit-accent-repogo: var(--lowdit-repogo);
   --lowdit-accent-frago: var(--lowdit-coral);
   --lowdit-accent-marque: var(--lowdit-turquoise);
   --lowdit-accent-quizago: var(--lowdit-violet);
-}
-
-/* Signature Lowdit (charte premium) : dégradé, accent, surface et ombre des
-   blocs « vitrine ». Venue de charte-premium.css : c'est de la marque. */
-:root {
-  --lowdit-charte-gradient: linear-gradient(
-    165deg,
-    var(--lowdit-turquoise, #14c6b1) 0%,
-    var(--lowdit-violet, #5b3df5) 55%,
-    var(--lowdit-night, #0b2545) 100%
-  );
-  --lowdit-charte-accent: var(--lowdit-violet, #5b3df5);
-  --lowdit-charte-surface: var(--lowdit-color-surface, var(--lowdit-white));
-  --lowdit-charte-shadow: 0 1.25rem 3rem color-mix(in srgb, var(--lowdit-night, #0b2545) 8%, transparent);
 }

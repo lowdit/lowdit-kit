@@ -30,7 +30,7 @@
   border: 1px solid color-mix(in srgb, var(--lowdit-color-text) 12%, transparent);
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--lowdit-color-surface) 80%, transparent),
-    0 0.35rem 1rem color-mix(in srgb, var(--lowdit-charte-accent) 18%, transparent);
+    0 0.35rem 1rem color-mix(in srgb, var(--lowdit-color-brand) 18%, transparent);
   object-fit: contain;
 }
 
@@ -46,10 +46,10 @@
   position: relative;
   margin-bottom: var(--lowdit-space-6, 2rem);
   padding: var(--lowdit-space-6, 2rem) var(--lowdit-space-5, 1.5rem);
-  background: var(--lowdit-charte-surface);
-  border: 1px solid var(--lowdit-border-subtle);
+  background: var(--lowdit-color-surface);
+  border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-lg, 14px);
-  box-shadow: var(--lowdit-charte-shadow);
+  box-shadow: var(--lowdit-shadow-signature);
   overflow: hidden;
 }
 
@@ -62,13 +62,13 @@
   bottom: var(--lowdit-space-5, 1.5rem);
   width: 4px;
   border-radius: 0 4px 4px 0;
-  background: var(--lowdit-charte-gradient);
+  background: var(--lowdit-color-signature);
 }
 
 .lowdit-hero--signature .lowdit-hero__eyebrow,
 .lowdit-hero:not(.lowdit-hero--bare) .lowdit-hero__eyebrow {
   letter-spacing: var(--lowdit-tracking-eyebrow, 0.06em);
-  color: var(--lowdit-charte-accent);
+  color: var(--lowdit-color-brand);
 }
 
 .lowdit-hero--signature h1,

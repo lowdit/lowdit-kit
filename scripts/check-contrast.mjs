@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 /**
  * Contraste des paires déclarées dans contrast-pairs.mjs, calculé sur les
- * valeurs réelles de assets/css/tokens/colors.css (thèmes clair et sombre).
- *
- * Vérifie aussi que le bloc sombre automatique (prefers-color-scheme) est
- * identique au bloc data-theme="dark" : deux copies qui ne doivent pas dériver.
+ * valeurs réelles de assets/css/tokens/colors.css. Échoue aussi si un jeton
+ * y est déclaré plusieurs fois.
  *
  * Sans dépendance npm. Sortie : 0 si tout passe, 1 sinon.
  */
@@ -14,38 +12,16 @@ import { fileURLToPath } from "node:url";
 import { pairs } from "./contrast-pairs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
 const css = readFileSync(join(root, "assets/css/tokens/colors.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
-/** Déclarations `--x: valeur;` du premier bloc dont le sélecteur correspond. */
-function block(selector) {
-  const start = css.search(selector);
-  if (start < 0) throw new Error(`Bloc introuvable : ${selector}`);
-  const open = css.indexOf("{", start);
-  let depth = 0;
-  let end = open;
-  for (; end < css.length; end += 1) {
-    if (css[end] === "{") depth += 1;
-    if (css[end] === "}" && --depth === 0) break;
+/** Toutes les déclarations `--x: valeur;` des blocs `:root { … }`. */
+const scope = new Map();
+for (const [, body] of css.matchAll(/^:root\s*\{([\s\S]*?)^\}/gm)) {
+  for (const [, name, value] of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+    if (scope.has(name)) failures.push(`${name} déclaré plusieurs fois`);
+    scope.set(name, value.trim().toLowerCase());
   }
-  const decls = new Map();
-  for (const [, name, value] of css.slice(open + 1, end).matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
-    decls.set(name, value.trim().toLowerCase());
-  }
-  return decls;
-}
-
-const base = block(/^:root\s*\{/m);
-const dark = block(/^:root\[data-theme="dark"\]\s*\{/m);
-const auto = block(/:root\[data-theme="auto"\]\s*\{/);
-
-const scopes = { light: base, dark: new Map([...base, ...dark]) };
-const failures = [];
-
-for (const [name, value] of dark) {
-  if (auto.get(name) !== value) failures.push(`sombre auto ≠ data-theme="dark" : ${name} (${auto.get(name) ?? "absent"} ≠ ${value})`);
-}
-for (const name of auto.keys()) {
-  if (!dark.has(name)) failures.push(`sombre auto définit ${name}, absent de data-theme="dark"`);
 }
 
 function resolve(scope, name, seen = []) {
@@ -73,35 +49,27 @@ function ratio(a, b) {
 const short = (t) => t.replace(/^--lowdit-/, "");
 const pad = (s, w) => String(s).padEnd(w);
 const rows = [];
-const debts = new Set();
 
 for (const pair of pairs) {
-  for (const theme of ["light", "dark"]) {
-    if (pair.themes && !pair.themes.includes(theme)) {
-      debts.add(`${theme} : ${pair.debt ?? "non justifié"}`);
-      continue;
-    }
-    try {
-      const fg = resolve(scopes[theme], pair.fg);
-      const bg = resolve(scopes[theme], pair.bg);
-      const r = ratio(fg, bg);
-      const ok = r >= pair.min - 1e-4;
-      rows.push([theme, short(pair.fg), short(pair.bg), fg, bg, r.toFixed(2), pair.min, ok ? "OK" : "ÉCHEC"]);
-      if (!ok) failures.push(`${theme} ${short(pair.fg)} / ${short(pair.bg)} : ${r.toFixed(2)} < ${pair.min}`);
-    } catch (error) {
-      failures.push(`${theme} : ${error.message}`);
-    }
+  try {
+    const fg = resolve(scope, pair.fg);
+    const bg = resolve(scope, pair.bg);
+    const r = ratio(fg, bg);
+    const ok = r >= pair.min - 1e-4;
+    rows.push([short(pair.fg), short(pair.bg), fg, bg, r.toFixed(2), pair.min, ok ? "OK" : "ÉCHEC"]);
+    if (!ok) failures.push(`${short(pair.fg)} / ${short(pair.bg)} : ${r.toFixed(2)} < ${pair.min}`);
+  } catch (error) {
+    failures.push(error.message);
   }
 }
 
 console.log("Contraste — jetons de assets/css/tokens/colors.css\n");
 for (const r of rows) {
-  console.log([pad(r[0], 6), pad(r[1], 32), pad(r[2], 26), pad(r[3], 8), pad(r[4], 8), pad(r[5], 6), pad(r[6], 4), r[7]].join(" "));
+  console.log([pad(r[0], 26), pad(r[1], 22), pad(r[2], 8), pad(r[3], 8), pad(r[4], 6), pad(r[5], 4), r[6]].join(" "));
 }
-for (const d of debts) console.log(`\nDette déclarée — ${d}`);
 
 if (failures.length) {
   console.error(`\n${failures.length} échec(s) :\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`\n${rows.length} mesure(s) OK, sombre auto = data-theme="dark".`);
+console.log(`\n${rows.length} mesure(s) OK, aucun jeton déclaré deux fois.`);

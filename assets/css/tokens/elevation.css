@@ -7,4 +7,5 @@
   --lowdit-shadow-lg: 0 1rem 2.5rem color-mix(in srgb, var(--lowdit-night) 16%, transparent);
   --lowdit-shadow-glow: 0 0 0 1px color-mix(in srgb, var(--lowdit-violet) 25%, transparent),
     0 0.5rem 2rem color-mix(in srgb, var(--lowdit-violet) 18%, transparent);
+  --lowdit-shadow-signature: 0 1.25rem 3rem color-mix(in srgb, var(--lowdit-night) 8%, transparent);
 }
