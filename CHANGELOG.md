@@ -9,6 +9,11 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Alias retirés** : `static/assets/css/lowdit-colors.css`, `assets/css/minigo.css`,
+  `static/assets/css/minigo.css`, et le partial `lowdit/design-system` (appelé
+  par aucun site). Où : tout gabarit qui chargeait ces noms. Migrer :
+  `lowdit-colors.css` → `tokens/colors.css` ; `minigo.css` → `lowdit-shell.css` ;
+  `design-system` → la tête du kit (`lowdit/head.html`).
 - **Une seule couche de couleur** (`tokens/colors.css`) : palette + rôles
   `--lowdit-color-*`, chacun déclaré une fois. Retirés : `--lowdit-role-*`,
   `--lowdit-charte-*`, `--lowdit-surface-*`, `--lowdit-border-subtle|strong`,

@@ -6,7 +6,7 @@
    les utilities puissent surcharger composants et vues sans !important.
 
    Règle : une utility est réutilisable partout ; si elle décrit un
-   composant, elle appartient à minigo.css ou à css/views/*.css.
+   composant, elle appartient à lowdit-shell.css ou à css/views/*.css.
    ============================================================================ */
 
 /* Skip-links : zone de liens invisibles au repos, révélés au focus clavier.

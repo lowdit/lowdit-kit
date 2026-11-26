@@ -35,8 +35,8 @@ service tiers (partage, commentaires, statistiques) → non fourni.
 | `layouts/_partials/debug/` | outils de test et de débogage (développement) |
 
 Chaque fichier existe une fois ; `config.toml` l'expose aussi sous
-`static/assets/css/` (liens directs) et sous les alias historiques
-`lowdit-colors.css` et `minigo.css`.
+`static/assets/css/` (liens directs). Plus d'alias : `lowdit-colors.css` et
+`minigo.css` sont retirés (voir CHANGELOG).
 
 ## Étendre sans recopier
 

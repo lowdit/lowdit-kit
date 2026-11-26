@@ -31,7 +31,6 @@
     "lowdit/display-flags",
     "lowdit/page-date",
     "lowdit/diagrams",
-    "lowdit/design-system",
     "components/accordion",
     "components/button",
     "components/disclosure",
