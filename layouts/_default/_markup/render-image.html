@@ -1,0 +1,4 @@
+{{- /* Images Markdown : voir lowdit/image.html. Le texte entre crochets est
+       l'alternative ; le titre Markdown devient une légende. */ -}}
+{{- partial "lowdit/image.html" (dict "src" .Destination "alt" .Text "caption" .Title "page" .Page) -}}
+{{- /**/ -}}

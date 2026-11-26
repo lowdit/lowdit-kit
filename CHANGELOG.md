@@ -7,6 +7,18 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+### Ajouté
+
+- **Rendu Markdown commun** (`_default/_markup/render-link.html`,
+  `render-image.html`) : un lien interne vers une page est résolu vers son
+  adresse HTML dans la langue de la page ; une image devient une image
+  adaptative (`lowdit/image`) avec légende si le Markdown a un titre. Pas
+  d'`aria-label` sur les liens, pas d'ouverture forcée dans un nouvel onglet.
+  Remplace les copies de sligo et fromago.
+- Partials `lowdit/image`, `lowdit/image-background`, `lowdit/typo-fr`
+  (typographie française) et `components/previous-next` (repris de Brand :
+  le kit portait déjà sa feuille `lowdit-prev-next`).
+
 ### Cassé
 
 - **Clé `homeLayout` retirée** (et l'attribut `data-home-layout` du `<body>`) :

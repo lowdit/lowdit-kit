@@ -1,0 +1,17 @@
+{{- /* Liens Markdown. Un chemin interne vers une page (`/guides/x/`,
+       `autre-page.md`, `../guide/_index.md#ancre`) est résolu vers l'adresse
+       publiée de la page, au format HTML et dans la langue de la page (même
+       depuis une sortie print). Un chemin qui ne désigne aucune page reste tel
+       qu'écrit. Le texte du lien
+       reste l'intitulé : pas d'aria-label (intitulé caché), pas d'ouverture
+       forcée dans un nouvel onglet. Le titre Markdown éventuel reste un title. */ -}}
+{{- $href := .Destination -}}
+{{- $url := urls.Parse .Destination -}}
+{{- if and (not $url.IsAbs) $url.Path -}}
+  {{- with .Page.GetPage (strings.TrimSuffix ".md" $url.Path) | default (.Page.GetPage $url.Path) -}}
+    {{- $href = (.OutputFormats.Get "html").RelPermalink | default .RelPermalink -}}
+    {{- with $url.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}
