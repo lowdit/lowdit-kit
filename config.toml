@@ -32,14 +32,3 @@
   [[module.mounts]]
     source = "assets/css"
     target = "static/assets/css"
-
-  # Alias historiques (un seul fichier source, deux noms publiés)
-  [[module.mounts]]
-    source = "assets/css/tokens/colors.css"
-    target = "static/assets/css/lowdit-colors.css"
-  [[module.mounts]]
-    source = "assets/css/lowdit-shell.css"
-    target = "assets/css/minigo.css"
-  [[module.mounts]]
-    source = "assets/css/lowdit-shell.css"
-    target = "static/assets/css/minigo.css"
