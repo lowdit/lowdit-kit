@@ -19,7 +19,8 @@ service tiers (partage, commentaires, statistiques) → non fourni.
 
 | Dossier | Contenu |
 | --- | --- |
-| `assets/css/tokens/` | jetons : couleurs (palette + rôles, chacun déclaré une fois), typographie, espacements, gabarits, mouvement, élévation |
+| `assets/css/marque.css` | **la marque par défaut, Lowdit** : palette, rôles de couleur (chacun déclaré une fois), familles de polices |
+| `assets/css/tokens/` | rythme et structure : échelle typographique, espacements, gabarits, mouvement, élévation (ne lisent que des rôles) |
 | `assets/css/overgo/` | **Overgo**, la base de base, sans aucune classe : `reset`, `elements`, `prose` (la prose ne stylise que les éléments sans classe) |
 | `assets/css/compositions.css` | compositions Every Layout (`stack`, `cluster`, `grid`, …) via `data-*` |
 | `assets/css/components/` | composants `lowdit-*` |
@@ -48,10 +49,12 @@ défaut dans sa propre config (c'est ce que fait minigo).
 
 ## Décliner une marque
 
-Le kit porte **une marque par défaut, Lowdit** (`assets/css/tokens/`). Les
-feuilles du kit et des modules lisent des **rôles**, jamais la palette. Une
-autre marque redéfinit ces rôles dans **un seul fichier** du site,
-`assets/css/marque.css`, chargé juste après les jetons :
+Le kit porte **une marque par défaut, Lowdit**, dans un seul fichier :
+`assets/css/marque.css`. Les feuilles du kit et des modules lisent des
+**rôles**, jamais la palette. Une autre marque **remplace** ce fichier : le
+site (ou un module placé avant le kit) fournit le même chemin
+`assets/css/marque.css` et y déclare **tous** les rôles. Partir d'une copie
+de celui du kit et changer les valeurs, par exemple :
 
 ```css
 :root {
@@ -72,8 +75,8 @@ autre marque redéfinit ces rôles dans **un seul fichier** du site,
 
 - Le **rythme** (échelle, espacements, rayons) se redéfinit de la même façon
   (`--lowdit-type-*`, `--lowdit-space-*`, `--lowdit-radius-*`).
-- Pour tout remplacer, un site fournit le même chemin qu'un fichier de jetons
-  (`assets/css/tokens/colors.css`…).
+- Le rythme n'est pas encore dans `marque.css` : un site le règle en
+  fournissant le même chemin qu'un fichier de `assets/css/tokens/`.
 - Pas de mode sombre (retiré le 2026-11-26 : jamais activé). Une vue ne
   redéclare jamais un rôle : `bin/check-color-roles.mjs`.
 - Ce qui manque de vocabulaire va en CSS « candidat » (règles de l'univers).

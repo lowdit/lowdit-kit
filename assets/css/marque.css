@@ -1,12 +1,14 @@
-/* Couleurs de la marque Lowdit (par défaut du kit).
+/* Marque par défaut du kit : Lowdit. Un seul fichier (REGLES-UNIVERS-LOWDIT §4).
 
-   Deux couches, pas une de plus (docs/GRAMMAIRE.md de lowdit-brand) :
-   1. la palette : donnée de la marque, lue seulement par les rôles ci-dessous ;
-   2. les rôles `--lowdit-color-*` : la seule couche que lisent les feuilles du
-      kit, des modules et des sites. Chaque rôle est déclaré une fois.
-   Une autre marque redéfinit les rôles dans assets/css/marque.css du site.
-   Pas de thème sombre : il n'a jamais été activé (aucune page ne posait
-   data-theme) ; il se redéfinira en un seul bloc s'il est décidé. */
+   Ce fichier porte l'identité : la palette, les rôles de couleur qui la lisent
+   et les familles de polices. Les feuilles du kit, des modules et des sites ne
+   lisent que les rôles (`--lowdit-color-*`, `--lowdit-font-*`), jamais la
+   palette. Chaque rôle est déclaré une fois.
+
+   Une autre marque REMPLACE ce fichier : même chemin (`assets/css/marque.css`)
+   dans le site, ou dans un module placé avant le kit. Elle déclare tous les
+   rôles. Décliner une marque, c'est remplir ce fichier, pas écrire du CSS.
+   Contrastes : scripts/check-contrast.mjs. Pas de thème sombre. */
 
 :root {
   /* Palette — teintes fixes (nuancier 500) */
@@ -150,4 +152,17 @@
   --lowdit-accent-frago: var(--lowdit-coral);
   --lowdit-accent-marque: var(--lowdit-turquoise);
   --lowdit-accent-quizago: var(--lowdit-violet);
+}
+
+/* Familles de polices (identité Lowdit). */
+:root {
+  /* Politique Premium : Atkinson pour lecture, interface et titrage ; Optician
+     Sans uniquement pour les wordmarks courts ; Subjectivity uniquement pour
+     Sligo ; --lowdit-font-premium permet une extension locale contrôlée. */
+  --lowdit-font-logo: "Optician Sans", ui-sans-serif, system-ui, sans-serif;
+  --lowdit-font-display: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --lowdit-font-premium: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --lowdit-font-expressive: var(--lowdit-font-premium);
+  --lowdit-font-reading: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --lowdit-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }

@@ -15,7 +15,7 @@
   (défaut : site-overrides).
   Blocs (à redéfinir par un gabarit de page) : title, head, main, footer, script.
 
-  Cascade : tête du kit (jetons → marque → overgo → compositions) → modèle →
+  Cascade : tête du kit (marque → jetons → overgo → compositions) → modèle →
   coque → composants → documentation → charte → zones → utilitaires →
   feuilles du site ([params.lowdit] styles, défaut site-overrides).
 */ -}}
@@ -38,7 +38,7 @@
   {{- end }}
   {{ block "head" . }}{{ end }}
 </head>
-<body class="lowdit lowdit--{{ .Kind }}{{ with partial "lowdit/view-body-class.html" . }} {{ . }}{{ end }}"{{ partial "lowdit/body-data-attrs.html" . | safeHTMLAttr }}>
+<body class="lowdit lowdit--{{ .Kind }}{{ with partial "lowdit/view-body-class.html" . }} {{ . }}{{ end }}">
   <div class="lowdit-page-bg" aria-hidden="true"></div>
   <div class=skip-links role=navigation>
     <a href="#main">{{ i18n "nav-skiplinks-content" }}</a>

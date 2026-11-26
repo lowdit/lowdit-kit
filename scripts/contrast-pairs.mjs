@@ -1,7 +1,7 @@
 /**
  * Paires de contraste du kit — déclarées par rôles, jamais par valeurs.
  *
- * Les valeurs sont lues dans assets/css/tokens/colors.css par check-contrast.mjs :
+ * Les valeurs sont lues dans assets/css/marque.css par check-contrast.mjs :
  * une couleur modifiée dans les jetons est contrôlée immédiatement.
  */
 
