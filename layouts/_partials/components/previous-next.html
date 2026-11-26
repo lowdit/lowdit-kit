@@ -1,0 +1,30 @@
+{{- $section := .CurrentSection -}}
+{{- if and $section (ne .RelPermalink $section.RelPermalink) -}}
+  {{- $here := .RelPermalink -}}
+  {{- $pages := $section.Pages.ByWeight -}}
+  {{- $n := len $pages -}}
+  {{- $prev := false -}}
+  {{- $next := false -}}
+  {{- range $i, $p := $pages -}}
+    {{- if eq $p.RelPermalink $here -}}
+      {{- if gt $i 0 -}}{{- $prev = index $pages (sub $i 1) -}}{{- end -}}
+      {{- if lt (add $i 1) $n -}}{{- $next = index $pages (add $i 1) -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if or $prev $next -}}
+<nav class="lowdit-prev-next" aria-label="Pages de la section">
+  <ul class="lowdit-prev-next__list">
+    {{- with $prev }}
+    <li class="lowdit-prev-next__item lowdit-prev-next__item--prev">
+      <a href="{{ .RelPermalink }}"><span class="lowdit-prev-next__label">Précédent</span><span class="lowdit-prev-next__title">{{ .LinkTitle }}</span></a>
+    </li>
+    {{- end }}
+    {{- with $next }}
+    <li class="lowdit-prev-next__item lowdit-prev-next__item--next">
+      <a href="{{ .RelPermalink }}"><span class="lowdit-prev-next__label">Suivant</span><span class="lowdit-prev-next__title">{{ .LinkTitle }}</span></a>
+    </li>
+    {{- end }}
+  </ul>
+</nav>
+  {{- end -}}
+{{- end -}}

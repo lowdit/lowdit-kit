@@ -1,0 +1,20 @@
+{{- /* Typographie française appliquée à un HTML déjà rendu (ex. .Content) :
+       ordinaux en exposant, n° → nº, espaces insécables fines avant ; ? !,
+       insécable avant : et devant les unités, %, $ et €, après le tiret de
+       dialogue. Autre langue que le français : contenu inchangé.
+       Usage : {{ partial "lowdit/typo-fr.html" .Content }} */ -}}
+{{- if eq site.Language.Lang "fr" -}}
+  {{- $c := . -}}
+  {{- $c = $c | replaceRE "(\\s)(\\d+)(e|è)(r|me)?([\\s.,])" "$1$2<sup>$3$4</sup>$5" -}}
+  {{- $c = $c | replaceRE "n°\\s*(\\d)" "n<sup>o</sup>&#8239;$1" -}}
+  {{- $c = $c | replaceRE "(&rdquo;|”|»)&lt;a " "«&nbsp;&lt;a " -}}
+  {{- $c = $c | replaceRE "(\\s|&nbsp;| )*(\\?\\!&nbsp;)(&rdquo;|”|»)" "&#8239;»" -}}
+  {{- $c = $c | replaceRE "(\\s)+(\\d+)(\\s)+([a-zA-Z]|%)" "$1$2&nbsp;$4$5" -}}
+  {{- $c = $c | replaceRE "( )([;?!])" "&#8239;$2" -}}
+  {{- $c = $c | replaceRE "( )([:])" "&nbsp;$2" -}}
+  {{- $c = $c | replaceRE "(\\d+)\\s*(\\$|€)" "$1&nbsp;$2" -}}
+  {{- $c = $c | replaceRE "(—|&mdash;)(\\s)" "$1&nbsp;" -}}
+  {{- $c | safeHTML -}}
+{{- else -}}
+  {{- . -}}
+{{- end -}}

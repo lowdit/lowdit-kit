@@ -1,0 +1,22 @@
+{{- /* Image adaptative. Paramètres : src (chemin), alt (alternative, gardée
+       telle quelle, vide = image décorative), caption (légende, optionnelle),
+       class, page (pour les ressources de page).
+       Ressource Hugo (page ou assets/) : WebP en 500, 800, 1200 et 1500 px
+       selon la largeur d'origine, dimensions déclarées, chargement différé.
+       Sinon : l'image telle quelle. Avec légende : figure + figcaption. */ -}}
+{{- $src := .src -}}
+{{- $img := false -}}
+{{- with .page }}{{ with .Resources.Get $src }}{{ $img = . }}{{ end }}{{ end -}}
+{{- if not $img }}{{ with resources.Get $src }}{{ $img = . }}{{ end }}{{ end -}}
+{{- with .caption }}<figure>{{ end -}}
+{{- if and $img (in (slice "image/jpeg" "image/png" "image/webp") $img.MediaType.Type) -}}
+  {{- $base := $img.Resize "500x webp" -}}
+  {{- $set := slice (printf "%s 500w" $base.RelPermalink) -}}
+  {{- range slice 800 1200 1500 -}}
+    {{- if ge $img.Width . }}{{ $set = $set | append (printf "%s %dw" ($img.Resize (printf "%dx webp" .)).RelPermalink .) }}{{ end -}}
+  {{- end -}}
+<img src="{{ $base.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(min-width: 35em) 1200px, 100vw" width="{{ $base.Width }}" height="{{ $base.Height }}" loading="lazy" decoding="async" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}>
+{{- else -}}
+<img src="{{ with $img }}{{ .RelPermalink }}{{ else }}{{ $src }}{{ end }}" alt="{{ .alt }}" loading="lazy"{{ with .class }} class="{{ . }}"{{ end }}>
+{{- end -}}
+{{- with .caption }}<figcaption>{{ . }}</figcaption></figure>{{ end -}}

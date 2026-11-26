@@ -1,0 +1,21 @@
+{{- /* Image de fond adaptative pour un bandeau. Paramètres : image (chemin
+       dans assets/), class (classe CSS qui reçoit le fond), size ("small" =
+       une seule taille). Émet un préchargement et une feuille <style> par
+       palier de largeur. Image absente : rien. */ -}}
+{{- $class := .class -}}
+{{- $small := eq .size "small" -}}
+{{- with resources.Get (print .image) -}}
+  {{- $img := . -}}
+  {{- $steps := cond $small (slice 500) (slice 500 800 1200 1500) -}}
+  {{- $set := slice -}}
+  {{- range $steps }}{{ if ge $img.Width . }}{{ $set = $set | append (printf "%s %dw" ($img.Resize (printf "%dx webp" .)).RelPermalink .) }}{{ end }}{{ end -}}
+<link rel="preload" as="image" href="{{ ($img.Resize "500x webp").RelPermalink }}" imagesrcset="{{ delimit $set ", " }}" imagesizes="100vw">
+<style>
+  .{{ $class }} { background-image: url("{{ ($img.Resize "500x webp").RelPermalink }}"); }
+  {{- if not $small }}
+  {{- range slice (slice 800 "56.25em") (slice 1200 "75em") (slice 1500 "112.5em") }}
+  {{- $w := index . 0 }}{{ if ge $img.Width $w }}
+  @media (min-width: {{ index . 1 }}) { .{{ $class }} { background-image: url("{{ ($img.Resize (printf "%dx webp" $w)).RelPermalink }}"); } }
+  {{- end }}{{ end }}{{ end }}
+</style>
+{{- end -}}
