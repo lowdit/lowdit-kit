@@ -1,0 +1,97 @@
+# CSS du kit — couches, conventions, état
+
+> **Statut : canon** (2026-11-26). Fusion de quatre docs de `lowdit-brand`
+> (`MODELE-CSS-MODULAIRE`, `CSS-COMPOSITION`, `CSS-CUBE-CONVENTIONS`,
+> `CSS-MAINTENANCE`), recalée sur l'état réel : le kit est importé, rien n'est
+> recopié. Vocabulaire : `lowdit-brand/docs/GRAMMAIRE.md`. Contrat HTML :
+> `lowdit-brand/docs/CONTRAT-HTML-CSS.md`. Navigateurs :
+> `lowdit-brand/docs/BROWSER-POLICY.md`. Mouvement : `lowdit-brand/docs/MOUVEMENT.md`.
+
+## 1. Couches et chargement
+
+ITCSS organise la cascade ; CUBE CSS organise l'intention des règles ; Every
+Layout fournit les compositions. Pas d'Atomic Design (`atom-*`, `molecule-*`) :
+les fichiers se nomment par couche et par rôle.
+
+| Couche | Fichier du kit | Chargé par |
+| --- | --- | --- |
+| Marque | `assets/css/marque.css` (palette, rôles, polices) | `lowdit/view-tokens.html` |
+| Rythme et structure | `assets/css/tokens/*.css` | `lowdit/view-tokens.html` |
+| Base | `assets/css/overgo/` (`reset`, `elements`, `prose`) | `lowdit/overgo.html` |
+| Compositions | `assets/css/compositions.css` | `lowdit/head.html` |
+| Modèle | `assets/css/views/<modèle>.css` du module qui le sert | `lowdit/view-styles.html` |
+| Coque, composants, documentation, zones, utilitaires | `lowdit-shell.css`, `components/*.css`, `product-doc.css`, `charte-premium.css`, `zones.css`, `utils.css` | `_default/baseof.html` |
+| Site | `[params.lowdit] styles` (défaut `site-overrides`) | `_default/baseof.html` |
+
+Ordre contrôlé par `scripts/check-cascade-baseof.mjs` et `check-css-layers.mjs`.
+Chaque fichier existe une fois ; `config.toml` l'expose aussi sous
+`static/assets/css/` pour les liens directs.
+
+## 2. Les quatre sortes de règles
+
+| Sorte | Définition | Exemples | Interdit |
+| --- | --- | --- | --- |
+| **Composition** | relation de mise en page entre éléments, sans métier ni couleur | `.stack[data-space]`, `.cluster`, `.grid[data-fit]`, `.wrapper[data-width]`, `.with-sidebar`, `.region` | une classe par valeur de marge |
+| **Utilitaire** | exception transverse, atomique, rare | `.visually-hidden`, `.skip-links`, `.flow-root` | `.mt-4`, `.mb-6` |
+| **Composant** (block) | contrat stable : sémantique, comportement, états | `.lowdit-btn`, `.lowdit-disclosure`, `.lowdit-accordion`, `.lowdit-field` | une classe sur chaque élément natif |
+| **Exception** | locale à un modèle ou un module, préfixée et commentée par son propriétaire | `.repogo-*`, `.sligo-*`, `.resugo-*` | redéfinir compositions, rôles ou composants |
+
+Avant de créer une classe : relation entre éléments → composition ; minuscule
+exception transverse → utilitaire ; contrat réutilisable → composant ; propre à
+un modèle ou un module → exception ; sinon, **pas de classe** : HTML et structure.
+Une valeur répétée à trois endroits devient un jeton ; une marque ne s'écrit
+qu'en `marque.css`.
+
+## 3. Nommage
+
+| Élément | Convention | Exemple |
+| --- | --- | --- |
+| Jeton | `--lowdit-<domaine>-<rôle>` | `--lowdit-color-action` |
+| Composant | `.lowdit-<nom>` | `.lowdit-btn` |
+| Variante | `.lowdit-<nom>--<variante>` | `.lowdit-btn--ghost` |
+| Partie | `.lowdit-<nom>__<partie>`, seulement si la structure ne suffit pas | `.lowdit-card__title` |
+| Modèle | `.lowdit--view-<modèle>` sur `body` (à renommer, GRAMMAIRE) | `.lowdit--view-thinktank` |
+
+Les enfants d'un composant se ciblent par la structure avant d'ajouter une
+classe : `.lowdit-field > label`, `.lowdit-field:has(input:user-invalid)`.
+Le Markdown ne contient ni style inline ni bloc CSS.
+
+## 4. États
+
+Du plus stable au plus optionnel : pseudo-classes (`:hover`, `:focus-visible`,
+`:checked`) → attributs ARIA et HTML (`[aria-expanded]`, `[aria-invalid]`,
+`[open]`) → variables dérivées d'un rôle sur le composant → attributs de
+réglage (`data-width`, `data-space`) → état runtime expérimental (site Brand
+seulement, `lowdit-brand/docs/CSS-RUNTIME-STATE.md`). Le JS pose des
+attributs ; le CSS les lit. Jamais de `style=""` ni de classe ponctuelle pour
+piloter un composant.
+
+```css
+.lowdit-example { --example-accent: var(--lowdit-color-action); }
+.lowdit-example[aria-pressed="true"] { --example-accent: var(--lowdit-color-link); }
+```
+
+`:has()`, container queries et `@scope` sont des améliorations progressives :
+le rendu de base fonctionne avec des sélecteurs descendants classiques.
+
+## 5. Modifier une feuille
+
+1. Quelle boîte possède la règle (kit, minigo, module, site) ? Qui en consomme le HTML ?
+2. Quelle sorte de règle (§2) ? Quelle couche (§1) ?
+3. Comment arrive-t-elle dans la page, à quelle place de la cascade ?
+4. Lit-elle seulement des rôles et des jetons ? (`scripts/check-palette-use.mjs`)
+5. Clavier, adaptatif, `prefers-reduced-motion` et impression tiennent-ils ?
+6. `./test-all.sh` reste-t-il vert (tous les sites qui importent le kit se construisent) ?
+
+En-tête utile d'une feuille, lignes pertinentes seulement :
+
+```css
+/* Rôle : composant | modèle | coque | utilitaire | impression.
+   Consommé par : partial, gabarit ou classe HTML.
+   Dépend de : rôles, jetons, parent, JS éventuel. */
+```
+
+Hors du kit : `higo` (Sass autonome) et `frago` (Overgo historique) sont gelés
+jusqu'à la v1 et n'importent pas le kit ; repogo choisit ses feuilles
+d'impression par document et par organisation (`css/print/<org>.css`), contrat
+documenté près du gabarit.
