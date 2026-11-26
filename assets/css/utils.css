@@ -25,8 +25,8 @@
   clip:rect(1px,1px,1px,1px);
   padding:var(--baseline,1.5em);
   text-decoration:none;
-  color:#fff;
-  background:#000
+  color:var(--lowdit-color-surface);
+  background:var(--lowdit-color-text)
 }
 
 .skip-links a:focus {

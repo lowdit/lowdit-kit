@@ -115,7 +115,7 @@ a {
 /* Séparateur, médias, citation */
 :is(.lowdit-body, .lowdit-intro, .doc-body) hr:where(:not([class])) {
   border: 0;
-  border-top: 1px solid var(--lowdit-color-line, var(--lowdit-color-line, #d8d4ca));
+  border-top: 1px solid var(--lowdit-color-line);
   margin: 2.5rem 0;
 }
 
@@ -146,7 +146,7 @@ a {
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(table:not([class])) :is(th, td) {
-  border: 1px solid var(--lowdit-color-line, var(--lowdit-color-line, #d8d4ca));
+  border: 1px solid var(--lowdit-color-line);
   padding: 0.5rem 0.7rem;
   text-align: left;
   vertical-align: top;
@@ -200,14 +200,14 @@ a {
   font-size: 0.85rem;
   line-height: 1.55;
   overflow-x: auto;
-  border: 1px solid var(--lowdit-color-line, var(--lowdit-color-line, #d8d4ca));
+  border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-md, 0.5rem);
   background: color-mix(in srgb, var(--lowdit-color-text) 5%, transparent);
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) .highlight {
   margin: 1.4rem 0;
-  border: 1px solid var(--lowdit-color-line-strong, var(--lowdit-color-line, #d8d4ca));
+  border: 1px solid var(--lowdit-color-line-strong);
   border-radius: var(--lowdit-radius-md, 0.5rem);
   overflow: hidden;
   max-width: 100%;
