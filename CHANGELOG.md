@@ -9,6 +9,9 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Clé `homeLayout` retirée** (et l'attribut `data-home-layout` du `<body>`) :
+  seul Brand la réglait, sur sa valeur par défaut, et aucune feuille ne la
+  lisait. Où : config des sites. Migrer : supprimer la ligne.
 - **Alias retirés** : `static/assets/css/lowdit-colors.css`, `assets/css/minigo.css`,
   `static/assets/css/minigo.css`, et le partial `lowdit/design-system` (appelé
   par aucun site). Où : tout gabarit qui chargeait ces noms. Migrer :
