@@ -9,7 +9,7 @@ import { join, resolve, relative } from "node:path";
 
 const repos = process.argv.slice(2).length ? process.argv.slice(2) : ["."];
 // Outils de débogage et rendus tiers : hors périmètre de la marque.
-const skip = /\/(tokens|debug|vendor)\/|checka11y\.css$|debug[^/]*\.css$|mermaid\.css$|\.min\.css$/;
+const skip = /\/(debug|vendor)\/|\/marque\.css$|checka11y\.css$|debug[^/]*\.css$|mermaid\.css$|\.min\.css$/;
 const palette = /var\(--lowdit-(night|turquoise|coral|cream|sage|gold|ember|violet|repogo|white|neutral)(-\d+)?\b/;
 const hex = /#[0-9a-fA-F]{3,8}\b/;
 

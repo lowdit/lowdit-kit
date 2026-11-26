@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Contraste des paires déclarées dans contrast-pairs.mjs, calculé sur les
- * valeurs réelles de assets/css/tokens/colors.css. Échoue aussi si un jeton
+ * valeurs réelles de assets/css/marque.css. Échoue aussi si un jeton
  * y est déclaré plusieurs fois.
  *
  * Sans dépendance npm. Sortie : 0 si tout passe, 1 sinon.
@@ -13,7 +13,7 @@ import { pairs } from "./contrast-pairs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
-const css = readFileSync(join(root, "assets/css/tokens/colors.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const css = readFileSync(join(root, "assets/css/marque.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 /** Toutes les déclarations `--x: valeur;` des blocs `:root { … }`. */
 const scope = new Map();
@@ -63,7 +63,7 @@ for (const pair of pairs) {
   }
 }
 
-console.log("Contraste — jetons de assets/css/tokens/colors.css\n");
+console.log("Contraste — jetons de assets/css/marque.css\n");
 for (const r of rows) {
   console.log([pad(r[0], 26), pad(r[1], 22), pad(r[2], 8), pad(r[3], 8), pad(r[4], 6), pad(r[5], 4), r[6]].join(" "));
 }

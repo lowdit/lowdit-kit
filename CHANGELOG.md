@@ -9,6 +9,11 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Logo et favicons Lowdit** dans le kit (`assets/logos/lowdit.png`,
+  `assets/favicons/lowdit/`) : identité de la marque par défaut. Fabriqués par
+  Brand, vérifiés par `lowdit-brand/scripts/check-logos.mjs`. Un site les
+  active par `[params.lowdit] logo = "logos/lowdit.png"`, `faviconDir =
+  "favicons/lowdit"` ; un site qui fournit le même chemin les remplace.
 - **Rendu Markdown commun** (`_default/_markup/render-link.html`,
   `render-image.html`) : un lien interne vers une page est résolu vers son
   adresse HTML dans la langue de la page ; une image devient une image
@@ -21,6 +26,20 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **La marque Lowdit tient dans un seul fichier, `assets/css/marque.css`**
+  (ex-`tokens/colors.css`, plus les familles de polices venues de
+  `tokens/typography.css`). Une autre marque **remplace** ce fichier au même
+  chemin et déclare tous les rôles. `tokens/elevation.css` lit des rôles, plus
+  la palette. Où : tout site qui fournissait `tokens/colors.css` (aucun
+  aujourd'hui) ou un `marque.css` partiel. Migrer : copier `marque.css` du kit
+  et changer les valeurs.
+- **Préréglages retirés** : clés `theme` et `surface`, `data/lowdit-theme-presets.yaml`,
+  partials `lowdit/theme-vars` et `lowdit/body-data-attrs` (attributs
+  `data-surface`, `data-theme-preset` du `<body>`, lus par aucune feuille).
+  Ils redéclaraient des rôles hors de la marque et lisaient des variables
+  jamais déclarées (`--lowdit-color-white|cream|night`). Où : seul Brand les
+  réglait. Migrer : supprimer les lignes ; une variante de marque = un
+  `marque.css`.
 - **Clé `homeLayout` retirée** (et l'attribut `data-home-layout` du `<body>`) :
   seul Brand la réglait, sur sa valeur par défaut, et aucune feuille ne la
   lisait. Où : config des sites. Migrer : supprimer la ligne.

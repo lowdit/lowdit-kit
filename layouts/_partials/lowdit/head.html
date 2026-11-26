@@ -1,7 +1,7 @@
 {{- /*
   Tête de page du kit : ce dont toute page a besoin, quel que soit le module.
   Méta (description, canonique), cartes de partage, favicon, puis la cascade
-  de base : polices → jetons → surfaces (theme-vars) → overgo (reset,
+  de base : polices → marque et jetons → overgo (reset,
   éléments, prose) → compositions. Le module ajoute ensuite ses composants
   et ses vues. Le <title> reste dans le baseof : il y est redéfinissable
   par un bloc « title ».
@@ -16,7 +16,6 @@
 {{ partial "lowdit/favicon.html" . }}
 <link rel="stylesheet" href="{{ "assets/css/fonts.css" | relURL }}">
 {{ partial "lowdit/view-tokens.html" . }}
-{{ partial "lowdit/theme-vars.html" . }}
 {{ partial "lowdit/overgo.html" . }}
 {{- with resources.Get "css/compositions.css" }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
