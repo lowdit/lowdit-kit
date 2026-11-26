@@ -210,6 +210,9 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Corrigé
 
+- **`docs/ICONES.md` rendu à Brand** : le système d'icônes n'a jamais été dans
+  le kit (la doc l'affirmait) ; il vit dans la zone Composants de Brand, seul
+  usage. Il rejoindra le kit quand un second site s'en servira.
 - **Échelle typographique déclarée deux fois** : `overgo/elements.css`
   redéclarait `--lowdit-type-*` et `--lowdit-measure` après `rythme.css`, et
   l'emportait : une marque qui changeait son échelle était écrasée. Retiré ;

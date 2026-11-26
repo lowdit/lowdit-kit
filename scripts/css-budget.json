@@ -2,7 +2,7 @@
   "_doc": "Budget CSS par page (check-css-budget.mjs). Cible : 60 Ko, 3 feuilles. Chaque site au-dessus a son plafond mesuré le 2026-11-26 ; un plafond ne fait que baisser.",
   "default": { "kb": 60, "sheets": 3 },
   "sites": {
-    "lowdit-brand": { "kb": 124, "sheets": 4, "why": "site-overrides.css (2 088 lignes) : réparti au lot 16" },
+    "lowdit-brand": { "kb": 102, "sheets": 5, "why": "lot 16 : commun + une feuille par zone ; /brand/ charge aussi views/lowdit-home.css (accueil immersif) et la coloration du code" },
     "lowdit-site": { "kb": 74, "sheets": 4, "why": "vitrine (site-overrides, motion d'en-tête)" },
     "work-maraichage": { "kb": 74, "sheets": 5, "why": "gelé ; feuilles d'impression du dossier" },
     "lowtus": { "kb": 88, "sheets": 18, "why": "gelé (lot 10) : sa coque recopiée lie les feuilles une à une" },
