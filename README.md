@@ -24,7 +24,7 @@ service tiers (partage, commentaires, statistiques) → non fourni.
 | `assets/css/overgo/` | **Overgo**, la base de base, sans aucune classe : `reset`, `elements`, `prose` (la prose ne stylise que les éléments sans classe) |
 | `assets/css/compositions.css` | compositions Every Layout (`stack`, `cluster`, `grid`, …) via `data-*` |
 | `assets/css/components/` | composants `lowdit-*` |
-| `assets/css/views/` | modèles de page (`lowdit--view-*`) |
+| `assets/css/views/` | feuilles de modèle (`lowdit--model-*`) |
 | `assets/css/lowdit-shell.css`, `zones.css`, `product-doc.css` | coque et zones de page |
 | `static/assets/fonts/` | polices autorisées |
 | `data/lowdit-theme-presets.yaml` | préréglages de surfaces |

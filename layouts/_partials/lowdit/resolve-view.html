@@ -1,6 +1,7 @@
 {{- /* Feuille du modèle actif (nom sans extension), ou "" pour aucune.
        Avec `model` : la feuille déclarée par le modèle (`sheet`), sinon le nom
-       du modèle. Sans `model` : anciennes clés `view` puis `siteProfile`. */ -}}
+       du modèle. Sans `model` : anciennes clés `view` puis `siteProfile`, pont gardé
+       pour lowtus seul (gelé) ; retiré avec lui (nettoyage, lot 10). */ -}}
 {{- with site.Params.lowdit.skin -}}
   {{- partial "lowdit/deprecated.html" (dict "id" "params-skin" "old" "[params.lowdit] skin" "new" "[params.lowdit] model" "until" "lowdit-kit v0.4.0") -}}
 {{- end -}}

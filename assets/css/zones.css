@@ -1,79 +1,79 @@
 /**
- * Lowdit — zones à slots (vides / pleines), grilles adaptatives.
- * Voir docs/FRAMEWORK-CSS.md et content/fondations/composition/
+ * Lowdit — régions (vides / pleines), grilles adaptatives.
+ * Voir docs/CSS.md ; vocabulaire : lowdit-brand/docs/GRAMMAIRE.md (Région)
  *
  * Améliorations : :has(), :empty, color-mix() — le layout reste lisible sans :has
- * (:empty masque les slots ; grilles mono-colonne par défaut sur étroit).
+ * (:empty masque les régions ; grilles mono-colonne par défaut sur étroit).
  */
 @supports not selector(:has(*)) {
-  .zone-slots--2col,
-  .zone-slots--3col {
+  .lowdit-regions--2col,
+  .lowdit-regions--3col {
     grid-template-columns: 1fr;
   }
 
-  .zone-slots:not(:has(.zone-slot:not(:empty))) {
+  .lowdit-regions:not(:has(.lowdit-region:not(:empty))) {
     display: block;
   }
 }
 
-.zone-slot:empty {
+.lowdit-region:empty {
   display: none;
 }
 
-/* Conteneur sans aucun slot visible */
-.zone-slots:not(:has(.zone-slot:not(:empty))) {
+/* Conteneur sans aucune région visible */
+.lowdit-regions:not(:has(.lowdit-region:not(:empty))) {
   display: none;
 }
 
-.zone-slots {
+.lowdit-regions {
   display: grid;
   gap: var(--lowdit-space-4, 1.5rem);
   width: 100%;
 }
 
-/* Un seul slot non vide → une colonne pleine largeur */
-.zone-slots:has(> .zone-slot:only-child),
-.zone-slots:has(> .zone-slot:not(:empty):only-of-type) {
+/* Une seule région non vide → une colonne pleine largeur */
+.lowdit-regions:has(> .lowdit-region:only-child),
+.lowdit-regions:has(> .lowdit-region:not(:empty):only-of-type) {
   grid-template-columns: 1fr;
 }
 
-.zone-slots--2col {
+.lowdit-regions--2col {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
   gap: var(--lowdit-grid-gap-lg, 1.75rem);
 }
 
 @media (max-width: 52rem) {
-  .zone-slots--2col {
+  .lowdit-regions--2col {
     grid-template-columns: 1fr;
   }
 }
 
-/* Deux slots remplis : aside + main */
-.zone-slots--2col:has(> .zone-slot--aside:not(:empty)):has(> .zone-slot--main:not(:empty)) {
+/* Deux régions remplies : aside + main */
+.lowdit-regions--2col:has(> .lowdit-region--aside:not(:empty)):has(> .lowdit-region--main:not(:empty)) {
   grid-template-columns: minmax(12rem, 0.45fr) minmax(0, 1fr);
 }
 
-.zone-slots--3col {
+.lowdit-regions--3col {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.zone-slots--3col:not(:has(> .zone-slot:nth-child(3):not(:empty))) {
+.lowdit-regions--3col:not(:has(> .lowdit-region:nth-child(3):not(:empty))) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
 
-.zone-slot--main {
+.lowdit-region--main {
   min-width: 0;
 }
 
-.zone-slots--2col > .zone-slot--aside:not(:empty) {
+.lowdit-regions--2col > .lowdit-region--aside:not(:empty) {
   padding-inline-end: var(--lowdit-space-4, 1rem);
 }
 
-.zone-slots--2col > .zone-slot--main:not(:empty) {
+.lowdit-regions--2col > .lowdit-region--main:not(:empty) {
   padding-inline-start: var(--lowdit-space-3, 0.75rem);
 }
 
-.zone-slots--3col > .zone-slot:not(:empty) {
+.lowdit-regions--3col > .lowdit-region:not(:empty) {
   padding-inline: var(--lowdit-space-2, 0.5rem);
 }
 
@@ -86,7 +86,7 @@
   display: none;
 }
 
-.lowdit-product:not(:has(.zone-hero:not(:empty), .content-hero:not(:empty))) .zone-slots:first-of-type {
+.lowdit-product:not(:has(.zone-hero:not(:empty), .content-hero:not(:empty))) .lowdit-regions:first-of-type {
   margin-block-start: 0;
 }
 
@@ -100,33 +100,33 @@
 }
 
 /* Zone qui ne contient qu'un tableau */
-.zone-slot:has(> table:only-child) {
+.lowdit-region:has(> table:only-child) {
   overflow-x: auto;
 }
 
-/* Spotlight / carte isolée dans un slot */
-.zone-slot:has(> .lowdit-card:only-child, > .lowdit-card:only-child) {
+/* Carte isolée dans une région */
+.lowdit-region:has(> .lowdit-card:only-child, > .lowdit-card:only-child) {
   display: flex;
   justify-content: center;
 }
 
 /* Grille de cartes : densité si peu d'éléments */
-.zone-slots--cards:has(> .zone-slot:not(:empty):nth-child(1):nth-last-child(1)) {
+.lowdit-regions--cards:has(> .lowdit-region:not(:empty):nth-child(1):nth-last-child(1)) {
   grid-template-columns: 1fr;
   max-width: 36rem;
   margin-inline: auto;
 }
 
-.zone-slots--cards:has(> .zone-slot:not(:empty):nth-child(2):nth-last-child(1)) {
+.lowdit-regions--cards:has(> .lowdit-region:not(:empty):nth-child(2):nth-last-child(1)) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* Bande spotlight pleine largeur (vide = masquée) */
-.zone-slots--band {
+/* Bande pleine largeur (vide = masquée) */
+.lowdit-regions--band {
   margin-block-end: var(--lowdit-space-4, 1.5rem);
 }
 
-.zone-slot--spotlight:not(:empty) {
+.lowdit-region--band:not(:empty) {
   padding: var(--lowdit-space-4, 1.5rem);
   border-radius: var(--lowdit-radius-md, 8px);
   background: var(--lowdit-color-surface);
@@ -177,16 +177,16 @@
 .hub-shell__hero-visual > :first-child { margin-block-start: 0; }
 .hub-shell__hero-visual > :last-child { margin-block-end: 0; }
 
-/* Hub-shell : le hero ne touche jamais la grille de slots. */
+/* Hub-shell : le hero ne touche jamais la grille de régions. */
 .hub-shell > .content-hero {
   margin-block-end: var(--lowdit-space-6, 2rem);
 }
 
-/* 3 colonnes : 2 slots remplis → 2 col ; 1 seul → 1 col (règles existantes + feature) */
-.zone-slots--3col:has(> .zone-slot--feature:not(:empty)):has(> .zone-slot--main:not(:empty)):not(:has(> .zone-slot--aside:not(:empty))) {
+/* 3 colonnes : 2 régions remplies → 2 col ; 1 seul → 1 col (règles existantes + feature) */
+.lowdit-regions--3col:has(> .lowdit-region--feature:not(:empty)):has(> .lowdit-region--main:not(:empty)):not(:has(> .lowdit-region--aside:not(:empty))) {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 }
 
-.zone-slots--3col:has(> .zone-slot--aside:not(:empty)):has(> .zone-slot--main:not(:empty)):not(:has(> .zone-slot--feature:not(:empty))) {
+.lowdit-regions--3col:has(> .lowdit-region--aside:not(:empty)):has(> .lowdit-region--main:not(:empty)):not(:has(> .lowdit-region--feature:not(:empty))) {
   grid-template-columns: minmax(12rem, 0.4fr) minmax(0, 1fr);
 }

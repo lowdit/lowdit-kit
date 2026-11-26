@@ -5,7 +5,8 @@
            sheet = "<feuille>"             # assets/css/views/<feuille>.css, facultatif
        Hugo fusionne ces tables : plusieurs modules peuvent compléter le même
        modèle (minigo l'accueil, sligo la feuille).
-       Sans `model` : repli sur l'ancien `siteProfile` (correspondance ci-dessous). */ -}}
+       Sans `model` : pont vers l’ancien `siteProfile`, gardé pour lowtus seul
+       (gelé) ; retiré avec lui (nettoyage, lot 10). Nos autres sites déclarent `model`. */ -}}
 {{- $l := site.Params.lowdit | default dict -}}
 {{- $model := $l.model | default "" -}}
 {{- if not $model -}}
