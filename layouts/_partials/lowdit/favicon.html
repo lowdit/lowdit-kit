@@ -1,6 +1,6 @@
 {{/* Favicons : [params.lowdit] faviconDir = "favicons/<nom>" (réglé par le site
-     ou par le module, ex. minigo) ; fichiers issus de lowdit-brand
-     (scripts/sync-brand.sh). Sans réglage : aucun favicon. */}}
+     ou par le module, ex. minigo) ; fichiers fabriqués par lowdit-brand,
+     gardés dans le dépôt qui s'en sert. Sans réglage : aucun favicon. */}}
 {{- with site.Params.lowdit.faviconDir -}}
   {{- $dir := . -}}
   {{- range slice
