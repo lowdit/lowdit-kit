@@ -1,0 +1,32 @@
+{{- /*
+  Feuilles du kit, dans l'ordre de la cascade : une seule liste, lue par les
+  partials qui émettent des liens (view-tokens, overgo, view-styles) et par
+  les deux feuilles assemblées de la page (lowdit/css-bundle).
+  Argument : "fonts" · "tokens" · "overgo" · "base" (les trois, puis
+  compositions) · "system" · "model" · "shell" · "site" · "page" (system →
+  model → shell → site).
+  Retourne une liste de ressources (absentes ignorées : un module ou un site
+  remplace une feuille en fournissant le même chemin).
+*/ -}}
+{{- $names := dict
+  "fonts"  (slice "fonts")
+  "tokens" (slice "marque" "rythme" "tokens/layout" "tokens/templates" "tokens/motion" "tokens/elevation")
+  "overgo" (slice "overgo/reset" "overgo/elements" "overgo/prose")
+  "system" (slice "lowdit-system")
+  "shell"  (slice "lowdit-shell" "components/forms" "components/buttons" "components/navigation" "components/card" "components/accordion" "components/disclosure" "product-doc" "charte-premium" "zones" "utils")
+  "site"   (site.Params.lowdit.styles | default (slice "site-overrides"))
+-}}
+{{- $model := slice -}}
+{{- with partial "lowdit/resolve-view.html" . }}{{ $model = slice (printf "views/%s" .) }}{{ end -}}
+{{- $names = merge $names (dict "model" $model) -}}
+{{- $groups := dict
+  "base" (slice "fonts" "tokens" "overgo" "compositions")
+  "page" (slice "system" "model" "shell" "site")
+-}}
+{{- $out := slice -}}
+{{- range index $groups .which | default (slice .which) -}}
+  {{- range index $names . | default (slice .) -}}
+    {{- with resources.Get (printf "css/%s.css" .) }}{{ $out = $out | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

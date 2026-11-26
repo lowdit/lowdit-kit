@@ -4,8 +4,6 @@
   Héritière du framework Overgo (github.com/bertrandkeller/overgo, 2020).
   Rien ne se perd, tout se compose.
 */ -}}
-{{- range slice "reset" "elements" "prose" }}
-  {{- with resources.Get (printf "css/overgo/%s.css" .) }}
+{{- range partial "lowdit/css-sheets.html" (dict "which" "overgo" "page" .) }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
-  {{- end }}
 {{- end }}

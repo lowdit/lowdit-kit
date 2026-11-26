@@ -25,17 +25,7 @@
   <title>{{ block "title" . }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
   {{ partial "lowdit/diagrams.html" . }}
   {{ partial "lowdit/hooks/head.html" . }}
-  {{ partial "lowdit/view-styles.html" . }}
-  {{- range slice "lowdit-shell" "components/forms" "components/buttons" "components/navigation" "components/card" "components/accordion" "components/disclosure" "product-doc" "charte-premium" "zones" "utils" }}
-    {{- with resources.Get (printf "css/%s.css" .) }}
-  <link rel="stylesheet" href="{{ .RelPermalink }}">
-    {{- end }}
-  {{- end }}
-  {{- range site.Params.lowdit.styles | default (slice "site-overrides") }}
-    {{- with resources.Get (printf "css/%s.css" .) }}
-  <link rel="stylesheet" href="{{ .RelPermalink }}">
-    {{- end }}
-  {{- end }}
+  {{ partial "lowdit/css-bundle.html" (dict "which" "page" "page" .) }}
   {{ block "head" . }}{{ end }}
 </head>
 <body class="lowdit lowdit--{{ .Kind }}{{ with partial "lowdit/view-body-class.html" . }} {{ . }}{{ end }}">

@@ -5,8 +5,8 @@
      valeurs. Lus par `resources.Get` : un site ou un module remplace l'un ou
      l'autre en fournissant le même chemin (`assets/css/marque.css`,
      `assets/css/rythme.css`). */}}
-{{- range slice "marque" "rythme" "tokens/layout" "tokens/templates" "tokens/motion" "tokens/elevation" }}
-  {{- with resources.Get (printf "css/%s.css" .) }}
+{{- /* Liens séparés, gardés pour les gabarits qui les appellent encore
+       (lowtus) ; la coque du kit charge la feuille assemblée lowdit/css-bundle. */ -}}
+{{- range partial "lowdit/css-sheets.html" (dict "which" "tokens" "page" .) }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">
-  {{- end }}
 {{- end }}
