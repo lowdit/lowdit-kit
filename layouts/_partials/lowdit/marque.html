@@ -1,4 +1,4 @@
 {{- /* La marque du site : la marque Lowdit du kit (data/lowdit/marque.yaml),
        complétée ou remplacée clé par clé par data/marque.yaml du site
        (merge profond : un site n'écrit que ce qui change). */ -}}
-{{- return merge (site.Data.lowdit.marque | default dict) (site.Data.marque | default dict) -}}
+{{- return merge (hugo.Data.lowdit.marque | default dict) (hugo.Data.marque | default dict) -}}

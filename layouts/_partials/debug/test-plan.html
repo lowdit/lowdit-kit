@@ -1,4 +1,4 @@
-{{- $data := site.Data.test_plan | default dict -}}
+{{- $data := hugo.Data.test_plan | default dict -}}
 {{- $every := $data.every | default dict -}}
 {{- $a11y := $every.a11y | default slice -}}
 {{- $qa := $every.qa | default slice -}}

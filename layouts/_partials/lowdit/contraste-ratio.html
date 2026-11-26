@@ -1,0 +1,13 @@
+{{- /* Rapport de contraste WCAG entre deux couleurs hexadécimales #rrggbb.
+       dict "a" "#0B2545" "b" "#F7F6F2" → float (1 à 21). */ -}}
+{{- $lum := slice -}}
+{{- range $hex := slice .a .b -}}
+  {{- $l := 0.0 -}}
+  {{- range $i, $w := slice 0.2126 0.7152 0.0722 -}}
+    {{- $ch := div (float (int (printf "0x%s" (substr $hex (add 1 (mul $i 2)) 2)))) 255.0 -}}
+    {{- $ch = cond (le $ch 0.04045) (div $ch 12.92) (math.Pow (div (add $ch 0.055) 1.055) 2.4) -}}
+    {{- $l = add $l (mul $w $ch) -}}
+  {{- end -}}
+  {{- $lum = $lum | append $l -}}
+{{- end -}}
+{{- return div (add (math.Max (index $lum 0) (index $lum 1)) 0.05) (add (math.Min (index $lum 0) (index $lum 1)) 0.05) -}}
