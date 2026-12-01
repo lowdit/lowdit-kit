@@ -29,6 +29,14 @@ body {
   line-height: var(--lowdit-line-body, 1.55);
 }
 
+/* --- Cibles d'ancre -------------------------------------------------------- */
+/* Un lien #ancre (sommaire, évitement, titre) ne passe pas sous l'en-tête
+   collant. Spécificité nulle : un modèle ou un site la règle sans lutter. */
+
+:where([id]) {
+  scroll-margin-block-start: var(--lowdit-anchor-offset, 5rem);
+}
+
 /* --- Titres --------------------------------------------------------------- */
 /* La famille et l'interligne sont affinés par overgo/prose.css ; ici : la TAILLE. */
 

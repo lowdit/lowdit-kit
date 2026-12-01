@@ -1,7 +1,9 @@
 {{- /* Repli du kit : une rubrique simple (titre, introduction, liens), ou la
        galerie de catalogue si la rubrique la demande (`layout: gallery`).
        Hugo ne choisit pas `list.gallery.html` pour une rubrique : le choix se
-       fait ici. Les listes riches (styles, pagination) sont celles de minigo. */ -}}
+       fait ici. Les listes riches (styles, pagination) sont celles de minigo.
+       Régions (lowdit/region) : ouverture, corps (après l'introduction),
+       liste (après les éléments), marge (en fin de page). */ -}}
 {{ define "main" }}
 {{- if eq (.Params.layout | default .Layout) "gallery" -}}
   {{ partial "catalog/section-gallery.html" . }}
@@ -11,10 +13,12 @@
   {{- with .Description }}
   <p class="lowdit-desc">{{ . }}</p>
   {{- end }}
+  {{- partial "lowdit/region.html" (dict "name" "ouverture" "page" .) }}
 </header>
 {{- with .Content }}
 <div class="lowdit-intro">{{ . }}</div>
 {{- end }}
+{{- partial "lowdit/region.html" (dict "name" "corps" "page" .) }}
 {{- with .Pages }}
 <ul class="stack" data-space="1">
   {{- range . }}
@@ -22,5 +26,7 @@
   {{- end }}
 </ul>
 {{- end }}
+{{- partial "lowdit/region.html" (dict "name" "liste" "page" .) }}
+{{- partial "lowdit/region.html" (dict "name" "marge" "page" .) }}
 {{- end -}}
 {{ end }}

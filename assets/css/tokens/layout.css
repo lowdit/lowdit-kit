@@ -17,6 +17,10 @@
   --lowdit-content-wide: clamp(48rem, 36rem + 24vw, 84rem);
   --lowdit-content-full: clamp(60rem, 44rem + 30vw, 104rem);
 
+  /* Décalage des cibles d'ancre : hauteur de l'en-tête collant (.lowdit-header)
+     plus une respiration ; lu par overgo/elements.css (scroll-margin). */
+  --lowdit-anchor-offset: 5rem;
+
   /* Alias historiques → échelle fluide (rythme.css) */
   --lowdit-font-size-sm: var(--lowdit-type-sm);
   --lowdit-font-size-lead: var(--lowdit-type-md);

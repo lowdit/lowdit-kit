@@ -67,6 +67,10 @@ de la table, sinon `modeles`. Seule la feuille assemblée est enveloppée : les
 liens séparés (`view-tokens`, `overgo`, `view-styles`, pont lowtus) restent
 hors couche et gardent leurs adresses.
 
+**Cibles d'ancre** : `:where([id]) { scroll-margin-block-start:
+var(--lowdit-anchor-offset) }` (couche `base`, `overgo/elements`) ; le
+jeton (`tokens/layout`, 5rem) couvre l'en-tête collant.
+
 **État (2026-12-01)** : par défaut seule la couche `marque` est appliquée ;
 le reste est assemblé hors couche, dans l'ordre d'avant.
 `[params.lowdit] cascade = "couches"` applique toute la table.
@@ -77,7 +81,12 @@ Mesure du passage au défaut `couches` (styles calculés, outil
 visible) : identique sur lowtus et quizago ; écarts sur les 10 autres
 (écarts distincts : Brand 557, sligo 156, lowdit-site 68, minigo 65,
 accessibility-courses 52, fromago 35, resugo 29, repogo 26, pedago 1,
-work-maraichage 1). Le défaut reste donc `marque`. Causes, par
+work-maraichage 1). Mesure reprise le 2026-12-01 après régions et
+inscription des modules (266 pages, 60 au plus par site) : mêmes écarts,
+aucun résorbé (Brand 478 sur cet échantillon, sligo 156, lowdit-site 68,
+minigo 65, accessibility-courses 52, fromago 35, resugo 29, repogo 26,
+pedago 1, work-maraichage 1 ; lowtus et quizago 0). Le défaut reste donc
+`marque`. Causes, par
 propriétaire :
 
 1. **Pages Installation et fiches produit (kit)** : `product-doc` (couche
@@ -117,19 +126,31 @@ couches) et ceux de `checka11y` (outil de debug). Retirés : les trois de
 `tokens/motion.css` (doublon de `reset`) et celui de `mermaid.css`
 (`.mermaid.meetings text:not(#lowdit)` : spécificité d'identifiant).
 
-**Inscription d'un module** (`data/lowdit/modules/<nom>.yaml`, fusionné par
-Hugo entre modules) :
+**Inscription d'un module** (K7) : `data/lowdit/modules/<nom>.yaml`, **dans
+le dépôt du module** (Hugo fusionne les `data/` des modules importés ; rien
+n'est recopié dans le kit). Lu par `lowdit/modules`, qui contrôle `nom` (=
+nom du fichier) et `regions` ; `lowdit/css-sheets` contrôle les couches.
 
 ```yaml
 nom: minigo
+regions: [en-tete, ouverture, corps, liste]   # régions que le module remplit
 modeles:
-  catalog: { feuille: views/catalog }      # lu par lowdit/resolve-view
-feuilles:
-  - { feuille: components/x, couche: elements }   # défaut : modeles
+  hub:
+    accueil: home/thinktank.html   # lu par minigo (lowdit/model)
+    feuille: views/thinktank       # ou none ; défaut views/<modèle>
+    couche: modeles                # défaut modeles
+feuilles:                          # assemblées sur toute page (groupe shell)
+  - { feuille: components/x, couche: elements }   # défaut : table, sinon modeles
 ```
 
-`[params.lowdit.models.<nom>] sheet` reste lu en premier, tant que les
-modules ne sont pas inscrits.
+Un même modèle peut être complété par plusieurs modules (`decks` : accueil
+de minigo, feuille de sligo). Le site garde la main : `[params.lowdit.models.<nom>]`
+(`sheet`, `home`, et les réglages comme `gallerySort`) l'emporte sur la
+donnée (`lowdit/model`). Inscrits (2026-12-01) : minigo, repogo, sligo,
+resugo, fromago, pedago, quizago ; leurs `home`/`sheet` ont quitté leur
+config. Aucun ne déclare encore `feuilles` : pedago (`pedago.css`), sligo et
+fromago (`utils/css`) lient leurs feuilles à part, les déclarer change la
+cascade (R2b, mesuré avec le passage aux couches).
 
 **Outils de test** (`debug/*`, `checka11y.css`, `debug-test-assist.css`) :
 jamais dans le chargement normal ; seulement avec `[params.lowdit] debug =
@@ -215,22 +236,37 @@ modeles, site`, dans cet ordre ; la couche de chaque feuille est au §1.
 Un module ou un site n'écrit jamais `@layer` : il déclare sa feuille
 (`data/lowdit/modules/<nom>.yaml`, `[params.lowdit] styles`), le kit la range.
 
-**Régions (K6)** — liste de `lowdit-brand/docs/GRAMMAIRE.md`. **À venir v1** :
-la coque ne les expose pas encore sous ces noms ; un module les remplira au
-lieu de recopier `single.html` ou `list.html`.
+**Régions (K6)** — liste de `lowdit-brand/docs/GRAMMAIRE.md` (D4), source
+unique dans le code : `lowdit/regions` (égalité avec `contract/api.json`
+contrôlée). **Exposées** : chaque région est un registre, comme les
+accroches ; un module ou un site y inscrit ses partials par sa config, sans
+recopier `single.html` ou `list.html` :
 
-| Région | Rôle | Aujourd'hui dans la coque |
-| --- | --- | --- |
-| `en-tete` | logo, navigation, outils de l'en-tête | accroche `lowdit/hooks/header` |
-| `ouverture` | titre de page, chapeau, méta (date, auteur, temps de lecture) | aucune : copies de `single.html` (repogo, sligo, fromago) |
-| `corps` | contenu de la page | bloc `main` |
-| `marge` | sommaire, navigation de section, encadrés | aucune : sommaire de sligo |
-| `liste` | éléments d'une rubrique | aucune : `list/items` de minigo |
-| `pied` | pied de page | bloc `footer`, accroche `lowdit/hooks/footer` |
+```toml
+[params.lowdit.hooks.ouverture]
+  meta = "lowdit/page-date.html"   # rendu par lowdit/region, ordre par nom
+```
+
+Région vide : rien n'est rendu (ni enveloppe, ni changement de rendu ; 12
+sites comparés avant/après, HTML et styles calculés identiques). Un nom
+inconnu arrête le build (`Lowdit : région inconnue`).
+
+| Région | Rôle | Clé du registre | Posée par la coque |
+| --- | --- | --- | --- |
+| `en-tete` | logo, navigation, outils de l'en-tête | `header` (accroche d'avant) | `baseof` : fin de `.lowdit-header__inner` |
+| `ouverture` | titre, chapeau, méta (date, auteur, temps de lecture) | `ouverture` | `single`, `list` : fin de `.lowdit-page-header`, après titre et chapeau |
+| `corps` | contenu de la page | `corps` | `single` : fin de `.lowdit-body` ; `list` : après l'introduction |
+| `marge` | sommaire, navigation de section, encadrés | `marge` | `single` : après l'article ; `list` : fin de page |
+| `liste` | éléments d'une rubrique | `liste` | `list` : après les éléments |
+| `pied` | pied de page | `footer` (accroche d'avant) | `baseof` : bloc `footer` par défaut |
 
 Les quatre régions de `LOWDIT-CASCADE-ET-UNIVERS` §5.5 s'y rangent :
-`page-head` et `page-meta` → `ouverture`, `aside` → `marge`, `list-items` →
-`liste`.
+`page-head` → `ouverture` ; `page-meta` → une inscription dans `ouverture`
+(pas une septième région : posée en fin de `.lowdit-page-header`, elle ne
+change aucun rendu tant que rien n'y est inscrit) ; `aside` → `marge` ;
+`list-items` → `liste`. Les gabarits propres des modules (repogo, sligo,
+fromago, minigo, pedago) ne posent pas encore les régions : chacun, en R4,
+appelle `lowdit/region` ou revient aux gabarits du kit.
 
 **Ponts dépréciés (lowtus)** : `lowdit/view-tokens`, `lowdit/overgo`,
 `lowdit/view-styles`, `lowdit/view-body-class`, `lowdit/resolve-view`,

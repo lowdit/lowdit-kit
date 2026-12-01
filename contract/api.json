@@ -21,6 +21,7 @@
     "lowdit/hooks/header",
     "lowdit/hooks/body-end",
     "lowdit/hooks/footer",
+    "lowdit/region",
     "lowdit/deprecated",
     "lowdit/main-nav",
     "lowdit/logo",
@@ -32,6 +33,7 @@
     "lowdit/view-body-class",
     "lowdit/resolve-view",
     "lowdit/resolve-model",
+    "lowdit/model",
     "lowdit/display-flags",
     "lowdit/page-date",
     "lowdit/diagrams",
@@ -63,6 +65,8 @@
     "lowdit/marque-css",
     "lowdit/css-bundle",
     "lowdit/css-sheets",
+    "lowdit/regions",
+    "lowdit/modules",
     "debug/debuglist",
     "debug/debuglist-element",
     "debug/debugprint",
@@ -167,8 +171,8 @@
     ]
   },
   "regions": {
-    "$comment": "K6. Régions d'une page, liste de lowdit-brand/docs/GRAMMAIRE.md (D4 : une seule liste, en français, identique dans le code). Statut « à venir v1 » : la coque n'expose pas encore de région nommée ; aujourd'hui, accroches et blocs (« today »). Doc : docs/CSS.md, « Régions ».",
-    "status": "à venir v1",
+    "$comment": "K6. Régions d'une page, liste de lowdit-brand/docs/GRAMMAIRE.md (D4 : une seule liste, en français, identique dans le code : lowdit/regions). Chaque région est un registre ([params.lowdit.hooks.<clé>], rendu par lowdit/region, ordre par nom) posé par la coque ; vide, il ne rend rien. Doc : docs/CSS.md, « Régions ».",
+    "status": "exposées",
     "names": [
       "en-tete",
       "ouverture",
@@ -177,13 +181,21 @@
       "liste",
       "pied"
     ],
-    "today": {
-      "en-tete": "accroche lowdit/hooks/header (dans <header class=lowdit-header>)",
-      "ouverture": "aucune (copies de single.html dans repogo, sligo, fromago : titre, méta de page)",
-      "corps": "bloc main (dans <main id=main>)",
-      "marge": "aucune (sommaire de sligo)",
-      "liste": "aucune (list/items de minigo)",
-      "pied": "bloc footer, accroche lowdit/hooks/footer"
+    "registry": {
+      "en-tete": "header",
+      "ouverture": "ouverture",
+      "corps": "corps",
+      "marge": "marge",
+      "liste": "liste",
+      "pied": "footer"
+    },
+    "places": {
+      "en-tete": "_default/baseof.html : fin de <header class=lowdit-header> (accroche lowdit/hooks/header, gardée)",
+      "ouverture": "_default/single.html, _default/list.html : fin de <header class=lowdit-page-header>, après titre et chapeau ; la méta de page (date, auteur, temps de lecture) s'y inscrit",
+      "corps": "_default/single.html : fin de .lowdit-body ; _default/list.html : après l'introduction",
+      "marge": "_default/single.html : après l'article ; _default/list.html : fin de page",
+      "liste": "_default/list.html : après les éléments de la rubrique",
+      "pied": "_default/baseof.html : bloc footer par défaut (accroche lowdit/hooks/footer, gardée)"
     }
   },
   "bridges": [
@@ -209,7 +221,7 @@
       "name": "lowdit/view-body-class",
       "kind": "partial",
       "new": "classe lowdit--model-<feuille> posée par _default/baseof",
-      "for": "lowtus (gelé), lowdit-site (copie locale)"
+      "for": "lowtus (gelé)"
     },
     {
       "name": "lowdit/resolve-view",
@@ -229,5 +241,18 @@
       "new": "[params.lowdit] model",
       "for": "lowtus (gelé)"
     }
-  ]
+  ],
+  "modules": {
+    "$comment": "K7. Inscription d'un module par données, dans le dépôt du module : data/lowdit/modules/<nom>.yaml, lu par lowdit/modules (contrôles : nom = fichier, régions connues ; couches connues dans lowdit/css-sheets). Les réglages du site [params.lowdit.models.<nom>] (sheet, home…) l'emportent (lowdit/model). Doc : docs/CSS.md, « Inscription d'un module ».",
+    "path": "data/lowdit/modules/<nom>.yaml",
+    "keys": {
+      "nom": "nom du module = nom du fichier",
+      "regions": "régions que le module remplit (par accroche ou par ses gabarits), parmi regions.names",
+      "modeles.<modèle>.feuille": "views/<feuille> ou none ; défaut views/<modèle>",
+      "modeles.<modèle>.couche": "couche de la feuille du modèle ; défaut modeles",
+      "modeles.<modèle>.accueil": "partial d'accueil du modèle (lu par minigo)",
+      "feuilles[].feuille": "feuille assemblée sur toute page (groupe shell)",
+      "feuilles[].couche": "sa couche ; défaut : table du kit, sinon modeles"
+    }
+  }
 }
