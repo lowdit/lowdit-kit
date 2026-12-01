@@ -1,0 +1,5 @@
+{{- /* Les six régions d'une page (D4 : une seule liste, en français, identique
+       dans la doc et le code). Source unique : lue par lowdit/region et
+       lowdit/modules ; contract/api.json « regions.names » doit être égal
+       (scripts/check-public-api.mjs). Doc : docs/CSS.md, « Régions ». */ -}}
+{{- return slice "en-tete" "ouverture" "corps" "marge" "liste" "pied" -}}

@@ -9,6 +9,24 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Régions exposées** (K6, D4) : `en-tete`, `ouverture`, `corps`, `marge`,
+  `liste`, `pied`. Chaque région est un registre
+  (`[params.lowdit.hooks.<région>]`, rendu par `lowdit/region`, liste unique
+  `lowdit/regions`) posé par `baseof` (`en-tete` = accroche `header`,
+  `pied` = accroche `footer`, inchangées) et par `_default/single` et
+  `_default/list` (`ouverture`, `corps`, `marge`, `liste`). Vide, une région
+  ne rend rien : HTML et styles calculés de 12 sites identiques avant/après.
+  La méta de page s'inscrit dans `ouverture`. Migrer : remplir une région par
+  sa config plutôt que recopier `single.html`.
+- **Inscription des modules par données** (K7) :
+  `data/lowdit/modules/<nom>.yaml` dans chaque module (`nom`, `regions`,
+  `modeles.<m>.feuille|couche|accueil`, `feuilles[]`), lu et contrôlé par
+  `lowdit/modules` (nom = fichier, régions et couches connues) ; `lowdit/model`
+  donne la définition du modèle actif (donnée du module, puis
+  `[params.lowdit.models.<m>]` du site, qui l'emporte). La couche de la
+  feuille d'un modèle se déclare (`couche`, défaut `modeles`).
+- **Cibles d'ancre** : `scroll-margin-block-start` sur `:where([id])` (couche
+  `base`), jeton `--lowdit-anchor-offset` (5rem, en-tête collant).
 - **Couches CSS déclarées** (`@layer reset, marque, base, compositions,
   elements, patterns, modeles, site;`, en tête de la feuille « base ») ; le
   kit range chaque feuille dans sa couche à l'assemblage

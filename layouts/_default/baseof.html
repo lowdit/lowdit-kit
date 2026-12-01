@@ -14,6 +14,10 @@
   Feuilles du site, après celles du kit : [params.lowdit] styles = ["…"]
   (défaut : site-overrides).
   Blocs (à redéfinir par un gabarit de page) : title, head, main, footer, script.
+  Régions (docs/CSS.md, « Régions » ; registres lowdit/region) : en-tete et
+  pied ici ; ouverture, corps, liste, marge dans les gabarits de page du kit
+  (_default/single, _default/list). Un module remplit une région par sa
+  config ([params.lowdit.hooks.<région>]), sans recopier de gabarit.
 
   Cascade : tête du kit (marque → jetons → overgo → compositions) → modèle →
   coque → composants → documentation → charte → zones → utilitaires →
@@ -40,13 +44,13 @@
              tourne (sans JS, la navigation reste visible). */}}
       <button class="nav-toggle" type="button" hidden aria-expanded="false" aria-controls="main-nav" aria-label="{{ i18n "nav-menu" }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       {{ partial "lowdit/main-nav.html" . }}
-      {{ partial "lowdit/hooks/header.html" . }}
+      {{ partial "lowdit/region.html" (dict "name" "en-tete" "page" .) }}
     </div>
   </header>
   <main id="main" class="lowdit-main">
     {{ block "main" . }}{{ end }}
   </main>
-  {{ block "footer" . }}{{ partial "lowdit/hooks/footer.html" . }}{{ end }}
+  {{ block "footer" . }}{{ partial "lowdit/region.html" (dict "name" "pied" "page" .) }}{{ end }}
   {{- with resources.Get "js/nav-toggle.js" | minify }}
   <script src="{{ .RelPermalink }}" defer></script>
   {{- end }}

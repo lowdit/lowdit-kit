@@ -100,9 +100,22 @@ if (contract.layers) {
   }
 }
 
-// 8. Régions (K6) : liste fermée ; « à venir » tant que la coque ne les expose pas.
-for (const r of contract.regions?.names ?? []) {
-  if (!/^[a-z][a-z-]*$/.test(r)) fail(`nom de région invalide : ${r}`);
+// 8. Régions (K6) : liste fermée, identique dans le contrat et dans le code
+//    (lowdit/regions) ; chaque région est posée par un gabarit de la coque.
+if (contract.regions) {
+  const names = contract.regions.names ?? [];
+  for (const r of names) {
+    if (!/^[a-z][a-z-]*$/.test(r)) fail(`nom de région invalide : ${r}`);
+  }
+  const regionsFile = join(partialsDir, "lowdit/regions.html");
+  const m = existsSync(regionsFile) && readFileSync(regionsFile, "utf8").match(/return slice ((?:"[^"]+"\s*)+)/);
+  const code = m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [];
+  if (code.join(",") !== names.join(",")) {
+    fail(`régions : contract/api.json (${names.join(", ")}) ≠ lowdit/regions (${code.join(", ") || "absent"})`);
+  }
+  for (const r of names) {
+    if (!source.includes(`"name" "${r}"`)) fail(`région ${r} posée par aucun gabarit (lowdit/region)`);
+  }
 }
 
 // 9. Ponts dépréciés sans warning (lowtus gelé) : toujours présents,

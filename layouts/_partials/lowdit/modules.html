@@ -1,0 +1,37 @@
+{{- /* Inscriptions des modules : data/lowdit/modules/<nom>.yaml, un fichier
+       par module, dans le dépôt du module (Hugo fusionne les data/ des
+       modules importés ; le site peut surcharger un fichier au même chemin).
+       Format (docs/CSS.md, « Inscription d'un module ») :
+         nom: <nom>                         # = nom du fichier
+         regions: [corps, liste]            # régions que le module remplit
+         modeles:
+           <modèle>:
+             feuille: views/<feuille>       # ou « none » ; défaut : views/<modèle>
+             couche: modeles                # défaut : modeles
+             accueil: home/<partial>.html   # accueil du modèle (lu par minigo)
+         feuilles:                          # feuilles assemblées sur toute page
+           - { feuille: components/<x>, couche: elements }
+       Retourne { modeles: {<modèle>: {…, module}}, feuilles: [{…, module}] } ;
+       un même modèle peut être complété par plusieurs modules (minigo
+       l'accueil, sligo la feuille). Contrôle : nom, régions ; les couches sont
+       contrôlées par lowdit/css-sheets. Appel : partialCached … "modules". */ -}}
+{{- $regions := partialCached "lowdit/regions.html" "regions" -}}
+{{- $modeles := dict -}}
+{{- $feuilles := slice -}}
+{{- range $file, $m := (index (hugo.Data.lowdit | default dict) "modules") | default dict -}}
+  {{- if ne $m.nom $file -}}
+    {{- errorf "Lowdit : data/lowdit/modules/%s.yaml : « nom » doit valoir %q (lu : %q)" $file $file $m.nom -}}
+  {{- end -}}
+  {{- range $m.regions -}}
+    {{- if not (in $regions .) -}}
+      {{- errorf "Lowdit : data/lowdit/modules/%s.yaml : région inconnue %q (régions : %s)" $file . (delimit $regions ", ") -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $name, $def := $m.modeles | default dict -}}
+    {{- $modeles = merge $modeles (dict $name (merge (index $modeles $name | default dict) $def (dict "module" $file))) -}}
+  {{- end -}}
+  {{- range $m.feuilles -}}
+    {{- $feuilles = $feuilles | append (merge . (dict "module" $file)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "modeles" $modeles "feuilles" $feuilles -}}

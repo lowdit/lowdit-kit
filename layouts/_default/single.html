@@ -1,5 +1,7 @@
 {{- /* Repli du kit : une page simple. Un module (minigo, repogo…) le remplace
-       par son propre gabarit ; celui-ci garantit qu'une page s'affiche. */ -}}
+       par son propre gabarit ; celui-ci garantit qu'une page s'affiche.
+       Régions (lowdit/region) : ouverture (titre, chapeau, puis méta de
+       page inscrite), corps (après le contenu), marge (après l'article). */ -}}
 {{ define "main" }}
 <article>
   <header class="lowdit-page-header">
@@ -7,9 +9,12 @@
     {{- with .Description }}
     <p class="lowdit-desc">{{ . }}</p>
     {{- end }}
+    {{- partial "lowdit/region.html" (dict "name" "ouverture" "page" .) }}
   </header>
   <div class="lowdit-body">
     {{ .Content }}
+    {{- partial "lowdit/region.html" (dict "name" "corps" "page" .) }}
   </div>
 </article>
+{{- partial "lowdit/region.html" (dict "name" "marge" "page" .) }}
 {{ end }}

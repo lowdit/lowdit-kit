@@ -1,0 +1,12 @@
+{{- /* Définition du modèle actif (lowdit/resolve-model) : la donnée des
+       modules (lowdit/modules : feuille, couche, accueil), puis les réglages
+       du site, qui l'emportent : [params.lowdit.models.<nom>] (sheet →
+       feuille, home → accueil ; les autres clés sont gardées telles quelles,
+       ex. gallerySort). Retourne un dict, avec « nom ». */ -}}
+{{- $name := partial "lowdit/resolve-model.html" . -}}
+{{- $def := index (partialCached "lowdit/modules.html" "modules").modeles $name | default dict -}}
+{{- $p := index (site.Params.lowdit.models | default dict) $name | default dict -}}
+{{- $def = merge $def $p -}}
+{{- with $p.sheet }}{{ $def = merge $def (dict "feuille" (cond (eq . "none") . (printf "views/%s" .))) }}{{ end -}}
+{{- with $p.home }}{{ $def = merge $def (dict "accueil" .) }}{{ end -}}
+{{- return merge $def (dict "nom" $name) -}}

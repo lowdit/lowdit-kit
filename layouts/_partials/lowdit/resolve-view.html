@@ -8,19 +8,11 @@
 {{- $l := site.Params.lowdit | default dict -}}
 {{- $sheet := "" -}}
 {{- with $l.model -}}
-  {{- /* Feuille déclarée : [params.lowdit.models.<nom>] sheet (ancien chemin,
-         gardé tant que les modules ne sont pas inscrits), sinon la donnée du
-         module (data/lowdit/modules/*.yaml : modeles.<nom>.feuille, sans
-         « views/ »), sinon le nom du modèle. */ -}}
-  {{- $name := . -}}
-  {{- $def := index ($l.models | default dict) $name | default dict -}}
-  {{- $fromData := "" -}}
-  {{- range (index (hugo.Data.lowdit | default dict) "modules") | default dict -}}
-    {{- with index (.modeles | default dict) $name -}}
-      {{- with .feuille }}{{ $fromData = strings.TrimPrefix "views/" . }}{{ end -}}
-    {{- end -}}
-  {{- end -}}
-  {{- $sheet = $def.sheet | default $fromData | default $name -}}
+  {{- /* Feuille du modèle (lowdit/model) : réglage du site
+         [params.lowdit.models.<nom>] sheet, sinon la donnée du module
+         (data/lowdit/modules/*.yaml : modeles.<nom>.feuille), sinon le nom
+         du modèle. */ -}}
+  {{- $sheet = strings.TrimPrefix "views/" ((partial "lowdit/model.html" $).feuille | default .) -}}
 {{- else -}}
   {{- $explicit := $l.view | default $l.skin | default "" -}}
   {{- if $explicit -}}

@@ -1,0 +1,21 @@
+{{- /* Région nommée de la page (docs/CSS.md, « Régions »).
+       Appel : partial "lowdit/region.html" (dict "name" "<région>" "page" .)
+       Registre, comme les accroches : un module ou un site y inscrit ses
+       partials dans sa config, sans recopier de gabarit :
+         [params.lowdit.hooks.<clé>]
+           <nom> = "chemin/du/partial.html"
+       Clé = nom de la région, sauf « en-tete » → header et « pied » → footer
+       (accroches d'avant, gardées telles quelles). Ordre : par nom. Région
+       vide : rien n'est rendu (aucune enveloppe, aucun changement de rendu).
+       Où la coque les pose : en-tete (fin de l'en-tête, baseof), ouverture
+       (en-tête de page, après titre et chapeau : la méta de page s'y inscrit),
+       corps (après le contenu), liste (après les éléments d'une rubrique),
+       marge (après l'article), pied (baseof, si aucun bloc « footer »). */ -}}
+{{- if not (in (partialCached "lowdit/regions.html" "regions") .name) -}}
+  {{- errorf "Lowdit : région inconnue %q (régions : %s)" .name (delimit (partialCached "lowdit/regions.html" "regions") ", ") -}}
+{{- end -}}
+{{- $key := index (dict "en-tete" "header" "pied" "footer") .name | default .name -}}
+{{- $ctx := .page -}}
+{{- range $name, $partial := index (site.Params.lowdit.hooks | default dict) $key | default dict -}}
+  {{- partial $partial $ctx -}}
+{{- end -}}

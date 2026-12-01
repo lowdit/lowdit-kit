@@ -33,10 +33,9 @@
   lowdit/css-bundle) : les liens séparés (view-tokens, overgo, view-styles,
   appelés par lowtus) gardent leurs adresses et restent hors couche.
 
-  Inscription d'un module : data/lowdit/modules/<nom>.yaml (fusionné par
-  Hugo entre modules) peut déclarer
-    modeles:  { <modèle>: { feuille: views/<nom> } }   (lu par resolve-view)
-    feuilles: [ { feuille: components/<nom>, couche: elements } ]
+  Inscription d'un module : data/lowdit/modules/<nom>.yaml, lu par
+  lowdit/modules (format et contrôles : lowdit/modules). Ici : `feuilles`
+  (groupe « shell ») et `modeles.<nom>.couche` (feuille du modèle).
   Les feuilles déclarées passent dans le groupe « shell », dans leur couche
   (défaut : celle de la table, sinon modeles). `mermaid`, `quiz-drill` et
   `status-observatory` ne sont pas dans un groupe (chargés à la demande, par
@@ -65,21 +64,27 @@
 -}}
 {{- range index $names "site" }}{{ $layers = merge $layers (dict . "site") }}{{ end -}}
 {{- $full := eq (site.Params.lowdit.cascade | default "") "couches" -}}
-{{- /* Feuilles déclarées par les modules (data/lowdit/modules/*.yaml). */ -}}
+{{- /* Feuilles déclarées par les modules (lowdit/modules). */ -}}
+{{- $layerNames := split $order ", " -}}
 {{- $declared := slice -}}
-{{- range $mod := (index (hugo.Data.lowdit | default dict) "modules") | default dict -}}
-  {{- range $f := $mod.feuilles -}}
-    {{- with $f.feuille -}}
-      {{- $declared = $declared | append . -}}
-      {{- $layers = merge $layers (dict . ($f.couche | default (index $layers .) | default "modeles")) -}}
-    {{- end -}}
+{{- range $f := (partialCached "lowdit/modules.html" "modules").feuilles -}}
+  {{- with $f.feuille -}}
+    {{- $declared = $declared | append . -}}
+    {{- $layers = merge $layers (dict . ($f.couche | default (index $layers .) | default "modeles")) -}}
   {{- end -}}
 {{- end -}}
 {{- $names = merge $names (dict "shell" ((index $names "shell") | append $declared)) -}}
 {{- $model := slice -}}
 {{- with partial "lowdit/resolve-view.html" . -}}
   {{- $model = slice (printf "views/%s" .) -}}
-  {{- $layers = merge $layers (dict (printf "views/%s" .) "modeles") -}}
+  {{- $couche := "modeles" -}}
+  {{- with site.Params.lowdit.model }}{{ $couche = (partial "lowdit/model.html" $).couche | default "modeles" }}{{ end -}}
+  {{- $layers = merge $layers (dict (printf "views/%s" .) $couche) -}}
+{{- end -}}
+{{- range $n, $c := $layers -}}
+  {{- if not (in $layerNames $c) -}}
+    {{- errorf "Lowdit : feuille %q rangée dans une couche inconnue %q (couches : %s)" $n $c $order -}}
+  {{- end -}}
 {{- end -}}
 {{- $names = merge $names (dict "model" $model) -}}
 {{- $groups := dict
