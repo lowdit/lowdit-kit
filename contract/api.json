@@ -75,7 +75,9 @@
     "showDate",
     "showSummary",
     "showPrintLink",
-    "showPresentationLink"
+    "showPresentationLink",
+    "debug",
+    "cascade"
   ],
   "deprecated": [
     {
@@ -84,6 +86,13 @@
       "new": "[params.lowdit] model",
       "until": "v0.4.0",
       "file": "layouts/_partials/lowdit/resolve-view.html"
+    },
+    {
+      "id": "hugo-env-dev",
+      "old": "HUGO_ENV=dev (outils de test)",
+      "new": "HUGO_LOWDIT_DEBUG=1 ou [params.lowdit] debug = true",
+      "until": "v0.4.0",
+      "file": "layouts/_default/baseof.html"
     }
   ],
   "removed": [

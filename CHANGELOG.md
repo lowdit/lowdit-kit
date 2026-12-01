@@ -9,6 +9,20 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Couches CSS déclarées** (`@layer reset, marque, base, compositions,
+  elements, patterns, modeles, site;`, en tête de la feuille « base ») ; le
+  kit range chaque feuille dans sa couche à l'assemblage
+  (`lowdit/css-sheets`), dans la feuille assemblée seulement (les liens
+  séparés de `view-tokens`, `overgo`, `view-styles`, encore appelés par
+  lowtus, gardent leurs adresses et restent hors couche). Par défaut seule
+  `marque` est appliquée (aucun changement de rendu : CSS et HTML de 12 sites
+  × 2 environnements comparés avant/après, seules différences l'enveloppe
+  `@layer marque` et les 3 `!important` de `tokens/motion.css`) ;
+  `[params.lowdit] cascade = "couches"` applique toute la table. Où : `docs/CSS.md`, « Couches CSS ». Migrer : rien.
+- **Inscription d'un module par donnée** : `data/lowdit/modules/<nom>.yaml`
+  (`modeles.<nom>.feuille`, `feuilles[]` avec `couche`). `[params.lowdit.
+  models] sheet` reste lu en premier. Migrer : rien (R2b).
+
 - **Une feuille par couche** : la coque charge deux feuilles assemblées
   (`lowdit/css-bundle`, `resources.Concat` + minification + empreinte) au lieu
   de 22 à 26 liens : « base » (polices → jetons → overgo → compositions) et
@@ -198,6 +212,14 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Déprécié
 
+- **`HUGO_ENV=dev` pour activer les outils de test** (panneau debug,
+  checka11y, aide au test) → `HUGO_LOWDIT_DEBUG=1` ou `[params.lowdit] debug
+  = true`. Marche encore, avec le warning `lowdit-hugo-env-dev` ; retrait en
+  v0.4.0 (ce sera alors « Cassé » : `HUGO_ENV=dev` n'affichera plus rien).
+  Où : `_default/baseof.html` ; toute commande ou doc qui lance
+  `HUGO_ENV=dev hugo server`. Migrer : remplacer `HUGO_ENV=dev` par
+  `HUGO_LOWDIT_DEBUG=1`.
+
 - **`[params.lowdit] siteProfile` et `view`** → `model`. Ils marchent comme
   avant (même rendu) ; le warning sera activé quand tous les sites Lowdit
   auront migré. Correspondance : `hub`/`library` → `hub`, `ds-showroom` →
@@ -210,6 +232,8 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Corrigé
 
+- `tokens/motion.css` : trois `!important` retirés (doublon de
+  `overgo/reset`, mouvement réduit inchangé).
 - **`docs/ICONES.md` rendu à Brand** : le système d'icônes n'a jamais été dans
   le kit (la doc l'affirmait) ; il vit dans la zone Composants de Brand, seul
   usage. Il rejoindra le kit quand un second site s'en servira.
