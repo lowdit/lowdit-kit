@@ -6,7 +6,10 @@ set -euo pipefail
 
 ROOT="${HUGO_ROOT:-$(pwd)}"
 cd "$ROOT"
-BASE_URL="${1:?Usage: hugo-pages-build.sh <baseURL>}"
+# LOWDIT_MODULES_ONLY=1 : résout les modules puis s'arrête (hébergeurs qui
+# lancent leur propre commande hugo, ex. Netlify pour le blog).
+if [ "${LOWDIT_MODULES_ONLY:-}" = 1 ]; then BASE_URL=""; else
+  BASE_URL="${1:?Usage: hugo-pages-build.sh <baseURL>}"; fi
 
 resolve_site_dir() {
   if [ -n "${HUGO_SITE_DIR:-}" ]; then echo "$HUGO_SITE_DIR"; return; fi
@@ -64,6 +67,8 @@ if [ -f "$SITE_DIR/go.mod" ]; then
   fi
   (cd "$SITE_DIR" && hugo mod get ./...)
 fi
+
+if [ "${LOWDIT_MODULES_ONLY:-}" = 1 ]; then echo "OK: modules résolus"; exit 0; fi
 
 # Recherche Pagefind : script fourni par le module lui-même (ex. minigo).
 if [ "${HUGO_SKIP_PAGEFIND:-}" != "1" ] && [ -f scripts/build-with-pagefind.sh ] && \
