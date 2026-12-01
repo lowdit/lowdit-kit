@@ -19,6 +19,13 @@ reçoivent les sites qui suivent `main`. Politique :
   × 2 environnements comparés avant/après, seules différences l'enveloppe
   `@layer marque` et les 3 `!important` de `tokens/motion.css`) ;
   `[params.lowdit] cascade = "couches"` applique toute la table. Où : `docs/CSS.md`, « Couches CSS ». Migrer : rien.
+- **Table des couches complétée** (`lowdit/css-sheets`) : `mermaid` →
+  `elements`, `components/quiz-drill` → `patterns`,
+  `views/status-observatory` → `modeles` ; une feuille déclarée par un module
+  sans `couche` prend celle de la table. `docs/CSS.md` : couche de chaque
+  feuille, mesure du défaut `couches` (écarts sur 10 sites sur 12, causes par
+  propriétaire), feuilles « à sortir » avec leur cible. Le défaut reste
+  `marque`. Migrer : rien.
 - **Inscription d'un module par donnée** : `data/lowdit/modules/<nom>.yaml`
   (`modeles.<nom>.feuille`, `feuilles[]` avec `couche`). `[params.lowdit.
   models] sheet` reste lu en premier. Migrer : rien (R2b).
@@ -232,6 +239,9 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Corrigé
 
+- `mermaid.css` : `!important` retiré (`.mermaid.meetings text:not(#lowdit)`,
+  même effet ; classe utilisée par aucun site). Plus aucun `!important` dans
+  le kit hors `overgo/reset` (mouvement réduit) et `checka11y` (debug).
 - `tokens/motion.css` : trois `!important` retirés (doublon de
   `overgo/reset`, mouvement réduit inchangé).
 - **`docs/ICONES.md` rendu à Brand** : le système d'icônes n'a jamais été dans

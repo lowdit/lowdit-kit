@@ -50,45 +50,72 @@ Le kit range chaque feuille dans sa couche **à l'assemblage**
 (`lowdit/css-sheets`, table `$layers`) : il écrit `@layer <couche> { … }`
 autour du contenu. Les feuilles sources n'écrivent jamais `@layer`.
 
-| Couche | Feuilles (table cible) |
+| Couche | Feuilles du kit (table `$layers`, d'après LOWDIT-CASCADE §5.1) |
 | --- | --- |
 | `reset` | `overgo/reset` |
 | `marque` | `fonts`, marque et rythme générés, `tokens/*` |
 | `base` | `overgo/elements`, `overgo/prose` |
 | `compositions` | `compositions` |
-| `elements` | `lowdit-system`, `components/forms`, `buttons`, `card` |
-| `patterns` | `lowdit-shell`, `components/navigation`, `accordion`, `disclosure`, `charte-premium` |
-| `modeles` | `views/<modèle>` (feuille du modèle), `product-doc`, `zones` ; feuilles déclarées par un module (défaut) |
+| `elements` | `lowdit-system` (surfaces et sur-titre : ne porte plus de jeton), `components/forms`, `buttons`, `card` ; `mermaid` (chargé à la demande) |
+| `patterns` | `lowdit-shell`, `components/navigation`, `accordion`, `disclosure` ; `charte-premium`, `components/quiz-drill` (à sortir, ci-dessous) |
+| `modeles` | `views/<modèle>` (feuille du modèle) ; `product-doc`, `zones`, `views/status-observatory` (à sortir) ; feuilles déclarées par un module (défaut) |
 | `site` | `utils`, feuilles du site (`[params.lowdit] styles`) |
+| hors cascade | `checka11y`, `debug`, `debug-test-assist` : outils de test, jamais dans le chargement normal |
 
-**État (R2a, 2026-11-27)** : par défaut seule la couche `marque` est
-appliquée ; le reste est assemblé hors couche, dans l'ordre d'avant
-(styles calculés identiques sur lowdit-site, Brand et les sites de démo de
-minigo, repogo, sligo). `[params.lowdit] cascade = "couches"` applique toute
-la table, pour voir l'effet. Elle deviendra le défaut quand ces conflits
-seront levés (R2b) :
+Une feuille déclarée par un module (`feuilles[]`) sans `couche` prend celle
+de la table, sinon `modeles`. Seule la feuille assemblée est enveloppée : les
+liens séparés (`view-tokens`, `overgo`, `view-styles`, pont lowtus) restent
+hors couche et gardent leurs adresses.
 
-1. **Feuilles hors assemblage** : tout ce qui n'est pas dans la table passe
-   après toutes les couches. Relevé : Brand lie `views/marque` à part ;
-   sligo pose un `<style>` en ligne (page Decks). À inscrire par donnée.
-2. **Feuille de modèle au-dessus de la coque** : les feuilles `views/*` des
-   modules comptaient sur passer avant les composants (ex. minigo, en-tête
-   `.lowdit-hero` : marges et couleur de l'eyebrow ; lowdit-site et sligo :
-   `margin-inline` de `.lowdit-main` et `.lowdit-header__inner`).
-3. **Spécificité entre couches** : une règle plus spécifique d'une couche
-   basse perd contre une règle simple d'une couche haute. Ex. :
-   `.with-sidebar > :last-child { min-inline-size: 100% }` (compositions)
-   contre `.doc-body { min-width: 0 }` (product-doc) : colonne écrasée à
-   390 px sur les pages Installation.
-4. **Règles mortes du site qui se réveillent** : dans la couche `site`, une
-   règle jusque-là battue par la spécificité gagne. Ex. lowdit-site
-   `.lowdit--model-catalog .lowdit-main { max-width: none }`.
+**État (2026-12-01)** : par défaut seule la couche `marque` est appliquée ;
+le reste est assemblé hors couche, dans l'ordre d'avant.
+`[params.lowdit] cascade = "couches"` applique toute la table.
 
-**`!important`** (hors `checka11y`, outil de debug) : seuls restent les
-quatre de `overgo/reset` (mouvement réduit : dans la couche la plus basse,
-un `!important` l'emporte sur toutes les couches) et un dans `mermaid.css`
-(il bat les styles que Mermaid écrit dans le SVG). Les trois de
-`tokens/motion.css` doublaient `reset` : retirés.
+Mesure du passage au défaut `couches` (styles calculés, outil
+`lowdit-brand/scripts/ui-check/style-snapshot.mjs`, 353 pages des 12 sites de
+`test-all.sh` en production, 390 et 1280 px, 32 propriétés par élément
+visible) : identique sur lowtus et quizago ; écarts sur les 10 autres
+(écarts distincts : Brand 557, sligo 156, lowdit-site 68, minigo 65,
+accessibility-courses 52, fromago 35, resugo 29, repogo 26, pedago 1,
+work-maraichage 1). Le défaut reste donc `marque`. Causes, par
+propriétaire :
+
+1. **Pages Installation et fiches produit (kit)** : `product-doc` (couche
+   `modeles`) bat `compositions` : `.doc-body { min-width: 0 }` l'emporte
+   sur `.with-sidebar > :last-child { min-inline-size: 100% }`, colonne
+   écrasée à 390 px (minigo, fromago, repogo, resugo, Brand). Se règle à la
+   sortie de `product-doc`.
+2. **Feuille de modèle au-dessus de la coque (modules)** : des règles des
+   `views/*` jusque-là battues par la coque se réveillent : lowdit-site et
+   sligo (`max-width` de `.lowdit-main` et `.lowdit-header__inner`), resugo
+   (couleur de `.lowdit-hero__eyebrow`), repogo (`margin-top` des `h2` de
+   rapport), sligo (rayon de `.sligo-deck-card`), pedago (`margin-top` de
+   `.pedago-bilan`). Chaque module, en R2b.
+3. **Feuilles hors assemblage (Brand, sligo)** : Brand lie `views/marque` et
+   ses feuilles de zone à part, sligo pose un `<style>` en ligne : elles
+   passent après toutes les couches (Brand : couleur des `code`, listes de
+   `/brand/langue/`). À inscrire par donnée.
+4. **Règles du site qui se réveillent (couche `site`)** :
+   accessibility-courses (largeur de la prose, 749 → 614 px),
+   work-maraichage (graisse des liens de `/boites/`), lowdit-site
+   (`.lowdit--model-catalog .lowdit-main { max-width: none }`).
+
+**À sortir du kit** (Brand en dépend : la sortie attend son écrivain ; rien
+n'est retiré tant qu'un consommateur les charge) :
+
+| Feuille | Consommateurs relevés | Cible |
+| --- | --- | --- |
+| `product-doc.css` | `section/installation` et `single.product` du kit ; `.doc-body`/`.doc-nav` dans Brand, repogo, fromago, sligo | vue « doc » de Brand (couche `modeles`) ; les pages Installation des modules prennent le gabarit de base du kit (région `corps`) |
+| `charte-premium.css` | `.lowdit-header`, `.lowdit-hero` (kit, minigo, lowdit-site, repogo, resugo, sligo, Brand), `.lowdit-page-bg`, logo | en-tête et hero → `lowdit-shell` (couche `patterns`) ; signature et fond de page → marque (données) ; le reste → Brand. Nom gardé tant que lowtus le charge par son nom |
+| `zones.css` | `.lowdit-regions`/`.lowdit-region` (Brand), `.hub-shell`, `.content-hero` (Brand) | régions → coque du kit quand elle les expose (v1) ; `hub-shell` et `content-hero` → Brand |
+| `components/quiz-drill.css` | quizago (`index.html`), fiches Brand (`component-styles`) | quizago `views/drill.css` (une feuille par module) |
+| `views/status-observatory.css` | aucun gabarit du kit | lowdit-observer |
+
+**`!important`** : seuls restent les quatre de `overgo/reset` (mouvement
+réduit, couche la plus basse : un `!important` y l'emporte sur toutes les
+couches) et ceux de `checka11y` (outil de debug). Retirés : les trois de
+`tokens/motion.css` (doublon de `reset`) et celui de `mermaid.css`
+(`.mermaid.meetings text:not(#lowdit)` : spécificité d'identifiant).
 
 **Inscription d'un module** (`data/lowdit/modules/<nom>.yaml`, fusionné par
 Hugo entre modules) :

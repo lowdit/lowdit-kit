@@ -38,7 +38,9 @@
     modeles:  { <modèle>: { feuille: views/<nom> } }   (lu par resolve-view)
     feuilles: [ { feuille: components/<nom>, couche: elements } ]
   Les feuilles déclarées passent dans le groupe « shell », dans leur couche
-  (défaut : modeles).
+  (défaut : celle de la table, sinon modeles). `mermaid`, `quiz-drill` et
+  `status-observatory` ne sont pas dans un groupe (chargés à la demande, par
+  lien) : la table dit où ils tombent une fois déclarés.
 */ -}}
 {{- $order := "reset, marque, base, compositions, elements, patterns, modeles, site" -}}
 {{- $names := dict
@@ -59,6 +61,7 @@
   "lowdit-shell" "patterns" "components/navigation" "patterns" "components/accordion" "patterns" "components/disclosure" "patterns" "charte-premium" "patterns"
   "product-doc" "modeles" "zones" "modeles"
   "utils" "site"
+  "mermaid" "elements" "components/quiz-drill" "patterns" "views/status-observatory" "modeles"
 -}}
 {{- range index $names "site" }}{{ $layers = merge $layers (dict . "site") }}{{ end -}}
 {{- $full := eq (site.Params.lowdit.cascade | default "") "couches" -}}
@@ -68,7 +71,7 @@
   {{- range $f := $mod.feuilles -}}
     {{- with $f.feuille -}}
       {{- $declared = $declared | append . -}}
-      {{- $layers = merge $layers (dict . ($f.couche | default "modeles")) -}}
+      {{- $layers = merge $layers (dict . ($f.couche | default (index $layers .) | default "modeles")) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
