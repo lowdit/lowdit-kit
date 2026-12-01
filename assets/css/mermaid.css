@@ -8,8 +8,10 @@
   text-align: center;
 }
 
-.mermaid.meetings text {
-  fill: black !important;
+/* :not(#lowdit) donne la spécificité d'un identifiant : la règle bat le
+   `#mermaid-… text` que Mermaid écrit dans le SVG, sans !important. */
+.mermaid.meetings text:not(#lowdit) {
+  fill: black;
 }
 
 .mermaid svg {
