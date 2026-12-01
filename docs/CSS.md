@@ -38,6 +38,77 @@ encore des liens séparés pour les gabarits qui les appellent (lowtus).
 Chaque fichier existe une fois ; `config.toml` l'expose aussi sous
 `static/assets/css/` pour les liens directs.
 
+### Couches CSS (`@layer`) — mise en service progressive
+
+Ordre déclaré une fois, en tête de la feuille « base » :
+
+```css
+@layer reset, marque, base, compositions, elements, patterns, modeles, site;
+```
+
+Le kit range chaque feuille dans sa couche **à l'assemblage**
+(`lowdit/css-sheets`, table `$layers`) : il écrit `@layer <couche> { … }`
+autour du contenu. Les feuilles sources n'écrivent jamais `@layer`.
+
+| Couche | Feuilles (table cible) |
+| --- | --- |
+| `reset` | `overgo/reset` |
+| `marque` | `fonts`, marque et rythme générés, `tokens/*` |
+| `base` | `overgo/elements`, `overgo/prose` |
+| `compositions` | `compositions` |
+| `elements` | `lowdit-system`, `components/forms`, `buttons`, `card` |
+| `patterns` | `lowdit-shell`, `components/navigation`, `accordion`, `disclosure`, `charte-premium` |
+| `modeles` | `views/<modèle>` (feuille du modèle), `product-doc`, `zones` ; feuilles déclarées par un module (défaut) |
+| `site` | `utils`, feuilles du site (`[params.lowdit] styles`) |
+
+**État (R2a, 2026-11-27)** : par défaut seule la couche `marque` est
+appliquée ; le reste est assemblé hors couche, dans l'ordre d'avant
+(styles calculés identiques sur lowdit-site, Brand et les sites de démo de
+minigo, repogo, sligo). `[params.lowdit] cascade = "couches"` applique toute
+la table, pour voir l'effet. Elle deviendra le défaut quand ces conflits
+seront levés (R2b) :
+
+1. **Feuilles hors assemblage** : tout ce qui n'est pas dans la table passe
+   après toutes les couches. Relevé : Brand lie `views/marque` à part ;
+   sligo pose un `<style>` en ligne (page Decks). À inscrire par donnée.
+2. **Feuille de modèle au-dessus de la coque** : les feuilles `views/*` des
+   modules comptaient sur passer avant les composants (ex. minigo, en-tête
+   `.lowdit-hero` : marges et couleur de l'eyebrow ; lowdit-site et sligo :
+   `margin-inline` de `.lowdit-main` et `.lowdit-header__inner`).
+3. **Spécificité entre couches** : une règle plus spécifique d'une couche
+   basse perd contre une règle simple d'une couche haute. Ex. :
+   `.with-sidebar > :last-child { min-inline-size: 100% }` (compositions)
+   contre `.doc-body { min-width: 0 }` (product-doc) : colonne écrasée à
+   390 px sur les pages Installation.
+4. **Règles mortes du site qui se réveillent** : dans la couche `site`, une
+   règle jusque-là battue par la spécificité gagne. Ex. lowdit-site
+   `.lowdit--model-catalog .lowdit-main { max-width: none }`.
+
+**`!important`** (hors `checka11y`, outil de debug) : seuls restent les
+quatre de `overgo/reset` (mouvement réduit : dans la couche la plus basse,
+un `!important` l'emporte sur toutes les couches) et un dans `mermaid.css`
+(il bat les styles que Mermaid écrit dans le SVG). Les trois de
+`tokens/motion.css` doublaient `reset` : retirés.
+
+**Inscription d'un module** (`data/lowdit/modules/<nom>.yaml`, fusionné par
+Hugo entre modules) :
+
+```yaml
+nom: minigo
+modeles:
+  catalog: { feuille: views/catalog }      # lu par lowdit/resolve-view
+feuilles:
+  - { feuille: components/x, couche: elements }   # défaut : modeles
+```
+
+`[params.lowdit.models.<nom>] sheet` reste lu en premier, tant que les
+modules ne sont pas inscrits.
+
+**Outils de test** (`debug/*`, `checka11y.css`, `debug-test-assist.css`) :
+jamais dans le chargement normal ; seulement avec `[params.lowdit] debug =
+true` ou `HUGO_LOWDIT_DEBUG=1`. `HUGO_ENV=dev` marche encore, déprécié
+(warning `lowdit-hugo-env-dev`, retrait en v0.4.0).
+
 ## 2. Les quatre sortes de règles
 
 | Sorte | Définition | Exemples | Interdit |

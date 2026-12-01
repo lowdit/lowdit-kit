@@ -52,7 +52,17 @@
   {{- end }}
   {{ partial "lowdit/hooks/body-end.html" . }}
   {{ block "script" . }}{{ end }}
-  {{- if eq (getenv "HUGO_ENV") "dev" }}
+  {{- /* Outils de test (panneau debug, checka11y, aide au test) : jamais dans
+         le chargement normal ; seulement sur demande explicite :
+         [params.lowdit] debug = true, ou HUGO_LOWDIT_DEBUG=1.
+         HUGO_ENV=dev : déprécié (warning lowdit-hugo-env-dev), marche
+         encore jusqu'à v0.4.0. */ -}}
+  {{- $debug := or site.Params.lowdit.debug (getenv "HUGO_LOWDIT_DEBUG") -}}
+  {{- if and (not $debug) (eq (getenv "HUGO_ENV") "dev") -}}
+    {{- partial "lowdit/deprecated.html" (dict "id" "hugo-env-dev" "old" "HUGO_ENV=dev" "new" "HUGO_LOWDIT_DEBUG=1 ou [params.lowdit] debug = true" "until" "lowdit-kit v0.4.0") -}}
+    {{- $debug = true -}}
+  {{- end -}}
+  {{- if $debug }}
   {{ partial "debug/test-assist.html" (dict "context" .) }}
   {{ partial "debug/debug.html" (dict "context" .) }}
   {{- end }}

@@ -8,7 +8,39 @@
   Retourne une liste de ressources. « marque » et « rythme » sont générées
   depuis la marque du site (lowdit/marque-css) ; les autres sont lues par
   resources.Get (un module ou un site remplace une feuille au même chemin).
+
+  Couches (docs/CSS.md) : l'ordre est déclaré une fois, en tête de la
+  feuille assemblée « base » (argument "order" true, lowdit/css-bundle) :
+    @layer reset, marque, base, compositions, elements, patterns, modeles, site;
+  Le kit range chaque feuille dans sa couche ici, à l'assemblage : les
+  feuilles sources n'écrivent jamais @layer. Une règle d'une couche plus
+  haute gagne quelle que soit sa spécificité. Table cible ($layers) : la
+  feuille d'un modèle va dans `modeles`, les feuilles du site
+  ([params.lowdit] styles) dans `site`.
+
+  Mise en service progressive (R2a : aucun changement visuel) :
+  - par défaut, seule la couche `marque` (polices, marque, jetons) est
+    appliquée ; le reste est assemblé hors couche, dans l'ordre d'avant.
+    Raison : une feuille hors assemblage (lien propre d'un module, <style>
+    en ligne) passe après toute couche, et des règles comptent encore sur
+    leur spécificité face à une feuille d'une autre couche (relevé :
+    docs/CSS.md, « Couches ») ;
+  - [params.lowdit] cascade = "couches" applique toute la table : sert à
+    voir l'effet, puis devient le défaut une fois les modules branchés
+    (R2b).
+
+  Enveloppe seulement dans la feuille assemblée (argument "bundle" true,
+  lowdit/css-bundle) : les liens séparés (view-tokens, overgo, view-styles,
+  appelés par lowtus) gardent leurs adresses et restent hors couche.
+
+  Inscription d'un module : data/lowdit/modules/<nom>.yaml (fusionné par
+  Hugo entre modules) peut déclarer
+    modeles:  { <modèle>: { feuille: views/<nom> } }   (lu par resolve-view)
+    feuilles: [ { feuille: components/<nom>, couche: elements } ]
+  Les feuilles déclarées passent dans le groupe « shell », dans leur couche
+  (défaut : modeles).
 */ -}}
+{{- $order := "reset, marque, base, compositions, elements, patterns, modeles, site" -}}
 {{- $names := dict
   "fonts"  (slice "fonts")
   "tokens" (slice "marque" "rythme" "tokens/layout" "tokens/templates" "tokens/motion" "tokens/elevation")
@@ -17,8 +49,35 @@
   "shell"  (slice "lowdit-shell" "components/forms" "components/buttons" "components/navigation" "components/card" "components/accordion" "components/disclosure" "product-doc" "charte-premium" "zones" "utils")
   "site"   (site.Params.lowdit.styles | default (slice "site-overrides"))
 -}}
+{{- $layers := dict
+  "fonts" "marque" "marque" "marque" "rythme" "marque"
+  "tokens/layout" "marque" "tokens/templates" "marque" "tokens/motion" "marque" "tokens/elevation" "marque"
+  "overgo/reset" "reset" "overgo/elements" "base" "overgo/prose" "base"
+  "compositions" "compositions"
+  "lowdit-system" "elements"
+  "components/forms" "elements" "components/buttons" "elements" "components/card" "elements"
+  "lowdit-shell" "patterns" "components/navigation" "patterns" "components/accordion" "patterns" "components/disclosure" "patterns" "charte-premium" "patterns"
+  "product-doc" "modeles" "zones" "modeles"
+  "utils" "site"
+-}}
+{{- range index $names "site" }}{{ $layers = merge $layers (dict . "site") }}{{ end -}}
+{{- $full := eq (site.Params.lowdit.cascade | default "") "couches" -}}
+{{- /* Feuilles déclarées par les modules (data/lowdit/modules/*.yaml). */ -}}
+{{- $declared := slice -}}
+{{- range $mod := (index (hugo.Data.lowdit | default dict) "modules") | default dict -}}
+  {{- range $f := $mod.feuilles -}}
+    {{- with $f.feuille -}}
+      {{- $declared = $declared | append . -}}
+      {{- $layers = merge $layers (dict . ($f.couche | default "modeles")) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $names = merge $names (dict "shell" ((index $names "shell") | append $declared)) -}}
 {{- $model := slice -}}
-{{- with partial "lowdit/resolve-view.html" . }}{{ $model = slice (printf "views/%s" .) }}{{ end -}}
+{{- with partial "lowdit/resolve-view.html" . -}}
+  {{- $model = slice (printf "views/%s" .) -}}
+  {{- $layers = merge $layers (dict (printf "views/%s" .) "modeles") -}}
+{{- end -}}
 {{- $names = merge $names (dict "model" $model) -}}
 {{- $groups := dict
   "base" (slice "fonts" "tokens" "overgo" "compositions")
@@ -26,14 +85,28 @@
 -}}
 {{- $out := slice -}}
 {{- range index $groups .which | default (slice .which) -}}
-  {{- range index $names . | default (slice .) -}}
-    {{- if eq . "marque" -}}
-      {{- with partial "lowdit/marque-css.html" (dict "part" "identite") }}{{ $out = $out | append . }}{{ end -}}
-    {{- else if eq . "rythme" -}}
-      {{- with partial "lowdit/marque-css.html" (dict "part" "rythme") }}{{ $out = $out | append . }}{{ end -}}
+  {{- range $n := index $names . | default (slice .) -}}
+    {{- $r := false -}}
+    {{- if eq $n "marque" -}}
+      {{- $r = partial "lowdit/marque-css.html" (dict "part" "identite") -}}
+    {{- else if eq $n "rythme" -}}
+      {{- $r = partial "lowdit/marque-css.html" (dict "part" "rythme") -}}
     {{- else -}}
-      {{- with resources.Get (printf "css/%s.css" .) }}{{ $out = $out | append . }}{{ end -}}
+      {{- $r = resources.Get (printf "css/%s.css" $n) -}}
+    {{- end -}}
+    {{- with $r -}}
+      {{- with index $layers $n -}}
+        {{- if and $.bundle (or $full (eq . "marque")) -}}
+        {{- $r = resources.FromString (printf "css/lowdit-layer/%s/%s.css" . $n) (printf "@layer %s {\n%s\n}\n" . $r.Content) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $out = $out | append $r -}}
     {{- end -}}
   {{- end -}}
+{{- end -}}
+{{- /* L'ordre des couches, en tête de la feuille assemblée « base »
+       (la première de la page, lowdit/head) ; jamais en lien séparé. */ -}}
+{{- if and .order $out -}}
+  {{- $out = slice (resources.FromString "css/lowdit-layer/order.css" (printf "@layer %s;\n" $order)) | append $out -}}
 {{- end -}}
 {{- return $out -}}
