@@ -19,6 +19,13 @@ reçoivent les sites qui suivent `main`. Politique :
   × 2 environnements comparés avant/après, seules différences l'enveloppe
   `@layer marque` et les 3 `!important` de `tokens/motion.css`) ;
   `[params.lowdit] cascade = "couches"` applique toute la table. Où : `docs/CSS.md`, « Couches CSS ». Migrer : rien.
+- **Contrat d'API : couches et régions** (`contract/api.json`, `layers`,
+  `regions`, `bridges` ; `docs/CSS.md` §6). Couches : ordre, couche de chaque
+  feuille, feuilles à sortir. Régions : `en-tete`, `ouverture`, `corps`,
+  `marge`, `liste`, `pied` (GRAMMAIRE de Brand), **à venir v1** : la coque
+  n'expose aujourd'hui que l'accroche `header`, les blocs `main` et `footer`.
+  `scripts/check-public-api.mjs` vérifie l'ordre des couches contre
+  l'assemblage, la table, et la présence des ponts au CHANGELOG. Migrer : rien.
 - **Table des couches complétée** (`lowdit/css-sheets`) : `mermaid` →
   `elements`, `components/quiz-drill` → `patterns`,
   `views/status-observatory` → `modeles` ; une feuille déclarée par un module
@@ -218,6 +225,20 @@ reçoivent les sites qui suivent `main`. Politique :
   `faviconDir = "favicons/<nom>"`.
 
 ### Déprécié
+
+- **Ponts `view-*` et `resolve-view`** (pont lowtus) : partials
+  `lowdit/view-tokens`, `lowdit/overgo`, `lowdit/view-styles` (liens
+  séparés) → la feuille assemblée `lowdit/css-bundle`, posée par
+  `_default/baseof` ; `lowdit/view-body-class` → la classe
+  `lowdit--model-<feuille>` posée par `_default/baseof` ;
+  `lowdit/resolve-view` → `lowdit/resolve-model`, feuille déclarée dans
+  `data/lowdit/modules/<nom>.yaml`. Sans warning pour l'instant (lowtus,
+  gelé, les appelle : un warning ferait échouer son build dans
+  `test-all.sh`) ; warning à la reprise de lowtus, retrait en v1.0.0. Liste :
+  `contract/api.json`, `bridges`. Où : lowtus (`baseof`), sligo
+  (`home/slides-showcase`), lowdit-site (copie de `view-body-class`).
+  Migrer : utiliser `_default/baseof` du kit (blocs et accroches) au lieu de
+  ces partials.
 
 - **`HUGO_ENV=dev` pour activer les outils de test** (panneau debug,
   checka11y, aide au test) → `HUGO_LOWDIT_DEBUG=1` ou `[params.lowdit] debug

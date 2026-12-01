@@ -1,5 +1,5 @@
 {
-  "$comment": "API publique de lowdit-kit. Ce qui est listé ici ne disparaît pas sans passer par « Déprécié » puis « Cassé » au CHANGELOG. Contrôle : node scripts/check-public-api.mjs. Politique : lowtech-dev-method/docs/TAGS-MODULES-HUGO.md",
+  "$comment": "API publique de lowdit-kit. Ce qui est listé ici ne disparaît pas sans passer par « Déprécié » puis « Cassé » au CHANGELOG. Contrôle : node scripts/check-public-api.mjs. Politique : lowtech-dev-method/docs/TAGS-MODULES-HUGO.md « bridges » : ponts dépréciés sans warning (un warning casserait le build de lowtus, gelé, dans test-all.sh) ; warning activé à la reprise de lowtus, retrait en v1.0.0.",
   "layouts": [
     "_default/baseof.html",
     "_default/single.html",
@@ -8,7 +8,13 @@
     "section/installation.html",
     "404.html"
   ],
-  "blocks": ["title", "head", "main", "footer", "script"],
+  "blocks": [
+    "title",
+    "head",
+    "main",
+    "footer",
+    "script"
+  ],
   "partials": [
     "lowdit/head",
     "lowdit/hooks/head",
@@ -96,8 +102,132 @@
     }
   ],
   "removed": [
-    { "name": "lowdit/render-home", "since": "v0.2.0" },
-    { "name": "lowdit/home-hub-shell", "since": "v0.2.0" },
-    { "name": "lowdit/hub-shell", "since": "v0.2.0" }
+    {
+      "name": "lowdit/render-home",
+      "since": "v0.2.0"
+    },
+    {
+      "name": "lowdit/home-hub-shell",
+      "since": "v0.2.0"
+    },
+    {
+      "name": "lowdit/hub-shell",
+      "since": "v0.2.0"
+    }
+  ],
+  "layers": {
+    "$comment": "K5. Ordre déclaré en tête de la feuille assemblée « base » ; le kit range chaque feuille à l'assemblage (lowdit/css-sheets, table $layers). Défaut : seule « marque » appliquée ; [params.lowdit] cascade = \"couches\" applique toute la table. Doc : docs/CSS.md, « Couches CSS ».",
+    "order": [
+      "reset",
+      "marque",
+      "base",
+      "compositions",
+      "elements",
+      "patterns",
+      "modeles",
+      "site"
+    ],
+    "default": "marque",
+    "sheets": {
+      "fonts": "marque",
+      "marque": "marque",
+      "rythme": "marque",
+      "tokens/layout": "marque",
+      "tokens/templates": "marque",
+      "tokens/motion": "marque",
+      "tokens/elevation": "marque",
+      "overgo/reset": "reset",
+      "overgo/elements": "base",
+      "overgo/prose": "base",
+      "compositions": "compositions",
+      "lowdit-system": "elements",
+      "components/forms": "elements",
+      "components/buttons": "elements",
+      "components/card": "elements",
+      "mermaid": "elements",
+      "lowdit-shell": "patterns",
+      "components/navigation": "patterns",
+      "components/accordion": "patterns",
+      "components/disclosure": "patterns",
+      "charte-premium": "patterns",
+      "components/quiz-drill": "patterns",
+      "product-doc": "modeles",
+      "zones": "modeles",
+      "views/status-observatory": "modeles",
+      "utils": "site",
+      "views/* (feuille du modèle)": "modeles",
+      "[params.lowdit] styles (feuilles du site)": "site"
+    },
+    "toLeave": [
+      "product-doc",
+      "charte-premium",
+      "zones",
+      "components/quiz-drill",
+      "views/status-observatory"
+    ]
+  },
+  "regions": {
+    "$comment": "K6. Régions d'une page, liste de lowdit-brand/docs/GRAMMAIRE.md (D4 : une seule liste, en français, identique dans le code). Statut « à venir v1 » : la coque n'expose pas encore de région nommée ; aujourd'hui, accroches et blocs (« today »). Doc : docs/CSS.md, « Régions ».",
+    "status": "à venir v1",
+    "names": [
+      "en-tete",
+      "ouverture",
+      "corps",
+      "marge",
+      "liste",
+      "pied"
+    ],
+    "today": {
+      "en-tete": "accroche lowdit/hooks/header (dans <header class=lowdit-header>)",
+      "ouverture": "aucune (copies de single.html dans repogo, sligo, fromago : titre, méta de page)",
+      "corps": "bloc main (dans <main id=main>)",
+      "marge": "aucune (sommaire de sligo)",
+      "liste": "aucune (list/items de minigo)",
+      "pied": "bloc footer, accroche lowdit/hooks/footer"
+    }
+  },
+  "bridges": [
+    {
+      "name": "lowdit/view-tokens",
+      "kind": "partial",
+      "new": "lowdit/css-bundle (appelé par _default/baseof)",
+      "for": "lowtus (gelé)"
+    },
+    {
+      "name": "lowdit/overgo",
+      "kind": "partial",
+      "new": "lowdit/css-bundle (appelé par _default/baseof)",
+      "for": "lowtus (gelé)"
+    },
+    {
+      "name": "lowdit/view-styles",
+      "kind": "partial",
+      "new": "lowdit/css-bundle (appelé par _default/baseof)",
+      "for": "lowtus (gelé), sligo home/slides-showcase"
+    },
+    {
+      "name": "lowdit/view-body-class",
+      "kind": "partial",
+      "new": "classe lowdit--model-<feuille> posée par _default/baseof",
+      "for": "lowtus (gelé), lowdit-site (copie locale)"
+    },
+    {
+      "name": "lowdit/resolve-view",
+      "kind": "partial",
+      "new": "lowdit/resolve-model (nom du modèle) ; feuille par data/lowdit/modules/*.yaml",
+      "for": "lowtus (gelé), sligo home/slides-showcase"
+    },
+    {
+      "name": "view",
+      "kind": "param",
+      "new": "[params.lowdit] model",
+      "for": "lowtus (gelé)"
+    },
+    {
+      "name": "siteProfile",
+      "kind": "param",
+      "new": "[params.lowdit] model",
+      "for": "lowtus (gelé)"
+    }
   ]
 }

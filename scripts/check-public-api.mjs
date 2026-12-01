@@ -83,6 +83,38 @@ for (const gone of contract.removed ?? []) {
   if (existsSync(join(partialsDir, `${gone.name}.html`))) fail(`déclaré retiré mais encore présent : ${gone.name}`);
 }
 
+// 7. Couches CSS (K5) : l'ordre du contrat est celui de l'assemblage, et
+//    chaque feuille de la table est rangée dans une couche déclarée.
+if (contract.layers) {
+  const sheetsFile = join(partialsDir, "lowdit/css-sheets.html");
+  const sheets = existsSync(sheetsFile) ? readFileSync(sheetsFile, "utf8") : "";
+  const order = contract.layers.order ?? [];
+  const m = sheets.match(/\$order := "([^"]+)"/);
+  if (!m || m[1].split(/\s*,\s*/).join(",") !== order.join(",")) {
+    fail(`ordre des couches : contract/api.json (${order.join(", ")}) ≠ lowdit/css-sheets (${m ? m[1] : "absent"})`);
+  }
+  for (const [sheet, layer] of Object.entries(contract.layers.sheets ?? {})) {
+    if (!order.includes(layer)) fail(`couche inconnue pour ${sheet} : ${layer}`);
+    if (!sheets.includes(`"${sheet}" "${layer}"`) && !sheet.includes("*") && !sheet.startsWith("["))
+      fail(`feuille ${sheet} : couche ${layer} absente de la table de lowdit/css-sheets`);
+  }
+}
+
+// 8. Régions (K6) : liste fermée ; « à venir » tant que la coque ne les expose pas.
+for (const r of contract.regions?.names ?? []) {
+  if (!/^[a-z][a-z-]*$/.test(r)) fail(`nom de région invalide : ${r}`);
+}
+
+// 9. Ponts dépréciés sans warning (lowtus gelé) : toujours présents,
+//    annoncés au CHANGELOG (« Déprécié »).
+for (const b of contract.bridges ?? []) {
+  const present = b.kind === "param"
+    ? (contract.params ?? []).includes(b.name)
+    : existsSync(join(partialsDir, `${b.name}.html`));
+  if (!present) fail(`pont déclaré mais absent : ${b.name} — le passer en « removed »`);
+  if (!changelog.includes(b.name)) fail(`pont absent du CHANGELOG (« Déprécié ») : ${b.name}`);
+}
+
 if (errors.length) {
   for (const e of errors) console.error(`✗ ${e}`);
   process.exit(1);
