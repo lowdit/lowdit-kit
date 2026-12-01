@@ -204,3 +204,35 @@ Hors du kit : `higo` (Sass autonome) et `frago` (Overgo historique) sont gelés
 jusqu'à la v1 et n'importent pas le kit ; repogo choisit ses feuilles
 d'impression par document et par organisation (`css/print/<org>.css`), contrat
 documenté près du gabarit.
+
+## 6. Contrat : couches et régions
+
+Canon machine : `contract/api.json` (`layers`, `regions`, `bridges`),
+vérifié par `scripts/check-public-api.mjs` (dans `test-all.sh`).
+
+**Couches (K5)** : `reset, marque, base, compositions, elements, patterns,
+modeles, site`, dans cet ordre ; la couche de chaque feuille est au §1.
+Un module ou un site n'écrit jamais `@layer` : il déclare sa feuille
+(`data/lowdit/modules/<nom>.yaml`, `[params.lowdit] styles`), le kit la range.
+
+**Régions (K6)** — liste de `lowdit-brand/docs/GRAMMAIRE.md`. **À venir v1** :
+la coque ne les expose pas encore sous ces noms ; un module les remplira au
+lieu de recopier `single.html` ou `list.html`.
+
+| Région | Rôle | Aujourd'hui dans la coque |
+| --- | --- | --- |
+| `en-tete` | logo, navigation, outils de l'en-tête | accroche `lowdit/hooks/header` |
+| `ouverture` | titre de page, chapeau, méta (date, auteur, temps de lecture) | aucune : copies de `single.html` (repogo, sligo, fromago) |
+| `corps` | contenu de la page | bloc `main` |
+| `marge` | sommaire, navigation de section, encadrés | aucune : sommaire de sligo |
+| `liste` | éléments d'une rubrique | aucune : `list/items` de minigo |
+| `pied` | pied de page | bloc `footer`, accroche `lowdit/hooks/footer` |
+
+Les quatre régions de `LOWDIT-CASCADE-ET-UNIVERS` §5.5 s'y rangent :
+`page-head` et `page-meta` → `ouverture`, `aside` → `marge`, `list-items` →
+`liste`.
+
+**Ponts dépréciés (lowtus)** : `lowdit/view-tokens`, `lowdit/overgo`,
+`lowdit/view-styles`, `lowdit/view-body-class`, `lowdit/resolve-view`,
+clés `view` et `siteProfile`. Ils restent tant que lowtus, gelé, les
+appelle ; warning à sa reprise, retrait en v1.0.0 (CHANGELOG « Déprécié »).
