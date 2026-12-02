@@ -128,6 +128,34 @@ for (const b of contract.bridges ?? []) {
   if (!changelog.includes(b.name)) fail(`pont absent du CHANGELOG (« Déprécié ») : ${b.name}`);
 }
 
+// 10. Réglages CSS publics (variables) : chacun est encore lu par une feuille.
+{
+  const css = walk(join(root, "assets")).filter((f) => f.endsWith(".css")).map((f) => readFileSync(f, "utf8")).join("\n");
+  const vars = contract.variables ?? {};
+  for (const v of (Array.isArray(vars) ? vars : Object.keys(vars)).filter((k) => k.startsWith("--"))) {
+    if (!css.includes(`var(${v}`)) fail(`réglage CSS public plus lu : ${v} — le retirer du contrat (« Cassé » au CHANGELOG)`);
+  }
+}
+
+// 11. Feuilles et règles dépréciées (layers.deprecatedSheets / deprecatedRules) :
+//     présentes tant qu'elles sont listées, marquées dans leur fichier, au CHANGELOG.
+for (const [sheet, d] of Object.entries(contract.layers?.deprecatedSheets ?? {})) {
+  if (sheet.startsWith("$")) continue;
+  const file = join(root, "assets/css", `${sheet}.css`);
+  if (!existsSync(file)) { fail(`feuille dépréciée absente : ${sheet} — la retirer de deprecatedSheets (« Cassé » au CHANGELOG)`); continue; }
+  if (!/DÉPRÉCIÉ|Pont déprécié/.test(readFileSync(file, "utf8").slice(0, 600))) fail(`feuille dépréciée sans en-tête « DÉPRÉCIÉ » : ${sheet}`);
+  if (!d.owner) fail(`feuille dépréciée sans propriétaire cible : ${sheet}`);
+  if (!changelog.includes(sheet)) fail(`feuille dépréciée absente du CHANGELOG : ${sheet}`);
+}
+for (const r of contract.layers?.deprecatedRules ?? []) {
+  const file = join(root, r.file);
+  const body = existsSync(file) ? readFileSync(file, "utf8") : "";
+  const at = body.indexOf(`${r.selector} {`);
+  if (at < 0) { fail(`règle dépréciée absente : ${r.selector} (${r.file}) — la retirer de deprecatedRules`); continue; }
+  if (!body.slice(Math.max(0, at - 400), at).includes("DÉPRÉCIÉ")) fail(`règle dépréciée sans commentaire « DÉPRÉCIÉ » : ${r.selector}`);
+  if (!changelog.includes(r.selector)) fail(`règle dépréciée absente du CHANGELOG : ${r.selector}`);
+}
+
 if (errors.length) {
   for (const e of errors) console.error(`✗ ${e}`);
   process.exit(1);

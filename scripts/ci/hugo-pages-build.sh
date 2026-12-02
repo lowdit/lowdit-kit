@@ -53,16 +53,28 @@ if [ -f "$SITE_DIR/go.mod" ]; then
   # (politique : lowtech-dev-method/docs/TAGS-MODULES-HUGO.md).
   # On résout la branche par défaut en SHA : `go get mod@HEAD` échoue sur les
   # clones superficiels (« shallow file has changed since we read it »).
+  # Jusqu'au point fixe : un module suivi peut en amener un autre (un site →
+  # son module → le kit) ; sans cela le second garde la version du go.mod
+  # du premier (souvent un vieux tag).
   if [ "${LOWDIT_MODULES:-follow}" = "follow" ]; then
     replaced="$(sed -n 's/^replace \([^ ]*\) =>.*/\1/p' "$SITE_DIR/go.mod")"
     self="$(sed -n "s/^module \(.*\)/\1/p" "$SITE_DIR/go.mod")"
-    for mod in $( (cd "$SITE_DIR" && hugo mod graph 2>/dev/null; cat go.mod) | grep -oE 'github\.com/lowdit/[a-z0-9.-]+' | sort -u); do
-      [ "$mod" = "$self" ] && continue
-      printf '%s\n' "$replaced" | grep -qx "$mod" && continue
-      sha="$(git ls-remote "https://$mod.git" HEAD | cut -f1)"
-      [ -n "$sha" ] || { echo "ERROR: branche par défaut introuvable pour $mod" >&2; exit 1; }
-      echo "→ $mod@$sha"
-      (cd "$SITE_DIR" && hugo mod get "$mod@$sha")
+    done_mods=" $self "
+    for _round in 1 2 3 4 5 6; do
+      todo=""
+      for mod in $( (cd "$SITE_DIR" && hugo mod graph 2>/dev/null; cat go.mod) | grep -oE 'github\.com/lowdit/[a-z0-9.-]+' | sort -u); do
+        case "$done_mods" in *" $mod "*) continue ;; esac
+        printf '%s\n' "$replaced" | grep -qx "$mod" && { done_mods="$done_mods$mod "; continue; }
+        todo="$todo $mod"
+      done
+      [ -n "$todo" ] || break
+      for mod in $todo; do
+        done_mods="$done_mods$mod "
+        sha="$(git ls-remote "https://$mod.git" HEAD | cut -f1)"
+        [ -n "$sha" ] || { echo "ERROR: branche par défaut introuvable pour $mod" >&2; exit 1; }
+        echo "→ $mod@$sha"
+        (cd "$SITE_DIR" && hugo mod get "$mod@$sha")
+      done
     done
   fi
   (cd "$SITE_DIR" && hugo mod get ./...)

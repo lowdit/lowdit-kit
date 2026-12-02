@@ -47,7 +47,7 @@ jobs:
           repository: lowdit/lowdit-kit
           ref: main
           path: .lowdit-ci
-          sparse-checkout: scripts/ci
+          sparse-checkout: scripts
       - uses: actions/setup-go@v5
         with:
           go-version: stable
@@ -66,6 +66,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ steps.build.outputs.site_dir }}/public
+      # Frontières du dépôt (docs/FRONTIERES.md) : rapport, jamais bloquant.
+      - name: Frontières (rapport)
+        continue-on-error: true
+        run: |
+          node .lowdit-ci/scripts/check-frontieres.mjs "$GITHUB_WORKSPACE" --rapport --json /tmp/frontieres.json
+          node -e '
+            const d = require("/tmp/frontieres.json");
+            const l = [`### Frontières — ${d.depot} (${d.role ?? "?"}) : ${d.total ?? "?"} violation(s)`, ""];
+            if (d.erreur) l.push(`Erreur : ${d.erreur}`);
+            else {
+              l.push(Object.entries(d.regles).map(([r, n]) => `${r} ${n}`).join(" · "), "");
+              for (const v of d.violations.slice(0, 60)) l.push(`- ${v.regle} \`${v.fichier ?? ""}\` ${v.detail}`);
+              if (d.violations.length > 60) l.push(`- … ${d.violations.length - 60} de plus`);
+            }
+            console.log(l.join("\n"));' >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     needs: build
