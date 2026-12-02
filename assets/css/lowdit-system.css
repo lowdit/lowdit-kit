@@ -44,7 +44,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(64px);
-  opacity: 0.22;
+  opacity: 0.3; /* intensité des orbes : choix de marque (docs/CSS.md, « Charte de la coque ») */
 }
 
 .lowdit-page-bg::before {

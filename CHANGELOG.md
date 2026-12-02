@@ -9,6 +9,39 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Feuilles de page déclarées en données** (`data/lowdit/modules/<nom>.yaml`,
+  `feuilles[]`) : une entrée avec `quand` (`sections`, `accueil`, `layouts`,
+  `types`, `contenu`, `demande`) n'est chargée que sur les pages qui
+  remplissent toutes ses conditions ; une entrée avec `partial` est une
+  feuille **générée** (le partial reçoit la page et rend une ressource ou du
+  CSS). Rangées dans leur `couche` comme les autres, assemblées en une
+  feuille `css/lowdit-feuilles-<empreinte>.css` posée après la feuille
+  « page » (`_default/baseof`), absente des pages sans feuille de page.
+  Contrôles au build : condition inconnue, feuille introuvable. Partial
+  interne `lowdit/feuille-quand`. Où : `docs/CSS.md`, « Feuilles de page ».
+  Migrer : une feuille chargée par un `<link>` ou un `<style>` dans un
+  gabarit se déclare ici (Brand : `syntax`, zones, `laboratoire`,
+  `affiche-variables` ; modules : leurs feuilles propres).
+- **Banc des écarts de cascade versionné** (`scripts/banc/banc.mjs`,
+  `style-snapshot.mjs`, `lib/cdp.mjs`, sans dépendance) : deux builds de
+  production par site (défaut / `couches`, ou deux états du kit par
+  `--avant`/`--apres`), styles calculés à 390 et 1280 px, écarts distincts
+  en JSON ; `--reference` échoue sur un écart nouveau. Le banc ne connaît
+  aucun site : la liste vient de l'appelant. Où : `docs/CSS.md`, « Banc ».
+- **Contrôle des frontières d'un dépôt** (`scripts/check-frontieres.mjs`,
+  règles F1–F5, F7) sur la cascade calculée par Hugo
+  (`HUGO_MODULE_WORKSPACE=off`, modules `follow` comme la CI ou `pinned`),
+  sortie JSON à clés stables ; appelé par le workflow `hugo-pages`
+  (rapport, non bloquant). Déclaration `masque:` dans
+  `data/lowdit/modules/<nom>.yaml` pour un gabarit remplacé. Où :
+  `docs/FRONTIERES.md`.
+- **Réglages CSS publics** dans le contrat (`contract/api.json`,
+  `variables`) : `--lowdit-main-max`, `--lowdit-composition-columns`,
+  `-border`, `-media-ratio`, `-radius` (lus avec repli, posés par un module
+  ou un site) ; `check-public-api` vérifie qu'ils sont encore lus.
+- `scripts/lib/yaml-mini.mjs` : lecteur YAML sans dépendance pour les
+  données de l'univers.
+
 - **Régions exposées** (K6, D4) : `en-tete`, `ouverture`, `corps`, `marge`,
   `liste`, `pied`. Chaque région est un registre
   (`[params.lowdit.hooks.<région>]`, rendu par `lowdit/region`, liste unique
@@ -244,6 +277,21 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Déprécié
 
+- **Feuilles de module dans le kit** (`contract/api.json`,
+  `layers.deprecatedSheets`, en-tête « DÉPRÉCIÉ » dans chaque fichier) :
+  `components/quiz-drill` → le module du modèle `drill` ; `product-doc` →
+  Brand (vue « doc ») et gabarit de base pour les pages Installation ;
+  `zones` → régions de la coque, `.hub-shell`/`.content-hero` à Brand ;
+  `views/status-observatory` → l'observatoire. Toujours servies ; retirées
+  par le fil qui les reprend, au plus tard en v1.0.0. Migrer : déclarer sa
+  feuille (`feuilles:`) dans son propre dépôt.
+- **Règles de module dans `lowdit-shell.css`** (`layers.deprecatedRules`) :
+  `.repogo-toc` (sommaire d'un module) et `.site-logo` (lien de marque des
+  en-têtes propres de trois modules). Migrer : feuille du module, ou en-tête
+  du kit (`.lowdit-logo`).
+- **`charte-premium.css`** : fichier vide gardé comme pont (lowtus le charge
+  par son nom) ; retiré avec la reprise de lowtus.
+
 - **Ponts `view-*` et `resolve-view`** (pont lowtus) : partials
   `lowdit/view-tokens`, `lowdit/overgo`, `lowdit/view-styles` (liens
   séparés) → la feuille assemblée `lowdit/css-bundle`, posée par
@@ -277,6 +325,29 @@ reçoivent les sites qui suivent `main`. Politique :
   retrait en v0.4.0.
 
 ### Corrigé
+
+- **Charte de la coque fondue dans ses composants** : en-tête collant et
+  flouté, logo encadré, hero « signature » (panneau et barre au dégradé de
+  marque) dans `lowdit-shell.css` ; intensité des orbes du fond (0,3) dans
+  `lowdit-system.css` ; la règle « carte sans mouvement réduit » était un
+  doublon de `components/card.css`. `charte-premium` n'est plus assemblée.
+  `product-doc.css` : `.lowdit-product .content-hero` ne vise plus un hero
+  « signature » (`:where()`, spécificité inchangée) — en mode défaut ses
+  marges y étaient déjà écrasées par la charte, désormais placée avant lui.
+  Banc, kit avant/après, 12 sites : mode défaut identique ; mode `couches`,
+  le hero des pages Installation (5 modules) rejoint le rendu par défaut
+  (écarts en moins, aucun en plus).
+  Les choix variables (en-tête collant, barre du hero…) sont listés pour la
+  marque : `docs/CSS.md`, « Charte de la coque ».
+- `mermaid.css` passe aux rôles : `--lowdit-color-text`,
+  `--lowdit-color-surface`, `--lowdit-radius-sm` au lieu de `black`,
+  `#ffffff`, `4px` ; `var(--baseline, 1.5em)` (jamais définie) devient
+  `1.5em`. Longueurs inchangées.
+- CI `hugo-pages` (`scripts/ci/hugo-pages-build.sh`), mode `follow` : la
+  résolution des modules va jusqu'au point fixe ; un module amené par un
+  autre (un site → son module → le kit) suit aussi sa branche par défaut au
+  lieu de garder le vieux tag du go.mod intermédiaire (le kit restait en
+  v0.1.0 pour un site qui n'importe que minigo).
 
 - `mermaid.css` : `!important` retiré (`.mermaid.meetings text:not(#lowdit)`,
   même effet ; classe utilisée par aucun site). Plus aucun `!important` dans

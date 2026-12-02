@@ -1,0 +1,41 @@
+{{- /* La feuille de page s'applique-t-elle à cette page ? (docs/CSS.md,
+       « Feuilles de page »). dict "page" <page> "feuille" <entrée feuilles[]>.
+       Conditions de `quand` (toutes vraies ; une liste = l'une des valeurs) :
+         sections: [nom]     section de la page (.Section)
+         accueil: true|false page d'accueil (.IsHome)
+         layouts: [nom]      gabarit choisi (front matter « layout »)
+         types: [nom]        type de contenu (.Type)
+         contenu: "texte"    le HTML du contenu contient ce texte
+         demande: true       le front matter la demande :
+                             lowdit: { feuilles: [<feuille>] }
+       Sans `quand` : toute page (feuille générée par un partial).
+       Retourne true ou false ; une clé inconnue arrête le build. */ -}}
+{{- $p := .page -}}
+{{- $f := .feuille -}}
+{{- $q := $f.quand | default dict -}}
+{{- $ok := true -}}
+{{- $known := slice "sections" "accueil" "layouts" "types" "contenu" "demande" -}}
+{{- range $k, $_ := $q -}}
+  {{- if not (in $known $k) -}}
+    {{- errorf "Lowdit : feuille %q (module %s) : condition inconnue %q dans « quand » (connues : %s)" $f.feuille $f.module $k (delimit $known ", ") -}}
+  {{- end -}}
+{{- end -}}
+{{- $list := dict -}}
+{{- range $k := slice "sections" "layouts" "types" -}}
+  {{- with index $q $k -}}
+    {{- $list = merge $list (dict $k (cond (reflect.IsSlice .) . (slice .))) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $list.sections }}{{ if not (in . $p.Section) }}{{ $ok = false }}{{ end }}{{ end -}}
+{{- with $list.layouts }}{{ if not (in . $p.Layout) }}{{ $ok = false }}{{ end }}{{ end -}}
+{{- with $list.types }}{{ if not (in . $p.Type) }}{{ $ok = false }}{{ end }}{{ end -}}
+{{- if isset $q "accueil" }}{{ if ne $q.accueil $p.IsHome }}{{ $ok = false }}{{ end }}{{ end -}}
+{{- if and $ok $q.demande -}}
+  {{- $asked := slice -}}
+  {{- with $p.Params.lowdit }}{{ with .feuilles }}{{ $asked = cond (reflect.IsSlice .) . (slice .) }}{{ end }}{{ end -}}
+  {{- if not (in $asked $f.feuille) }}{{ $ok = false }}{{ end -}}
+{{- end -}}
+{{- if and $ok $q.contenu -}}
+  {{- if not (strings.Contains (string $p.Content) $q.contenu) }}{{ $ok = false }}{{ end -}}
+{{- end -}}
+{{- return $ok -}}

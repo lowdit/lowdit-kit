@@ -1,3 +1,6 @@
+/* DÉPRÉCIÉ (contract/api.json, layers.deprecatedSheets) : les régions sont
+   exposées par la coque ; .hub-shell et .content-hero vont à Brand. Servie
+   jusqu'à sa reprise, retirée au plus tard en v1.0.0. */
 /**
  * Lowdit — régions (vides / pleines), grilles adaptatives.
  * Voir docs/CSS.md ; vocabulaire : lowdit-brand/docs/GRAMMAIRE.md (Région)

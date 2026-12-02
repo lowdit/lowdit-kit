@@ -1,6 +1,5 @@
-/*
-/// Mermaid JS
-*/
+/* Rôle : composant (diagrammes Mermaid, chargé à la demande par
+   lowdit/diagrams). Dépend de : rôles de la marque (couleurs), rayon. */
 
 .mermaid {
   margin: 0 auto 1.5rem;
@@ -11,13 +10,13 @@
 /* :not(#lowdit) donne la spécificité d'un identifiant : la règle bat le
    `#mermaid-… text` que Mermaid écrit dans le SVG, sans !important. */
 .mermaid.meetings text:not(#lowdit) {
-  fill: black;
+  fill: var(--lowdit-color-text);
 }
 
 .mermaid svg {
   margin: auto;
-  padding: 0 var(--baseline,1.5em);
+  padding: 0 1.5em;
   max-width: 98%;
-  border-radius: 4px;
-  background: #ffffff;
+  border-radius: var(--lowdit-radius-sm);
+  background: var(--lowdit-color-surface);
 }
