@@ -4,12 +4,23 @@
   jetons → overgo → compositions) ou "page" (system → modèle → coque et
   composants → feuilles du site). L'ordre de la cascade est celui des
   feuilles séparées. Budget : scripts/check-css-budget.mjs.
-  dict "page" . "which" "base"|"page"
+  "feuilles" : feuilles de page de cette page (docs/CSS.md, « Feuilles de
+  page ») ; rien si aucune ne s'applique. Le nom dépend du contenu (deux
+  pages qui demandent les mêmes feuilles partagent le fichier).
+  dict "page" . "which" "base"|"page"|"feuilles"
 */ -}}
 {{- $sheets := partial "lowdit/css-sheets.html" (dict "which" .which "page" .page "order" (eq .which "base") "bundle" true) -}}
 {{- with $sheets -}}
-  {{- $name := printf "css/lowdit-%s.css" $.which -}}
-  {{- with resources.Concat $name . | minify | fingerprint }}
+  {{- $r := false -}}
+  {{- if eq $.which "feuilles" -}}
+    {{- $css := slice -}}
+    {{- range . }}{{ $css = $css | append .Content }}{{ end -}}
+    {{- $css = delimit $css "\n" -}}
+    {{- $r = resources.FromString (printf "css/lowdit-feuilles-%s.css" (substr (md5 $css) 0 12)) $css -}}
+  {{- else -}}
+    {{- $r = resources.Concat (printf "css/lowdit-%s.css" $.which) . -}}
+  {{- end -}}
+  {{- with $r | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end -}}
 {{- end -}}

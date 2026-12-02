@@ -30,6 +30,7 @@
   {{ partial "lowdit/diagrams.html" . }}
   {{ partial "lowdit/hooks/head.html" . }}
   {{ partial "lowdit/css-bundle.html" (dict "which" "page" "page" .) }}
+  {{- partial "lowdit/css-bundle.html" (dict "which" "feuilles" "page" .) }}
   {{ block "head" . }}{{ end }}
 </head>
 <body class="lowdit lowdit--{{ .Kind }}{{ with partial "lowdit/view-body-class.html" . }} {{ . }}{{ end }}">

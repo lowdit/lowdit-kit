@@ -20,8 +20,9 @@ les fichiers se nomment par couche et par rôle.
 | Base | `assets/css/overgo/` (`reset`, `elements`, `prose`) | `lowdit/overgo.html` |
 | Compositions | `assets/css/compositions.css` | `lowdit/head.html` |
 | Modèle | `assets/css/views/<modèle>.css` du module qui le sert | `lowdit/view-styles.html` |
-| Coque, composants, documentation, zones, utilitaires | `lowdit-shell.css`, `components/*.css`, `product-doc.css`, `charte-premium.css`, `zones.css`, `utils.css` | `_default/baseof.html` |
+| Coque, composants, documentation, zones, utilitaires | `lowdit-shell.css`, `components/*.css`, `product-doc.css`, `zones.css`, `utils.css` | `_default/baseof.html` |
 | Site | `[params.lowdit] styles` (défaut `site-overrides`) | `_default/baseof.html` |
+| Feuilles de page | déclarées par un module ou un site, avec conditions (§1, « Feuilles de page ») | `_default/baseof.html`, après la feuille « page » |
 
 La liste et l'ordre vivent dans `layouts/_partials/lowdit/css-sheets.html`.
 La coque ne lie pas ces fichiers un à un : `lowdit/css-bundle` les assemble
@@ -29,7 +30,8 @@ La coque ne lie pas ces fichiers un à un : `lowdit/css-bundle` les assemble
 (polices → marque → rythme → jetons → overgo → compositions) dans
 `lowdit/head.html`, puis « page » (system → modèle → coque, composants,
 documentation, zones, utilitaires → feuilles du site) après les accroches
-`head`. Entre les deux : les accroches (Pagefind, coloration du code…) ;
+`head`, et, sur les pages qui en ont, une troisième : les **feuilles de
+page** (ci-dessous). Entre les deux : les accroches (Pagefind, coloration du code…) ;
 après : le bloc `head` d'une page. Ordre contrôlé par
 `scripts/check-cascade-baseof.mjs` et `check-css-layers.mjs` ; budget par page
 par `scripts/check-css-budget.mjs` (`scripts/css-budget.json`, dans
@@ -57,10 +59,10 @@ autour du contenu. Les feuilles sources n'écrivent jamais `@layer`.
 | `base` | `overgo/elements`, `overgo/prose` |
 | `compositions` | `compositions` |
 | `elements` | `lowdit-system` (surfaces et sur-titre : ne porte plus de jeton), `components/forms`, `buttons`, `card` ; `mermaid` (chargé à la demande) |
-| `patterns` | `lowdit-shell`, `components/navigation`, `accordion`, `disclosure` ; `charte-premium`, `components/quiz-drill` (à sortir, ci-dessous) |
-| `modeles` | `views/<modèle>` (feuille du modèle) ; `product-doc`, `zones`, `views/status-observatory` (à sortir) ; feuilles déclarées par un module (défaut) |
+| `patterns` | `lowdit-shell` (dont la charte de la coque), `components/navigation`, `accordion`, `disclosure` ; `components/quiz-drill` (déprécié, ci-dessous) |
+| `modeles` | `views/<modèle>` (feuille du modèle) ; `product-doc`, `zones`, `views/status-observatory` (dépréciés) ; feuilles déclarées par un module (défaut) |
 | `site` | `utils`, feuilles du site (`[params.lowdit] styles`) |
-| hors cascade | `checka11y`, `debug`, `debug-test-assist` : outils de test, jamais dans le chargement normal |
+| hors cascade | `checka11y`, `debug`, `debug-test-assist` : outils de test, jamais dans le chargement normal ; `charte-premium` (pont vide, chargé par son nom par lowtus) |
 
 Une feuille déclarée par un module (`feuilles[]`) sans `couche` prend celle
 de la table, sinon `modeles`. Seule la feuille assemblée est enveloppée : les
@@ -85,7 +87,12 @@ work-maraichage 1). Mesure reprise le 2026-12-01 après régions et
 inscription des modules (266 pages, 60 au plus par site) : mêmes écarts,
 aucun résorbé (Brand 478 sur cet échantillon, sligo 156, lowdit-site 68,
 minigo 65, accessibility-courses 52, fromago 35, resugo 29, repogo 26,
-pedago 1, work-maraichage 1 ; lowtus et quizago 0). Le défaut reste donc
+pedago 1, work-maraichage 1 ; lowtus et quizago 0). Mesure versionnée du
+2026-12-02 (banc du kit, ci-dessous, redirections d'alias exclues de
+l'échantillon) : mêmes chiffres, sauf Brand **557** sur ses 58 pages
+réelles (les 478 du 01/12 comptaient 38 redirections d'alias, qui
+mesuraient la page cible). Référence et cliquet : `banc-base.json` du dépôt
+de l'univers, rejoué par son `test-all.sh`. Le défaut reste donc
 `marque`. Causes, par
 propriétaire :
 
@@ -109,16 +116,102 @@ propriétaire :
    work-maraichage (graisse des liens de `/boites/`), lowdit-site
    (`.lowdit--model-catalog .lowdit-main { max-width: none }`).
 
-**À sortir du kit** (Brand en dépend : la sortie attend son écrivain ; rien
-n'est retiré tant qu'un consommateur les charge) :
+**Dépréciés : à sortir du kit** (`contract/api.json`,
+`layers.deprecatedSheets` et `deprecatedRules` ; en-tête « DÉPRÉCIÉ » dans
+le fichier, entrée au CHANGELOG ; `check-public-api` les tient). Toujours
+servis : le retrait est un commit isolé du fil qui reprend la feuille, au
+plus tard en v1.0.0.
 
-| Feuille | Consommateurs relevés | Cible |
+| Feuille ou règle | Consommateurs relevés | Propriétaire cible |
 | --- | --- | --- |
-| `product-doc.css` | `section/installation` et `single.product` du kit ; `.doc-body`/`.doc-nav` dans Brand, repogo, fromago, sligo | vue « doc » de Brand (couche `modeles`) ; les pages Installation des modules prennent le gabarit de base du kit (région `corps`) |
-| `charte-premium.css` | `.lowdit-header`, `.lowdit-hero` (kit, minigo, lowdit-site, repogo, resugo, sligo, Brand), `.lowdit-page-bg`, logo | en-tête et hero → `lowdit-shell` (couche `patterns`) ; signature et fond de page → marque (données) ; le reste → Brand. Nom gardé tant que lowtus le charge par son nom |
-| `zones.css` | `.lowdit-regions`/`.lowdit-region` (Brand), `.hub-shell`, `.content-hero` (Brand) | régions → coque du kit quand elle les expose (v1) ; `hub-shell` et `content-hero` → Brand |
-| `components/quiz-drill.css` | quizago (`index.html`), fiches Brand (`component-styles`) | quizago `views/drill.css` (une feuille par module) |
+| `product-doc.css` | `section/installation` et `single.product` du kit ; `.doc-body`/`.doc-nav` dans Brand, repogo, fromago, sligo | Brand : vue « doc » (couche `modeles`) ; les pages Installation des modules prennent le gabarit de base du kit (région `corps`) |
+| `zones.css` | `.lowdit-regions`/`.lowdit-region` (Brand), `.hub-shell`, `.content-hero` (Brand) | régions → coque du kit (exposées) ; `hub-shell` et `content-hero` → Brand |
+| `components/quiz-drill.css` | quizago (`index.html`), fiches Brand (`component-styles`) | quizago `views/drill.css` (feuille déclarée) |
 | `views/status-observatory.css` | aucun gabarit du kit | lowdit-observer |
+| `.repogo-toc` (`lowdit-shell.css`) | repogo | feuille de repogo (fil 4a) |
+| `.site-logo` (`lowdit-shell.css`) | en-têtes propres de sligo, fromago, resugo | en-tête du kit (`.lowdit-logo`) ou feuille du module (fil 2b) |
+| `charte-premium.css` | lowtus (par son nom) | **fondue** dans la coque (ci-dessous) ; fichier vide, retiré avec la reprise de lowtus |
+
+### Charte de la coque (ex-`charte-premium`)
+
+Décision du 2026-12-02 : la charte habille la coque du kit, elle **reste au
+kit**, fondue dans ses composants. Plus rien n'est assemblé sous le nom
+`charte-premium` ; le fichier, vide, reste parce que lowtus (gelé) le charge
+par son nom.
+
+| Composant | Où | Règles |
+| --- | --- | --- |
+| En-tête | `lowdit-shell.css`, `.lowdit-header` | collant (`sticky`, `z-index` 40), fond translucide (fond 88 % + surface), filet 8 %, ombre, flou 10 px si `backdrop-filter` |
+| Logo | `lowdit-shell.css`, `.lowdit-logo__mark`, `__name` | pastille 2,75 rem encadrée (surface, filet, ombre teintée `brand`), titre 1,05 rem |
+| Hero | `lowdit-shell.css`, après les règles de base du hero | panneau « signature » par défaut (surface, filet, rayon `lg`, ombre `signature`) et barre de 4 px au dégradé `--lowdit-color-signature` ; `.lowdit-hero--bare` sans panneau |
+| Fond de page | `lowdit-system.css`, `.lowdit-page-bg::before/::after` | orbes à 0,3 d'opacité |
+
+L'ordre effectif de la cascade ne change pas : les règles du hero restent
+après les règles de base du hero ; celles de l'en-tête et du logo sont
+fusionnées dans leur règle de base, qu'aucune feuille intermédiaire ne
+touche, sauf `product-doc` (déprécié), dont la règle
+`.lowdit-product .content-hero` ne vise plus un hero signature (`:where()`,
+même spécificité) ; la règle « carte sans mouvement réduit » était un
+doublon de `components/card.css`. Mesure : banc, kit avant/après, 12 sites, défaut et
+`couches` (CHANGELOG).
+
+**Choix de marque à passer en données** (fil 3, R3 : clés de `marque.yaml`,
+qu'aucun code du kit ne lit encore) :
+
+| Choix | Valeur Lowdit | Clé proposée |
+| --- | --- | --- |
+| En-tête collant | oui | `coque.entete.collant: true` |
+| En-tête translucide et flouté | 88 % du fond, flou 10 px | `coque.entete.flou: 10px` (0 = opaque) |
+| Hero en panneau | oui (`--bare` pour s'en passer) | `coque.hero.panneau: true` |
+| Barre du hero | 4 px, rôle `signature` | `coque.hero.barre: signature` (ou `aucune`) |
+| Logo encadré | pastille, filet, ombre teintée `brand` | `coque.logo.cadre: true` |
+| Intensité du fond | orbes à 0,3 | `coque.fond.orbes: 0.3` (0 = aplat) |
+| Sur-titre du hero | rôle `brand` | déjà en données (`roles.brand`) |
+
+### Feuilles de page
+
+Une feuille qui ne sert que sur certaines pages se **déclare** : jamais de
+`<link>` ni de `<style>` dans un gabarit (contrôle F5,
+`scripts/check-frontieres.mjs`). Même fichier d'inscription que les autres
+feuilles (`data/lowdit/modules/<nom>.yaml`, dans le dépôt du module ou du
+site), même `couche` :
+
+```yaml
+feuilles:
+  - { feuille: components/x, couche: elements }  # toute page (groupe « shell »)
+  - feuille: syntax                              # assets/css/syntax.css
+    couche: elements
+    quand: { contenu: 'class="highlight"' }      # seulement si la page a du code coloré
+  - feuille: views/marque
+    quand: { sections: [brand] }                 # une zone du site
+  - feuille: views/declinaisons
+    quand: { accueil: true }
+  - feuille: views/laboratoire
+    quand: { demande: true }                     # pages dont le front matter la demande :
+                                                 #   lowdit: { feuilles: [views/laboratoire] }
+  - feuille: affiche-variables                   # feuille GÉNÉRÉE
+    partial: brand/affiche-variables.html        # reçoit la page, rend une ressource ou du CSS
+    couche: modeles
+    quand: { layouts: [affiche] }
+```
+
+Conditions de `quand` (toutes vraies ; une liste = l'une des valeurs) :
+`sections`, `accueil`, `layouts` (front matter `layout`), `types`,
+`contenu` (le HTML du contenu contient le texte), `demande` (front matter
+`lowdit.feuilles`). Une clé inconnue, une feuille introuvable ou un partial
+qui ne rend rien arrêtent le build. Sans `quand`, une entrée `partial` vaut
+pour toute page.
+
+Les feuilles de page d'une page sont assemblées en **une** feuille
+`css/lowdit-feuilles-<empreinte>.css`, posée par `baseof` juste après la
+feuille « page » (avant le bloc `head`) ; une page sans feuille de page n'a
+pas ce lien. En mode `couches`, chacune est dans sa couche : sa place dans
+la cascade ne dépend pas de l'ordre des liens. En mode par défaut (seule
+`marque` en couche), elles passent après la feuille « page », comme les
+liens qu'elles remplacent. Le partial d'une feuille générée **rend** la
+ressource (`return resources.FromString "css/x.css" $css`, ou une chaîne),
+il ne pose pas de lien. Code : `lowdit/css-sheets` (argument `"feuilles"`),
+`lowdit/feuille-quand`, `lowdit/css-bundle`.
 
 **`!important`** : seuls restent les quatre de `overgo/reset` (mouvement
 réduit, couche la plus basse : un `!important` y l'emporte sur toutes les
@@ -134,6 +227,8 @@ nom du fichier) et `regions` ; `lowdit/css-sheets` contrôle les couches.
 ```yaml
 nom: minigo
 regions: [en-tete, ouverture, corps, liste]   # régions que le module remplit
+masque:                            # gabarits d'un module du dessous remplacés, avec la raison
+  layouts/_default/single.html: modèle propre   # lu par check-frontieres (F4), pas par Hugo
 modeles:
   hub:
     accueil: home/thinktank.html   # lu par minigo (lowdit/model)
@@ -141,6 +236,7 @@ modeles:
     couche: modeles                # défaut modeles
 feuilles:                          # assemblées sur toute page (groupe shell)
   - { feuille: components/x, couche: elements }   # défaut : table, sinon modeles
+  - { feuille: views/y, quand: { sections: [docs] } }   # feuille de page (ci-dessus)
 ```
 
 Un même modèle peut être complété par plusieurs modules (`decks` : accueil
@@ -152,10 +248,42 @@ config. Aucun ne déclare encore `feuilles` : pedago (`pedago.css`), sligo et
 fromago (`utils/css`) lient leurs feuilles à part, les déclarer change la
 cascade (R2b, mesuré avec le passage aux couches).
 
+**Couleurs en dur : exception des outils.** La règle C4 (0 hex : rôles et
+jetons seulement, `scripts/check-palette-use.mjs`) vaut pour tout le kit
+**sauf** `debug.css`, `debug-test-assist.css` et `checka11y.css` : outils de
+test, jamais dans le chargement normal, ils doivent rester lisibles quelle
+que soit la marque (rouge d'erreur, contours de diagnostic). `mermaid.css`
+n'est pas un outil : il lit les rôles (`--lowdit-color-text`,
+`--lowdit-color-surface`) et le rayon `--lowdit-radius-sm`.
+
 **Outils de test** (`debug/*`, `checka11y.css`, `debug-test-assist.css`) :
 jamais dans le chargement normal ; seulement avec `[params.lowdit] debug =
 true` ou `HUGO_LOWDIT_DEBUG=1`. `HUGO_ENV=dev` marche encore, déprécié
 (warning `lowdit-hugo-env-dev`, retrait en v0.4.0).
+
+### Banc des écarts de cascade
+
+Outil versionné : `scripts/banc/banc.mjs` (sans dépendance : Node 18+ et un
+Chrome, Chromium ou Edge). Pour chaque site donné : deux builds de
+production, instantané des styles calculés (32 propriétés par élément
+visible) des 60 premières pages (ordre des chemins, redirections d'alias
+exclues) à 390 et 1280 px, puis les **écarts distincts** (signature
+d'élément × propriété × valeur avant → après), en JSON.
+
+```sh
+# Ce qui sépare chaque site du défaut `couches` :
+node scripts/banc/banc.mjs --json ecarts.json <site> <module>/exampleSite …
+# Un changement du kit ne change aucun rendu (deux états du kit) :
+node scripts/banc/banc.mjs --avant HUGO_MODULE_WORKSPACE=ref.work \
+  --apres HUGO_MODULE_WORKSPACE=courant.work <sites…>
+# Aucun écart nouveau face à une référence (sortie 1 sinon) :
+node scripts/banc/banc.mjs --reference banc-base.json <sites…>
+```
+
+`--dossier D` garde les builds, les instantanés et un `diff.txt` lisible par
+site. `style-snapshot.mjs snap|diff` reste utilisable seul. Le banc ne
+connaît aucun site : la liste vient de l'appelant (l'univers la tire de son
+`univers.yaml`).
 
 ## 2. Les quatre sortes de règles
 

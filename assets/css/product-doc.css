@@ -1,3 +1,7 @@
+/* DÉPRÉCIÉ (contract/api.json, layers.deprecatedSheets) : vue documentaire
+   dans le kit. Propriétaire cible : Brand (vue « doc », couche modeles) ; les
+   pages Installation des modules passent au gabarit de base (région corps).
+   Servie jusqu'à sa reprise, retirée au plus tard en v1.0.0. */
 /* Pages documentaires — coque blanche sur fond crème (thinktank Brand).
    Canon : .lowdit-product > .content-hero + .with-sidebar | .doc-body | listes .lowdit-cards */
 
@@ -114,7 +118,9 @@
   font-size: 0.92em;
 }
 
-.lowdit-product .content-hero {
+/* Pas sur un hero « signature » (coque, lowdit-shell) : il garde ses marges.
+   :where() garde la spécificité d'avant (0,2,0). */
+.lowdit-product .content-hero:where(:not(.lowdit-hero:not(.lowdit-hero--bare))) {
   margin-block-end: 0;
   padding-bottom: var(--lowdit-space-5);
   border-bottom: 1px solid var(--lowdit-color-line);

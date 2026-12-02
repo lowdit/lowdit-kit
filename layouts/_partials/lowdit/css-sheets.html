@@ -40,6 +40,13 @@
   (défaut : celle de la table, sinon modeles). `mermaid`, `quiz-drill` et
   `status-observatory` ne sont pas dans un groupe (chargés à la demande, par
   lien) : la table dit où ils tombent une fois déclarés.
+
+  Feuilles de page (docs/CSS.md, « Feuilles de page ») : une feuille
+  déclarée avec `quand` (conditions, lowdit/feuille-quand) ou `partial`
+  (feuille générée) n'est pas dans « shell » : argument "feuilles" (avec
+  "page"), une feuille assemblée de plus, posée après la feuille « page » et
+  seulement sur les pages qui la demandent. Même couche, même règle
+  d'enveloppe. `partial` reçoit la page et rend une ressource ou du CSS.
 */ -}}
 {{- $order := "reset, marque, base, compositions, elements, patterns, modeles, site" -}}
 {{- $names := dict
@@ -47,7 +54,7 @@
   "tokens" (slice "marque" "rythme" "tokens/layout" "tokens/templates" "tokens/motion" "tokens/elevation")
   "overgo" (slice "overgo/reset" "overgo/elements" "overgo/prose")
   "system" (slice "lowdit-system")
-  "shell"  (slice "lowdit-shell" "components/forms" "components/buttons" "components/navigation" "components/card" "components/accordion" "components/disclosure" "product-doc" "charte-premium" "zones" "utils")
+  "shell"  (slice "lowdit-shell" "components/forms" "components/buttons" "components/navigation" "components/card" "components/accordion" "components/disclosure" "product-doc" "zones" "utils")
   "site"   (site.Params.lowdit.styles | default (slice "site-overrides"))
 -}}
 {{- $layers := dict
@@ -57,7 +64,7 @@
   "compositions" "compositions"
   "lowdit-system" "elements"
   "components/forms" "elements" "components/buttons" "elements" "components/card" "elements"
-  "lowdit-shell" "patterns" "components/navigation" "patterns" "components/accordion" "patterns" "components/disclosure" "patterns" "charte-premium" "patterns"
+  "lowdit-shell" "patterns" "components/navigation" "patterns" "components/accordion" "patterns" "components/disclosure" "patterns"
   "product-doc" "modeles" "zones" "modeles"
   "utils" "site"
   "mermaid" "elements" "components/quiz-drill" "patterns" "views/status-observatory" "modeles"
@@ -67,10 +74,17 @@
 {{- /* Feuilles déclarées par les modules (lowdit/modules). */ -}}
 {{- $layerNames := split $order ", " -}}
 {{- $declared := slice -}}
+{{- $pageSheets := slice -}}
 {{- range $f := (partialCached "lowdit/modules.html" "modules").feuilles -}}
   {{- with $f.feuille -}}
-    {{- $declared = $declared | append . -}}
+    {{- if or $f.quand $f.partial -}}
+      {{- $pageSheets = $pageSheets | append $f -}}
+    {{- else -}}
+      {{- $declared = $declared | append . -}}
+    {{- end -}}
     {{- $layers = merge $layers (dict . ($f.couche | default (index $layers .) | default "modeles")) -}}
+  {{- else -}}
+    {{- errorf "Lowdit : data/lowdit/modules/%s.yaml : une entrée de « feuilles » sans « feuille » (nom)" $f.module -}}
   {{- end -}}
 {{- end -}}
 {{- $names = merge $names (dict "shell" ((index $names "shell") | append $declared)) -}}
@@ -92,7 +106,31 @@
   "page" (slice "system" "model" "shell" "site")
 -}}
 {{- $out := slice -}}
-{{- range index $groups .which | default (slice .which) -}}
+{{- if eq .which "feuilles" -}}
+  {{- range $f := $pageSheets -}}
+    {{- if partial "lowdit/feuille-quand.html" (dict "page" $.page "feuille" $f) -}}
+      {{- $n := $f.feuille -}}
+      {{- $r := false -}}
+      {{- with $f.partial -}}
+        {{- $r = partial . $.page -}}
+        {{- if eq (printf "%T" $r) "string" -}}
+          {{- $r = resources.FromString (printf "css/%s.css" $n) $r -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $r = resources.Get (printf "css/%s.css" $n) -}}
+      {{- end -}}
+      {{- if not $r -}}
+        {{- errorf "Lowdit : feuille de page %q (module %s) : ressource css/%s.css introuvable%s" $n $f.module $n (cond (isset $f "partial") (printf " (partial %s n'a rien rendu)" $f.partial) "") -}}
+      {{- end -}}
+      {{- $c := index $layers $n -}}
+      {{- if and $.bundle (or $full (eq $c "marque")) -}}
+        {{- $r = resources.FromString (printf "css/lowdit-layer/%s/%s.css" $c $n) (printf "@layer %s {\n%s\n}\n" $c $r.Content) -}}
+      {{- end -}}
+      {{- $out = $out | append $r -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range index $groups .which | default (cond (eq .which "feuilles") slice (slice .which)) -}}
   {{- range $n := index $names . | default (slice .) -}}
     {{- $r := false -}}
     {{- if eq $n "marque" -}}
