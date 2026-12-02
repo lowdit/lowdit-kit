@@ -70,7 +70,8 @@
     "debug/debuglist",
     "debug/debuglist-element",
     "debug/debugprint",
-    "debug/test-plan"
+    "debug/test-plan",
+    "lowdit/feuille-quand"
   ],
   "params": [
     "logo",
@@ -89,6 +90,14 @@
     "debug",
     "cascade"
   ],
+  "variables": {
+    "$comment": "Réglages CSS publics : lus par le kit avec une valeur de repli, posés par un module, un site ou un gabarit (jamais par le kit). Contrôles : check-public-api (encore lus), check-frontieres F2 (une variable lue est définie ou déclarée ici).",
+    "--lowdit-main-max": "largeur maximale de .lowdit-main et .lowdit-header__inner sous un modèle (lowdit-shell) ; repli --lowdit-content-wide",
+    "--lowdit-composition-columns": "nombre de colonnes de .feature-grid et .comparison-board (compositions) ; repli 3",
+    "--lowdit-composition-border": "couleur du filet de .metric-strip (compositions) ; repli --lowdit-color-line",
+    "--lowdit-composition-media-ratio": "proportions de l'image de .image-with-caption (compositions) ; repli 4 / 3",
+    "--lowdit-composition-radius": "rayon de l'image de .image-with-caption (compositions) ; repli --lowdit-radius-lg"
+  },
   "deprecated": [
     {
       "id": "params-skin",
@@ -153,7 +162,6 @@
       "components/navigation": "patterns",
       "components/accordion": "patterns",
       "components/disclosure": "patterns",
-      "charte-premium": "patterns",
       "components/quiz-drill": "patterns",
       "product-doc": "modeles",
       "zones": "modeles",
@@ -162,12 +170,49 @@
       "views/* (feuille du modèle)": "modeles",
       "[params.lowdit] styles (feuilles du site)": "site"
     },
-    "toLeave": [
-      "product-doc",
-      "charte-premium",
-      "zones",
-      "components/quiz-drill",
-      "views/status-observatory"
+    "deprecatedSheets": {
+      "$comment": "Feuilles et règles qui ne sont pas au kit (§0.1 couche 4 : jamais un modèle propre à un module). Elles restent servies, marquées « Déprécié » (CHANGELOG, en-tête du fichier), jusqu'à leur reprise par le propriétaire cible ; le retrait côté kit est un commit isolé du fil qui les reprend. Contrôle : check-public-api (présence, en-tête, CHANGELOG).",
+      "components/quiz-drill": {
+        "owner": "quizago",
+        "target": "views/drill.css du module (feuille déclarée)",
+        "until": "v1.0.0"
+      },
+      "product-doc": {
+        "owner": "lowdit-brand",
+        "target": "vue « doc » de Brand (couche modeles) ; pages Installation des modules : gabarit de base du kit (région corps)",
+        "until": "v1.0.0"
+      },
+      "zones": {
+        "owner": "lowdit-brand",
+        "target": "régions : coque du kit (déjà exposées) ; .hub-shell et .content-hero : Brand",
+        "until": "v1.0.0"
+      },
+      "views/status-observatory": {
+        "owner": "lowdit-observer",
+        "target": "feuille déclarée par l'observatoire",
+        "until": "v1.0.0"
+      },
+      "charte-premium": {
+        "owner": "lowdit-kit",
+        "target": "fondue dans lowdit-shell et lowdit-system ; fichier vide gardé comme pont (lowtus le charge par son nom)",
+        "until": "v1.0.0"
+      }
+    },
+    "deprecatedRules": [
+      {
+        "file": "assets/css/lowdit-shell.css",
+        "selector": ".repogo-toc",
+        "owner": "repogo",
+        "target": "feuille du module",
+        "until": "v1.0.0"
+      },
+      {
+        "file": "assets/css/lowdit-shell.css",
+        "selector": ".site-logo",
+        "owner": "sligo, fromago, resugo",
+        "target": "en-tête du kit (.lowdit-logo) ou feuille du module",
+        "until": "v1.0.0"
+      }
     ]
   },
   "regions": {

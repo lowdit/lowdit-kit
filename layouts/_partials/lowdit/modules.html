@@ -11,6 +11,11 @@
              accueil: home/<partial>.html   # accueil du modèle (lu par minigo)
          feuilles:                          # feuilles assemblées sur toute page
            - { feuille: components/<x>, couche: elements }
+           - feuille: views/<y>             # feuille de page : avec `quand`
+             quand: { sections: [docs] }    # (lowdit/feuille-quand) ou `partial`
+             partial: <partial>.html        # (feuille générée) ; docs/CSS.md
+         masque: { <chemin>: <raison> }     # gabarits remplacés : lu par
+                                            # scripts/check-frontieres.mjs (F4)
        Retourne { modeles: {<modèle>: {…, module}}, feuilles: [{…, module}] } ;
        un même modèle peut être complété par plusieurs modules (minigo
        l'accueil, sligo la feuille). Contrôle : nom, régions ; les couches sont
