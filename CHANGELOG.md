@@ -35,6 +35,12 @@ reçoivent les sites qui suivent `main`. Politique :
   (rapport, non bloquant). Déclaration `masque:` dans
   `data/lowdit/modules/<nom>.yaml` pour un gabarit remplacé. Où :
   `docs/FRONTIERES.md`.
+- **Règle F8 des frontières** (`scripts/check-frontieres.mjs`) : un
+  `require github.com/lowdit/*` dans le `go.mod` d'un dépôt ou de son
+  exampleSite est une violation (version figée ; nos dépôts suivent la
+  dernière). Clé `F8|<go.mod>|<module>`. Migrer : retirer le `require`,
+  garder le `replace` sur soi-même, ignorer `go.sum`. Sortie JSON écrite de
+  façon synchrone (elle était tronquée dans un tube sous macOS).
 - **Réglages CSS publics** dans le contrat (`contract/api.json`,
   `variables`) : `--lowdit-main-max`, `--lowdit-composition-columns`,
   `-border`, `-media-ratio`, `-radius` (lus avec repli, posés par un module

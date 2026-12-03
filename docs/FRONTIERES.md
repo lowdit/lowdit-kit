@@ -40,8 +40,14 @@ le dépôt lui-même est gardé. Le dépôt n'est jamais modifié.
 | **F4** remplacement déclaré | un fichier de `layouts/` ou `assets/` au même chemin qu'un module du dessous (cascade du dépôt, et pour un module celle de son exampleSite) est déclaré dans `masque:` (`data/lowdit/modules/<nom>.yaml`) ; une **copie identique** est une erreur, déclarée ou non ; un chemin sous `candidats/` n'est jamais un masque | `F4\|masque\|<chemin>`, `F4\|copie\|<chemin>` |
 | **F5** feuilles chargées par le kit seul | aucun `<link rel=stylesheet>` ni `<style>` dans les gabarits d'un dépôt qui n'est pas le kit (une feuille se déclare : `docs/CSS.md`, « Feuilles de page ») | `F5\|<fichier>\|link#n` |
 | **F7** un module marche seul | l'exampleSite d'un module se construit avec **un seul** `theme` (le module importe ses dépendances) | `F7\|exampleSite` |
+| **F8** aucune version figée | ni le `go.mod` du dépôt ni celui de son `exampleSite/` n'ont de `require github.com/lowdit/*` : nos dépôts suivent la dernière version (en local `bin/hugo.work`, en CI la branche par défaut) ; le `replace` d'un module sur lui-même (`=> ../`) reste ; `go.sum` n'est pas suivi | `F8\|<go.mod>\|<module>` |
 
 F6 (léger : budget par page) est tenu par `scripts/check-css-budget.mjs`.
+
+F8 vaut pour les dépôts de l'univers (modules, exampleSites, sites à nous).
+Un site **client** fige ses versions par choix (`go.mod` + `go.sum`,
+`lowtech-dev-method/docs/TAGS-MODULES-HUGO.md`) : l'appelant ne lui applique
+pas le contrôle, ou lit F8 comme une information.
 
 Déclarer un masque :
 
@@ -56,7 +62,7 @@ masque:
 ```json
 { "depot": "…", "role": "module", "modules": "follow",
   "cascade": ["github.com/…@v…"], "f3": "complet",
-  "total": 3, "regles": { "F1": 0, "F2": 1, "F3": 0, "F4": 1, "F5": 1, "F7": 0 },
+  "total": 3, "regles": { "F1": 0, "F2": 1, "F3": 0, "F4": 1, "F5": 1, "F7": 0, "F8": 0 },
   "violations": [ { "regle": "F4", "cle": "F4|masque|layouts/_default/single.html",
                     "detail": "…", "fichier": "layouts/_default/single.html" } ] }
 ```

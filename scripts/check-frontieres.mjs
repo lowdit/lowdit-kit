@@ -25,7 +25,12 @@
 //       <link rel=stylesheet> ni <style> dans les gabarits d'un dépôt qui
 //       n'est pas le kit (préparer une ressource n'est pas la charger : une
 //       feuille générée se déclare au kit, docs/CSS.md « Feuilles de page ») ;
-//   F7  l'exampleSite d'un module se construit avec un seul `theme`.
+//   F7  l'exampleSite d'un module se construit avec un seul `theme` ;
+//   F8  aucune version figée d'un module github.com/lowdit/* : ni le go.mod
+//       du dépôt ni celui de son exampleSite n'ont de `require` vers eux
+//       (le dépôt suit la dernière version ; un `replace` sur soi-même
+//       reste). Un site client, figé par choix, n'est pas appelé avec F8 :
+//       c'est l'appelant qui choisit les dépôts à contrôler.
 //
 // (F6, budget et poids, est tenu par check-css-budget.mjs.)
 //
@@ -34,7 +39,7 @@
 // Chaque violation a une clé stable (`cle`) : le cliquet de l'univers compare
 // des clés, jamais des numéros de ligne.
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, writeSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, relative, resolve } from 'node:path'
 import { readYaml } from './lib/yaml-mini.mjs'
@@ -58,7 +63,7 @@ const repo = resolve(repoArg)
 const emit = (out, code) => {
   const json = JSON.stringify(out, null, 2) + '\n'
   if (opt.json) writeFileSync(opt.json, json)
-  else process.stdout.write(json)
+  else writeSync(1, json) // synchrone : process.exit tronquerait un tube (macOS)
   process.exit(code)
 }
 
@@ -387,9 +392,24 @@ if (existsSync(join(repo, 'exampleSite'))) {
   if (themes && themes.length > 1) add('F7', 'exampleSite', `exampleSite à ${themes.length} thèmes (${themes.map(shortName).join(', ')}) : le module doit importer ses dépendances`, 'exampleSite')
 }
 
+// ---------------------------------------------------------------- F8
+
+for (const gm of ['go.mod', 'exampleSite/go.mod']) {
+  const f = join(repo, gm)
+  if (!existsSync(f)) continue
+  const src = read(f).replace(/\/\/.*$/gm, '')
+  const reqs = []
+  for (const b of src.matchAll(/^\s*require\s*\(([\s\S]*?)\)/gm)) reqs.push(...b[1].split('\n'))
+  for (const l of src.matchAll(/^\s*require\s+([^(\s].*)$/gm)) reqs.push(l[1])
+  for (const l of reqs) {
+    const m = l.trim().match(/^(github\.com\/lowdit\/\S+)\s+(v\S+)/)
+    if (m) add('F8', `${gm}|${m[1]}`, `${gm} fige ${m[1]} ${m[2]} : nos dépôts suivent la dernière version (retirer le require, garder le replace sur soi-même)`, gm)
+  }
+}
+
 // ---------------------------------------------------------------- sortie
 
-const regles = Object.fromEntries(['F1', 'F2', 'F3', 'F4', 'F5', 'F7'].map((r) => [r, violations.filter((v) => v.regle === r).length]))
+const regles = Object.fromEntries(['F1', 'F2', 'F3', 'F4', 'F5', 'F7', 'F8'].map((r) => [r, violations.filter((v) => v.regle === r).length]))
 const out = {
   outil: 'lowdit-kit check-frontieres',
   depot: self,
