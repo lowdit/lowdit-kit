@@ -169,17 +169,6 @@ body[class*="lowdit--model-"] .lowdit-header__inner {
   line-height: 1.2;
 }
 
-/* DÉPRÉCIÉ (contract/api.json, layers.deprecatedRules) : .site-logo est le
-   lien de marque des en-têtes propres de trois modules, pas de la coque.
-   Cible : l'en-tête du kit (.lowdit-logo) ou la feuille du module. */
-.site-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--lowdit-font-logo, "Optician Sans", ui-sans-serif, system-ui, sans-serif);
-  font-weight: 700;
-}
-
 .lowdit-logo:hover {
   color: var(--lowdit-color-accent);
 }

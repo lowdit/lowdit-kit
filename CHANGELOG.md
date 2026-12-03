@@ -7,6 +7,13 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+### Retiré
+
+- **Règle `.site-logo` retirée** de `lowdit-shell.css` (dépréciée le
+  2026-12-02) : plus aucun gabarit ne la pose (les en-têtes propres de
+  sligo, fromago et resugo ont disparu ; vérifié sur tout l'univers).
+  Migrer : en-tête du kit (`.lowdit-logo`).
+
 ### Ajouté
 
 - **Feuilles de page déclarées en données** (`data/lowdit/modules/<nom>.yaml`,

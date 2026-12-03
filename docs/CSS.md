@@ -129,7 +129,6 @@ plus tard en v1.0.0.
 | `components/quiz-drill.css` | quizago (`index.html`), fiches Brand (`component-styles`) | quizago `views/drill.css` (feuille déclarée) |
 | `views/status-observatory.css` | aucun gabarit du kit | lowdit-observer |
 | `.repogo-toc` (`lowdit-shell.css`) | repogo | feuille de repogo (fil 4a) |
-| `.site-logo` (`lowdit-shell.css`) | en-têtes propres de sligo, fromago, resugo | en-tête du kit (`.lowdit-logo`) ou feuille du module (fil 2b) |
 | `charte-premium.css` | lowtus (par son nom) | **fondue** dans la coque (ci-dessous) ; fichier vide, retiré avec la reprise de lowtus |
 
 ### Charte de la coque (ex-`charte-premium`)
