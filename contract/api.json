@@ -205,13 +205,6 @@
         "owner": "repogo",
         "target": "feuille du module",
         "until": "v1.0.0"
-      },
-      {
-        "file": "assets/css/lowdit-shell.css",
-        "selector": ".site-logo",
-        "owner": "sligo, fromago, resugo",
-        "target": "en-tête du kit (.lowdit-logo) ou feuille du module",
-        "until": "v1.0.0"
       }
     ]
   },
