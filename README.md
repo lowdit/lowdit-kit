@@ -111,6 +111,7 @@ node scripts/check-component-contract.mjs
 node scripts/check-fluid-scale.mjs
 node scripts/check-layout-templates.mjs
 node scripts/check-public-api.mjs        # contrat (contract/api.json) ↔ CHANGELOG
+node scripts/check-coque.mjs <public>...    # coque présente (lang, titre, évitement, main) sur un build
 ```
 
 ## Versions et ruptures

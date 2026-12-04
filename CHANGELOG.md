@@ -34,6 +34,13 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **`scripts/check-coque.mjs`** : vérifie sur un ou plusieurs sites construits
+  que la coque est présente (`lang` sur `<html>`, `<title>` non vide, premier
+  lien de `<body>` vers un `id` existant, un seul `<main>`), sur les pages
+  dont `<body>` porte `lowdit lowdit--*` ; les autres sont comptées, nommées,
+  non contrôlées. Présence seulement. Sortie 0/1/2, `--json F`. Test :
+  `scripts/check-coque.test.mjs`. Migrer : rien.
+
 - **Feuilles hors de la coque** (fil 2d), dans le même mécanisme
   (`data/lowdit/modules/<nom>.yaml`, `feuilles[]`) :
   - **documents autonomes** : partial public `lowdit/document-feuilles`
