@@ -287,10 +287,15 @@ Règles :
   (le document d'un module peut lier `fonts` sans la déplacer). Une feuille
   d'un site qui complète le document d'un module se déclare `couche: site` :
   elle passe après celles du module.
-- **Un lien par feuille**, minifié et empreinte (Paged.js relit chaque
-  feuille liée ; `data-pagedjs-ignore` l'en écarte). `media`, `partial`
-  (feuille générée depuis la page : couleurs d'un deck, accent d'un CV),
-  `apres-build`, `optionnelle` : comme pour les feuilles de page.
+- **Feuilles assemblées.** Les feuilles consécutives sans `media`, sans
+  `pagedjs: false` et sans `apres-build` sont assemblées en **une** feuille
+  `css/lowdit-document-<empreinte>.css`, minifiée et empreinte ; les autres
+  gardent leur lien, à leur place dans l'ordre : la cascade ne change pas.
+  Paged.js lit la feuille assemblée ; `data-pagedjs-ignore` en écarte une
+  feuille d'écran. Une `url()` relative se résout depuis `css/` : chemins
+  absolus dans les feuilles de document. `partial` (feuille générée depuis
+  la page : couleurs d'un deck, accent d'un CV), `optionnelle` : comme pour
+  les feuilles de page.
 - **Base de marque** (`"marque" true`) : polices, marque, rythme et jetons
   du site, en une feuille sans `@layer`, posée avant les feuilles du
   document. Le document lit alors les rôles `--lowdit-color-*`, les

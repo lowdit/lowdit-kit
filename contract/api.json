@@ -73,7 +73,8 @@
     "debug/debugprint",
     "debug/test-plan",
     "lowdit/feuille-quand",
-    "lowdit/feuilles-liens"
+    "lowdit/feuilles-liens",
+    "lowdit/document-assemble"
   ],
   "params": [
     "logo",
