@@ -9,6 +9,13 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Retiré
 
+- **Règle `.repogo-toc` retirée** de `lowdit-shell.css` (dépréciée le
+  2026-12-02) : repogo l'a reprise à l'identique dans sa feuille déclarée
+  `repogo/lecture` (fil 4a, repogo `4c1a349`). Aucun rendu concerné.
+  Migrer : rien (repogo à jour).
+- **Contrat** : `lowdit/view-styles` et `lowdit/resolve-view` ne citent plus
+  sligo parmi leurs utilisateurs (sligo ne s'en sert plus depuis `46c820c`) ;
+  ponts gardés pour lowtus seul.
 - **Règle `.site-logo` retirée** de `lowdit-shell.css` (dépréciée le
   2026-12-02) : plus aucun gabarit ne la pose (les en-têtes propres de
   sligo, fromago et resugo ont disparu ; vérifié sur tout l'univers).
