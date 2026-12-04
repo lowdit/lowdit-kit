@@ -1,0 +1,13 @@
+{{- /* Interne (lowdit/document-feuilles) : assemble une suite d'entrées de
+       document (ressources, sans media ni pagedjs: false) en UNE feuille.
+       Une seule entrée : son lien, tel quel. Le nom de la feuille assemblée
+       dépend du contenu (une feuille générée varie d'une page à l'autre). */ -}}
+{{- if eq (len .) 1 -}}
+  {{- partial "lowdit/feuilles-liens.html" . -}}
+{{- else if . -}}
+  {{- $res := slice -}}{{- $cle := "" -}}
+  {{- range . }}{{ $res = $res | append .ressource }}{{ $cle = printf "%s|%s" $cle (.ressource.Content | md5) }}{{ end -}}
+  {{- with resources.Concat (printf "css/lowdit-document-%s.css" (md5 $cle)) $res | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end -}}
+{{- end -}}

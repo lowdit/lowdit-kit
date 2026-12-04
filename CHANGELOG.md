@@ -21,6 +21,17 @@ reçoivent les sites qui suivent `main`. Politique :
   sligo, fromago et resugo ont disparu ; vérifié sur tout l'univers).
   Migrer : en-tête du kit (`.lowdit-logo`).
 
+### Changé
+
+- **Documents autonomes : feuilles assemblées** (`lowdit/document-feuilles`,
+  nouveau partial interne `lowdit/document-assemble`). Quoi : les feuilles
+  consécutives d'un document sans `media`, `pagedjs: false` ni `apres-build`
+  sont servies en une feuille `css/lowdit-document-<empreinte>.css` au lieu
+  d'un lien chacune (deck sligo : 5 liens → 1 ; rapport repogo : 2).
+  Où : un site qui ciblait l'adresse d'une feuille de document, ou une
+  feuille de document dont une `url()` est relative (elle se résout
+  maintenant depuis `css/`). Migrer : chemins absolus dans les `url()`.
+
 ### Ajouté
 
 - **Feuilles hors de la coque** (fil 2d), dans le même mécanisme

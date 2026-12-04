@@ -17,11 +17,13 @@
   Feuilles servies : les entrées `feuilles[]` des inscriptions
   (data/lowdit/modules/<nom>.yaml) qui ont `document:` avec l'un de ces
   noms et dont la condition `quand` est vraie (lowdit/feuille-quand :
-  formats, params, site…). Un lien par feuille, dans l'ordre des couches
-  (`couche`, défaut modeles) puis de déclaration ; jamais de @layer (un
-  document a sa propre cascade, Paged.js lit mal @layer). `media`,
-  `pagedjs: false` (data-pagedjs-ignore), `partial` (feuille générée),
-  `apres-build`, `optionnelle` : comme les feuilles de page.
+  formats, params, site…), dans l'ordre des couches (`couche`, défaut
+  modeles) puis de déclaration ; jamais de @layer (un document a sa propre
+  cascade, Paged.js lit mal @layer). Les feuilles consécutives sans
+  `media`, sans `pagedjs: false` et sans `apres-build` sont assemblées en
+  une feuille (comme les feuilles de page) ; les autres gardent leur lien, à
+  leur place : l'ordre de la cascade ne change pas. `partial` (feuille
+  générée), `optionnelle` : comme les feuilles de page.
 */ -}}
 {{- if .marque -}}
   {{- with partial "lowdit/css-sheets.html" (dict "which" "marque" "page" .page) -}}
@@ -31,7 +33,17 @@
   {{- end -}}
 {{- end -}}
 {{- with .document -}}
-  {{- partial "lowdit/feuilles-liens.html" (partial "lowdit/css-sheets.html" (dict "which" "document" "page" $.page "nom" .)) -}}
+  {{- $run := slice -}}
+  {{- $entrees := partial "lowdit/css-sheets.html" (dict "which" "document" "page" $.page "nom" .) -}}
+  {{- range $i, $e := $entrees -}}
+    {{- $seule := or $e.url $e.media (not $e.pagedjs) -}}
+    {{- if not $seule }}{{ $run = $run | append $e }}{{ end -}}
+    {{- if or $seule (eq (add $i 1) (len $entrees)) -}}
+      {{- partial "lowdit/document-assemble.html" $run -}}
+      {{- $run = slice -}}
+    {{- end -}}
+    {{- if $seule }}{{ partial "lowdit/feuilles-liens.html" (slice $e) }}{{ end -}}
+  {{- end -}}
 {{- else -}}
   {{- if not .marque }}{{ errorf "Lowdit : lowdit/document-feuilles sans « document » ni « marque »" }}{{ end -}}
 {{- end -}}
