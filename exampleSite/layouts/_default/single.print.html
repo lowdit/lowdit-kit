@@ -1,0 +1,20 @@
+{{- /* Document autonome : une page HTML complète, hors de la coque
+       (_default/baseof n'est pas appelé). Ses feuilles viennent du kit
+       (lowdit/document-feuilles) : jamais de <link> ni de <style> ici. */ -}}
+<!doctype html>
+<html lang="{{ site.Language.Lang | default "fr" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  {{ partial "lowdit/document-feuilles.html" (dict "page" . "document" "demo/rapport" "marque" true) }}
+</head>
+<body>
+  <p class="demo-apercu" data-pagedjs-ignore>Aperçu du document — {{ with .OutputFormats.Get "html" }}<a href="{{ .RelPermalink }}">version web</a>{{ end }}</p>
+  <main>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* Pages de notes de la coque, à l'impression. */
+.lowdit-header,
+.skip-links {
+  display: none;
+}

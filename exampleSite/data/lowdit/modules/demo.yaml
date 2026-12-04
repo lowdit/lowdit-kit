@@ -1,0 +1,35 @@
+# Inscription de la démonstration (docs/CSS.md, « Feuilles de page » et
+# « Documents autonomes »). Un module réel déclare ses feuilles de la même
+# façon, dans son propre dépôt.
+nom: demo
+feuilles:
+  # Coque : feuille d'impression des pages de notes, en lien à part.
+  - feuille: demo/coque-impression
+    media: print
+    quand: { sections: [notes] }
+  # Coque : feuille produite après le build Hugo (ici simulée par un
+  # fichier de static/ ; Pagefind écrit la sienne dans public/pagefind/).
+  - feuille: demo/apres-build
+    apres-build: apres-build/demo.css
+    quand: { site: { demo.apresBuild: true } }
+  # Document autonome « demo/rapport » (_default/single.print.html).
+  - feuille: demo/document
+    document: demo/rapport
+  - feuille: demo/impression
+    document: demo/rapport
+    media: print
+    quand: { formats: [print] }
+  - feuille: demo/ecran
+    document: demo/rapport
+    media: screen
+    pagedjs: false
+  - feuille: demo/accent
+    document: demo/rapport
+    partial: demo/accent.html
+    couche: site
+    quand: { params: { accent: true } }
+  - feuille: demo/org
+    document: demo/rapport
+    partial: demo/org.html
+    couche: site
+    optionnelle: true

@@ -1,0 +1,37 @@
+{{- /*
+  Feuilles d'un DOCUMENT AUTONOME : une page HTML complète rendue hors de la
+  coque (hors _default/baseof) — CV imprimable, deck reveal.js, document
+  paginé par Paged.js (sortie print). Le gabarit du document appelle ce
+  partial dans son <head> ; il ne pose jamais lui-même de <link> ni de
+  <style> (contrôle F5). docs/CSS.md, « Documents autonomes ».
+
+  dict
+    "page"     la page rendue
+    "document" nom du document, ou liste de noms (ex. "resugo/cv",
+               slice "repogo/rapport" "repogo/abrege") : le gabarit choisit
+               ses noms, les données disent quelles feuilles les servent
+    "marque"   true : base de marque d'abord (polices, marque, rythme,
+               jetons ; une feuille, sans @layer) — les variables
+               --lowdit-* du site sont alors lisibles par le document
+
+  Feuilles servies : les entrées `feuilles[]` des inscriptions
+  (data/lowdit/modules/<nom>.yaml) qui ont `document:` avec l'un de ces
+  noms et dont la condition `quand` est vraie (lowdit/feuille-quand :
+  formats, params, site…). Un lien par feuille, dans l'ordre des couches
+  (`couche`, défaut modeles) puis de déclaration ; jamais de @layer (un
+  document a sa propre cascade, Paged.js lit mal @layer). `media`,
+  `pagedjs: false` (data-pagedjs-ignore), `partial` (feuille générée),
+  `apres-build`, `optionnelle` : comme les feuilles de page.
+*/ -}}
+{{- if .marque -}}
+  {{- with partial "lowdit/css-sheets.html" (dict "which" "marque" "page" .page) -}}
+    {{- with resources.Concat "css/lowdit-document-marque.css" . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with .document -}}
+  {{- partial "lowdit/feuilles-liens.html" (partial "lowdit/css-sheets.html" (dict "which" "document" "page" $.page "nom" .)) -}}
+{{- else -}}
+  {{- if not .marque }}{{ errorf "Lowdit : lowdit/document-feuilles sans « document » ni « marque »" }}{{ end -}}
+{{- end -}}

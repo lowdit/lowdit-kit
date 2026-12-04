@@ -6,21 +6,33 @@
   feuilles séparées. Budget : scripts/check-css-budget.mjs.
   "feuilles" : feuilles de page de cette page (docs/CSS.md, « Feuilles de
   page ») ; rien si aucune ne s'applique. Le nom dépend du contenu (deux
-  pages qui demandent les mêmes feuilles partagent le fichier).
+  pages qui demandent les mêmes feuilles partagent le fichier). Celles qui
+  ont `media`, `pagedjs: false` ou `apres-build` suivent, en liens à part
+  (lowdit/feuilles-liens).
   dict "page" . "which" "base"|"page"|"feuilles"
 */ -}}
 {{- $sheets := partial "lowdit/css-sheets.html" (dict "which" .which "page" .page "order" (eq .which "base") "bundle" true) -}}
 {{- with $sheets -}}
-  {{- $r := false -}}
   {{- if eq $.which "feuilles" -}}
+    {{- $r := false -}}
     {{- $css := slice -}}
-    {{- range . }}{{ $css = $css | append .Content }}{{ end -}}
-    {{- $css = delimit $css "\n" -}}
-    {{- $r = resources.FromString (printf "css/lowdit-feuilles-%s.css" (substr (md5 $css) 0 12)) $css -}}
-  {{- else -}}
-    {{- $r = resources.Concat (printf "css/lowdit-%s.css" $.which) . -}}
-  {{- end -}}
-  {{- with $r | minify | fingerprint }}
+    {{- $links := slice -}}
+    {{- range . -}}
+      {{- if or .url .media (not .pagedjs) }}{{ $links = $links | append . }}{{ else }}{{ $css = $css | append .ressource.Content }}{{ end -}}
+    {{- end -}}
+    {{- with $css -}}
+      {{- $css = delimit . "\n" -}}
+      {{- $r = resources.FromString (printf "css/lowdit-feuilles-%s.css" (substr (md5 $css) 0 12)) $css -}}
+    {{- end -}}
+    {{- /* Feuilles à part (media, data-pagedjs-ignore, apres-build) : après
+           la feuille assemblée, dans l'ordre de déclaration. */ -}}
+    {{- with $r }}{{ with . | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{- end }}{{ end -}}
+    {{- partial "lowdit/feuilles-liens.html" $links -}}
+  {{- else -}}
+    {{- with resources.Concat (printf "css/lowdit-%s.css" $.which) . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{- end -}}
   {{- end -}}
 {{- end -}}

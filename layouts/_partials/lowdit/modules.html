@@ -14,6 +14,10 @@
            - feuille: views/<y>             # feuille de page : avec `quand`
              quand: { sections: [docs] }    # (lowdit/feuille-quand) ou `partial`
              partial: <partial>.html        # (feuille générée) ; docs/CSS.md
+           - feuille: print/x               # document autonome (hors coque) :
+             document: <module>/<doc>       # lowdit/document-feuilles ; aussi
+             media: print                   # media, pagedjs: false,
+                                            # apres-build, optionnelle
          masque: { <chemin>: <raison> }     # gabarits remplacés : lu par
                                             # scripts/check-frontieres.mjs (F4)
        Retourne { modeles: {<modèle>: {…, module}}, feuilles: [{…, module}] } ;

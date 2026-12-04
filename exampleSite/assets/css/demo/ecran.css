@@ -1,0 +1,5 @@
+/* Aperçu à l'écran d'un document paginé : Paged.js ne la lit pas. */
+.demo-apercu {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--lowdit-color-line);
+}

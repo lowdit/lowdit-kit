@@ -47,6 +47,13 @@ un point d'accroche (`lowdit/hooks/*.html`) ou un bloc (`title`, `head`,
 (`[params.lowdit] logo`, `faviconDir`) ; le module peut fournir sa valeur par
 défaut dans sa propre config (c'est ce que fait minigo).
 
+Ses feuilles se déclarent en données (`data/lowdit/modules/<nom>.yaml`,
+`feuilles[]`), y compris celles d'un document rendu hors de la coque (CV,
+deck, document paginé) : le gabarit du document appelle
+`lowdit/document-feuilles` (`docs/CSS.md`, « Documents autonomes »).
+Démonstration : `exampleSite/`
+(`HUGO_MODULE_WORKSPACE=../../bin/hugo.work hugo` dans ce dossier).
+
 ## Décliner une marque
 
 Le kit porte **une marque par défaut, Lowdit**, en données :

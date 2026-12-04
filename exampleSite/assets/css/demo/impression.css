@@ -1,0 +1,10 @@
+/* Seulement dans la sortie print, et seulement à l'impression. */
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+body {
+  max-width: none;
+  padding: 0;
+}

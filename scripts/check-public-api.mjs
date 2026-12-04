@@ -156,6 +156,23 @@ for (const r of contract.layers?.deprecatedRules ?? []) {
   if (!changelog.includes(r.selector)) fail(`règle dépréciée absente du CHANGELOG : ${r.selector}`);
 }
 
+// 12. Conditions des feuilles (modules.feuilles.quand) : la liste du contrat
+//     est celle que lowdit/feuille-quand connaît ($known), ni plus ni moins ;
+//     chaque clé d'une entrée feuilles[] du contrat est lue par le code.
+const quand = contract.modules?.feuilles?.quand;
+if (quand) {
+  const fq = join(partialsDir, "lowdit/feuille-quand.html");
+  const m = existsSync(fq) && readFileSync(fq, "utf8").match(/\$known := slice ([^}]*)/);
+  const known = m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [];
+  const listed = Object.keys(quand).filter((k) => !k.startsWith("$"));
+  for (const k of listed) if (!known.includes(k)) fail(`condition « quand.${k} » au contrat, inconnue de lowdit/feuille-quand`);
+  for (const k of known) if (!listed.includes(k)) fail(`condition « quand.${k} » connue du code, absente du contrat (modules.feuilles.quand)`);
+  for (const key of Object.keys(contract.modules?.keys ?? {})) {
+    const f = key.match(/^feuilles\[\]\.(.+)$/)?.[1];
+    if (f && !source.includes(`"${f}"`) && !source.includes(`.${f}`)) fail(`clé « ${key} » au contrat, lue nulle part dans les gabarits`);
+  }
+}
+
 if (errors.length) {
   for (const e of errors) console.error(`✗ ${e}`);
   process.exit(1);

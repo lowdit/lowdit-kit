@@ -23,6 +23,28 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **Feuilles hors de la coque** (fil 2d), dans le même mécanisme
+  (`data/lowdit/modules/<nom>.yaml`, `feuilles[]`) :
+  - **documents autonomes** : partial public `lowdit/document-feuilles`
+    (`dict "page" . "document" <nom|liste> "marque" true`), appelé dans le
+    `<head>` d'une page HTML complète hors `baseof` ; sert les entrées qui
+    portent `document:`, un lien par feuille, jamais en `@layer`, dans
+    l'ordre des couches puis de déclaration ; `"marque" true` pose d'abord
+    la base de marque (polices, marque, rythme, jetons) ;
+  - **feuilles d'un format de sortie** : condition `quand.formats`, clés
+    `media` et `pagedjs: false` (`data-pagedjs-ignore`), liens à part ;
+  - **feuille écrite après le build** : `apres-build: <chemin>` (lien, ni
+    empreinte ni couche ; cas Pagefind) ;
+  - conditions `quand.params` et `quand.site` (chemin pointé), clé
+    `optionnelle` (ressource absente = feuille omise).
+  Partial interne `lowdit/feuilles-liens`. Contrat :
+  `modules.keys`, `modules.feuilles` ; `check-public-api` vérifie que les
+  conditions du contrat sont celles du code. Démonstration :
+  `exampleSite/` du kit. Où : `docs/CSS.md`, « Feuilles de page » et
+  « Documents autonomes ». Migrer : un `<link>` ou `<style>` d'un document
+  (resugo `resume/main.html`, sligo `presentation/main.html`, repogo
+  `print/main.html`) ou le `<link>` Pagefind de minigo se déclare ici ;
+  aucun changement pour qui ne déclare rien.
 - **Feuilles de page déclarées en données** (`data/lowdit/modules/<nom>.yaml`,
   `feuilles[]`) : une entrée avec `quand` (`sections`, `accueil`, `layouts`,
   `types`, `contenu`, `demande`) n'est chargée que sur les pages qui
