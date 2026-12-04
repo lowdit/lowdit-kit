@@ -195,10 +195,33 @@ feuilles:
 
 Conditions de `quand` (toutes vraies ; une liste = l'une des valeurs) :
 `sections`, `accueil`, `layouts` (front matter `layout`), `types`,
-`contenu` (le HTML du contenu contient le texte), `demande` (front matter
-`lowdit.feuilles`). Une clé inconnue, une feuille introuvable ou un partial
-qui ne rend rien arrêtent le build. Sans `quand`, une entrée `partial` vaut
-pour toute page.
+`formats` (format de sortie en cours de rendu : `html`, `print`,
+`abstract`…), `contenu` (le HTML du contenu contient le texte), `demande`
+(front matter `lowdit.feuilles`), `params` et `site` (une table
+`{ chemin.pointé: valeur }` lue dans le front matter ou dans `[params]` du
+site ; `true` = présent et non vide, `false` = absent ou vide, sinon une
+valeur ou une liste de valeurs). Une clé inconnue, une feuille introuvable
+ou un partial qui ne rend rien arrêtent le build, sauf `optionnelle: true`
+(la feuille est alors omise : feuille d'une organisation qui n'existe pas
+toujours). Sans `quand`, une entrée `partial` vaut pour toute page.
+
+```yaml
+  - feuille: pagefind-ui                         # feuille écrite APRÈS le build Hugo
+    apres-build: pagefind/pagefind-ui.css        # lien vers ce chemin (relURL)
+    quand: { site: { lowdit.search: pagefind } }
+  - feuille: views/impression-coque
+    media: print                                 # attribut media, lien à part
+    quand: { sections: [notes] }
+```
+
+**Liens à part.** Une feuille de page avec `media`, `pagedjs: false` ou
+`apres-build` n'entre pas dans la feuille assemblée : elle a son propre
+lien, posé juste après (ordre de déclaration), avec `media="…"` ou
+`data-pagedjs-ignore`. Une feuille `apres-build` n'est pas une ressource
+Hugo (le fichier n'existe qu'après le build, ex. `npx pagefind --site
+public`) : ni empreinte, ni intégrité, ni couche — elle passe donc après
+toutes les couches, comme un lien posé à la main ; `apres-build` et
+`partial` s'excluent.
 
 Les feuilles de page d'une page sont assemblées en **une** feuille
 `css/lowdit-feuilles-<empreinte>.css`, posée par `baseof` juste après la
@@ -210,6 +233,77 @@ liens qu'elles remplacent. Le partial d'une feuille générée **rend** la
 ressource (`return resources.FromString "css/x.css" $css`, ou une chaîne),
 il ne pose pas de lien. Code : `lowdit/css-sheets` (argument `"feuilles"`),
 `lowdit/feuille-quand`, `lowdit/css-bundle`.
+
+### Documents autonomes
+
+Un **document autonome** est une page HTML complète rendue hors de la coque
+(son gabarit n'appelle pas `_default/baseof`) : CV imprimable, deck
+reveal.js, document paginé par Paged.js (sortie `print`). Il ne charge pas
+la cascade de la coque, mais ses feuilles se déclarent de la même façon :
+son gabarit n'écrit jamais `<link rel=stylesheet>` ni `<style>` (F5), il
+appelle **un** partial dans son `<head>` :
+
+```go-html-template
+{{ partial "lowdit/document-feuilles.html" (dict
+     "page" .
+     "document" "repogo/rapport"   {{/* nom, ou liste de noms */}}
+     "marque" true) }}             {{/* base de marque, facultatif */}}
+```
+
+Les noms de document appartiennent au module (préfixe = nom du module) ; le
+gabarit choisit les siens selon la page (`repogo/courrier`,
+`repogo/rapport`…), ce qui évite une logique de choix dans les données. Les
+feuilles du document sont les entrées `feuilles[]` qui portent `document:`
+(nom ou liste) :
+
+```yaml
+feuilles:
+  - feuille: print/rapport                 # assets/css/print/rapport.css
+    document: repogo/rapport
+  - feuille: print/abrege
+    document: repogo/rapport
+    quand: { formats: [abstract] }         # sortie abstract seulement
+  - feuille: print/rapport-ecran
+    document: repogo/rapport
+    pagedjs: false                         # data-pagedjs-ignore
+  - feuille: print/org                     # feuille d'organisation, si elle existe
+    document: [repogo/rapport, repogo/courrier]
+    partial: print/feuille-org.html        # rend resources.Get "css/print/<org>.css"
+    optionnelle: true
+    couche: site
+  - feuille: resume/atelier
+    document: resugo/cv
+    quand: { params: { resume.design: atelier } }
+```
+
+Règles :
+
+- **Jamais de couche.** Un document a sa propre cascade et Paged.js lit mal
+  `@layer` : aucune feuille de document n'est enveloppée, quel que soit le
+  mode `cascade`. L'ordre des liens fait la cascade : ordre des couches
+  (`couche`, défaut `modeles` ; utilisée ici comme rang), puis ordre de
+  déclaration. Ce rang ne change pas la couche de la feuille dans la coque
+  (le document d'un module peut lier `fonts` sans la déplacer). Une feuille
+  d'un site qui complète le document d'un module se déclare `couche: site` :
+  elle passe après celles du module.
+- **Un lien par feuille**, minifié et empreinte (Paged.js relit chaque
+  feuille liée ; `data-pagedjs-ignore` l'en écarte). `media`, `partial`
+  (feuille générée depuis la page : couleurs d'un deck, accent d'un CV),
+  `apres-build`, `optionnelle` : comme pour les feuilles de page.
+- **Base de marque** (`"marque" true`) : polices, marque, rythme et jetons
+  du site, en une feuille sans `@layer`, posée avant les feuilles du
+  document. Le document lit alors les rôles `--lowdit-color-*`, les
+  polices et le rythme au lieu de couleurs en dur.
+- Une feuille `document:` n'est **jamais** chargée par la coque ; une même
+  feuille peut être déclarée deux fois (une entrée pour la coque, une pour
+  le document).
+
+Démonstration : `exampleSite/` du kit (page `/notes/document/`, sortie
+`print.html` : base de marque, feuille de document, feuille `print` avec
+`media`, feuille d'écran ignorée par Paged.js, feuille générée, feuille
+d'organisation optionnelle ; dans la coque, une feuille `media: print` et
+une feuille `apres-build`). Code : `lowdit/document-feuilles`,
+`lowdit/css-sheets` (argument `"document"`), `lowdit/feuilles-liens`.
 
 **`!important`** : seuls restent les quatre de `overgo/reset` (mouvement
 réduit, couche la plus basse : un `!important` y l'emporte sur toutes les

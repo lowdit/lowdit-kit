@@ -47,6 +47,23 @@
   "page"), une feuille assemblée de plus, posée après la feuille « page » et
   seulement sur les pages qui la demandent. Même couche, même règle
   d'enveloppe. `partial` reçoit la page et rend une ressource ou du CSS.
+  Sont aussi des feuilles de page : une entrée avec `media`, `pagedjs` (lien
+  à part) ou `apres-build` (feuille produite après le build Hugo : un lien
+  vers ce chemin, jamais assemblée ni mise en couche).
+  `optionnelle: true` : une ressource absente (ou un partial qui ne rend
+  rien) est omise au lieu d'arrêter le build.
+  Pour "feuilles" et "document", retourne des entrées { feuille, module,
+  ressource, url, media, pagedjs } : lowdit/css-bundle assemble celles qui
+  n'ont ni `media`, ni `pagedjs: false`, ni `apres-build` ; les autres, et
+  toutes celles d'un document, sont posées en liens par lowdit/feuilles-liens.
+
+  Documents autonomes (docs/CSS.md, « Documents autonomes ») : une entrée
+  avec `document` (nom ou liste) ne sert que les documents de ce nom, jamais
+  la coque ; argument "document" (avec "page" et "nom") : mêmes entrées,
+  jamais en couche (un document a sa propre cascade ; Paged.js lit mal
+  @layer), dans l'ordre des couches puis de déclaration. "marque" :
+  polices, marque, rythme, jetons (base de marque d'un document, sans
+  couche). Appel public : lowdit/document-feuilles.
 */ -}}
 {{- $order := "reset, marque, base, compositions, elements, patterns, modeles, site" -}}
 {{- $names := dict
@@ -75,14 +92,26 @@
 {{- $layerNames := split $order ", " -}}
 {{- $declared := slice -}}
 {{- $pageSheets := slice -}}
+{{- $docSheets := slice -}}
 {{- range $f := (partialCached "lowdit/modules.html" "modules").feuilles -}}
   {{- with $f.feuille -}}
-    {{- if or $f.quand $f.partial -}}
-      {{- $pageSheets = $pageSheets | append $f -}}
+    {{- if $f.document -}}
+      {{- /* Document : `couche` n'est qu'un rang (ordre des liens) ; il ne
+             touche pas la table de la coque (une feuille du kit, ex. fonts,
+             peut servir un document sans changer de couche). */ -}}
+      {{- $rang := $f.couche | default (index $layers .) | default "modeles" -}}
+      {{- if not (in $layerNames $rang) -}}
+        {{- errorf "Lowdit : feuille %q (module %s) : couche inconnue %q (couches : %s)" . $f.module $rang $order -}}
+      {{- end -}}
+      {{- $docSheets = $docSheets | append (merge $f (dict "rang" $rang)) -}}
     {{- else -}}
-      {{- $declared = $declared | append . -}}
+      {{- if or $f.quand $f.partial $f.media (isset $f "pagedjs") (index $f "apres-build") -}}
+        {{- $pageSheets = $pageSheets | append $f -}}
+      {{- else -}}
+        {{- $declared = $declared | append . -}}
+      {{- end -}}
+      {{- $layers = merge $layers (dict . ($f.couche | default (index $layers .) | default "modeles")) -}}
     {{- end -}}
-    {{- $layers = merge $layers (dict . ($f.couche | default (index $layers .) | default "modeles")) -}}
   {{- else -}}
     {{- errorf "Lowdit : data/lowdit/modules/%s.yaml : une entrée de « feuilles » sans « feuille » (nom)" $f.module -}}
   {{- end -}}
@@ -103,34 +132,61 @@
 {{- $names = merge $names (dict "model" $model) -}}
 {{- $groups := dict
   "base" (slice "fonts" "tokens" "overgo" "compositions")
+  "marque" (slice "fonts" "tokens")
   "page" (slice "system" "model" "shell" "site")
 -}}
 {{- $out := slice -}}
-{{- if eq .which "feuilles" -}}
-  {{- range $f := $pageSheets -}}
+{{- $entries := slice -}}
+{{- if in (slice "feuilles" "document") .which -}}
+  {{- $cands := $pageSheets -}}
+  {{- if eq .which "document" -}}
+    {{- /* Feuilles des documents demandés, rangées dans l'ordre des
+           couches (puis de déclaration) : un document n'a pas de @layer,
+           l'ordre des liens fait la cascade. */ -}}
+    {{- $noms := cond (reflect.IsSlice .nom) .nom (slice .nom) -}}
+    {{- $match := slice -}}
+    {{- range $docSheets -}}
+      {{- if intersect (cond (reflect.IsSlice .document) .document (slice .document)) $noms }}{{ $match = $match | append . }}{{ end -}}
+    {{- end -}}
+    {{- $cands = slice -}}
+    {{- range $c := $layerNames -}}
+      {{- range $match }}{{ if eq .rang $c }}{{ $cands = $cands | append . }}{{ end }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $f := $cands -}}
     {{- if partial "lowdit/feuille-quand.html" (dict "page" $.page "feuille" $f) -}}
       {{- $n := $f.feuille -}}
       {{- $r := false -}}
-      {{- with $f.partial -}}
-        {{- $r = partial . $.page -}}
-        {{- if eq (printf "%T" $r) "string" -}}
-          {{- $r = resources.FromString (printf "css/%s.css" $n) $r -}}
-        {{- end -}}
+      {{- $url := "" -}}
+      {{- with index $f "apres-build" -}}
+        {{- if $f.partial }}{{ errorf "Lowdit : feuille %q (module %s) : « apres-build » et « partial » s'excluent" $n $f.module }}{{ end -}}
+        {{- $url = relURL (strings.TrimPrefix "/" .) -}}
       {{- else -}}
-        {{- $r = resources.Get (printf "css/%s.css" $n) -}}
+        {{- with $f.partial -}}
+          {{- $r = partial . $.page -}}
+          {{- if and $r (eq (printf "%T" $r) "string") -}}
+            {{- $r = resources.FromString (printf "css/%s.css" $n) $r -}}
+          {{- end -}}
+        {{- else -}}
+          {{- $r = resources.Get (printf "css/%s.css" $n) -}}
+        {{- end -}}
+        {{- if and (not $r) (not $f.optionnelle) -}}
+          {{- errorf "Lowdit : feuille de page %q (module %s) : ressource css/%s.css introuvable%s" $n $f.module $n (cond (isset $f "partial") (printf " (partial %s n'a rien rendu)" $f.partial) "") -}}
+        {{- end -}}
+        {{- $c := index $layers $n -}}
+        {{- if and $r $.bundle (eq $.which "feuilles") (or $full (eq $c "marque")) -}}
+          {{- $r = resources.FromString (printf "css/lowdit-layer/%s/%s.css" $c $n) (printf "@layer %s {\n%s\n}\n" $c $r.Content) -}}
+        {{- end -}}
       {{- end -}}
-      {{- if not $r -}}
-        {{- errorf "Lowdit : feuille de page %q (module %s) : ressource css/%s.css introuvable%s" $n $f.module $n (cond (isset $f "partial") (printf " (partial %s n'a rien rendu)" $f.partial) "") -}}
+      {{- if or $r $url -}}
+        {{- $pj := true -}}
+        {{- if isset $f "pagedjs" }}{{ $pj = $f.pagedjs }}{{ end -}}
+        {{- $entries = $entries | append (dict "feuille" $n "module" $f.module "ressource" $r "url" $url "media" ($f.media | default "") "pagedjs" $pj) -}}
       {{- end -}}
-      {{- $c := index $layers $n -}}
-      {{- if and $.bundle (or $full (eq $c "marque")) -}}
-        {{- $r = resources.FromString (printf "css/lowdit-layer/%s/%s.css" $c $n) (printf "@layer %s {\n%s\n}\n" $c $r.Content) -}}
-      {{- end -}}
-      {{- $out = $out | append $r -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- range index $groups .which | default (cond (eq .which "feuilles") slice (slice .which)) -}}
+{{- range index $groups .which | default (cond (in (slice "feuilles" "document") .which) slice (slice .which)) -}}
   {{- range $n := index $names . | default (slice .) -}}
     {{- $r := false -}}
     {{- if eq $n "marque" -}}
@@ -155,4 +211,5 @@
 {{- if and .order $out -}}
   {{- $out = slice (resources.FromString "css/lowdit-layer/order.css" (printf "@layer %s;\n" $order)) | append $out -}}
 {{- end -}}
+{{- if in (slice "feuilles" "document") .which }}{{ $out = $entries }}{{ end -}}
 {{- return $out -}}

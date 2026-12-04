@@ -1,0 +1,16 @@
+{{- /* Pose en liens des entrées de lowdit/css-sheets ("feuilles" ou
+       "document") : une ressource → lien minifié et empreinte ; une feuille
+       `apres-build` → lien vers son adresse (le fichier n'existe qu'après le
+       build Hugo : ni empreinte ni intégrité). `media` → attribut media ;
+       `pagedjs: false` → data-pagedjs-ignore (feuille d'écran d'un document
+       paginé, que Paged.js ne lit pas). Interne : appelé par lowdit/css-bundle
+       et lowdit/document-feuilles. Argument : la liste d'entrées. */ -}}
+{{- range . -}}
+  {{- $media := .media -}}
+  {{- $ignore := not .pagedjs -}}
+  {{- if .url }}
+<link rel="stylesheet" href="{{ .url }}"{{ with $media }} media="{{ . }}"{{ end }}{{ if $ignore }} data-pagedjs-ignore{{ end }}>
+  {{- else }}{{ with .ressource | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"{{ with $media }} media="{{ . }}"{{ end }}{{ if $ignore }} data-pagedjs-ignore{{ end }}>
+  {{- end }}{{ end -}}
+{{- end -}}

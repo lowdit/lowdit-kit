@@ -1,0 +1,4 @@
+/* Organisation « atelier » : filet sous le titre. */
+h1 {
+  border-bottom: 2px solid var(--demo-accent, var(--lowdit-color-accent));
+}

@@ -1,0 +1,5 @@
+{{- /* Feuille de l'organisation du document, si elle existe
+       (assets/css/demo/org/<org>.css) ; sinon rien (feuille optionnelle). */ -}}
+{{- $r := false -}}
+{{- with .Params.org }}{{ $r = resources.Get (printf "css/demo/org/%s.css" .) }}{{ end -}}
+{{- return $r -}}

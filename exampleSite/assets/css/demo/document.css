@@ -1,0 +1,15 @@
+/* Document autonome demo/rapport : lit la base de marque du site. */
+body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  color: var(--lowdit-color-text);
+  background: var(--lowdit-color-background);
+  font-family: var(--lowdit-font-body, system-ui, sans-serif);
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  color: var(--demo-accent, var(--lowdit-color-accent));
+}

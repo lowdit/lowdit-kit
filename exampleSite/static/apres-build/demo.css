@@ -1,0 +1,4 @@
+/* Simule une feuille écrite après le build Hugo (ex. Pagefind). */
+.demo-apres-build {
+  outline: 1px dotted currentColor;
+}

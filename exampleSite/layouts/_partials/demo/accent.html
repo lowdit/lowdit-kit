@@ -1,0 +1,2 @@
+{{- /* Feuille générée : l'accent du document, pris dans le front matter. */ -}}
+{{- return printf ":root { --demo-accent: %s; }\n" (.Params.accent | default "currentColor") -}}

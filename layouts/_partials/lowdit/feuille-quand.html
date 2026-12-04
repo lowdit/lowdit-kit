@@ -5,23 +5,32 @@
          accueil: true|false page d'accueil (.IsHome)
          layouts: [nom]      gabarit choisi (front matter « layout »)
          types: [nom]        type de contenu (.Type)
+         formats: [nom]      format de sortie en cours de rendu (html,
+                             print, presentation…) : celui dont l'adresse
+                             est l'adresse courante de la page
          contenu: "texte"    le HTML du contenu contient ce texte
          demande: true       le front matter la demande :
                              lowdit: { feuilles: [<feuille>] }
+         params: { chemin: valeur }  paramètre du front matter (chemin
+                             pointé, ex. resume.design) ; valeur : true
+                             (présent et non vide), false (absent ou vide),
+                             une valeur ou une liste de valeurs
+         site: { chemin: valeur }    même chose pour [params] du site
+                             (ex. lowdit.search: pagefind)
        Sans `quand` : toute page (feuille générée par un partial).
        Retourne true ou false ; une clé inconnue arrête le build. */ -}}
 {{- $p := .page -}}
 {{- $f := .feuille -}}
 {{- $q := $f.quand | default dict -}}
 {{- $ok := true -}}
-{{- $known := slice "sections" "accueil" "layouts" "types" "contenu" "demande" -}}
+{{- $known := slice "sections" "accueil" "layouts" "types" "formats" "contenu" "demande" "params" "site" -}}
 {{- range $k, $_ := $q -}}
   {{- if not (in $known $k) -}}
     {{- errorf "Lowdit : feuille %q (module %s) : condition inconnue %q dans « quand » (connues : %s)" $f.feuille $f.module $k (delimit $known ", ") -}}
   {{- end -}}
 {{- end -}}
 {{- $list := dict -}}
-{{- range $k := slice "sections" "layouts" "types" -}}
+{{- range $k := slice "sections" "layouts" "types" "formats" -}}
   {{- with index $q $k -}}
     {{- $list = merge $list (dict $k (cond (reflect.IsSlice .) . (slice .))) -}}
   {{- end -}}
@@ -29,7 +38,38 @@
 {{- with $list.sections }}{{ if not (in . $p.Section) }}{{ $ok = false }}{{ end }}{{ end -}}
 {{- with $list.layouts }}{{ if not (in . $p.Layout) }}{{ $ok = false }}{{ end }}{{ end -}}
 {{- with $list.types }}{{ if not (in . $p.Type) }}{{ $ok = false }}{{ end }}{{ end -}}
+{{- if and $ok $list.formats -}}
+  {{- $fmt := "" -}}
+  {{- range $p.OutputFormats }}{{ if eq .RelPermalink $p.RelPermalink }}{{ $fmt = lower .Name }}{{ end }}{{ end -}}
+  {{- $want := slice -}}
+  {{- range $list.formats }}{{ $want = $want | append (lower .) }}{{ end -}}
+  {{- if not (in $want $fmt) }}{{ $ok = false }}{{ end -}}
+{{- end -}}
 {{- if isset $q "accueil" }}{{ if ne $q.accueil $p.IsHome }}{{ $ok = false }}{{ end }}{{ end -}}
+{{- /* params et site : chemin pointé dans les paramètres (clés en minuscules,
+       comme Hugo les range). */ -}}
+{{- range $src := slice "params" "site" -}}
+  {{- with index $q $src -}}
+    {{- if not (reflect.IsMap .) -}}
+      {{- errorf "Lowdit : feuille %q (module %s) : « quand.%s » attend une table { chemin: valeur }" $f.feuille $f.module $src -}}
+    {{- end -}}
+    {{- range $chemin, $attendu := . -}}
+      {{- $v := cond (eq $src "site") site.Params $p.Params -}}
+      {{- range split (lower $chemin) "." -}}
+        {{- if reflect.IsMap $v }}{{ $v = index $v . }}{{ else }}{{ $v = "" }}{{ end -}}
+      {{- end -}}
+      {{- $match := false -}}
+      {{- if eq (printf "%T" $attendu) "bool" -}}
+        {{- $match = eq (not (not $v)) $attendu -}}
+      {{- else if reflect.IsSlice $attendu -}}
+        {{- range $attendu }}{{ if eq (printf "%v" .) (printf "%v" $v) }}{{ $match = true }}{{ end }}{{ end -}}
+      {{- else -}}
+        {{- $match = eq (printf "%v" $attendu) (printf "%v" $v) -}}
+      {{- end -}}
+      {{- if not $match }}{{ $ok = false }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- if and $ok $q.demande -}}
   {{- $asked := slice -}}
   {{- with $p.Params.lowdit }}{{ with .feuilles }}{{ $asked = cond (reflect.IsSlice .) . (slice .) }}{{ end }}{{ end -}}

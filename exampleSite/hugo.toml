@@ -1,0 +1,39 @@
+# Démonstration du kit : feuilles hors de la coque (docs/CSS.md, « Documents
+# autonomes »). Un seul thème : le kit. En local, modules résolus sur les
+# dépôts voisins (bin/hugo.work) ; sinon le `replace` de go.mod.
+baseURL = ""
+title = "Lowdit Kit — démonstration"
+defaultContentLanguage = "fr"
+theme = "github.com/lowdit/lowdit-kit"
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  page = ["HTML", "print"]
+
+# Sortie « print » : une page HTML complète, hors de la coque, paginée à
+# l'impression (le gabarit _default/single.print.html est un document
+# autonome).
+[outputFormats.print]
+  baseName = "print"
+  mediaType = "text/html"
+  isPlainText = false
+  notAlternative = false
+  permalinkable = true
+
+[params.lowdit]
+  model = ""
+
+# Lu par une condition `quand: { site: … }` de data/lowdit/modules/demo.yaml.
+[params.demo]
+  apresBuild = true
+
+[[menus.main]]
+  name = "Accueil"
+  url = "/"
+  weight = 1
+[[menus.main]]
+  name = "Document"
+  url = "/notes/document/"
+  weight = 2

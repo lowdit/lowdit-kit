@@ -40,6 +40,7 @@
     "lowdit/image",
     "lowdit/image-background",
     "lowdit/typo-fr",
+    "lowdit/document-feuilles",
     "components/accordion",
     "components/button",
     "components/disclosure",
@@ -71,7 +72,8 @@
     "debug/debuglist-element",
     "debug/debugprint",
     "debug/test-plan",
-    "lowdit/feuille-quand"
+    "lowdit/feuille-quand",
+    "lowdit/feuilles-liens"
   ],
   "params": [
     "logo",
@@ -281,8 +283,34 @@
       "modeles.<modèle>.feuille": "views/<feuille> ou none ; défaut views/<modèle>",
       "modeles.<modèle>.couche": "couche de la feuille du modèle ; défaut modeles",
       "modeles.<modèle>.accueil": "partial d'accueil du modèle (lu par minigo)",
-      "feuilles[].feuille": "feuille assemblée sur toute page (groupe shell)",
-      "feuilles[].couche": "sa couche ; défaut : table du kit, sinon modeles"
+      "feuilles[].feuille": "nom de la feuille : assets/css/<feuille>.css (ou nom d'une feuille générée)",
+      "feuilles[].couche": "sa couche ; défaut : table du kit, sinon modeles. Document : ordre des liens (aucun @layer)",
+      "feuilles[].quand": "feuille de page : conditions (voir feuilles.quand) ; sans quand ni partial ni lien à part, assemblée sur toute page (groupe shell)",
+      "feuilles[].partial": "feuille générée : le partial reçoit la page, rend une ressource ou du CSS",
+      "feuilles[].document": "nom ou liste de noms de documents autonomes : la feuille ne sert que ces documents (lowdit/document-feuilles), jamais la coque",
+      "feuilles[].media": "attribut media du lien ; la feuille est posée en lien à part",
+      "feuilles[].pagedjs": "false : data-pagedjs-ignore (feuille d'écran d'un document paginé) ; lien à part",
+      "feuilles[].apres-build": "chemin d'une feuille produite après le build Hugo (ex. pagefind/pagefind-ui.css) : lien vers ce chemin, ni assemblée, ni empreinte, ni couche",
+      "feuilles[].optionnelle": "true : ressource absente ou partial vide = feuille omise (sinon le build s'arrête)"
+    },
+    "feuilles": {
+      "$comment": "Feuilles de page, feuilles de sortie et documents autonomes (fil 2d). Contrôle : check-public-api (les conditions du contrat sont celles de lowdit/feuille-quand). Doc : docs/CSS.md, « Feuilles de page » et « Documents autonomes ».",
+      "quand": {
+        "sections": "section de la page",
+        "accueil": "page d'accueil (true/false)",
+        "layouts": "front matter layout",
+        "types": "type de contenu",
+        "formats": "format de sortie en cours de rendu (html, print, abstract…)",
+        "contenu": "le HTML du contenu contient ce texte",
+        "demande": "le front matter la demande (lowdit.feuilles)",
+        "params": "{ chemin.pointé: valeur } du front matter (true = présent, false = absent, valeur ou liste)",
+        "site": "{ chemin.pointé: valeur } de [params] du site"
+      },
+      "document": {
+        "partial": "lowdit/document-feuilles",
+        "args": "dict \"page\" . \"document\" <nom|liste> \"marque\" <bool>",
+        "marque": "base de marque du document : polices, marque, rythme, jetons, une feuille sans @layer"
+      }
     }
   }
 }
