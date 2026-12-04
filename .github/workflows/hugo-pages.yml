@@ -19,7 +19,7 @@ on:
         default: ""
       hugo_version:
         type: string
-        default: "0.167.0"
+        default: "0.170.1"
       modules:
         description: "follow (branche par défaut des modules Lowdit) ou pinned (go.mod)"
         type: string
