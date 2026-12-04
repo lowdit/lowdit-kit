@@ -454,17 +454,3 @@ body[class*="lowdit--model-"] .lowdit-main {
 }
 
 /* Boutons : contrat v2 dans assets/css/components/buttons.css (chargé après lowdit-shell.css). */
-
-/* DÉPRÉCIÉ (contract/api.json, layers.deprecatedRules) : sommaire d'un module
-   dans la coque. Cible : la feuille du module (fil 4a) ; retiré du kit ensuite. */
-.repogo-toc {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid color-mix(in srgb, var(--lowdit-color-text) 10%, transparent);
-}
-
-.repogo-toc ol {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
-  line-height: 1.6;
-}

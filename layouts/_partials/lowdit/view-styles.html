@@ -4,7 +4,7 @@
      (repogo, sligo, minigo…) : Hugo la trouve dans le module importé. Sans
      module qui la fournit, aucune feuille n'est liée (pas de lien cassé). */}}
 {{- /* Liens séparés, gardés pour les gabarits qui les appellent encore
-       (lowtus, sligo slides-showcase) ; la coque du kit charge la feuille
+       (lowtus) ; la coque du kit charge la feuille
        assemblée lowdit/css-bundle « page ». */ -}}
 {{- range partial "lowdit/css-sheets.html" (dict "which" "system" "page" .) | append (partial "lowdit/css-sheets.html" (dict "which" "model" "page" .)) }}
 <link rel="stylesheet" href="{{ .RelPermalink }}">

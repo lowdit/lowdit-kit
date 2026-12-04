@@ -198,15 +198,7 @@
         "until": "v1.0.0"
       }
     },
-    "deprecatedRules": [
-      {
-        "file": "assets/css/lowdit-shell.css",
-        "selector": ".repogo-toc",
-        "owner": "repogo",
-        "target": "feuille du module",
-        "until": "v1.0.0"
-      }
-    ]
+    "deprecatedRules": []
   },
   "regions": {
     "$comment": "K6. Régions d'une page, liste de lowdit-brand/docs/GRAMMAIRE.md (D4 : une seule liste, en français, identique dans le code : lowdit/regions). Chaque région est un registre ([params.lowdit.hooks.<clé>], rendu par lowdit/region, ordre par nom) posé par la coque ; vide, il ne rend rien. Doc : docs/CSS.md, « Régions ».",
@@ -253,7 +245,7 @@
       "name": "lowdit/view-styles",
       "kind": "partial",
       "new": "lowdit/css-bundle (appelé par _default/baseof)",
-      "for": "lowtus (gelé), sligo home/slides-showcase"
+      "for": "lowtus (gelé)"
     },
     {
       "name": "lowdit/view-body-class",
@@ -265,7 +257,7 @@
       "name": "lowdit/resolve-view",
       "kind": "partial",
       "new": "lowdit/resolve-model (nom du modèle) ; feuille par data/lowdit/modules/*.yaml",
-      "for": "lowtus (gelé), sligo home/slides-showcase"
+      "for": "lowtus (gelé)"
     },
     {
       "name": "view",

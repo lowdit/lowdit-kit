@@ -128,7 +128,6 @@ plus tard en v1.0.0.
 | `zones.css` | `.lowdit-regions`/`.lowdit-region` (Brand), `.hub-shell`, `.content-hero` (Brand) | régions → coque du kit (exposées) ; `hub-shell` et `content-hero` → Brand |
 | `components/quiz-drill.css` | quizago (`index.html`), fiches Brand (`component-styles`) | quizago `views/drill.css` (feuille déclarée) |
 | `views/status-observatory.css` | aucun gabarit du kit | lowdit-observer |
-| `.repogo-toc` (`lowdit-shell.css`) | repogo | feuille de repogo (fil 4a) |
 | `charte-premium.css` | lowtus (par son nom) | **fondue** dans la coque (ci-dessous) ; fichier vide, retiré avec la reprise de lowtus |
 
 ### Charte de la coque (ex-`charte-premium`)
