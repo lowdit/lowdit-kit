@@ -18,7 +18,9 @@
   --lowdit-content-full: clamp(60rem, 44rem + 30vw, 104rem);
 
   /* Décalage des cibles d'ancre : hauteur de l'en-tête collant (.lowdit-header)
-     plus une respiration ; lu par overgo/elements.css (scroll-margin). */
+     plus une respiration ; lu par overgo/elements.css (scroll-margin).
+     Sous 48rem l'en-tête wrappe (logo, puis nav pleine largeur) : il est plus
+     haut, le décalage suit. C2 — 2026-12-04. */
   --lowdit-anchor-offset: 5rem;
 
   /* Alias historiques → échelle fluide (rythme.css) */
@@ -48,5 +50,11 @@
 @media (max-width: 48rem) {
   .lowdit-grid-12 > * {
     grid-column: 1 / -1;
+  }
+
+  /* En-tête collant plus haut en dessous de 48rem : logo, puis nav pleine
+     largeur (lowdit-shell). Cibles d'ancre : suivre. C2 — 2026-12-04. */
+  :root {
+    --lowdit-anchor-offset: 7rem;
   }
 }

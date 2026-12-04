@@ -71,7 +71,8 @@ hors couche et gardent leurs adresses.
 
 **Cibles d'ancre** : `:where([id]) { scroll-margin-block-start:
 var(--lowdit-anchor-offset) }` (couche `base`, `overgo/elements`) ; le
-jeton (`tokens/layout`, 5rem) couvre l'en-tête collant.
+jeton (`tokens/layout`) est **responsive** — 5rem, 7rem sous 48rem
+(l'en-tête wrappe). C2 — 2026-12-04.
 
 **État (2026-12-01)** : par défaut seule la couche `marque` est appliquée ;
 le reste est assemblé hors couche, dans l'ordre d'avant.
