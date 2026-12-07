@@ -80,14 +80,14 @@
 
 .lowdit-quiz-choice:hover,
 .lowdit-quiz-choice:focus-visible {
-  border-color: var(--lowdit-accent-quizago, var(--lowdit-color-accent));
-  outline: 2px solid var(--lowdit-accent-quizago, var(--lowdit-color-accent));
+  border-color: var(--lowdit-color-accent);
+  outline: 2px solid var(--lowdit-color-accent);
   outline-offset: 2px;
 }
 
 .lowdit-quiz-choice[aria-pressed="true"] {
-  border-color: var(--lowdit-accent-quizago, var(--lowdit-color-accent));
-  box-shadow: inset 0 0 0 1px var(--lowdit-accent-quizago, var(--lowdit-color-accent));
+  border-color: var(--lowdit-color-accent);
+  box-shadow: inset 0 0 0 1px var(--lowdit-color-accent);
 }
 
 .lowdit-quiz-choice.is-correct {
@@ -106,10 +106,10 @@
 }
 
 .lowdit-quiz-result {
-  border-inline-start: 0.25rem solid var(--lowdit-accent-quizago, var(--lowdit-color-accent));
+  border-inline-start: 0.25rem solid var(--lowdit-color-accent);
   padding: var(--lowdit-space-4, 1rem) var(--lowdit-space-5, 1.5rem);
   margin-block: var(--lowdit-space-4, 1rem);
-  background: color-mix(in srgb, var(--lowdit-accent-quizago, var(--lowdit-color-accent)) 7%, var(--lowdit-color-surface));
+  background: color-mix(in srgb, var(--lowdit-color-accent) 7%, var(--lowdit-color-surface));
 }
 
 .lowdit-quiz-question h2,
@@ -144,12 +144,12 @@
 
 .lowdit-quiz-btn--ghost {
   background: transparent;
-  color: var(--lowdit-accent-quizago, var(--lowdit-color-accent));
-  border: 1px solid var(--lowdit-accent-quizago, var(--lowdit-color-accent));
+  color: var(--lowdit-color-accent);
+  border: 1px solid var(--lowdit-color-accent);
 }
 
 .lowdit-quiz-external a {
-  color: var(--lowdit-accent-quizago, var(--lowdit-color-accent));
+  color: var(--lowdit-color-accent);
 }
 
 .lowdit-skip-link {
