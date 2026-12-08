@@ -44,6 +44,25 @@ const COLLECT = `(() => {
   return out
 })()`
 
+// Attend que la page se stabilise : un script différé (pedago.js, reveal.js…) peut encore
+// poser des classes ou déplacer `main` après l'événement load. Signature relevée toutes les
+// 60 ms ; trois relevés identiques de suite, au plus 2 s (sinon on relève quand même).
+const SETTLE = `(async () => {
+  const sig = () => {
+    const m = document.querySelector('main')?.getBoundingClientRect()
+    return [document.documentElement.className, document.body.className, document.documentElement.scrollHeight,
+      m ? m.left + ':' + m.width : '', document.body.querySelectorAll('*').length].join('|')
+  }
+  let last = sig(), same = 0
+  for (let i = 0; i < 33 && same < 3; i++) {
+    await new Promise((r) => setTimeout(r, 60))
+    const s = sig()
+    same = s === last ? same + 1 : 0
+    last = s
+  }
+  return same >= 3
+})()`
+
 /** Relève les styles de `pages` (chemins) sous `base`, à chaque largeur. */
 export async function snapshot(base, pages, { widths = [390, 1280], browser, warn = console.warn } = {}) {
   const own = !browser
@@ -57,6 +76,7 @@ export async function snapshot(base, pages, { widths = [390, 1280], browser, war
         try {
           await page.goto(new URL(p, base).href, 400)
           await page.evaluate('document.fonts.ready.then(() => true)')
+          await page.evaluate(SETTLE)
           snap[`${width}|${p}`] = await page.evaluate(COLLECT)
         } catch (error) {
           warn(`ignoré ${width}px ${p} : ${error.message}`)
