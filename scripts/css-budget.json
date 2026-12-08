@@ -11,7 +11,7 @@
     "accessibility-courses": { "kb": 163, "sheets": 4, "why": "présentations sligo (reveal.js)" },
     "repogo_exampleSite": { "kb": 72, "sheets": 3, "why": "feuille du modèle publisher" },
     "quizago_exampleSite": { "kb": 67, "sheets": 3, "why": "feuille du drill" },
-    "fromago_exampleSite": { "kb": 65, "sheets": 4, "why": "formulaires" },
+    "fromago_exampleSite": { "kb": 71, "sheets": 4, "why": "formulaires. Exception temporaire datée du 2026-12-08 (fromago hors site, seul ; pages formulaires sans gabarit produit). Relevé de 65 à 71 Ko, mesuré sur digitala11y. Reprise : feuilles de page par gabarit (css-sheets.html), après R2, avec test des 6 sites." },
     "minigo_exampleSite": { "kb": 64, "sheets": 4, "why": "Pagefind" },
     "resugo_exampleSite": { "kb": 64, "sheets": 3, "why": "galerie CV" }
   }
