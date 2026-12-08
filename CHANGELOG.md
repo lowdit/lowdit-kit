@@ -9,6 +9,11 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Modifié
 
+- **`doc-body` passe en couche `compositions`** (était `modeles`) : sa règle
+  `min-width: 0` battait `.with-sidebar > :last-child { min-inline-size: 100% }`
+  en mode `couches` (colonne écrasée à 390 px, cause 1 de docs/CSS.md). Rendu par
+  défaut inchangé. Banc `couches` : 976 → 452 écarts (Brand 553 → 141, fromago
+  22 → 0, repogo 10 → 0, minigo 63 → 42, sligo 141 → 131). Migrer : rien.
 - **R2 (D21) : `product-doc` et `zones` quittent le groupe « shell ».** La base
   générique `.doc-body` (largeur, tableaux, rythme des titres) passe dans la
   feuille `doc-body.css` (même couche `modeles`, même place). `product-doc`
