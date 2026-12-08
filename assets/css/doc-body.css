@@ -1,0 +1,43 @@
+/* Base générique d'un corps de page : largeur, tableaux, rythme des titres.
+   Sortie de product-doc.css et zones.css (R2, D21) : fromago, sligo, repogo et
+   lowdit-site s'en servent sans la mise en page « produit ». Même couche
+   (modeles) et même place dans l'ordre qu'avant la scission. */
+
+.doc-body {
+  min-width: 0;
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+  padding-inline: max(3px, var(--lowdit-space-1, 0.25rem));
+}
+
+.doc-body:has(table) {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.doc-body table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.doc-body :is(th, td) {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  vertical-align: top;
+}
+
+.doc-body :is(h2, h3):not(:where(.lowdit-accordion *, .lowdit-disclosure *, .lowdit-demo *)) {
+  margin-top: var(--lowdit-space-6, 2rem);
+}
+
+/* Corps markdown sans h2 : prose plus serrée */
+.doc-body:not(:has(h2)) {
+  --lowdit-prose-block-gap: var(--lowdit-space-3, 1rem);
+}
+
+.doc-body:not(:has(h2)) > :first-child {
+  margin-block-start: 0;
+}

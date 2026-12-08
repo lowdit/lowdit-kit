@@ -53,32 +53,6 @@
   }
 }
 
-.doc-body {
-  min-width: 0;
-  max-inline-size: 100%;
-  overflow-wrap: break-word;
-  padding-inline: max(3px, var(--lowdit-space-1, 0.25rem));
-}
-
-.doc-body:has(table) {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.doc-body table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
-
-.doc-body :is(th, td) {
-  overflow-wrap: anywhere;
-  hyphens: auto;
-  font-size: 0.88rem;
-  line-height: 1.4;
-  vertical-align: top;
-}
-
 .doc-nav ul {
   list-style: none;
   margin: 0;
@@ -130,9 +104,6 @@
   margin-block-start: var(--lowdit-space-5);
 }
 
-.doc-body :is(h2, h3):not(:where(.lowdit-accordion *, .lowdit-disclosure *, .lowdit-demo *)) {
-  margin-top: var(--lowdit-space-6, 2rem);
-}
 /* Pages `layout: composition` — même sommaire de section que les pages doc.
    La carte hub-shell reste dans la colonne de droite ; la nav est sticky. */
 .lowdit-composition-layout {

@@ -166,6 +166,7 @@
       "components/accordion": "patterns",
       "components/disclosure": "patterns",
       "components/quiz-drill": "patterns",
+      "doc-body": "modeles",
       "product-doc": "modeles",
       "zones": "modeles",
       "views/status-observatory": "modeles",

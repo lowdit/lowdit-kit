@@ -93,15 +93,6 @@
   margin-block-start: 0;
 }
 
-/* Corps markdown sans h2 : prose plus serrée */
-.doc-body:not(:has(h2)) {
-  --lowdit-prose-block-gap: var(--lowdit-space-3, 1rem);
-}
-
-.doc-body:not(:has(h2)) > :first-child {
-  margin-block-start: 0;
-}
-
 /* Zone qui ne contient qu'un tableau */
 .lowdit-region:has(> table:only-child) {
   overflow-x: auto;

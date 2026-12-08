@@ -9,7 +9,8 @@ Rôle : couche 4 : coque HTML, framework CSS, marque par défaut.
 - Branche `main`, dernier commit `ce4b79c` (2026-12-07 14:18), 1 commit non poussé, arbre propre.
 - Tags : `pre-nettoyage`, `v0.1.0`, `v0.2.0` ; pas de `v1.0.0` (R7).
 - Cascade : par défaut seule la couche `marque` est appliquée ; `[params.lowdit] cascade = "couches"` applique toute la table (D18 : défaut à la fin de la phase 2, non fait).
-- `!important` dans `assets/css` : 41 (`checka11y` 33, `overgo/reset` 4, `mermaid`, `utils`, `tokens/motion` 1 chacun). Cap R2 : 0.
+- `!important` déclarés dans `assets/css` : 4, tous dans `overgo/reset.css` (`prefers-reduced-motion`). `checka11y.css` (33) est hors cascade ; le reste est en commentaire (recompté le 2026-12-08 ; l'état du matin disait 41).
+- **R2 fait le 2026-12-08 (non commité)** : `product-doc` et `zones` hors du groupe « shell » ; base `.doc-body` dans `doc-body.css` ; `product-doc` en feuille de page du kit (`layouts: [product]`, `data/lowdit/modules/lowdit-kit.yaml`) ; feuilles déclarées placées avant `utils` ; plafond fromago maintenu à 71 Ko (D21 : fromago hors cible de R2) ; mesuré 65 Ko. Banc kit avant/après sur 12 sites : 0 écart. Non fait : couches par défaut, régions, `!important` (suite de R2).
 - D7 à moitié : le bloc `accents:` de `data/lowdit/marque.yaml:87` génère encore `--lowdit-accent-*`.
 - Régions : liste dans `contract/api.json` (clé `regions`). Pas de `PROJECT_STATE`, `DECISIONS` ni `AGENTS` jusqu'ici.
 
@@ -26,8 +27,8 @@ Rôle : couche 4 : coque HTML, framework CSS, marque par défaut.
 
 ## Écarts connus
 
-- **2026-12-08, voulu par l'humain** : `lowdit-kit/scripts/css-budget.json` (non commité) relève le plafond fromago de 65 à 71 Ko, exception temporaire datée. Inscrit dans D21 : exception maintenue, fromago sort des cibles de R2 (fonctionne seul, hors site). `./test-all.sh --sans-banc` du 2026-12-08 est vert sur ce pas à cause de ce relèvement, pas parce que le CSS a diminué (toujours 71 Ko).
-- Cap R2 non atteint : couches non effectives par défaut, 41 `!important`.
+- Exception fromago 71 Ko (2026-12-08, D21) maintenue ; fromago mesure 65 Ko après R2.
+- Cap R2 partiel : couches non effectives par défaut ; 4 `!important` (cap : 0).
 - `hugo-pages.yml` suit les modules (`follow`, défaut) ; le workflow lowdit-site était appelé en `@v0.2.0` (corrigé en `@main` le 2026-12-08).
 
 ## Prochaine étape (cap)

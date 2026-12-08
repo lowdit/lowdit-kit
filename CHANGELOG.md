@@ -7,6 +7,20 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+### Modifié
+
+- **R2 (D21) : `product-doc` et `zones` quittent le groupe « shell ».** La base
+  générique `.doc-body` (largeur, tableaux, rythme des titres) passe dans la
+  feuille `doc-body.css` (même couche `modeles`, même place). `product-doc`
+  est une feuille de page du kit (`layouts: [product]`) ; Brand, repogo et
+  lowdit-site la déclarent chacun ; `zones` est déclarée par Brand seul.
+  Les feuilles déclarées sans `quand` passent désormais **avant** `utils`
+  (dernière du groupe), et une feuille déjà déclarée sur toute page n'est pas
+  reposée par un `quand`. Mesure : fromago production 71 → 65 Ko mesurés (plafond 71 maintenu, D21), banc
+  kit avant/après sur 12 sites : 0 écart. Migrer : un module qui pose
+  `.doc-nav` ou `.lowdit-product` déclare `product-doc` dans son
+  `data/lowdit/modules/<nom>.yaml`.
+
 ### Retiré
 
 - **Règle `.repogo-toc` retirée** de `lowdit-shell.css` (dépréciée le

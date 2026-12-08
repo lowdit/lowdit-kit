@@ -71,7 +71,7 @@
   "tokens" (slice "marque" "rythme" "tokens/layout" "tokens/templates" "tokens/motion" "tokens/elevation")
   "overgo" (slice "overgo/reset" "overgo/elements" "overgo/prose")
   "system" (slice "lowdit-system")
-  "shell"  (slice "lowdit-shell" "components/forms" "components/buttons" "components/navigation" "components/card" "components/accordion" "components/disclosure" "product-doc" "zones" "utils")
+  "shell"  (slice "lowdit-shell" "components/forms" "components/buttons" "components/navigation" "components/card" "components/accordion" "components/disclosure" "doc-body" "utils")
   "site"   (site.Params.lowdit.styles | default (slice "site-overrides"))
 -}}
 {{- $layers := dict
@@ -82,7 +82,7 @@
   "lowdit-system" "elements"
   "components/forms" "elements" "components/buttons" "elements" "components/card" "elements"
   "lowdit-shell" "patterns" "components/navigation" "patterns" "components/accordion" "patterns" "components/disclosure" "patterns"
-  "product-doc" "modeles" "zones" "modeles"
+  "doc-body" "modeles" "product-doc" "modeles" "zones" "modeles"
   "utils" "site"
   "mermaid" "elements" "components/quiz-drill" "patterns" "views/status-observatory" "modeles"
 -}}
@@ -116,7 +116,20 @@
     {{- errorf "Lowdit : data/lowdit/modules/%s.yaml : une entrée de « feuilles » sans « feuille » (nom)" $f.module -}}
   {{- end -}}
 {{- end -}}
-{{- $names = merge $names (dict "shell" ((index $names "shell") | append $declared)) -}}
+{{- /* Une feuille déjà déclarée sur toute page (groupe « shell ») n'est pas
+       reposée en feuille de page par un autre module : elle passerait deux
+       fois, la seconde après les feuilles du site. */ -}}
+{{- $kept := slice -}}
+{{- range $pageSheets -}}
+  {{- if or .partial .media (isset . "pagedjs") (index . "apres-build") (not (in $declared .feuille)) -}}
+    {{- $kept = $kept | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $pageSheets = $kept -}}
+{{- /* Les feuilles déclarées passent avant « utils », qui reste la dernière du
+       groupe : une utilité surcharge un composant ou une vue (utils.css). */ -}}
+{{- $shell := index $names "shell" -}}
+{{- $names = merge $names (dict "shell" ((first (sub (len $shell) 1) $shell) | append $declared | append (index $shell (sub (len $shell) 1)))) -}}
 {{- $model := slice -}}
 {{- with partial "lowdit/resolve-view.html" . -}}
   {{- $model = slice (printf "views/%s" .) -}}

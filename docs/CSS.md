@@ -20,7 +20,7 @@ les fichiers se nomment par couche et par rôle.
 | Base | `assets/css/overgo/` (`reset`, `elements`, `prose`) | `lowdit/overgo.html` |
 | Compositions | `assets/css/compositions.css` | `lowdit/head.html` |
 | Modèle | `assets/css/views/<modèle>.css` du module qui le sert | `lowdit/view-styles.html` |
-| Coque, composants, documentation, zones, utilitaires | `lowdit-shell.css`, `components/*.css`, `product-doc.css`, `zones.css`, `utils.css` | `_default/baseof.html` |
+| Coque, composants, base documentaire, utilitaires | `lowdit-shell.css`, `components/*.css`, `doc-body.css`, `utils.css` (puis les feuilles déclarées sans `quand`, avant `utils`) | `_default/baseof.html` |
 | Site | `[params.lowdit] styles` (défaut `site-overrides`) | `_default/baseof.html` |
 | Feuilles de page | déclarées par un module ou un site, avec conditions (§1, « Feuilles de page ») | `_default/baseof.html`, après la feuille « page » |
 
@@ -125,8 +125,8 @@ plus tard en v1.0.0.
 
 | Feuille ou règle | Consommateurs relevés | Propriétaire cible |
 | --- | --- | --- |
-| `product-doc.css` | `section/installation` et `single.product` du kit ; `.doc-body`/`.doc-nav` dans Brand, repogo, fromago, sligo | Brand : vue « doc » (couche `modeles`) ; les pages Installation des modules prennent le gabarit de base du kit (région `corps`) |
-| `zones.css` | `.lowdit-regions`/`.lowdit-region` (Brand), `.hub-shell`, `.content-hero` (Brand) | régions → coque du kit (exposées) ; `hub-shell` et `content-hero` → Brand |
+| `product-doc.css` | `section/installation` et `single.product` du kit (feuille de page, `quand: { layouts: [product] }`, `data/lowdit/modules/lowdit-kit.yaml`) ; `.doc-nav` dans Brand, repogo et lowdit-site (déclarée par chacun) ; `.doc-body` est dans `doc-body.css` (R2, D21) | Brand : vue « doc » (couche `modeles`) ; les pages Installation des modules prennent le gabarit de base du kit (région `corps`) |
+| `zones.css` | `.lowdit-regions`/`.lowdit-region` (Brand), `.hub-shell`, `.content-hero` (Brand) ; plus dans le kit : Brand la déclare (`data/lowdit/modules/lowdit-brand.yaml`) | régions → coque du kit (exposées) ; `hub-shell` et `content-hero` → Brand |
 | `components/quiz-drill.css` | quizago (`index.html`), fiches Brand (`component-styles`) | quizago `views/drill.css` (feuille déclarée) |
 | `views/status-observatory.css` | aucun gabarit du kit | lowdit-observer |
 | `charte-premium.css` | lowtus (par son nom) | **fondue** dans la coque (ci-dessous) ; fichier vide, retiré avec la reprise de lowtus |
