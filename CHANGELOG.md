@@ -9,6 +9,13 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Modifié
 
+- **D18 : le mode `couches` devient le défaut.** `[params.lowdit] cascade` absent
+  équivaut à `"couches"` : chaque feuille est rangée dans sa couche (table
+  `$layers`). L'ancien mode reste disponible par `cascade = "marque"` (seule
+  la couche `marque`), **déprécié**, retiré à une version mineure suivante
+  (`docs/TAGS-MODULES-HUGO.md`). Mesure : banc kit avant/après sur 12 sites,
+  0 écart. Migrer : rien, sauf un site qui veut garder l'ancien rendu :
+  `cascade = "marque"` dans `[params.lowdit]`.
 - **R2 : `catalog/styles` rangé en couche `modeles` en mode `couches`.** Le `<style>` en ligne n'est dans
   aucune couche et battait les feuilles de modèle et de site (cartes de sligo, de lowdit-site). En mode
   `couches` il est enveloppé dans `@layer modeles` ; en rendu par défaut il reste identique (aucun

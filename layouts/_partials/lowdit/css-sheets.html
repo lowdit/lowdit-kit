@@ -18,16 +18,15 @@
   feuille d'un modèle va dans `modeles`, les feuilles du site
   ([params.lowdit] styles) dans `site`.
 
-  Mise en service progressive (R2a : aucun changement visuel) :
-  - par défaut, seule la couche `marque` (polices, marque, jetons) est
-    appliquée ; le reste est assemblé hors couche, dans l'ordre d'avant.
-    Raison : une feuille hors assemblage (lien propre d'un module, <style>
-    en ligne) passe après toute couche, et des règles comptent encore sur
-    leur spécificité face à une feuille d'une autre couche (relevé :
-    docs/CSS.md, « Couches ») ;
-  - [params.lowdit] cascade = "couches" applique toute la table : sert à
-    voir l'effet, puis devient le défaut une fois les modules branchés
-    (R2b).
+  Mode de la cascade (D18, bascule du 2026-12-08) :
+  - par défaut (`cascade` absent ou "couches"), toute la table est
+    appliquée : chaque feuille dans sa couche ;
+  - [params.lowdit] cascade = "marque" garde l'ancien mode : seule la couche
+    `marque` (polices, marque, jetons) est appliquée, le reste est assemblé
+    hors couche, dans l'ordre d'avant. Déprécié, retiré selon
+    docs/TAGS-MODULES-HUGO.md. Une feuille hors assemblage (lien propre d'un
+    module, <style> en ligne) passe après toute couche : le <style> du
+    partial catalog/styles se range lui-même en couche `modeles`.
 
   Enveloppe seulement dans la feuille assemblée (argument "bundle" true,
   lowdit/css-bundle) : les liens séparés (view-tokens, overgo, view-styles,
@@ -87,7 +86,7 @@
   "mermaid" "elements" "components/quiz-drill" "patterns" "views/status-observatory" "modeles"
 -}}
 {{- range index $names "site" }}{{ $layers = merge $layers (dict . "site") }}{{ end -}}
-{{- $full := eq (site.Params.lowdit.cascade | default "") "couches" -}}
+{{- $full := ne (site.Params.lowdit.cascade | default "couches") "marque" -}}
 {{- /* Feuilles déclarées par les modules (lowdit/modules). */ -}}
 {{- $layerNames := split $order ", " -}}
 {{- $declared := slice -}}

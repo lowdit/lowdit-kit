@@ -132,7 +132,7 @@
     }
   ],
   "layers": {
-    "$comment": "K5. Ordre déclaré en tête de la feuille assemblée « base » ; le kit range chaque feuille à l'assemblage (lowdit/css-sheets, table $layers). Défaut : seule « marque » appliquée ; [params.lowdit] cascade = \"couches\" applique toute la table. Doc : docs/CSS.md, « Couches CSS ».",
+    "$comment": "K5. Ordre déclaré en tête de la feuille assemblée « base » ; le kit range chaque feuille à l'assemblage (lowdit/css-sheets, table $layers). Défaut (D18, 2026-12-08) : toute la table appliquée ; [params.lowdit] cascade = \"marque\" garde l'ancien mode (seule « marque » en couche), déprécié. Doc : docs/CSS.md, « Couches CSS ».",
     "order": [
       "reset",
       "marque",

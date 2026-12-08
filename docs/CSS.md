@@ -74,9 +74,10 @@ var(--lowdit-anchor-offset) }` (couche `base`, `overgo/elements`) ; le
 jeton (`tokens/layout`) est **responsive** — 5rem, 7rem sous 48rem
 (l'en-tête wrappe). C2 — 2026-12-04.
 
-**État (2026-12-01)** : par défaut seule la couche `marque` est appliquée ;
-le reste est assemblé hors couche, dans l'ordre d'avant.
-`[params.lowdit] cascade = "couches"` applique toute la table.
+**État (2026-12-08, D18)** : par défaut toute la table est appliquée, chaque
+feuille dans sa couche. `[params.lowdit] cascade = "marque"` garde l'ancien
+mode (seule la couche `marque`, le reste hors couche) ; il est déprécié et
+sera retiré selon `docs/TAGS-MODULES-HUGO.md`.
 
 Mesure du passage au défaut `couches` (styles calculés, outil
 `lowdit-brand/scripts/ui-check/style-snapshot.mjs`, 353 pages des 12 sites de
