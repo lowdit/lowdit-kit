@@ -103,6 +103,9 @@ polices:
 rythme:
   type-xs: "clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem)"
   type-sm: "clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem)"
+  type-sm-1: "0.85rem"   # R3 (2026-12-08) : valeurs fixes déjà écrites en dur dans le code ; à replier sur les pas fluides au temps 2
+  type-sm-2: "0.9rem"
+  type-sm-3: "0.95rem"
   type-base: "clamp(1rem, 0.96rem + 0.2vw, 1.0625rem)"
   type-md: "clamp(1.0625rem, 1.02rem + 0.25vw, 1.1875rem)"
   type-lg: "clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem)"
@@ -119,6 +122,7 @@ rythme:
   radius-md: "8px"
   radius-lg: "14px"
   radius-xl: "22px"
+  radius-pill: "999px"
   line-tight: "1.12"
   line-body: "1.55"
   tracking-tight: "-0.02em"

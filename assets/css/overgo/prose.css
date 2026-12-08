@@ -142,7 +142,7 @@ a {
   width: 100%;
   border-collapse: collapse;
   margin: 1.4rem 0;
-  font-size: 0.95rem;
+  font-size: var(--lowdit-type-sm-3);
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(table:not([class])) :is(th, td) {
@@ -197,7 +197,7 @@ a {
   margin: 1.4rem 0;
   padding: 1rem 1.25rem;
   font-family: var(--lowdit-font-mono);
-  font-size: 0.85rem;
+  font-size: var(--lowdit-type-sm-1);
   line-height: 1.55;
   overflow-x: auto;
   border: 1px solid var(--lowdit-color-line);
