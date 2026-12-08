@@ -9,6 +9,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Modifié
 
+- **Banc : capture figée** (`scripts/banc/banc.mjs --figer D` / `--contre D`). La bascule D18 rendait la comparaison « couches contre défaut » vide (0 par construction). Le banc enregistre les styles calculés de chaque site, puis compare le rendu courant à cette capture (sortie 1 au moindre écart). Les options `--avant`, `--apres` et `--reference` restent. Migrer : rien.
 - **R2 : `check-css-layers` interdit `!important`** hors la règle de mouvement réduit de `overgo/reset.css` (4 au plus ; couche la plus basse, où un `!important` l'emporte sur toutes les couches) et les outils de debug. Rien à retirer dans le kit : les quatre restants sont voulus (accessibilité). Migrer : rien.
 - **D18 : le mode `couches` devient le défaut.** `[params.lowdit] cascade` absent
   équivaut à `"couches"` : chaque feuille est rangée dans sa couche (table

@@ -16,6 +16,11 @@
 // --apres HUGO_MODULE_WORKSPACE=<courant.work> (l'environnement du shell
 // s'applique aux deux builds, ces options le complètent).
 //
+// Capture figée (R2, 2026-12-08) : `--figer D` enregistre dans D, par site, les styles calculés du
+// rendu courant (D/<site>.json.gz) ; `--contre D` compare le rendu courant à cette capture et sort 1 au
+// moindre écart. On change le rendu volontairement, on lit la liste des écarts, puis on refige. La capture
+// dépend du navigateur et des polices de la machine : la refaire si l'un des deux change.
+//
 // Options :
 //   --avant K=V        variable du build « avant » (répétable ; défaut : aucune)
 //   --apres K=V        variable du build « après » (répétable ; défaut : cascade couches)
@@ -38,10 +43,11 @@ import fs from 'node:fs'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
+import zlib from 'node:zlib'
 import { launchBrowser } from './lib/cdp.mjs'
 import { diffSnapshots, formatDiff, snapshot } from './style-snapshot.mjs'
 
-const USAGE = 'Usage : banc.mjs [--avant K=V] [--apres K=V] [--pages N] [--largeurs 390,1280] [--parallele P] [--dossier D] [--json F] [--reference F] <dossier-site>...'
+const USAGE = 'Usage : banc.mjs [--avant K=V] [--apres K=V] [--figer D | --contre D] [--pages N] [--largeurs 390,1280] [--parallele P] [--dossier D] [--json F] [--reference F] <dossier-site>...'
 
 const args = process.argv.slice(2)
 const opt = { avant: [], apres: [], pages: 60, largeurs: '390,1280', parallele: 3 }
@@ -53,13 +59,15 @@ for (let i = 0; i < args.length; i++) {
     return args[++i]
   }
   if (a === '--avant' || a === '--apres') opt[a.slice(2)].push(val())
-  else if (['--pages', '--largeurs', '--parallele', '--dossier', '--json', '--reference'].includes(a)) opt[a.slice(2)] = val()
+  else if (['--pages', '--largeurs', '--parallele', '--dossier', '--json', '--reference', '--figer', '--contre'].includes(a)) opt[a.slice(2)] = val()
   else if (a === '-h' || a === '--help') { console.log(USAGE); process.exit(0) }
   else if (a.startsWith('--')) { console.error(`option inconnue : ${a}\n${USAGE}`); process.exit(2) }
   else sites.push(path.resolve(a))
 }
 if (!sites.length) { console.error(USAGE); process.exit(2) }
-if (!opt.apres.length) opt.apres.push('HUGO_PARAMS_LOWDIT_CASCADE=couches')
+if (opt.figer && opt.contre) { console.error(`--figer et --contre s'excluent\n${USAGE}`); process.exit(2) }
+const capture = Boolean(opt.figer || opt.contre)
+if (!opt.apres.length && !capture) opt.apres.push('HUGO_PARAMS_LOWDIT_CASCADE=couches')
 const envOf = (list) => Object.fromEntries(list.map((kv) => {
   const j = kv.indexOf('=')
   if (j < 1) { console.error(`variable attendue K=V : ${kv}`); process.exit(2) }
@@ -139,36 +147,49 @@ async function measure(name, site) {
   fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(dir, { recursive: true })
   const rel = path.relative(process.cwd(), site) || '.'
-  for (const side of ['avant', 'apres']) {
+  const sides = capture ? ['apres'] : ['avant', 'apres']
+  for (const side of sides) {
     const r = await hugo(site, path.join(dir, side), ENV[side])
     if (r.code !== 0) {
       fs.writeFileSync(path.join(dir, `${side}.err`), r.err)
       return { dossier: rel, erreur: `build ${side} : hugo code ${r.code} — ${r.err.split('\n').find((l) => /ERROR|error/.test(l)) ?? r.err.slice(0, 200)}` }
     }
   }
-  const pages = pagesOf(path.join(dir, 'avant'))
+  const pages = pagesOf(path.join(dir, sides[0]))
   fs.writeFileSync(path.join(dir, 'pages.txt'), pages.join('\n') + '\n')
   const browser = await launchBrowser()
   const warnings = []
   const snaps = {}
   try {
-    for (const side of ['avant', 'apres']) {
+    for (const side of sides) {
       const srv = await serve(path.join(dir, side))
       try {
         snaps[side] = await snapshot(srv.url, pages, { widths, browser, warn: (m) => warnings.push(`${side} ${m}`) })
       } finally { srv.close() }
     }
   } finally { await browser.close() }
+  if (opt.figer) {
+    fs.mkdirSync(path.resolve(opt.figer), { recursive: true })
+    fs.writeFileSync(path.join(path.resolve(opt.figer), `${name}.json.gz`), zlib.gzipSync(JSON.stringify(snaps.apres)))
+    fs.rmSync(path.join(dir, 'apres'), { recursive: true, force: true })
+    return { ecarts: 0, dom: 0, pages: pages.length, vues: Object.keys(snaps.apres).length, dossier: rel, fige: true }
+  }
+  if (opt.contre) {
+    const f = path.join(path.resolve(opt.contre), `${name}.json.gz`)
+    if (!fs.existsSync(f)) return { dossier: rel, erreur: `pas de capture pour ${name} dans ${opt.contre} (banc.mjs --figer)` }
+    snaps.avant = JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString('utf8'))
+  }
   const d = diffSnapshots(snaps.avant, snaps.apres)
   fs.writeFileSync(path.join(dir, 'diff.txt'), formatDiff(d) + '\n')
   if (warnings.length) fs.writeFileSync(path.join(dir, 'ignores.txt'), warnings.join('\n') + '\n')
   if (keep) for (const side of ['avant', 'apres']) fs.writeFileSync(path.join(dir, `${side}.json`), JSON.stringify(snaps[side]))
-  else for (const side of ['avant', 'apres']) fs.rmSync(path.join(dir, side), { recursive: true, force: true })
+  else for (const side of sides) fs.rmSync(path.join(dir, side), { recursive: true, force: true })
   return { ecarts: d.rows.length, dom: d.structural, pages: pages.length, vues: Object.keys(snaps.avant).length, dossier: rel,
     ...(warnings.length ? { ignores: warnings.length } : {}) }
 }
 
 const REF = opt.reference ? JSON.parse(fs.readFileSync(opt.reference, 'utf8')).sites ?? {} : {}
+if (opt.contre) for (const n of names.keys()) REF[n] = { ecarts: 0 }
 const results = {}
 const queue = [...names]
 const t0 = Date.now()
@@ -207,10 +228,10 @@ console.error(`banc : ${out.total} écart(s), ${((Date.now() - t0) / 1000).toFix
 if (!keep) fs.rmSync(work, { recursive: true, force: true })
 
 let code = Object.values(ordered).some((r) => r.erreur) ? 2 : 0
-if (opt.reference && code === 0) {
+if ((opt.reference || opt.contre) && code === 0) {
   for (const [n, r] of Object.entries(ordered)) {
     const before = REF[n]?.ecarts
-    if (before !== undefined && r.ecarts > before) { console.error(`✗ ${n} : ${r.ecarts} écart(s) > ${before} (référence)`); code = 1 }
+    if (before !== undefined && r.ecarts > before) { console.error(`✗ ${n} : ${r.ecarts} écart(s) > ${before} (${opt.contre ? 'capture figée' : 'référence'})`); code = 1 }
   }
 }
 process.exit(code)

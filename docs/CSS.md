@@ -93,9 +93,9 @@ pedago 1, work-maraichage 1 ; lowtus et quizago 0). Mesure versionnée du
 2026-12-02 (banc du kit, ci-dessous, redirections d'alias exclues de
 l'échantillon) : mêmes chiffres, sauf Brand **557** sur ses 58 pages
 réelles (les 478 du 01/12 comptaient 38 redirections d'alias, qui
-mesuraient la page cible). Référence et cliquet : `banc-base.json` du dépôt
-de l'univers, rejoué par son `test-all.sh`. Le défaut reste donc
-`marque`. Causes, par
+mesuraient la page cible). Mesure historique (2026-12-02) ; le défaut est
+`couches` depuis le 2026-12-08 (D18) et le banc compare maintenant à une capture figée
+(`lowdit-univers/banc-capture/`). Causes, par
 propriétaire :
 
 1. **Pages Installation et fiches produit (kit)** : `product-doc` (couche
@@ -370,14 +370,21 @@ exclues) à 390 et 1280 px, puis les **écarts distincts** (signature
 d'élément × propriété × valeur avant → après), en JSON.
 
 ```sh
-# Ce qui sépare chaque site du défaut `couches` :
-node scripts/banc/banc.mjs --json ecarts.json <site> <module>/exampleSite …
+# Capture figée (R2, 2026-12-08) : enregistrer le rendu courant, puis le comparer.
+node scripts/banc/banc.mjs --figer capture/ <site> <module>/exampleSite …
+node scripts/banc/banc.mjs --contre capture/ <sites…>      # sortie 1 au moindre écart
 # Un changement du kit ne change aucun rendu (deux états du kit) :
 node scripts/banc/banc.mjs --avant HUGO_MODULE_WORKSPACE=ref.work \
   --apres HUGO_MODULE_WORKSPACE=courant.work <sites…>
 # Aucun écart nouveau face à une référence (sortie 1 sinon) :
-node scripts/banc/banc.mjs --reference banc-base.json <sites…>
+node scripts/banc/banc.mjs --reference ref.json <sites…>
 ```
+
+La capture de l'univers est `lowdit-univers/banc-capture/` (une capture gzip par site, 1 Mo
+en tout), comparée par `test-all.sh`. Un changement de rendu voulu (marque, R3) : lire la liste
+des écarts, la valider, puis `test-all.sh --maj-banc`. La capture dépend du navigateur et des
+polices de la machine : la refaire si l'un des deux change. Le relevé attend que la page se
+stabilise (un script différé peut déplacer `main` après le chargement).
 
 `--dossier D` garde les builds, les instantanés et un `diff.txt` lisible par
 site. `style-snapshot.mjs snap|diff` reste utilisable seul. Le banc ne
