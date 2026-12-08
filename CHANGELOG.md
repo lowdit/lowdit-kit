@@ -9,6 +9,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Modifié
 
+- **R2 : `check-css-layers` interdit `!important`** hors la règle de mouvement réduit de `overgo/reset.css` (4 au plus ; couche la plus basse, où un `!important` l'emporte sur toutes les couches) et les outils de debug. Rien à retirer dans le kit : les quatre restants sont voulus (accessibilité). Migrer : rien.
 - **D18 : le mode `couches` devient le défaut.** `[params.lowdit] cascade` absent
   équivaut à `"couches"` : chaque feuille est rangée dans sa couche (table
   `$layers`). L'ancien mode reste disponible par `cascade = "marque"` (seule

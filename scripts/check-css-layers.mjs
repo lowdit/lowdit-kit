@@ -7,6 +7,7 @@
  *  2. Pas de rythme global : aucun sélecteur ne commence par `li + li` (le
  *     rythme des listes appartient à la prose ou au composant).
  *  3. Pas de sélecteur dupliqué dans une même liste (`.a, .a { }`).
+ *  4. Pas de `!important`, sauf mouvement réduit (overgo/reset.css, 4 au plus) et outils de debug.
  *
  * Usage : node scripts/check-css-layers.mjs   (sortie 0 si conforme)
  */
@@ -63,6 +64,17 @@ for (const file of allFiles) {
       }
     }
   }
+}
+
+// 4. `!important` : seules exceptions, la règle de mouvement réduit de overgo/reset.css (couche la
+// plus basse : un `!important` y l'emporte sur toutes les couches, docs/CSS.md) et les outils de
+// debug (hors cascade). Quatre au plus dans reset.css.
+const IMPORTANT_OK = new Map([["assets/css/overgo/reset.css", 4], ["assets/css/checka11y.css", Infinity], ["assets/css/debug.css", Infinity], ["assets/css/debug-test-assist.css", Infinity]]);
+for (const file of allFiles) {
+  const rel = relative(kit, file);
+  const n = (readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").match(/!important/g) || []).length;
+  const max = IMPORTANT_OK.get(rel) ?? 0;
+  if (n > max) failures.push(`${rel} — ${n} !important (permis : ${max}) ; ranger la règle dans la bonne couche`);
 }
 
 if (failures.length) {

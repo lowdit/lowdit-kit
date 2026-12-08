@@ -314,7 +314,7 @@ une feuille `apres-build`). Code : `lowdit/document-feuilles`,
 
 **`!important`** : seuls restent les quatre de `overgo/reset` (mouvement
 réduit, couche la plus basse : un `!important` y l'emporte sur toutes les
-couches) et ceux de `checka11y` (outil de debug). Retirés : les trois de
+couches) et ceux de `checka11y` (outil de debug). Contrôlé par `scripts/check-css-layers.mjs` (règle 4) : aucun `!important` ailleurs dans `assets/css`. Retirés : les trois de
 `tokens/motion.css` (doublon de `reset`) et celui de `mermaid.css`
 (`.mermaid.meetings text:not(#lowdit)` : spécificité d'identifiant).
 
