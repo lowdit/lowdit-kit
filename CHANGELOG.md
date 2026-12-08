@@ -9,6 +9,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Modifié
 
+- **Banc : le relevé attend que la page se stabilise** (`scripts/banc/style-snapshot.mjs`) : un script différé (pedago.js) déplaçait `main` après le chargement et faisait varier pedago de 0 à 3 écarts d'une mesure à l'autre. Trois relevés identiques de suite (60 ms), 2 s au plus. Mesure : même état comparé à lui-même, 3 fois : 0 écart (2 avant). Coût : banc 185 s → 263 s. Migrer : rien.
 - **`doc-body` passe en couche `compositions`** (était `modeles`) : sa règle
   `min-width: 0` battait `.with-sidebar > :last-child { min-inline-size: 100% }`
   en mode `couches` (colonne écrasée à 390 px, cause 1 de docs/CSS.md). Rendu par
