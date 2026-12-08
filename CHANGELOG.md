@@ -9,6 +9,12 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Modifié
 
+- **R2 : `catalog/styles` rangé en couche `modeles` en mode `couches`.** Le `<style>` en ligne n'est dans
+  aucune couche et battait les feuilles de modèle et de site (cartes de sligo, de lowdit-site). En mode
+  `couches` il est enveloppé dans `@layer modeles` ; en rendu par défaut il reste identique (aucun
+  changement pour les sites sans `cascade = "couches"`). Partial et API inchangés ; la sortie en feuille
+  déclarée reste à faire (dépréciation prévue). Même correctif pour `.doc-body :is(h2, h3)` : exclu du
+  premier enfant, que la prose du kit met à 0. Banc `couches` : sligo 39 → 0.
 - **Banc : le relevé attend que la page se stabilise** (`scripts/banc/style-snapshot.mjs`) : un script différé (pedago.js) déplaçait `main` après le chargement et faisait varier pedago de 0 à 3 écarts d'une mesure à l'autre. Trois relevés identiques de suite (60 ms), 2 s au plus. Mesure : même état comparé à lui-même, 3 fois : 0 écart (2 avant). Coût : banc 185 s → 263 s. Migrer : rien.
 - **`doc-body` passe en couche `compositions`** (était `modeles`) : sa règle
   `min-width: 0` battait `.with-sidebar > :last-child { min-inline-size: 100% }`

@@ -29,7 +29,9 @@
   vertical-align: top;
 }
 
-.doc-body :is(h2, h3):not(:where(.lowdit-accordion *, .lowdit-disclosure *, .lowdit-demo *)) {
+/* Pas sur le premier enfant : la prose du kit (couche base) lui met 0 ; sans cette exclusion, cette règle
+   (couche compositions) la battrait en mode `couches`. */
+.doc-body :is(h2, h3):not(:first-child):not(:where(.lowdit-accordion *, .lowdit-disclosure *, .lowdit-demo *)) {
   margin-top: var(--lowdit-space-6, 2rem);
 }
 

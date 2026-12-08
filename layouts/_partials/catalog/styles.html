@@ -1,4 +1,9 @@
-<style>
+{{- /* Style de la grille et des cartes de catalogue, posé en ligne par les gabarits qui l'appellent.
+       Un style en ligne n'est dans aucune couche : en mode `couches` il battait les feuilles de modèle
+       (R2). Dans ce mode il est donc rangé dans la couche `modeles`, comme les feuilles de modèle (la spécificité et l'ordre décident alors, comme en rendu par défaut) ; sinon il reste tel quel (rendu
+       par défaut inchangé). Dépréciation prévue : feuille déclarée (docs/CSS.md, « Feuilles de page »). */ -}}
+{{- $couches := eq (site.Params.lowdit.cascade | default "") "couches" -}}
+<style>{{ if $couches }}{{ "@layer modeles {" | safeCSS }}{{ end }}
   .catalog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
@@ -164,4 +169,4 @@
     font-size: 0.8125rem;
     opacity: 0.65;
   }
-</style>
+{{ if $couches }}{{ "}" | safeCSS }}{{ end }}</style>
