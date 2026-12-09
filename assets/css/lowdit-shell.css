@@ -21,7 +21,7 @@
   background: color-mix(in srgb, var(--lowdit-color-background) 88%, var(--lowdit-color-surface));
   border-bottom: 1px solid color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--lowdit-color-surface) 60%, transparent);
-  padding: 1rem clamp(1rem, 4vw, 2rem);
+  padding-block: 1rem;
 }
 
 @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
@@ -34,6 +34,7 @@
 .lowdit-header__inner {
   max-width: var(--lowdit-content-default, 64rem);
   margin: 0 auto;
+  padding-inline: var(--lowdit-shell-gutter);
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
@@ -193,7 +194,7 @@ body[class*="lowdit--model-"] .lowdit-header__inner {
   margin: 0 auto;
   /* Marge haute par défaut : le contenu ne touche pas l'en-tête (un modèle
      peut la régler, ex. publisher). */
-  padding: var(--lowdit-space-5, 1.5rem) clamp(1rem, 4vw, 2rem) 3rem;
+  padding: var(--lowdit-space-5, 1.5rem) var(--lowdit-shell-gutter) 3rem;
 }
 
 .lowdit-main > h2 {
