@@ -21,6 +21,9 @@
 // moindre écart. On change le rendu volontairement, on lit la liste des écarts, puis on refige. La capture
 // dépend du navigateur et des polices de la machine : la refaire si l'un des deux change.
 //
+// `--exclure F` : fichier de pages écartées du relevé, une par ligne `site|/chemin/|raison` (`#` = commentaire).
+// Une page n'y entre que pour une cause établie et écrite (ex. mise en page changeant avec une iframe chargée à la demande).
+//
 // Options :
 //   --avant K=V        variable du build « avant » (répétable ; défaut : aucune)
 //   --apres K=V        variable du build « après » (répétable ; défaut : cascade couches)
@@ -47,7 +50,7 @@ import zlib from 'node:zlib'
 import { launchBrowser } from './lib/cdp.mjs'
 import { diffSnapshots, formatDiff, snapshot } from './style-snapshot.mjs'
 
-const USAGE = 'Usage : banc.mjs [--avant K=V] [--apres K=V] [--figer D | --contre D] [--pages N] [--largeurs 390,1280] [--parallele P] [--dossier D] [--json F] [--reference F] <dossier-site>...'
+const USAGE = 'Usage : banc.mjs [--avant K=V] [--apres K=V] [--figer D | --contre D] [--exclure F] [--pages N] [--largeurs 390,1280] [--parallele P] [--dossier D] [--json F] [--reference F] <dossier-site>...'
 
 const args = process.argv.slice(2)
 const opt = { avant: [], apres: [], pages: 60, largeurs: '390,1280', parallele: 3 }
@@ -59,7 +62,7 @@ for (let i = 0; i < args.length; i++) {
     return args[++i]
   }
   if (a === '--avant' || a === '--apres') opt[a.slice(2)].push(val())
-  else if (['--pages', '--largeurs', '--parallele', '--dossier', '--json', '--reference', '--figer', '--contre'].includes(a)) opt[a.slice(2)] = val()
+  else if (['--pages', '--largeurs', '--parallele', '--dossier', '--json', '--reference', '--figer', '--contre', '--exclure'].includes(a)) opt[a.slice(2)] = val()
   else if (a === '-h' || a === '--help') { console.log(USAGE); process.exit(0) }
   else if (a.startsWith('--')) { console.error(`option inconnue : ${a}\n${USAGE}`); process.exit(2) }
   else sites.push(path.resolve(a))
@@ -76,6 +79,17 @@ const envOf = (list) => Object.fromEntries(list.map((kv) => {
 const ENV = { avant: envOf(opt.avant), apres: envOf(opt.apres) }
 const widths = String(opt.largeurs).split(',').map(Number)
 const maxPages = Number(opt.pages)
+
+const EXCLUS = new Set()
+if (opt.exclure) {
+  for (const l of fs.readFileSync(opt.exclure, 'utf8').split('\n')) {
+    const t = l.trim()
+    if (!t || t.startsWith('#')) continue
+    const [site, page, raison] = t.split('|').map((x) => x?.trim())
+    if (!site || !page || !raison) { console.error(`--exclure : ligne invalide (site|/chemin/|raison attendu) : ${t}`); process.exit(2) }
+    EXCLUS.add(`${site}|${page}`)
+  }
+}
 
 const keep = Boolean(opt.dossier)
 const work = keep ? path.resolve(opt.dossier) : fs.mkdtempSync(path.join(os.tmpdir(), 'lowdit-banc-'))
@@ -155,7 +169,7 @@ async function measure(name, site) {
       return { dossier: rel, erreur: `build ${side} : hugo code ${r.code} — ${r.err.split('\n').find((l) => /ERROR|error/.test(l)) ?? r.err.slice(0, 200)}` }
     }
   }
-  const pages = pagesOf(path.join(dir, sides[0]))
+  const pages = pagesOf(path.join(dir, sides[0])).filter((p) => !EXCLUS.has(`${name}|${p}`))
   fs.writeFileSync(path.join(dir, 'pages.txt'), pages.join('\n') + '\n')
   const browser = await launchBrowser()
   const warnings = []
@@ -178,6 +192,7 @@ async function measure(name, site) {
     const f = path.join(path.resolve(opt.contre), `${name}.json.gz`)
     if (!fs.existsSync(f)) return { dossier: rel, erreur: `pas de capture pour ${name} dans ${opt.contre} (banc.mjs --figer)` }
     snaps.avant = JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString('utf8'))
+    for (const k of Object.keys(snaps.avant)) if (EXCLUS.has(`${name}|${k.slice(k.indexOf('|') + 1)}`)) delete snaps.avant[k]
   }
   const d = diffSnapshots(snaps.avant, snaps.apres)
   fs.writeFileSync(path.join(dir, 'diff.txt'), formatDiff(d) + '\n')

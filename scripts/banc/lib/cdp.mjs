@@ -332,6 +332,13 @@ export function usageFrom(fileUrl) {
 
 export async function emulate(page, { width, height, scheme, reducedMotion }) {
   await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 })
+  // Barres de défilement masquées par le protocole : `--hide-scrollbars` ne suffit pas toujours, et le réglage
+  // de macOS (barres toujours visibles avec une souris) ajoutait 15 px à l'écart de mise en page (1280 → 1265 px).
+  await page.send('Emulation.setScrollbarsHidden', { hidden: true }).catch(() => {})
+  // `scrollbar-gutter: stable` (overgo/reset.css) réserve 15 px quand macOS affiche des barres classiques (souris
+  // branchée) et 0 quand elles sont en surimpression : le rendu mesuré dépendait d'un réglage de la machine. Le
+  // banc neutralise la gouttière pour ses mesures (capture et comparaison à l'identique).
+  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: "(() => { const s = new CSSStyleSheet(); s.replaceSync('html{scrollbar-gutter:auto!important}'); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s] })()" }).catch(() => {})
   await page.send('Emulation.setEmulatedMedia', {
     features: [
       { name: 'prefers-color-scheme', value: scheme },

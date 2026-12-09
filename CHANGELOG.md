@@ -9,6 +9,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Modifié
 
+- **Banc : gouttière de défilement neutralisée, pages écartées.** `scrollbar-gutter: stable` (`overgo/reset.css`) réserve 15 px quand macOS affiche des barres classiques et 0 sinon : toutes les mesures bougeaient de 15 px selon un réglage de la machine (1280 → 1265 px). Le banc neutralise la gouttière (`lib/cdp.mjs`). Nouvelle option `--exclure F` (`site|/chemin/|raison`) pour écarter une page à cause établie. Migrer : rien.
 - **R3 (temps 1) : jetons `type-sm-1`, `type-sm-2`, `type-sm-3` et `radius-pill`**, et cliquet `scripts/check-litteraux.mjs` (tailles de texte et rayons littéraux ne peuvent que baisser). Les littéraux identiques du kit passent aux jetons : rendu inchangé (banc : 0 écart sur 12 sites). Migrer : rien.
 - **Banc : capture figée** (`scripts/banc/banc.mjs --figer D` / `--contre D`). La bascule D18 rendait la comparaison « couches contre défaut » vide (0 par construction). Le banc enregistre les styles calculés de chaque site, puis compare le rendu courant à cette capture (sortie 1 au moindre écart). Les options `--avant`, `--apres` et `--reference` restent. Migrer : rien.
 - **R2 : `check-css-layers` interdit `!important`** hors la règle de mouvement réduit de `overgo/reset.css` (4 au plus ; couche la plus basse, où un `!important` l'emporte sur toutes les couches) et les outils de debug. Rien à retirer dans le kit : les quatre restants sont voulus (accessibilité). Migrer : rien.
