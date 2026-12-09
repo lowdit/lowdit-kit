@@ -6,8 +6,16 @@
   gap: var(--lowdit-grid-gap-lg, 1.375rem);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.5rem), 1fr));
   margin: 0;
+  margin-block: 0.75rem 2.75rem;
   padding: 0;
   list-style: none;
+}
+
+/* Grille d'un module (minigo) : mêmes marges et puces retirées, la mise en grille est la sienne. */
+.lowdit-card-grid {
+  list-style: none;
+  padding: 0;
+  margin-block: 0.75rem 2.75rem;
 }
 
 .lowdit-cards[data-columns="2"] {
@@ -42,6 +50,7 @@
 
 .lowdit-card {
   position: relative;
+  min-block-size: 7.5rem;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -98,6 +107,23 @@
   line-height: var(--lowdit-line-body, 1.55);
   color: var(--lowdit-color-text-muted);
   max-width: 48ch;
+}
+
+.lowdit-card__kicker {
+  display: block;
+  margin-block-end: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: var(--lowdit-tracking-label, 0.04em);
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--lowdit-color-text) 62%, var(--lowdit-color-text-subtle));
+}
+
+/* Liens secondaires dans une tuile (au-dessus du ::after du titre). */
+.lowdit-card__body a,
+.lowdit-card__summary a {
+  position: relative;
+  z-index: 1;
 }
 
 .lowdit-card .lowdit-eyebrow {
