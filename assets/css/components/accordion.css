@@ -18,23 +18,26 @@
 
    Markup (item seul, ex. partial) :
      <details class="lowdit-accordion">…</details>
+
+   Les deux formes sont acceptées ; une seule règle les vise (`:is(details.lowdit-accordion,
+   .lowdit-accordion > details)`, même spécificité que chaque forme).
+   Option de style : `--lowdit-accordion-surface` (fond), déclarée sur le <details> avec sa valeur par
+   défaut ; un contexte la surcharge sur ce même élément, jamais par une classe de variante.
    ============================================================================ */
 
-details.lowdit-accordion,
-.lowdit-accordion > details {
+:is(details.lowdit-accordion, .lowdit-accordion > details) {
   border: 1px solid var(--lowdit-color-line-control);
   border-radius: var(--lowdit-radius-md, 6px);
-  background: var(--lowdit-color-surface);
+  --lowdit-accordion-surface: var(--lowdit-color-surface);
+  background: var(--lowdit-accordion-surface);
   margin-bottom: var(--lowdit-space-2, 0.5rem);
 }
 
-details.lowdit-accordion[open],
-.lowdit-accordion > details[open] {
+:is(details.lowdit-accordion, .lowdit-accordion > details)[open] {
   border-color: var(--lowdit-color-action);
 }
 
-details.lowdit-accordion > summary,
-.lowdit-accordion > details > summary {
+:is(details.lowdit-accordion, .lowdit-accordion > details) > summary {
   list-style: none;
   cursor: pointer;
   padding: 0.75rem 1rem;
@@ -56,14 +59,12 @@ details.lowdit-accordion > summary :is(h2, h3, h4, h5),
   font-weight: 600;
 }
 
-details.lowdit-accordion > summary::-webkit-details-marker,
-.lowdit-accordion > details > summary::-webkit-details-marker {
+:is(details.lowdit-accordion, .lowdit-accordion > details) > summary::-webkit-details-marker {
   display: none;
 }
 
 /* Indicateur en tête de ligne — aligné disclosure (.lowdit-disclosure > button::before). */
-details.lowdit-accordion > summary::before,
-.lowdit-accordion > details > summary::before {
+:is(details.lowdit-accordion, .lowdit-accordion > details) > summary::before {
   content: "\25b8"; /* repli : navigateurs sans texte alternatif CSS */
   content: "\25b8" / "";
   margin-top: 0.12em;
@@ -74,15 +75,13 @@ details.lowdit-accordion > summary::before,
   transition: var(--lowdit-transition-disclosure-icon, transform 150ms ease);
 }
 
-details.lowdit-accordion[open] > summary::before,
-.lowdit-accordion > details[open] > summary::before {
+:is(details.lowdit-accordion, .lowdit-accordion > details)[open] > summary::before {
   transform: rotate(90deg);
 }
 
 @supports selector(::details-content) {
   @media (prefers-reduced-motion: no-preference) {
-    details.lowdit-accordion::details-content,
-    .lowdit-accordion > details::details-content {
+    :is(details.lowdit-accordion, .lowdit-accordion > details)::details-content {
       overflow: clip;
       transition:
         height var(--lowdit-duration-ui, 200ms) var(--lowdit-ease-out, ease-out),
@@ -91,20 +90,17 @@ details.lowdit-accordion[open] > summary::before,
   }
 }
 
-details.lowdit-accordion > summary:focus-visible,
-.lowdit-accordion > details > summary:focus-visible {
+:is(details.lowdit-accordion, .lowdit-accordion > details) > summary:focus-visible {
   outline: 2px solid var(--lowdit-color-focus);
   outline-offset: -2px;
   border-radius: inherit;
 }
 
-details.lowdit-accordion > div,
-.lowdit-accordion > details > div {
+:is(details.lowdit-accordion, .lowdit-accordion > details) > div {
   padding: 0 1rem 1rem;
   line-height: 1.55;
 }
 
-details.lowdit-accordion > div > :last-child,
-.lowdit-accordion > details > div > :last-child {
+:is(details.lowdit-accordion, .lowdit-accordion > details) > div > :last-child {
   margin-bottom: 0;
 }
