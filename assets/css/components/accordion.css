@@ -64,7 +64,8 @@ details.lowdit-accordion > summary::-webkit-details-marker,
 /* Indicateur en tête de ligne — aligné disclosure (.lowdit-disclosure > button::before). */
 details.lowdit-accordion > summary::before,
 .lowdit-accordion > details > summary::before {
-  content: "\25b8";
+  content: "\25b8"; /* repli : navigateurs sans texte alternatif CSS */
+  content: "\25b8" / "";
   margin-top: 0.12em;
   font-weight: 400;
   line-height: 1;
@@ -94,7 +95,7 @@ details.lowdit-accordion > summary:focus-visible,
 .lowdit-accordion > details > summary:focus-visible {
   outline: 2px solid var(--lowdit-color-focus);
   outline-offset: -2px;
-  border-radius: 6px;
+  border-radius: inherit;
 }
 
 details.lowdit-accordion > div,
