@@ -57,7 +57,7 @@
 /* --- Survol (pointeur fin uniquement) ----------------------------------- */
 
 @media (hover: hover) and (pointer: fine) {
-  .lowdit-btn--primary:hover {
+  .lowdit-btn--primary:not(:disabled, [aria-disabled="true"]):hover {
     background: var(--lowdit-color-surface);
     color: var(--lowdit-color-action);
     border-color: var(--lowdit-color-action);
@@ -65,7 +65,7 @@
     transform: scale(1.03);
   }
 
-  .lowdit-btn--ghost:hover {
+  .lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):hover {
     border-color: var(--lowdit-color-action);
     background: color-mix(in srgb, var(--lowdit-color-action) 14%, var(--lowdit-color-surface));
     color: var(--lowdit-color-text);
@@ -82,14 +82,14 @@
 
 /* --- Appui -------------------------------------------------------------- */
 
-.lowdit-btn--primary:active {
+.lowdit-btn--primary:not(:disabled, [aria-disabled="true"]):active {
   background: color-mix(in srgb, var(--lowdit-color-action) 88%, var(--lowdit-color-text));
   color: var(--lowdit-color-action-foreground);
   border-color: var(--lowdit-color-text);
   box-shadow: none;
 }
 
-.lowdit-btn--ghost:active {
+.lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):active {
   background: color-mix(in srgb, var(--lowdit-color-text) 10%, var(--lowdit-color-surface));
   box-shadow: none;
 }

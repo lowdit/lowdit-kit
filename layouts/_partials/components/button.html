@@ -4,8 +4,9 @@
 {{- $disabled := .disabled -}}
 {{- $supplement := .supplement -}}
 {{- if .href -}}
-<a class="{{ $class }}" href="{{ .href }}"
-   {{- if $disabled }} aria-disabled="true" tabindex="-1"{{ end -}}
+{{- /* Désactivé : pas de href (lien inerte au clic, au toucher et au clavier) — R5 B2, 2026-12-09. */ -}}
+<a class="{{ $class }}"
+   {{- if $disabled }} aria-disabled="true"{{ else }} href="{{ .href }}"{{ end -}}
    {{- if .external }} target="_blank" rel="noopener noreferrer"{{ end -}}
    {{- if .download }} download{{ end -}}
    >{{ .text }}{{- if $supplement }} {{ $supplement }}{{- end -}}{{- if .external }} (nouvelle fenêtre){{- end -}}</a>
