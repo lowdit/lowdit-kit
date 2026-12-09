@@ -67,7 +67,7 @@
 }
 
 .lowdit-card__title,
-.lowdit-card h3 {
+.lowdit-card :is(h2, h3, h4) {
   margin: 0;
   font-size: var(--lowdit-type-lg, 1.15rem);
   font-weight: 700;
@@ -76,19 +76,12 @@
   color: var(--lowdit-color-text);
 }
 
-.lowdit-card__title a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.14em;
-}
-
-.lowdit-card h3 a {
+.lowdit-card :is(h2, h3, h4) a {
   color: inherit;
   text-decoration: none;
 }
 
-.lowdit-card h3 a::after {
+.lowdit-card :is(h2, h3, h4) a::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -139,15 +132,17 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lowdit-card:has(h3 a):hover {
+  .lowdit-card:has(:is(h2, h3, h4) a):hover {
     border-color: color-mix(in srgb, var(--lowdit-color-highlight) 45%, var(--lowdit-color-line));
     box-shadow: var(--lowdit-shadow-md);
     transform: translateY(-1px);
   }
 
-  .lowdit-card__title a:hover,
-  .lowdit-card h3 a:hover {
+  .lowdit-card :is(h2, h3, h4) a:hover {
     color: var(--lowdit-color-link-hover);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.14em;
   }
 }
 
@@ -156,13 +151,16 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--lowdit-color-highlight) 28%, transparent);
 }
 
-.lowdit-card h3 a:focus-visible {
+.lowdit-card :is(h2, h3, h4) a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
   outline: 2px solid var(--lowdit-color-focus);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lowdit-card:has(h3 a):hover {
+  .lowdit-card:has(:is(h2, h3, h4) a):hover {
     transform: none;
   }
 }
