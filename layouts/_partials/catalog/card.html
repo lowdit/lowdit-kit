@@ -18,9 +18,9 @@
     {{- else -}}
     <h2><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h2>
     {{- end -}}
-    {{- with $p.Description -}}<p class="lowdit-card__meta">{{ . }}</p>{{- end -}}
-    {{- if .showSummary -}}
-      {{- with $p.Summary -}}<p class="lowdit-card__meta">{{ . }}</p>{{- end -}}
+    {{- /* Un seul texte par carte (R5a K1, contrat à cinq emplacements) : la description, à défaut le résumé. */ -}}
+    {{- with $p.Description -}}<p class="lowdit-card__body">{{ . }}</p>
+    {{- else -}}{{- if $.showSummary -}}{{- with $p.Summary -}}<p class="lowdit-card__body">{{ . }}</p>{{- end -}}{{- end -}}
     {{- end -}}
   </div>
 </article>
