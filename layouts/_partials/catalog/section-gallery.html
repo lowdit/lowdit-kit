@@ -8,6 +8,11 @@
 {{- $forme := "" -}}
 {{- if reflect.IsMap . -}}{{- $ctx = .page -}}{{- $forme = .forme | default "" -}}{{- end -}}
 {{- $model := partial "lowdit/resolve-model.html" $ctx -}}
+{{- /* Forme par défaut : celle que le module déclare pour le modèle (data/lowdit/modules/<nom>.yaml,
+       modeles.<modèle>.galerie: lowdit). */ -}}
+{{- if not $forme -}}
+  {{- with index (partialCached "lowdit/modules.html" "modules").modeles $model -}}{{- $forme = .galerie | default "" -}}{{- end -}}
+{{- end -}}
 {{- $opts := index (site.Params.lowdit.models | default dict) $model | default dict -}}
 <div class="lowdit-page-header">
   <h1>{{ $ctx.Title }}</h1>
