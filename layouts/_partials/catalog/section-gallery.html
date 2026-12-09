@@ -1,17 +1,22 @@
 {{/* Liste de rubrique en galerie (pages = RegularPages, ou Sections s'il y en a).
      Réglages du modèle ([params.lowdit.models.<nom>]) :
        gallerySort    = "title" (défaut) | "date" (récentes d'abord)
-       gallerySummary = true (défaut) | false */}}
-{{- $model := partial "lowdit/resolve-model.html" . -}}
+       gallerySummary = true (défaut) | false
+     Contexte : la page, ou dict "page" <page> "forme" "lowdit" (R5a K1 : cartes lowdit-card avec visuel,
+     feuille components/card-visual à déclarer par le module). */}}
+{{- $ctx := . -}}
+{{- $forme := "" -}}
+{{- if reflect.IsMap . -}}{{- $ctx = .page -}}{{- $forme = .forme | default "" -}}{{- end -}}
+{{- $model := partial "lowdit/resolve-model.html" $ctx -}}
 {{- $opts := index (site.Params.lowdit.models | default dict) $model | default dict -}}
 <div class="lowdit-page-header">
-  <h1>{{ .Title }}</h1>
-  {{ with .Description }}<p class="lowdit-desc">{{ . }}</p>{{ end }}
+  <h1>{{ $ctx.Title }}</h1>
+  {{ with $ctx.Description }}<p class="lowdit-desc">{{ . }}</p>{{ end }}
 </div>
-{{ with .Content }}<div class="lowdit-intro">{{ . }}</div>{{ end }}
-{{- $pages := .RegularPages -}}
-{{- if gt (len .Sections) 0 -}}
-  {{- $pages = .Sections -}}
+{{ with $ctx.Content }}<div class="lowdit-intro">{{ . }}</div>{{ end }}
+{{- $pages := $ctx.RegularPages -}}
+{{- if gt (len $ctx.Sections) 0 -}}
+  {{- $pages = $ctx.Sections -}}
 {{- end -}}
 {{- if eq ($opts.gallerysort | default "title") "date" -}}
   {{- $pages = $pages.ByDate.Reverse -}}
@@ -20,9 +25,17 @@
 {{- end -}}
 {{- $summary := true -}}
 {{- if isset $opts "gallerysummary" }}{{ $summary = $opts.gallerysummary }}{{ end -}}
-<section class="catalog-grid" aria-label="{{ .Title }}">
+{{- if eq $forme "lowdit" -}}
+<section class="lowdit-cards" aria-label="{{ $ctx.Title }}">
+  {{- range $i, $p := $pages -}}
+    {{ partial "catalog/card.html" (dict "page" $p "index" $i "showSummary" $summary "forme" "lowdit") }}
+  {{- end -}}
+</section>
+{{- else -}}
+<section class="catalog-grid" aria-label="{{ $ctx.Title }}">
   {{- range $i, $p := $pages -}}
     {{ partial "catalog/card.html" (dict "page" $p "index" $i "showSummary" $summary) }}
   {{- end -}}
 </section>
-{{ partial "catalog/styles.html" . }}
+{{ partial "catalog/styles.html" $ctx }}
+{{- end -}}

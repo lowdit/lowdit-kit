@@ -1,5 +1,20 @@
-{{/* Dict: art (visual-art dict), motif, label, thumbnail (optional URL) */}}
+{{/* Dict: art (visual-art dict), motif, label, thumbnail (optional URL),
+     forme (optionnel) : "lowdit" = forme de lowdit-card (R5a K1, components/card-visual.css) ;
+     sinon l'ancienne tuile catalog-card (inchangée, retirée quand les modules ont migré). */}}
 {{- $art := .art -}}
+{{- if eq .forme "lowdit" -}}
+<div
+  data-visual="{{ $art.variant }}"
+  data-overlay="{{ $art.overlay }}"
+  style="--lowdit-card-accent: {{ $art.accent }}; --visual-angle: {{ $art.angle }}deg;"
+>
+  {{- with .thumbnail -}}
+    <img src="{{ . }}" alt="" loading="lazy" decoding="async">
+  {{- else -}}
+    {{- with .label -}}<span aria-hidden="true">{{ . }}</span>{{- end -}}
+  {{- end -}}
+</div>
+{{- else -}}
 <div
   class="catalog-card__visual"
   data-visual="{{ $art.variant }}"
@@ -12,3 +27,4 @@
     {{- with .label -}}<span class="catalog-card__label" aria-hidden="true">{{ . }}</span>{{- end -}}
   {{- end -}}
 </div>
+{{- end -}}
