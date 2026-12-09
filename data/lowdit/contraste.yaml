@@ -14,6 +14,9 @@ paires:
   - [action, background, interface]
   - [action-foreground, action, texte]
   - [action-foreground, action-hover, texte]
+  - [accent, background, texte]      # R3 (2026-12-09) : les modules lisent l'accent en texte (liens, sur-titres)
+  - [accent, surface, texte]
+  - [surface, accent, texte]         # texte de surface sur un fond d'accent (bouton du drill)
   - [focus, background, interface]
   - [focus, surface, interface]
   - [line-control, background, interface]

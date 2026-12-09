@@ -48,6 +48,8 @@ rythme:                         # facultatif → --lowdit-<jeton>
   radius-md: "6px"
 ```
 
+**Contraste (R3, 2026-12-09)** : `data/lowdit/contraste.yaml` contrôle à la construction, entre autres, `accent` sur `background` et sur `surface` et `surface` sur fond d'`accent` (4,5 : les modules lisent l'accent en texte et en fond de bouton). Une marque à l'accent pâle est refusée.
+
 **R3 (2026-12-08)** : l'échelle de texte gagne trois pas fixes, `type-sm-1` (0,85 rem), `type-sm-2` (0,9 rem)
 et `type-sm-3` (0,95 rem), qui reprennent des valeurs déjà écrites en dur ; ils seront repliés sur les pas
 fluides au temps 2 (simplification validée à l'écran). Les rayons gagnent `radius-pill` (999 px). Le cliquet
