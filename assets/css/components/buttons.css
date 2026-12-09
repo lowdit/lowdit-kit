@@ -13,20 +13,13 @@
   min-height: 2.75rem;
   padding-block: 0;
   padding-inline: 1.125rem;
-  font-size: var(--lowdit-type-sm, 0.9375rem);
+  font-size: var(--lowdit-type-sm);
   font-weight: 600;
   line-height: 1;
   text-align: center;
   text-decoration: none;
   border: 2px solid transparent;
-  transition: var(
-    --lowdit-transition-control,
-    background-color 150ms ease,
-    color 150ms ease,
-    border-color 150ms ease,
-    box-shadow 150ms ease,
-    transform 150ms ease
-  );
+  transition: var(--lowdit-transition-control);
 }
 
 @supports (text-box-trim: trim-both) {
