@@ -7,6 +7,23 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+### Cassé — kit v1 par extraction (branche `v1`, 2026-12-10)
+
+Décision humaine du 2026-12-10 (`lowtech-dev-method/plans/drafts/KIT-V1-EMPORT-2026-12-10.md`) : le kit v1
+n'emporte que ce dont le modèle `rapport` de repogo a besoin, plus les composants prouvés (bouton,
+accordéon, disclosure, carte). Tout le reste reste sous l'étiquette `avant-refonte`.
+- **Retiré :** feuilles `components/forms`, `components/card-visual`, `components/quiz-drill`, `product-doc`,
+  `doc-body`, `zones`, `views/status-observatory`, `checka11y`, `debug`, `debug-test-assist`, `mermaid`,
+  `charte-premium` ; gabarits `_default/single.product`, `section/`, `shortcodes/` ; partials `catalog/*`
+  (sauf `catalog/card`), `components/field`, `error-summary`, `previous-next`, `debug/*`, `exports/*`,
+  `product/*`, `home/catalog-grid` ; clés `showPrintLink`, `showPresentationLink`, `debug` ; ancienne
+  classe `HUGO_ENV=dev`. Noms exacts : `exports/links`, `product/layout`, `debug/debug`, `debug/test-assist`,
+  `catalog/card-visual`, `catalog/section-gallery`, `catalog/styles`, `catalog/visual-art`, `components/field`,
+  `components/error-summary`, `components/previous-next`, `home/catalog-grid`, `_default/single.product`,
+  `section/installation`.
+- **Où :** tout site qui les appelait. **Migrer :** rester sur `avant-refonte`, ou attendre leur retour
+  quand un modèle les redemandera.
+
 ### Ajouté
 
 - **R5a H1 : `.wrapper` dans `.lowdit-main` n'ajoute plus de gouttière.** `compositions.css` : propriété locale `--lowdit-wrapper-gutter` (défaut `--lowdit-page-gutter`, `0px` sous `.lowdit-main`). Avant : la gouttière était posée deux fois (coque et wrapper), le titre était décalé de 17 px à 390 et de 33 px à 1280 par rapport au logo sur les accueils de sligo, resugo, repogo et sur des pages fromago. Migrer : rien ; un module qui compensait ce retrait par une marge négative ou un `padding` doit le retirer.

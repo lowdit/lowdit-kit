@@ -8,7 +8,6 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const buttons = readFileSync(join(root, "assets/css/components/buttons.css"), "utf8");
-const forms = readFileSync(join(root, "assets/css/components/forms.css"), "utf8");
 const nav = readFileSync(join(root, "assets/css/components/navigation.css"), "utf8");
 
 const checks = [
@@ -17,10 +16,6 @@ const checks = [
   [buttons, "--lowdit-color-focus"],
   [buttons, "@media (hover: hover)"],
   [buttons, "border-color: var(--lowdit-color-action)"],
-  [forms, "--lowdit-color-line-control"],
-  [forms, "--lowdit-color-focus"],
-  [forms, "--lowdit-color-error-line"],
-  [forms, 'aria-invalid="true"'],
   [nav, "aria-current"],
   [nav, "text-decoration: underline"],
 ];

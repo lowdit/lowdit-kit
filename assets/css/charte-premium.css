@@ -1,8 +1,0 @@
-/* Pont déprécié (lowtus, gelé) — vide.
-   La charte de la coque (en-tête collant, logo encadré, hero signature,
-   intensité du fond) est fondue dans les composants de la coque :
-   lowdit-shell.css (en-tête, logo, hero) et lowdit-system.css (fond de page).
-   Le fichier reste parce que lowtus le charge par son nom
-   (resources.Get "css/charte-premium.css") ; retiré avec la reprise de lowtus
-   (R7). Le kit ne l'assemble plus (lowdit/css-sheets). docs/CSS.md,
-   « Charte de la coque ». */

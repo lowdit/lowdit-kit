@@ -4,8 +4,6 @@
     "_default/baseof.html",
     "_default/single.html",
     "_default/list.html",
-    "_default/single.product.html",
-    "section/installation.html",
     "404.html"
   ],
   "blocks": [
@@ -44,19 +42,7 @@
     "components/accordion",
     "components/button",
     "components/disclosure",
-    "components/error-summary",
-    "components/field",
-    "components/previous-next",
-    "catalog/card",
-    "catalog/card-visual",
-    "catalog/section-gallery",
-    "catalog/styles",
-    "catalog/visual-art",
-    "exports/links",
-    "home/catalog-grid",
-    "product/layout",
-    "debug/debug",
-    "debug/test-assist"
+    "catalog/card"
   ],
   "internal": [
     "lowdit/marque",
@@ -88,9 +74,6 @@
     "siteProfile",
     "showDate",
     "showSummary",
-    "showPrintLink",
-    "showPresentationLink",
-    "debug",
     "cascade"
   ],
   "variables": {
@@ -108,13 +91,6 @@
       "new": "[params.lowdit] model",
       "until": "v0.4.0",
       "file": "layouts/_partials/lowdit/resolve-view.html"
-    },
-    {
-      "id": "hugo-env-dev",
-      "old": "HUGO_ENV=dev (outils de test)",
-      "new": "HUGO_LOWDIT_DEBUG=1 ou [params.lowdit] debug = true",
-      "until": "v0.4.0",
-      "file": "layouts/_default/baseof.html"
     }
   ],
   "removed": [
@@ -129,6 +105,62 @@
     {
       "name": "lowdit/hub-shell",
       "since": "v0.2.0"
+    },
+    {
+      "name": "components/error-summary",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "components/field",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "components/previous-next",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "catalog/card-visual",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "catalog/section-gallery",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "catalog/styles",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "catalog/visual-art",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "exports/links",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "home/catalog-grid",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "product/layout",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "debug/debug",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "debug/test-assist",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "_default/single.product",
+      "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "section/installation",
+      "since": "v1.0.0 (kit v1 par extraction)"
     }
   ],
   "layers": {
@@ -157,50 +189,18 @@
       "overgo/prose": "base",
       "compositions": "compositions",
       "lowdit-system": "elements",
-      "components/forms": "elements",
       "components/buttons": "elements",
       "components/card": "elements",
-      "mermaid": "elements",
       "lowdit-shell": "patterns",
       "components/navigation": "patterns",
       "components/accordion": "patterns",
       "components/disclosure": "patterns",
-      "components/quiz-drill": "patterns",
-      "doc-body": "compositions",
-      "product-doc": "modeles",
-      "zones": "modeles",
-      "views/status-observatory": "modeles",
       "utils": "site",
       "views/* (feuille du modèle)": "modeles",
       "[params.lowdit] styles (feuilles du site)": "site"
     },
     "deprecatedSheets": {
-      "$comment": "Feuilles et règles qui ne sont pas au kit (§0.1 couche 4 : jamais un modèle propre à un module). Elles restent servies, marquées « Déprécié » (CHANGELOG, en-tête du fichier), jusqu'à leur reprise par le propriétaire cible ; le retrait côté kit est un commit isolé du fil qui les reprend. Contrôle : check-public-api (présence, en-tête, CHANGELOG).",
-      "components/quiz-drill": {
-        "owner": "quizago",
-        "target": "views/drill.css du module (feuille déclarée)",
-        "until": "v1.0.0"
-      },
-      "product-doc": {
-        "owner": "lowdit-brand",
-        "target": "vue « doc » de Brand (couche modeles) ; pages Installation des modules : gabarit de base du kit (région corps)",
-        "until": "v1.0.0"
-      },
-      "zones": {
-        "owner": "lowdit-brand",
-        "target": "régions : coque du kit (déjà exposées) ; .hub-shell et .content-hero : Brand",
-        "until": "v1.0.0"
-      },
-      "views/status-observatory": {
-        "owner": "lowdit-observer",
-        "target": "feuille déclarée par l'observatoire",
-        "until": "v1.0.0"
-      },
-      "charte-premium": {
-        "owner": "lowdit-kit",
-        "target": "fondue dans lowdit-shell et lowdit-system ; fichier vide gardé comme pont (lowtus le charge par son nom)",
-        "until": "v1.0.0"
-      }
+      "$comment": "Feuilles et règles qui ne sont pas au kit (§0.1 couche 4 : jamais un modèle propre à un module). Elles restent servies, marquées « Déprécié » (CHANGELOG, en-tête du fichier), jusqu'à leur reprise par le propriétaire cible ; le retrait côté kit est un commit isolé du fil qui les reprend. Contrôle : check-public-api (présence, en-tête, CHANGELOG)."
     },
     "deprecatedRules": []
   },
