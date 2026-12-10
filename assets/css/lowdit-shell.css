@@ -181,6 +181,11 @@ body[class*="lowdit--model-"] .lowdit-header__inner {
   margin-inline-start: auto;
 }
 
+/* Créneau rempli en JS (Pagefind) : vide, il ne réserve rien. */
+.lowdit-search:empty {
+  display: none;
+}
+
 .lowdit-search input {
   width: 100%;
   padding: 0.5rem 0.75rem;
