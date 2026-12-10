@@ -63,7 +63,7 @@ details.lowdit-accordion > summary :is(h2, h3, h4, h5),
   display: none;
 }
 
-/* Indicateur en tête de ligne — aligné disclosure (.lowdit-disclosure > button::before). */
+/* Indicateur en tête de ligne — aligné disclosure (.lowdit-disclosure > summary::before). */
 :is(details.lowdit-accordion, .lowdit-accordion > details) > summary::before {
   content: "\25b8"; /* repli : navigateurs sans texte alternatif CSS */
   content: "\25b8" / "";
