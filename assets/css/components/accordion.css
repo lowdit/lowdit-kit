@@ -8,80 +8,72 @@
    Style : **bloc parent** + sélecteurs structurels (pas de classes d'élément
    sauf le hook racine). Voir minigo/docs/CSS-ARCHITECTURE.md.
 
-   Markup (liste) :
-     <div class="lowdit-accordion">
-       <details>
-         <summary><h3>Titre</h3></summary>
-         <div>…contenu…</div>
-       </details>
-     </div>
+   Markup (un seul, pour un item) : une classe sur le <details>.
+     <details class="lowdit-accordion">
+       <summary><h3>Titre</h3></summary>
+       <div>…contenu…</div>
+     </details>
+   Une liste d'items = plusieurs <details class="lowdit-accordion"> à la suite.
 
-   Markup (item seul, ex. partial) :
-     <details class="lowdit-accordion">…</details>
-
-   Les deux formes sont acceptées ; une seule règle les vise (`:is(details.lowdit-accordion,
-   .lowdit-accordion > details)`, même spécificité que chaque forme).
    Option de style : `--lowdit-accordion-surface` (fond), déclarée sur le <details> avec sa valeur par
    défaut ; un contexte la surcharge sur ce même élément, jamais par une classe de variante.
    ============================================================================ */
 
-:is(details.lowdit-accordion, .lowdit-accordion > details) {
+.lowdit-accordion {
   border: 1px solid var(--lowdit-color-line-control);
-  border-radius: var(--lowdit-radius-md, 6px);
+  border-radius: var(--lowdit-radius-md);
   --lowdit-accordion-surface: var(--lowdit-color-surface);
   background: var(--lowdit-accordion-surface);
-  margin-bottom: var(--lowdit-space-2, 0.5rem);
+  margin-bottom: var(--lowdit-space-2);
 }
 
-:is(details.lowdit-accordion, .lowdit-accordion > details)[open] {
+.lowdit-accordion[open] {
   border-color: var(--lowdit-color-action);
 }
 
-:is(details.lowdit-accordion, .lowdit-accordion > details) > summary {
+.lowdit-accordion > summary {
   list-style: none;
   cursor: pointer;
-  padding: 0.75rem 1rem;
+  padding: var(--lowdit-space-3) var(--lowdit-space-4);
   font-weight: 600;
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: var(--lowdit-space-3, 0.75rem);
+  gap: var(--lowdit-space-3);
 }
 
-details.lowdit-accordion > summary :is(h2, h3, h4, h5),
-.lowdit-accordion > details > summary :is(h2, h3, h4, h5),
-.doc-body .lowdit-accordion summary :is(h2, h3, h4, h5) {
+.lowdit-accordion > summary :is(h2, h3, h4, h5) {
   margin: 0;
-  margin-top: 0;
   font: inherit;
-  font-size: inherit;
   line-height: inherit;
   font-weight: 600;
 }
 
-:is(details.lowdit-accordion, .lowdit-accordion > details) > summary::-webkit-details-marker {
+.lowdit-accordion > summary::-webkit-details-marker {
   display: none;
 }
 
-/* Indicateur en tête de ligne — aligné disclosure (.lowdit-disclosure > summary::before). */
-:is(details.lowdit-accordion, .lowdit-accordion > details) > summary::before {
+/* Indicateur en tête de ligne — même règle que le disclosure. */
+.lowdit-accordion > summary::before {
   content: "\25b8"; /* repli : navigateurs sans texte alternatif CSS */
   content: "\25b8" / "";
-  margin-top: 0.12em;
+  /* Boîte d'une hauteur de ligne, glyphe centré : alignée sur la 1re ligne du titre. */
+  display: inline-flex;
+  align-items: center;
+  block-size: 1lh;
   font-weight: 400;
-  line-height: 1;
   color: var(--lowdit-color-link);
   flex-shrink: 0;
   transition: var(--lowdit-transition-disclosure-icon, transform 150ms ease);
 }
 
-:is(details.lowdit-accordion, .lowdit-accordion > details)[open] > summary::before {
+.lowdit-accordion[open] > summary::before {
   transform: rotate(90deg);
 }
 
 @supports selector(::details-content) {
   @media (prefers-reduced-motion: no-preference) {
-    :is(details.lowdit-accordion, .lowdit-accordion > details)::details-content {
+    .lowdit-accordion::details-content {
       overflow: clip;
       transition:
         height var(--lowdit-duration-ui, 200ms) var(--lowdit-ease-out, ease-out),
@@ -90,17 +82,17 @@ details.lowdit-accordion > summary :is(h2, h3, h4, h5),
   }
 }
 
-:is(details.lowdit-accordion, .lowdit-accordion > details) > summary:focus-visible {
+.lowdit-accordion > summary:focus-visible {
   outline: 2px solid var(--lowdit-color-focus);
   outline-offset: -2px;
   border-radius: inherit;
 }
 
-:is(details.lowdit-accordion, .lowdit-accordion > details) > div {
-  padding: 0 1rem 1rem;
-  line-height: 1.55;
+.lowdit-accordion > div {
+  padding: 0 var(--lowdit-space-4) var(--lowdit-space-4);
+  line-height: var(--lowdit-line-body);
 }
 
-:is(details.lowdit-accordion, .lowdit-accordion > details) > div > :last-child {
+.lowdit-accordion > div > :last-child {
   margin-bottom: 0;
 }
