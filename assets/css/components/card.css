@@ -1,5 +1,5 @@
 /* Carte éditoriale — canon Brand (banc polices + tuiles Minigo).
-   .lowdit-card = coque ; .lowdit-card = même coque + lien titre étendu (::after). */
+   .lowdit-card = coque ; le lien du titre est étendu à toute la carte (::after). */
 
 .lowdit-cards {
   display: grid;
@@ -59,12 +59,12 @@
   padding: var(--lowdit-space-5);
   background: var(--lowdit-color-surface);
   border: 1px solid var(--lowdit-color-line);
-  border-radius: var(--lowdit-radius-lg, 14px);
+  border-radius: var(--lowdit-radius-lg);
   box-shadow: var(--lowdit-shadow-card);
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+    border-color var(--lowdit-duration-ui) ease,
+    box-shadow var(--lowdit-duration-ui) ease,
+    transform var(--lowdit-duration-ui) ease;
 }
 
 .lowdit-card__title,
@@ -122,14 +122,6 @@
 
 .lowdit-card .lowdit-eyebrow {
   margin-bottom: 0;
-}
-
-.lowdit-card--ref,
-.lowdit-card[data-spotlight] {
-  border-color: var(--lowdit-color-highlight);
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--lowdit-color-highlight) 35%, transparent),
-    var(--lowdit-shadow-card);
 }
 
 @media (hover: hover) and (pointer: fine) {
