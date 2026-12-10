@@ -254,7 +254,7 @@
     {
       "name": "lowdit/view-body-class",
       "kind": "partial",
-      "new": "classe lowdit--model-<feuille> posée par _default/baseof",
+      "new": "classes model-<feuille> et, dépréciée, lowdit--model-<feuille> posées par _default/baseof",
       "for": "lowtus (gelé)"
     },
     {

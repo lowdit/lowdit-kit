@@ -49,7 +49,7 @@
 }
 
 /* L'en-tête suit la largeur du contenu (alignement gauche/droit). */
-body[class*="lowdit--model-"] .lowdit-header__inner {
+body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdit-header__inner {
   max-width: var(--lowdit-main-max, var(--lowdit-content-wide, 84rem));
 }
 
@@ -272,7 +272,7 @@ body[class*="lowdit--model-"] .lowdit-header__inner {
 }
 
 /* Largeur par vue : voir css/views/*.css (priorité sur cette coque) */
-body[class*="lowdit--model-"] .lowdit-main {
+body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdit-main {
   max-width: var(--lowdit-main-max, var(--lowdit-content-wide, 84rem));
 }
 

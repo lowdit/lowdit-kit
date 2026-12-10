@@ -116,7 +116,7 @@ propriétaire :
 4. **Règles du site qui se réveillent (couche `site`)** :
    accessibility-courses (largeur de la prose, 749 → 614 px),
    work-maraichage (graisse des liens de `/boites/`), lowdit-site
-   (`.lowdit--model-catalog .lowdit-main { max-width: none }`).
+   (`.model-catalog .lowdit-main { max-width: none }`).
 
 **Dépréciés : à sortir du kit** (`contract/api.json`,
 `layers.deprecatedSheets` et `deprecatedRules` ; en-tête « DÉPRÉCIÉ » dans
@@ -414,7 +414,7 @@ que dans la marque (`data/marque.yaml`).
 | Composant | `.lowdit-<nom>` | `.lowdit-btn` |
 | Variante | `.lowdit-<nom>--<variante>` | `.lowdit-btn--ghost` |
 | Partie | `.lowdit-<nom>__<partie>`, seulement si la structure ne suffit pas | `.lowdit-card__title` |
-| Modèle | `.lowdit--model-<feuille>` sur `body` | `.lowdit--model-thinktank` |
+| Modèle | `.model-<feuille>` sur `body` (`.lowdit--model-<feuille>` : dépréciée) | `.model-thinktank` |
 
 Les enfants d'un composant se ciblent par la structure avant d'ajouter une
 classe : `.lowdit-field > label`, `.lowdit-field:has(input:user-invalid)`.

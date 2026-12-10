@@ -48,7 +48,7 @@ Un site choisit son modèle par un mot (`lowtech-dev-method/docs/REGLES-UNIVERS-
 | Parcours e-learning | `parcours` | pedago | aucune |
 
 Le module déclare le modèle dans sa config (`[params.lowdit.models.<nom>]`,
-clés `home` et `sheet`) ; le kit pose `lowdit--model-<feuille>` sur `<body>`.
+clés `home` et `sheet`) ; le kit pose `model-<feuille>` sur `<body>` (et, jusqu'à son retrait, la classe dépréciée `lowdit--model-<feuille>`).
 Un site peut ajuster un modèle sans le recopier :
 
 ```toml
