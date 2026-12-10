@@ -9,6 +9,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **R5a K1 : règles mortes de `catalog-card` retirées** (`.lowdit-featured-book__cover .catalog-card__visual` dans `lowdit-shell.css`, plus aucun gabarit ne l'émet). Migrer : rien.
 - **Créneau `.lowdit-search` vide : il ne réserve plus de place.** `lowdit-shell.css` : `.lowdit-search:empty { display: none }`. Sans JS ni index Pagefind, la navigation reste alignée à droite (avant : 16 rem vides). Un module qui met un contenu serveur dans le créneau le garde visible. Migrer : rien.
 - **R5a K1e : contrat à cinq emplacements pour la carte avec visuel.** `catalog/card` (forme `lowdit`) rend un seul texte par carte (la description, à défaut le résumé) au lieu de deux paragraphes proches ; le texte de tuile est en `type-sm`, 4 lignes au plus. Hauteur d'une carte minigo : 379 px (567 avant). **Migrer** : rien.
 - **R5a K1d : motifs de visuel valables hors carte, grille de tuiles, galerie par module.** `components/card-visual.css` : les motifs `[data-visual]` ne dépendent plus de `.lowdit-card` (couverture de rapport) ; une grille de cartes avec visuel prend colonnes de 16 rem et écart `grid-gap` (3 colonnes comme les anciennes tuiles) ; titre de tuile en `type-md`, retrait `space-4`. `catalog/section-gallery` lit `modeles.<modèle>.galerie: lowdit` dans `data/lowdit/modules/<nom>.yaml` quand aucune forme n'est passée. **Migrer** : rien (opt-in par module).

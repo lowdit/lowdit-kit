@@ -426,9 +426,4 @@ body[class*="lowdit--model-"] .lowdit-main {
   margin: 0;
 }
 
-.lowdit-featured-book__cover .catalog-card__visual {
-  border-radius: 6px;
-  aspect-ratio: 2 / 3;
-}
-
 /* Boutons : contrat v2 dans assets/css/components/buttons.css (chargé après lowdit-shell.css). */
