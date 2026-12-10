@@ -49,19 +49,26 @@
 /* --- Largeur et gouttière ------------------------------------------------ */
 
 .wrapper {
-  width: min(100% - (var(--lowdit-page-gutter) * 2), var(--lowdit-content-default));
+  --lowdit-wrapper-gutter: var(--lowdit-page-gutter);
+  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-content-default));
   margin-inline: auto;
 }
 
+/* Dans la coque, `main` pose déjà la gouttière (--lowdit-shell-gutter) : un
+   `wrapper` n'en ajoute pas une seconde (R5a, revue d'homogénéité H1). */
+.lowdit-main .wrapper {
+  --lowdit-wrapper-gutter: 0px;
+}
+
 .wrapper[data-width="reading"] {
-  width: min(100% - (var(--lowdit-page-gutter) * 2), var(--lowdit-content-narrow));
+  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-content-narrow));
   max-width: var(--lowdit-measure);
 }
 .wrapper[data-width="wide"] {
-  width: min(100% - (var(--lowdit-page-gutter) * 2), var(--lowdit-content-wide));
+  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-content-wide));
 }
 .wrapper[data-width="full"] {
-  width: min(100% - (var(--lowdit-page-gutter) * 2), var(--lowdit-content-full));
+  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-content-full));
   max-width: none;
 }
 

@@ -9,6 +9,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- **R5a H1 : `.wrapper` dans `.lowdit-main` n'ajoute plus de gouttière.** `compositions.css` : propriété locale `--lowdit-wrapper-gutter` (défaut `--lowdit-page-gutter`, `0px` sous `.lowdit-main`). Avant : la gouttière était posée deux fois (coque et wrapper), le titre était décalé de 17 px à 390 et de 33 px à 1280 par rapport au logo sur les accueils de sligo, resugo, repogo et sur des pages fromago. Migrer : rien ; un module qui compensait ce retrait par une marge négative ou un `padding` doit le retirer.
 - **R5a K1 : règles mortes de `catalog-card` retirées** (`.lowdit-featured-book__cover .catalog-card__visual` dans `lowdit-shell.css`, plus aucun gabarit ne l'émet). Migrer : rien.
 - **Créneau `.lowdit-search` vide : il ne réserve plus de place.** `lowdit-shell.css` : `.lowdit-search:empty { display: none }`. Sans JS ni index Pagefind, la navigation reste alignée à droite (avant : 16 rem vides). Un module qui met un contenu serveur dans le créneau le garde visible. Migrer : rien.
 - **R5a K1e : contrat à cinq emplacements pour la carte avec visuel.** `catalog/card` (forme `lowdit`) rend un seul texte par carte (la description, à défaut le résumé) au lieu de deux paragraphes proches ; le texte de tuile est en `type-sm`, 4 lignes au plus. Hauteur d'une carte minigo : 379 px (567 avant). **Migrer** : rien.
