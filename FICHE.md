@@ -29,4 +29,4 @@ Depuis `.refonte/lowdit-kit` (la branche `v1`) :
 ## Où reprendre
 - État : `lowtech-dev-method/plans/ETAT.yaml`, étapes KitV1 et Recentrage ; commande `bin/reprise`.
 - À lire d'abord : `data/lowdit/regles.yaml`, `PHILOSOPHIE.md`, `contract/api.json`, `docs/MARQUE.md`.
-- Dette : le `README.md` décrit encore du code retiré en v1 (`views/`, `zones.css`, `debug/`, `field`) et cite `../../bin/hugo.work` ; le kit v1 se résout par `.refonte/hugo.work`.
+- Dette : `bin/hugo.work` de la racine résout le kit de `main` ; le kit v1 se résout par `.refonte/hugo.work`.
