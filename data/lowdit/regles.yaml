@@ -88,7 +88,7 @@ regles:
     mauvais: "Une feuille `marque-client.css` qui redéclare `--lowdit-color-accent`."
     controle: "univers/bin/check-color-roles.mjs"
   - id: produit.mots-interdits
-    niveau: coeur
+    niveau: extension
     regle: "N'utilise dans aucune classe ni aucun sélecteur les mots premium, fondations, porte, recette, preuve, slot, coque, cibles, univers, planche."
     pourquoi: "Un mot désigne une seule chose ; ces mots ont désigné plusieurs choses et brouillent le vocabulaire."
     reference: interne
@@ -107,7 +107,7 @@ regles:
     mauvais: "Ajouter une feuille « à la fin » pour qu'elle gagne."
     controle: "scripts/check-public-api.mjs"
   - id: css.pas-de-layer-source
-    niveau: coeur
+    niveau: extension
     regle: "N'écris jamais `@layer` dans une feuille source : déclare la feuille, le kit la range dans sa couche à l'assemblage."
     pourquoi: "Une seule table décide des couches ; une feuille qui choisit la sienne la contredit."
     reference: couches-cascade
@@ -320,13 +320,14 @@ regles:
     reference: wsg
     controle: "scripts/check-css-budget.mjs"
   - id: a11y.focus-visible
-    niveau: coeur
+    niveau: extension
     regle: "Donne à tout élément interactif un contour `:focus-visible` lu dans `--lowdit-color-focus` ; n'écris jamais `outline: none` sans substitut."
     pourquoi: "Sans focus visible, la navigation au clavier est impossible."
     reference: act
     bon: "`.lowdit-btn:focus-visible { outline: 2px solid var(--lowdit-color-focus); }`"
     mauvais: "`button:focus { outline: none; }`"
     controle: "scripts/check-component-contract.mjs"
+    ecart: "Le contrôle ne vérifie que boutons et navigation ; à étendre à tout composant avant de promouvoir au cœur."
   - id: a11y.mouvement
     niveau: coeur
     regle: "Ne fais dépendre aucune information d'une animation, et coupe les animations sous `prefers-reduced-motion: reduce`."
