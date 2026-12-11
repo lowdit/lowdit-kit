@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+/**
+ * Sondes d'acceptation dans Chrome (kit v1) : 5 pages × 2 marques × 7 sondes = 70.
+ *
+ *   node scripts/check-sondes.mjs <build-marque-1> <build-marque-2>
+ *
+ * Chaque argument est un dossier produit par `hugo` ; les builds sont servis par un petit serveur
+ * statique local. Chrome : variable CHROME, sinon le premier trouvé (macOS, google-chrome, chromium).
+ * Sans Chrome : « ignorée », sortie 77 (jamais verte à vide). Rouge : sortie 1.
+ *
+ * Chaque sonde prouve une règle de data/lowdit/regles.yaml :
+ *   largeur 390 / 768 / 1280  → css.largeurs      (pas de défilement horizontal)
+ *   clavier                   → a11y.focus-visible (Tab atteint un lien au contour visible)
+ *   sans-js                   → html.sans-js       (un seul h1, visible, script coupé)
+ *   reduced-motion            → a11y.mouvement     (aucune animation infinie sous « reduce »)
+ *   forced-colors             → a11y.focus-visible (contour de focus en couleurs forcées)
+ */
+import { spawn, spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { existsSync, readFileSync, statSync, mkdtempSync, rmSync } from "node:fs";
+import { join, extname, resolve, sep } from "node:path";
+import { tmpdir } from "node:os";
+import { createServer as net } from "node:net";
+
+const PAGES = ["/", "/constats/", "/constats/c-007/", "/annexes/methode/", "/404.html"];
+const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain" };
+
+const builds = process.argv.slice(2);
+if (builds.length < 2) { console.error("usage : check-sondes.mjs <build-marque-1> <build-marque-2>"); process.exit(2); }
+for (const b of builds) if (!existsSync(b)) { console.error(`build introuvable : ${b}`); process.exit(2); }
+
+function trouverChrome() {
+  const candidats = [process.env.CHROME, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium"].filter(Boolean);
+  for (const c of candidats) if (existsSync(c)) return c;
+  for (const n of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]) {
+    const r = spawnSync("which", [n], { encoding: "utf8" });
+    if (r.status === 0 && r.stdout.trim()) return r.stdout.trim();
+  }
+  return null;
+}
+const chrome = trouverChrome();
+if (!chrome) { console.log("sondes Chrome : IGNORÉES (aucun Chrome/Chromium trouvé)"); process.exit(77); }
+
+const libre = () => new Promise((r) => { const s = net(); s.listen(0, () => { const p = s.address().port; s.close(() => r(p)); }); });
+function servir(racine) {
+  const base = resolve(racine);
+  const srv = createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    let f = resolve(join(base, p));
+    if (f !== base && !f.startsWith(base + sep)) { res.writeHead(403).end(); return; }
+    if (existsSync(f) && statSync(f).isDirectory()) f = join(f, "index.html");
+    if (!existsSync(f)) { f = join(base, "404.html"); res.statusCode = 404; }
+    res.setHeader("content-type", MIME[extname(f)] || "application/octet-stream");
+    res.end(readFileSync(f));
+  });
+  return new Promise((r) => srv.listen(0, "127.0.0.1", () => r({ srv, port: srv.address().port })));
+}
+
+const profil = mkdtempSync(join(tmpdir(), "sondes-chrome-"));
+const dbg = await libre();
+const proc = spawn(chrome, ["--headless=new", `--remote-debugging-port=${dbg}`, `--user-data-dir=${profil}`, "--disable-gpu", "--no-first-run", "about:blank"], { stdio: "ignore" });
+const fin = (code) => { try { proc.kill(); } catch {} try { rmSync(profil, { recursive: true, force: true }); } catch {} process.exit(code); };
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let tabs = null;
+for (let i = 0; i < 40 && !tabs; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${dbg}/json`)).json(); } catch { await wait(250); } }
+if (!tabs) { console.log("sondes Chrome : IGNORÉES (Chrome n'a pas démarré)"); fin(77); }
+const ws = new WebSocket(tabs.find((t) => t.type === "page").webSocketDebuggerUrl);
+await new Promise((r) => (ws.onopen = r));
+let id = 0; const pend = {};
+ws.onmessage = (e) => { const m = JSON.parse(e.data); pend[m.id]?.(m); };
+const send = (method, params = {}) => new Promise((r) => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
+const ev = async (x) => (await send("Runtime.evaluate", { expression: x, returnByValue: true })).result.result.value;
+const key = async (k, code, vk) => { for (const t of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type: t, key: k, code, windowsVirtualKeyCode: vk }); };
+
+const sorties = [];
+const R = (m, pg, regle, t, v, d) => sorties.push({ ok: v, ligne: [m, pg, `${t} [${regle}]`, v ? "VERT" : "ROUGE", d].join(" | ") });
+const noms = ["lowdit", "terre"];
+
+for (const [n, dossier] of builds.entries()) {
+  const m = noms[n] ?? `marque${n + 1}`;
+  const { srv, port } = await servir(dossier);
+  for (const pg of PAGES) {
+    const go = async () => { await send("Page.navigate", { url: `http://127.0.0.1:${port}${pg}` }); await wait(900); };
+    // css.largeurs
+    for (const w of [390, 768, 1280]) {
+      await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: false }); await go();
+      const j = JSON.parse(await ev(`JSON.stringify({sw:document.documentElement.scrollWidth,iw:innerWidth})`));
+      R(m, pg, "css.largeurs", `pas de défilement horizontal ${w}`, j.sw <= j.iw, JSON.stringify(j));
+    }
+    await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    // La 404 n'a que deux éléments focalisables : 2 Tab (4 sortiraient de la page).
+    const tabs404 = pg === "/404.html" ? 2 : 4;
+    // a11y.focus-visible : clavier
+    await go(); for (let i = 0; i < tabs404; i++) await key("Tab", "Tab", 9);
+    const d = await ev(`(()=>{const a=document.activeElement,s=getComputedStyle(a);return JSON.stringify({tag:a.tagName,fv:a.matches(':focus-visible'),outline:s.outlineStyle+' '+s.outlineWidth})})()`);
+    const j = JSON.parse(d);
+    R(m, pg, "a11y.focus-visible", "clavier : focus visible après Tab", j.tag !== "BODY" && j.fv && !j.outline.startsWith("none"), d);
+    // html.sans-js
+    await send("Emulation.setScriptExecutionDisabled", { value: true }); await go();
+    const t = await ev(`JSON.stringify({h1:document.querySelectorAll('h1').length,visible:document.querySelector('h1')?.checkVisibility()})`);
+    R(m, pg, "html.sans-js", "sans JavaScript : titre visible", JSON.parse(t).h1 === 1 && JSON.parse(t).visible === true, t);
+    await send("Emulation.setScriptExecutionDisabled", { value: false });
+    // a11y.mouvement
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }); await go();
+    const a = await ev(`JSON.stringify({anim:document.getAnimations().filter(x=>x.playState==='running'&&x.effect.getTiming().iterations===Infinity).length})`);
+    R(m, pg, "a11y.mouvement", "reduced-motion : aucune animation infinie", JSON.parse(a).anim === 0, a);
+    // a11y.focus-visible : forced-colors
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "forced-colors", value: "active" }] }); await go();
+    for (let i = 0; i < tabs404; i++) { await key("Tab", "Tab", 9); await wait(60); }
+    const f = await ev(`(()=>{const a=document.activeElement,s=getComputedStyle(a);return JSON.stringify({fc:matchMedia('(forced-colors: active)').matches,tag:a.tagName,outline:s.outlineStyle+' '+s.outlineWidth})})()`);
+    const fj = JSON.parse(f);
+    R(m, pg, "a11y.focus-visible", "forced-colors : contour de focus", fj.fc && fj.tag !== "BODY" && !fj.outline.startsWith("none"), f);
+    await send("Emulation.setEmulatedMedia", { features: [] });
+  }
+  srv.close();
+}
+for (const s of sorties) console.log(s.ligne);
+const rouges = sorties.filter((s) => !s.ok).length;
+console.log(`sondes Chrome : ${sorties.length} lancées, ${sorties.length - rouges} vertes, ${rouges} rouges`);
+fin(rouges ? 1 : 0);
