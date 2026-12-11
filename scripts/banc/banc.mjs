@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Banc des écarts de cascade — mesure versionnée (docs/CSS.md, « Banc »).
+// Banc des écarts de cascade — mesure versionnée.
 //
 //   node scripts/banc/banc.mjs [options] <dossier-site>...
 //

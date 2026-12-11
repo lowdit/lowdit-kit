@@ -24,6 +24,11 @@ accordéon, disclosure, carte). Tout le reste reste sous l'étiquette `avant-ref
 - **Où :** tout site qui les appelait. **Migrer :** rester sur `avant-refonte`, ou attendre leur retour
   quand un modèle les redemandera.
 
+### Retiré — anciens textes de règles (2026-12-11, plan P-recentrage-01 étape 3c)
+
+- **Retiré :** `docs/CSS.md`, `docs/MODELES.md`, `contract/FICHE-OUTIL.md`, `PROJECT_STATE.md`. Leur contenu est dans `data/lowdit/regles.yaml` (une règle = un `id`), `PHILOSOPHIE.md` et `AGENTS.md` racine ; l'historique reste dans git, étiquette `avant-recentrage`. Renvois des gabarits, feuilles, données et scripts du kit vers `docs/CSS.md` et `REGLES-UNIVERS-LOWDIT` remplacés par l'`id` de la règle dans `regles.yaml` ; `contract/api.json` (commentaires K5, K6, K7) et `docs/MARQUE.md`, `docs/FRONTIERES.md`, `docs/PARCOURS-DEMONSTRATION.md` suivent.
+- **Où :** tout dépôt qui cite ces fichiers (modules, sites, Brand). **Migrer :** citer `lowdit-kit/data/lowdit/regles.yaml` et l'`id` de la règle ; pas d'API Hugo touchée.
+
 ### Ajouté
 
 - **R5a H1 : `.wrapper` dans `.lowdit-main` n'ajoute plus de gouttière.** `compositions.css` : propriété locale `--lowdit-wrapper-gutter` (défaut `--lowdit-page-gutter`, `0px` sous `.lowdit-main`). Avant : la gouttière était posée deux fois (coque et wrapper), le titre était décalé de 17 px à 390 et de 33 px à 1280 par rapport au logo sur les accueils de sligo, resugo, repogo et sur des pages fromago. Migrer : rien ; un module qui compensait ce retrait par une marge négative ou un `padding` doit le retirer.

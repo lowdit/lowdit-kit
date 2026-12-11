@@ -1,5 +1,4 @@
-# Inscription de la démonstration (docs/CSS.md, « Feuilles de page » et
-# « Documents autonomes »). Un module réel déclare ses feuilles de la même
+# Inscription de la démonstration (regles.yaml, css.feuille-declaree). Un module réel déclare ses feuilles de la même
 # façon, dans son propre dépôt.
 nom: demo
 feuilles:

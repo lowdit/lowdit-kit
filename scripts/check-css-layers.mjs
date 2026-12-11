@@ -67,7 +67,7 @@ for (const file of allFiles) {
 }
 
 // 4. `!important` : seules exceptions, la règle de mouvement réduit de overgo/reset.css (couche la
-// plus basse : un `!important` y l'emporte sur toutes les couches, docs/CSS.md) et les outils de
+// plus basse : un `!important` y l'emporte sur toutes les couches, regles.yaml) et les outils de
 // debug (hors cascade). Quatre au plus dans reset.css.
 const IMPORTANT_OK = new Map([["assets/css/overgo/reset.css", 4], ["assets/css/checka11y.css", Infinity], ["assets/css/debug.css", Infinity], ["assets/css/debug-test-assist.css", Infinity]]);
 for (const file of allFiles) {

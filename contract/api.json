@@ -164,7 +164,7 @@
     }
   ],
   "layers": {
-    "$comment": "K5. Ordre déclaré en tête de la feuille assemblée « base » ; le kit range chaque feuille à l'assemblage (lowdit/css-sheets, table $layers). Défaut (D18, 2026-12-08) : toute la table appliquée ; [params.lowdit] cascade = \"marque\" garde l'ancien mode (seule « marque » en couche), déprécié. Doc : docs/CSS.md, « Couches CSS ».",
+    "$comment": "K5. Ordre déclaré en tête de la feuille assemblée « base » ; le kit range chaque feuille à l'assemblage (lowdit/css-sheets, table $layers). Défaut (D18, 2026-12-08) : toute la table appliquée ; [params.lowdit] cascade = \"marque\" garde l'ancien mode (seule « marque » en couche), déprécié. Doc : regles.yaml, css.couches-ordre.",
     "order": [
       "reset",
       "marque",
@@ -205,7 +205,7 @@
     "deprecatedRules": []
   },
   "regions": {
-    "$comment": "K6. Régions d'une page, liste de lowdit-brand/docs/GRAMMAIRE.md (D4 : une seule liste, en français, identique dans le code : lowdit/regions). Chaque région est un registre ([params.lowdit.hooks.<clé>], rendu par lowdit/region, ordre par nom) posé par la coque ; vide, il ne rend rien. Doc : docs/CSS.md, « Régions ».",
+    "$comment": "K6. Régions d'une page, liste de regles.yaml (html.regions) (D4 : une seule liste, en français, identique dans le code : lowdit/regions). Chaque région est un registre ([params.lowdit.hooks.<clé>], rendu par lowdit/region, ordre par nom) posé par la coque ; vide, il ne rend rien. Doc : regles.yaml, html.regions.",
     "status": "exposées",
     "names": [
       "en-tete",
@@ -277,7 +277,7 @@
     }
   ],
   "modules": {
-    "$comment": "K7. Inscription d'un module par données, dans le dépôt du module : data/lowdit/modules/<nom>.yaml, lu par lowdit/modules (contrôles : nom = fichier, régions connues ; couches connues dans lowdit/css-sheets). Les réglages du site [params.lowdit.models.<nom>] (sheet, home…) l'emportent (lowdit/model). Doc : docs/CSS.md, « Inscription d'un module ».",
+    "$comment": "K7. Inscription d'un module par données, dans le dépôt du module : data/lowdit/modules/<nom>.yaml, lu par lowdit/modules (contrôles : nom = fichier, régions connues ; couches connues dans lowdit/css-sheets). Les réglages du site [params.lowdit.models.<nom>] (sheet, home…) l'emportent (lowdit/model). Doc : regles.yaml, hugo.inscription-module.",
     "path": "data/lowdit/modules/<nom>.yaml",
     "keys": {
       "nom": "nom du module = nom du fichier",
@@ -296,7 +296,7 @@
       "feuilles[].optionnelle": "true : ressource absente ou partial vide = feuille omise (sinon le build s'arrête)"
     },
     "feuilles": {
-      "$comment": "Feuilles de page, feuilles de sortie et documents autonomes (fil 2d). Contrôle : check-public-api (les conditions du contrat sont celles de lowdit/feuille-quand). Doc : docs/CSS.md, « Feuilles de page » et « Documents autonomes ».",
+      "$comment": "Feuilles de page, feuilles de sortie et documents autonomes (fil 2d). Contrôle : check-public-api (les conditions du contrat sont celles de lowdit/feuille-quand). Doc : regles.yaml, css.feuille-declaree.",
       "quand": {
         "sections": "section de la page",
         "accueil": "page d'accueil (true/false)",

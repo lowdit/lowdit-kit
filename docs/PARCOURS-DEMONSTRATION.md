@@ -1,7 +1,7 @@
 # Parcours de démonstration — contrat (R4.0)
 
 > **Statut : validé par l'humain le 2026-12-10** (Inbox) ; la fiche d'exemple reste un brouillon jusqu'à R4.1.
-> Vocabulaire : `lowdit-brand/docs/GRAMMAIRE.md`. Aucun mot nouveau : un
+> Vocabulaire : `PHILOSOPHIE.md`. Aucun mot nouveau : un
 > **parcours de démonstration** prouve un **modèle** (décision du 2026-12-10, `lowdit-brand/DECISIONS.md`).
 > « Gabarit » garde son sens de template Hugo.
 

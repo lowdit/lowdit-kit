@@ -9,7 +9,7 @@
   depuis la marque du site (lowdit/marque-css) ; les autres sont lues par
   resources.Get (un module ou un site remplace une feuille au même chemin).
 
-  Couches (docs/CSS.md) : l'ordre est déclaré une fois, en tête de la
+  Couches (regles.yaml, css.couches-ordre) : l'ordre est déclaré une fois, en tête de la
   feuille assemblée « base » (argument "order" true, lowdit/css-bundle) :
     @layer reset, marque, base, compositions, elements, patterns, modeles, site;
   Le kit range chaque feuille dans sa couche ici, à l'assemblage : les
@@ -40,7 +40,7 @@
   `status-observatory` ne sont pas dans un groupe (chargés à la demande, par
   lien) : la table dit où ils tombent une fois déclarés.
 
-  Feuilles de page (docs/CSS.md, « Feuilles de page ») : une feuille
+  Feuilles de page (regles.yaml, css.feuille-declaree) : une feuille
   déclarée avec `quand` (conditions, lowdit/feuille-quand) ou `partial`
   (feuille générée) n'est pas dans « shell » : argument "feuilles" (avec
   "page"), une feuille assemblée de plus, posée après la feuille « page » et
@@ -56,7 +56,7 @@
   n'ont ni `media`, ni `pagedjs: false`, ni `apres-build` ; les autres, et
   toutes celles d'un document, sont posées en liens par lowdit/feuilles-liens.
 
-  Documents autonomes (docs/CSS.md, « Documents autonomes ») : une entrée
+  Documents autonomes (regles.yaml, css.feuille-declaree) : une entrée
   avec `document` (nom ou liste) ne sert que les documents de ce nom, jamais
   la coque ; argument "document" (avec "page" et "nom") : mêmes entrées,
   jamais en couche (un document a sa propre cascade ; Paged.js lit mal

@@ -50,7 +50,7 @@ défaut dans sa propre config (c'est ce que fait minigo).
 Ses feuilles se déclarent en données (`data/lowdit/modules/<nom>.yaml`,
 `feuilles[]`), y compris celles d'un document rendu hors de la coque (CV,
 deck, document paginé) : le gabarit du document appelle
-`lowdit/document-feuilles` (`docs/CSS.md`, « Documents autonomes »).
+`lowdit/document-feuilles` (`regles.yaml`, `css.feuille-declaree`).
 Démonstration : `exampleSite/`
 (`HUGO_MODULE_WORKSPACE=../../bin/hugo.work hugo` dans ce dossier).
 

@@ -1,4 +1,4 @@
-# Inscription du kit dans lui-même (docs/CSS.md, « Feuilles de page »).
+# Inscription du kit dans lui-même (regles.yaml, css.feuille-declaree).
 # `product-doc` (déprécié, retiré au plus tard en v1.0.0) ne sert plus que les
 # pages qui demandent la mise en page « produit » : `layout: product`
 # (single.product.html et section/installation.html). La base `.doc-body`,

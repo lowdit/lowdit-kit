@@ -12,7 +12,7 @@
 /* General */
 
 /* En-tête : collant, translucide, flouté si le navigateur sait le faire
-   (choix de marque à passer en données : docs/CSS.md, « Charte de la coque »).
+   (choix de marque à passer en données : regles.yaml, produit.marque-donnees).
    Un modèle garde son propre en-tête (publisher : nuit) par sa feuille. */
 .lowdit-header {
   position: sticky;
@@ -323,7 +323,7 @@ body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdi
 }
 
 /* Hero signature : panneau et barre au dégradé de marque (rôle signature).
-   Choix de marque à passer en données (docs/CSS.md, « Charte de la coque »).
+   Choix de marque à passer en données (regles.yaml, produit.marque-donnees).
    Les modèles peuvent le réinitialiser par leur feuille (deck-studio, cv-vitrine). */
 .lowdit-hero--signature,
 .lowdit-hero:not(.lowdit-hero--bare) {

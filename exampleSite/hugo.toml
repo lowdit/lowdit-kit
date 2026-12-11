@@ -1,5 +1,4 @@
-# Démonstration du kit : feuilles hors de la coque (docs/CSS.md, « Documents
-# autonomes »). Un seul thème : le kit. En local, modules résolus sur les
+# Démonstration du kit : feuilles hors de la coque (regles.yaml, css.feuille-declaree). Un seul thème : le kit. En local, modules résolus sur les
 # dépôts voisins (bin/hugo.work) ; sinon le `replace` de go.mod.
 baseURL = ""
 title = "Lowdit Kit — démonstration"

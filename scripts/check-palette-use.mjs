@@ -1,4 +1,4 @@
-// check-palette-use — la marque est une donnée (REGLES-UNIVERS-LOWDIT §4) :
+// check-palette-use — la marque est une donnée (regles.yaml, produit.marque-donnees) :
 // hors des jetons, le CSS lit des rôles (--lowdit-color-*), jamais une couleur
 // de palette (--lowdit-night, --lowdit-violet-500…) ni une valeur hexadécimale.
 //

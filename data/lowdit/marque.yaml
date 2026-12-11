@@ -1,4 +1,4 @@
-# Marque Lowdit — la marque par défaut du kit, en données (REGLES-UNIVERS-LOWDIT §4).
+# Marque Lowdit — la marque par défaut du kit, en données (regles.yaml, produit.marque-donnees).
 # Schéma : docs/MARQUE.md. Le kit en génère css/marque.css (identité) et
 # css/rythme.css (rythme) à la construction : lowdit/marque-css.
 #

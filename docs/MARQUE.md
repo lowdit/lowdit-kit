@@ -1,7 +1,7 @@
 # Marque — schéma `lowdit-marque/1`
 
-> **Statut : canon** (2026-11-26). Règle : `lowtech-dev-method/docs/REGLES-UNIVERS-LOWDIT.md`
-> §4 (la marque est une donnée). Vocabulaire : `lowdit-brand/docs/GRAMMAIRE.md`.
+> **Statut : canon** (2026-11-26). Règle : `regles.yaml`, `produit.marque-donnees`
+> (la marque est une donnée). Vocabulaire : `PHILOSOPHIE.md`.
 
 Une marque, ce sont des **données** : l'identité (teintes, rôles de couleur,
 accents de module, polices) et le rythme (échelle, mesure, espacements,

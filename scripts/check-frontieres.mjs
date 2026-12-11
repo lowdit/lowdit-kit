@@ -24,7 +24,7 @@
 //   F5  les feuilles sont chargées par le kit seul : aucun
 //       <link rel=stylesheet> ni <style> dans les gabarits d'un dépôt qui
 //       n'est pas le kit (préparer une ressource n'est pas la charger : une
-//       feuille générée se déclare au kit, docs/CSS.md « Feuilles de page ») ;
+//       feuille générée se déclare au kit, regles.yaml, css.feuille-declaree) ;
 //   F7  l'exampleSite d'un module se construit avec un seul `theme` ;
 //   F8  aucune version figée d'un module github.com/lowdit/* : ni le go.mod
 //       du dépôt ni celui de son exampleSite n'ont de `require` vers eux

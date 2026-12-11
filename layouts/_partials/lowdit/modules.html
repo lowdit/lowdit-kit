@@ -1,7 +1,7 @@
 {{- /* Inscriptions des modules : data/lowdit/modules/<nom>.yaml, un fichier
        par module, dans le dépôt du module (Hugo fusionne les data/ des
        modules importés ; le site peut surcharger un fichier au même chemin).
-       Format (docs/CSS.md, « Inscription d'un module ») :
+       Format (regles.yaml, hugo.inscription-module) :
          nom: <nom>                         # = nom du fichier
          regions: [corps, liste]            # régions que le module remplit
          modeles:
@@ -14,7 +14,7 @@
            - { feuille: components/<x>, couche: elements }
            - feuille: views/<y>             # feuille de page : avec `quand`
              quand: { sections: [docs] }    # (lowdit/feuille-quand) ou `partial`
-             partial: <partial>.html        # (feuille générée) ; docs/CSS.md
+             partial: <partial>.html        # (feuille générée) ; regles.yaml
            - feuille: print/x               # document autonome (hors coque) :
              document: <module>/<doc>       # lowdit/document-feuilles ; aussi
              media: print                   # media, pagedjs: false,

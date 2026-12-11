@@ -1,7 +1,7 @@
 # Frontières d'un dépôt — `scripts/check-frontieres.mjs`
 
 > **Statut : canon** (2026-12-02). Règles de séparation des couches
-> (REGLES-UNIVERS-LOWDIT §0 ; contrat C1–C7 de LOWDIT-CASCADE-ET-UNIVERS),
+> (`regles.yaml`, `produit.couches` et `produit.pas-vers-le-haut`),
 > vérifiées sur **un** dépôt à la fois. Le contrôle ne connaît aucun dépôt
 > de l'univers : ce qu'il sait vient du dépôt lu et de la cascade que Hugo
 > calcule pour lui. Le contrôle de tout l'univers (hiérarchie, cliquet) vit
