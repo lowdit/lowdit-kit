@@ -25,8 +25,6 @@ const requiredClasses = [
   '.wrapper[data-width="large"]',
   ".with-sidebar",
   ".stack",
-  ".cluster",
-  ".grid",
   ".lowdit-cq",
   ".lowdit-cq-stack",
   ".lowdit-cq-grid",
