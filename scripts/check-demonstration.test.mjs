@@ -30,3 +30,44 @@ test("les anciens noms de largeur sont refusés", () => {
     assert.match(verifierFiche(d).join("|"), /largeur inconnue/);
   }
 });
+
+// --- classes `lowdit-*` hors `composants:` ni coque (R4, classes-hors-composants) ---
+import { classesHorsListe, classesDeCoque, verifierBuild } from "./check-demonstration.mjs";
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const coque = { exactes: new Set(["lowdit-header", "lowdit-main"]), prefixes: ["lowdit--"] };
+
+test("une classe lowdit-* inconnue est un écart, avec l'élément", () => {
+  const r = classesHorsListe('<main class="lowdit-main"><div class="lowdit-inconnu x">a</div></main>', ["lowdit-btn"], coque);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].classe, "lowdit-inconnu");
+  assert.match(r[0].element, /<div class="lowdit-inconnu x">/);
+});
+test("une classe déclarée dans composants: est acceptée", () => {
+  assert.deepEqual(classesHorsListe('<a class="lowdit-btn lowdit-btn--primary">', ["lowdit-btn", "lowdit-btn--primary"], coque), []);
+});
+test("une classe de coque (exacte ou à préfixe) est acceptée", () => {
+  assert.deepEqual(classesHorsListe('<body class="lowdit lowdit--home"><header class=lowdit-header>', [], coque), []);
+});
+test("les classes sans préfixe lowdit- ne sont pas contrôlées", () => {
+  assert.deepEqual(classesHorsListe('<div class="stack feature-grid">', [], coque), []);
+});
+test("la coque se lit dans les gabarits du kit listés par contract/api.json", () => {
+  const c = classesDeCoque(new URL("..", import.meta.url).pathname);
+  assert.ok(c.exactes.has("lowdit-header") && c.exactes.has("lowdit-page-header"));
+  assert.ok(c.prefixes.includes("lowdit--"));
+  assert.ok(!c.exactes.has("lowdit-btn"), "un composant n'est pas de la coque");
+});
+test("verifierBuild nomme la page et la classe hors liste", () => {
+  const dir = mkdtempSync(join(tmpdir(), "demo-"));
+  mkdirSync(join(dir, "l"));
+  const h = (c) => `<html><body><h1>A</h1><div class="${c}"></div></body></html>`;
+  writeFileSync(join(dir, "index.html"), h("lowdit-zzz"));
+  writeFileSync(join(dir, "l", "index.html"), h("lowdit-main"));
+  const d = { pages: [{ chemin: "/", titres: ["h1 A"] }, { chemin: "/l/", titres: ["h1 A"] }], composants: [] };
+  const e = verifierBuild(d, dir, coque).join("|");
+  assert.match(e, /\/ : classe lowdit-zzz hors composants/);
+  assert.doesNotMatch(e, /\/l\//);
+});

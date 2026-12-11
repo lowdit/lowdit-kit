@@ -7,11 +7,14 @@
  * Sur la fiche `demonstration:` : champs obligatoires, exactement 5 pages de rôles distincts,
  * régions connues et dans l'ordre canonique, largeurs connues, au moins 2 marques.
  * Sur chaque build (un par marque, dans l'ordre de `marques:`) : chaque page existe, et son plan de
- * titres est celui de la fiche. Hors contrôle, à écrire : classes `lowdit-*` hors `composants:` ;
- * ordre des régions dans le HTML (pas d'enveloppe de région, voir le contrat).
+ * titres est celui de la fiche, et toute classe `lowdit-*` est déclarée dans `composants:` ou est une
+ * classe de la coque (liste fermée, lue dans les gabarits que `contract/api.json` déclare : layouts et
+ * partials `lowdit/`). Hors contrôle, à écrire : ordre des régions dans le HTML (pas d'enveloppe de
+ * région, voir le contrat).
  */
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { readYaml } from "./lib/yaml-mini.mjs";
 import { controler } from "./check-titres.mjs";
 
@@ -19,6 +22,47 @@ const REGIONS = ["en-tete", "ouverture", "corps", "marge", "liste", "pied"];
 const LARGEURS = ["lecture", "standard", "large"];
 const ROLES = ["accueil", "liste", "lecture", "page-simple", "etat-limite"];
 const entite = (s) => s.replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+
+const KIT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ATTR_CLASSE = /<([a-zA-Z][\w-]*)\b[^>]*?\sclass=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))[^>]*>/g;
+
+/** Classes `lowdit-*` de la coque : celles des gabarits de coque du kit (api.json). `exactes` : noms ;
+ *  `prefixes` : un nom suivi d'une valeur de gabarit (`lowdit--{{ .Kind }}`). */
+export function classesDeCoque(racine = KIT) {
+  const api = JSON.parse(readFileSync(join(racine, "contract/api.json"), "utf8"));
+  const fichiers = [];
+  const parcourir = (f) => statSync(f).isDirectory() ? readdirSync(f).forEach((x) => parcourir(join(f, x))) : fichiers.push(f);
+  for (const l of api.layouts) fichiers.push(join(racine, "layouts", l));
+  for (const p of api.partials.filter((x) => x.startsWith("lowdit/"))) {
+    const f = join(racine, "layouts/_partials", `${p}.html`);
+    if (existsSync(f)) fichiers.push(f);
+  }
+  const exactes = new Set(), prefixes = [];
+  for (const f of fichiers) {
+    const t = readFileSync(f, "utf8");
+    for (const m of t.matchAll(/\sclass=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))/g)) {
+      const v = m[1] ?? m[2] ?? m[3];
+      for (const c of v.matchAll(/lowdit-[\w-]*/g)) {
+        if (v.slice(c.index + c[0].length, c.index + c[0].length + 2) === "{{") prefixes.push(c[0]);
+        else exactes.add(c[0]);
+      }
+    }
+  }
+  return { exactes, prefixes };
+}
+
+/** Classes `lowdit-*` d'un HTML qui ne sont ni déclarées ni de coque : [{ classe, element }]. */
+export function classesHorsListe(html, declarees, coque) {
+  const ok = new Set(declarees);
+  const hors = [];
+  for (const m of html.matchAll(ATTR_CLASSE)) {
+    for (const c of (m[2] ?? m[3] ?? m[4]).split(/\s+/)) {
+      if (!c.startsWith("lowdit-") || ok.has(c) || coque.exactes.has(c) || coque.prefixes.some((p) => c.startsWith(p))) continue;
+      hors.push({ classe: c, element: m[0].length > 90 ? `${m[0].slice(0, 90)}…` : m[0] });
+    }
+  }
+  return hors;
+}
 
 export function verifierFiche(d) {
   const e = [];
@@ -43,13 +87,15 @@ export function verifierFiche(d) {
   return e;
 }
 
-export function verifierBuild(d, dossier) {
+export function verifierBuild(d, dossier, coque = classesDeCoque()) {
   const e = [];
   for (const p of d.pages) {
     const chemin = p.chemin.endsWith(".html") ? p.chemin : join(p.chemin, "index.html");
     const f = join(dossier, chemin);
     if (!existsSync(f)) { e.push(`${p.chemin} : page absente du build`); continue; }
-    const r = controler(readFileSync(f, "utf8"));
+    const html = readFileSync(f, "utf8");
+    for (const h of classesHorsListe(html, d.composants ?? [], coque)) e.push(`${p.chemin} : classe ${h.classe} hors composants: et hors coque, élément ${h.element}`);
+    const r = controler(html);
     for (const x of r.ecarts) e.push(`${p.chemin} : ${x}`);
     const reel = (r.titres ?? []).map((t) => `h${t.n} ${entite(t.t)}`);
     if (JSON.stringify(reel) !== JSON.stringify(p.titres)) e.push(`${p.chemin} : plan de titres différent\n      fiche : ${JSON.stringify(p.titres)}\n      build : ${JSON.stringify(reel)}`);
@@ -67,6 +113,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     builds.forEach((b, i) => verifierBuild(d, b).forEach((x) => ecarts.push(`build ${d.marques[i] ?? i} : ${x}`)));
   }
   ecarts.forEach((x) => console.log(x));
-  console.log(ecarts.length ? `${ecarts.length} écart(s)` : `parcours « ${d.modele} » : fiche valide, ${d.pages.length} pages × ${builds.length} marques conformes (nombre de pages et de marques de la fiche ; pas de mesure de rendu)`);
+  console.log(ecarts.length ? `${ecarts.length} écart(s)` : `parcours « ${d.modele} » : fiche valide, ${d.pages.length} pages × ${builds.length} marques conformes, classes lowdit-* hors liste : 0 (pages et marques de la fiche, classes lues dans le HTML ; pas de mesure de rendu)`);
   process.exit(ecarts.length ? 1 : 0);
 }
