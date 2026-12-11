@@ -67,6 +67,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     builds.forEach((b, i) => verifierBuild(d, b).forEach((x) => ecarts.push(`build ${d.marques[i] ?? i} : ${x}`)));
   }
   ecarts.forEach((x) => console.log(x));
-  console.log(ecarts.length ? `${ecarts.length} écart(s)` : `parcours « ${d.modele} » : fiche valide, ${d.pages.length} pages × ${builds.length} marques conformes`);
+  console.log(ecarts.length ? `${ecarts.length} écart(s)` : `parcours « ${d.modele} » : fiche valide, ${d.pages.length} pages × ${builds.length} marques conformes (nombre de pages et de marques de la fiche ; pas de mesure de rendu)`);
   process.exit(ecarts.length ? 1 : 0);
 }

@@ -33,7 +33,7 @@ for (const p of pages(dir)) {
   if (kb > worst.kb) worst = row;
   if (hrefs.length > worstSheets.sheets) worstSheets = row;
 }
-const line = `check-css-budget ${site} : max ${worst.kb} Ko (${worst.page}), max ${worstSheets.sheets} feuilles (${worstSheets.page}) — plafond ${cap.kb} Ko, ${cap.sheets} feuilles`;
+const line = `check-css-budget ${site} : max ${worst.kb} Ko non compressés (${worst.page}), max ${worstSheets.sheets} feuilles (${worstSheets.page}) — plafond ${cap.kb} Ko non compressés, ${cap.sheets} feuilles ; périmètre : feuilles CSS liées de chaque page du build ${site}`;
 if (flag === "--report") { console.log(line); process.exit(0); }
 if (worst.kb > cap.kb || worstSheets.sheets > cap.sheets) { console.error(line); process.exit(1); }
 console.log(line);

@@ -74,7 +74,7 @@ const ev = async (x) => (await send("Runtime.evaluate", { expression: x, returnB
 const key = async (k, code, vk) => { for (const t of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type: t, key: k, code, windowsVirtualKeyCode: vk }); };
 
 const sorties = [];
-const R = (m, pg, regle, t, v, d) => sorties.push({ ok: v, ligne: [m, pg, `${t} [${regle}]`, v ? "VERT" : "ROUGE", d].join(" | ") });
+const R = (m, pg, regle, t, v, d) => sorties.push({ ok: v, pg, ligne: [m, pg, `${t} [${regle}]`, v ? "VERT" : "ROUGE", d].join(" | ") });
 const noms = ["lowdit", "terre"];
 
 for (const [n, dossier] of builds.entries()) {
@@ -117,5 +117,7 @@ for (const [n, dossier] of builds.entries()) {
 }
 for (const s of sorties) console.log(s.ligne);
 const rouges = sorties.filter((s) => !s.ok).length;
-console.log(`sondes Chrome : ${sorties.length} lancées, ${sorties.length - rouges} vertes, ${rouges} rouges`);
+const nPages = new Set(sorties.map((s) => s.pg)).size;
+const chromeVersion = (spawnSync(chrome, ["--version"], { encoding: "utf8" }).stdout || "Chrome (version inconnue)").trim();
+console.log(`sondes Chrome : ${sorties.length} sondes, ${sorties.length - rouges} vertes, ${rouges} rouges — périmètre : ${nPages} pages × ${builds.length} marques, 3 largeurs d'écran (390/768/1280 px), ${chromeVersion}`);
 fin(rouges ? 1 : 0);
