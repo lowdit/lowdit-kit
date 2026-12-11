@@ -32,7 +32,7 @@
 }
 
 .lowdit-header__inner {
-  max-width: var(--lowdit-content-default, 64rem);
+  max-width: var(--lowdit-width-standard, 64rem);
   margin: 0 auto;
   padding-inline: var(--lowdit-shell-gutter);
   display: flex;
@@ -50,7 +50,7 @@
 
 /* L'en-tête suit la largeur du contenu (alignement gauche/droit). */
 body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdit-header__inner {
-  max-width: var(--lowdit-main-max, var(--lowdit-content-wide, 84rem));
+  max-width: var(--lowdit-main-max, var(--lowdit-width-large, 84rem));
 }
 
 .lowdit-nav {
@@ -195,7 +195,7 @@ body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdi
 }
 
 .lowdit-main {
-  max-width: var(--lowdit-content-default, 64rem);
+  max-width: var(--lowdit-width-standard, 64rem);
   margin: 0 auto;
   /* Marge haute par défaut : le contenu ne touche pas l'en-tête (un modèle
      peut la régler, ex. publisher). */
@@ -273,7 +273,7 @@ body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdi
 
 /* Largeur par vue : voir css/views/*.css (priorité sur cette coque) */
 body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdit-main {
-  max-width: var(--lowdit-main-max, var(--lowdit-content-wide, 84rem));
+  max-width: var(--lowdit-main-max, var(--lowdit-width-large, 84rem));
 }
 
 /* Hero : panneau signature par défaut (ci-dessous, après les règles de

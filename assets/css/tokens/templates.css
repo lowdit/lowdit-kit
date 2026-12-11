@@ -9,8 +9,7 @@
 }
 
 /* --- Compositions de largeur -------------------------------------------
-   Les anciennes classes `lowdit-layout-*` sont retirées : la largeur d’une page Brand se lit sur `.lowdit-product[data-width]` (lecture · page · large). Utiliser
-   `.wrapper` avec `data-width="reading|wide|full"`. *//* --- Container queries ------------------------------------------------ */
+   Les anciennes classes `lowdit-layout-*` sont retirées : la largeur d’une page se lit sur `.wrapper[data-width]` (lecture · standard · large ; sans attribut : standard). *//* --- Container queries ------------------------------------------------ */
 
 .lowdit-cq {
   container-type: inline-size;

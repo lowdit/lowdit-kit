@@ -33,7 +33,7 @@ Une entrée de `pages` :
 | --- | --- |
 | `role` | `accueil`, `liste`, `lecture`, `page-simple`, `etat-limite` |
 | `chemin` | chemin de la page dans l'`exampleSite` |
-| `largeur` | `reading`, `default`, `wide` ou `full` (`data-width`) |
+| `largeur` | `lecture`, `standard` ou `large` (`data-width`) |
 | `regions` | régions remplies, dans l'ordre : sous-ensemble de `en-tete, ouverture, corps, marge, liste, pied` |
 | `titres` | plan attendu : `h1` puis niveaux, texte réel |
 
@@ -47,11 +47,11 @@ demonstration:
   composants: [lowdit-card, lowdit-btn, lowdit-accordion]
   etats: [long, impression]
   pages:
-    - { role: accueil,     chemin: /,                      largeur: wide,    regions: [en-tete, ouverture, liste, pied] }
-    - { role: liste,       chemin: /rapports/,             largeur: wide,    regions: [en-tete, ouverture, liste, pied] }
-    - { role: lecture,     chemin: /rapports/audit-2026/,  largeur: reading, regions: [en-tete, ouverture, corps, marge, pied] }
-    - { role: page-simple, chemin: /methode/,              largeur: reading, regions: [en-tete, ouverture, corps, pied] }
-    - { role: etat-limite, chemin: /404.html,              largeur: reading, regions: [en-tete, corps, pied] }
+    - { role: accueil,     chemin: /,                      largeur: large,   regions: [en-tete, ouverture, liste, pied] }
+    - { role: liste,       chemin: /rapports/,             largeur: large,   regions: [en-tete, ouverture, liste, pied] }
+    - { role: lecture,     chemin: /rapports/audit-2026/,  largeur: lecture, regions: [en-tete, ouverture, corps, marge, pied] }
+    - { role: page-simple, chemin: /methode/,              largeur: lecture, regions: [en-tete, ouverture, corps, pied] }
+    - { role: etat-limite, chemin: /404.html,              largeur: lecture, regions: [en-tete, corps, pied] }
 ```
 
 Les marques et les chemins ci-dessus sont des **propositions**, pas des faits : aucun module ne

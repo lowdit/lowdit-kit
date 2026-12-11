@@ -16,10 +16,9 @@
   --lowdit-shell-gutter: clamp(1rem, 4vw, 2rem);
 
   /* Largeurs de page (structure, pas marque) */
-  --lowdit-content-narrow: clamp(20rem, 16rem + 10vw, 42rem);
-  --lowdit-content-default: clamp(36rem, 28rem + 18vw, 64rem);
-  --lowdit-content-wide: clamp(48rem, 36rem + 24vw, 84rem);
-  --lowdit-content-full: clamp(60rem, 44rem + 30vw, 104rem);
+  --lowdit-width-lecture: clamp(20rem, 16rem + 10vw, 42rem);
+  --lowdit-width-standard: clamp(36rem, 28rem + 18vw, 64rem);
+  --lowdit-width-large: clamp(48rem, 36rem + 24vw, 84rem);
 
   /* Décalage des cibles d'ancre : hauteur de l'en-tête collant (.lowdit-header)
      plus une respiration ; lu par overgo/elements.css (scroll-margin).

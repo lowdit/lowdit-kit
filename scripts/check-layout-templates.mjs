@@ -21,9 +21,8 @@ const requiredTokens = [
 
 const requiredClasses = [
   ".wrapper",
-  '.wrapper[data-width="reading"]',
-  '.wrapper[data-width="wide"]',
-  '.wrapper[data-width="full"]',
+  '.wrapper[data-width="lecture"]',
+  '.wrapper[data-width="large"]',
   ".with-sidebar",
   ".stack",
   ".cluster",

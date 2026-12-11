@@ -78,7 +78,7 @@
   ],
   "variables": {
     "$comment": "Réglages CSS publics : lus par le kit avec une valeur de repli, posés par un module, un site ou un gabarit (jamais par le kit). Contrôles : check-public-api (encore lus), check-frontieres F2 (une variable lue est définie ou déclarée ici).",
-    "--lowdit-main-max": "largeur maximale de .lowdit-main et .lowdit-header__inner sous un modèle (lowdit-shell) ; repli --lowdit-content-wide",
+    "--lowdit-main-max": "largeur maximale de .lowdit-main et .lowdit-header__inner sous un modèle (lowdit-shell) ; repli --lowdit-width-large",
     "--lowdit-composition-columns": "nombre de colonnes de .feature-grid et .comparison-board (compositions) ; repli 3",
     "--lowdit-composition-border": "couleur du filet de .metric-strip (compositions) ; repli --lowdit-color-line",
     "--lowdit-composition-media-ratio": "proportions de l'image de .image-with-caption (compositions) ; repli 4 / 3",

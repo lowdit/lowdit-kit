@@ -164,7 +164,6 @@ regles:
     bon: "`<div class=\"wrapper\" data-width=\"lecture\">` ; `max-width: var(--lowdit-width-lecture)`"
     mauvais: "`max-width: 42rem` dans components/card.css ; `data-width=\"reading\"`"
     controle: "exemplaire: assets/css/tokens/layout.css"
-    ecart: "Le code a encore quatre jetons `--lowdit-content-narrow|default|wide|full` et `data-width=\"reading|wide|full\"` : migration à faire."
   - id: css.valeurs-en-jetons
     niveau: coeur
     regle: "Écris tailles de texte, espaces, rayons et largeurs avec un jeton `var(--lowdit-…)`, jamais une valeur en dur."

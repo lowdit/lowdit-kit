@@ -50,7 +50,7 @@
 
 .wrapper {
   --lowdit-wrapper-gutter: var(--lowdit-page-gutter);
-  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-content-default));
+  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-width-standard));
   margin-inline: auto;
 }
 
@@ -60,16 +60,12 @@
   --lowdit-wrapper-gutter: 0px;
 }
 
-.wrapper[data-width="reading"] {
-  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-content-narrow));
+.wrapper[data-width="lecture"] {
+  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-width-lecture));
   max-width: var(--lowdit-measure);
 }
-.wrapper[data-width="wide"] {
-  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-content-wide));
-}
-.wrapper[data-width="full"] {
-  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-content-full));
-  max-width: none;
+.wrapper[data-width="large"] {
+  width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-width-large));
 }
 
 /* --- Colonne principale + colonne secondaire ----------------------------- */

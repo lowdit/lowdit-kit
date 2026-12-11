@@ -7,6 +7,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+- **Cassé — trois largeurs nommées (`css.largeurs`).** `--lowdit-content-narrow|default|wide|full` deviennent `--lowdit-width-lecture|standard|large` (mêmes valeurs ; `full` est retiré) ; `data-width="reading|wide|full"` devient `lecture|large` (sans attribut : `standard`). **Où :** `tokens/layout.css`, `lowdit-shell.css`, `compositions.css`, `contract/api.json`. **Migrer :** `reading`→`lecture`, `wide`→`large`, `full`→`large`, `--lowdit-content-*`→`--lowdit-width-*`.
 ### Cassé — kit v1 par extraction (branche `v1`, 2026-12-10)
 
 Décision humaine du 2026-12-10 (`lowtech-dev-method/plans/drafts/KIT-V1-EMPORT-2026-12-10.md`) : le kit v1

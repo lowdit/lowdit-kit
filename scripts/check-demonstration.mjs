@@ -16,7 +16,7 @@ import { readYaml } from "./lib/yaml-mini.mjs";
 import { controler } from "./check-titres.mjs";
 
 const REGIONS = ["en-tete", "ouverture", "corps", "marge", "liste", "pied"];
-const LARGEURS = ["reading", "default", "wide", "full"];
+const LARGEURS = ["lecture", "standard", "large"];
 const ROLES = ["accueil", "liste", "lecture", "page-simple", "etat-limite"];
 const entite = (s) => s.replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
 
