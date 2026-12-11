@@ -9,6 +9,7 @@
     "sligo_exampleSite": { "kb": 163, "sheets": 4, "why": "pages de présentation : reveal.js" },
     "pedago_exampleSite": { "kb": 163, "sheets": 4, "why": "présentations sligo (reveal.js)" },
     "accessibility-courses": { "kb": 163, "sheets": 4, "why": "présentations sligo (reveal.js)" },
+    "repogo_exampleSite-rapport": { "kb": 38, "sheets": 2, "why": "kit v1 : parcours rapport après élagage des feuilles (2026-12-11, 38 Ko mesurés, Lowdit et Terre)" },
     "repogo_exampleSite": { "kb": 72, "sheets": 3, "why": "feuille du modèle publisher" },
     "quizago_exampleSite": { "kb": 67, "sheets": 3, "why": "feuille du drill" },
     "fromago_exampleSite": { "kb": 71, "sheets": 4, "why": "formulaires. Exception temporaire datée du 2026-12-08 (fromago hors site, seul ; pages formulaires sans gabarit produit). Relevé de 65 à 71 Ko, mesuré sur digitala11y. Reprise : feuilles de page par gabarit (css-sheets.html), après R2, avec test des 6 sites." },

@@ -22,30 +22,6 @@
 
 .stack > :where(*) { margin-block: 0; }
 
-/* --- Ligne avec retour --------------------------------------------------- */
-
-.cluster {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--lowdit-space-3);
-}
-
-.cluster[data-space="1"] { gap: var(--lowdit-space-2); }
-.cluster[data-space="2"] { gap: var(--lowdit-space-4); }
-
-/* --- Grille adaptative --------------------------------------------------- */
-
-.grid {
-  display: grid;
-  gap: var(--lowdit-grid-gap);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-}
-
-.grid[data-fit="dense"] {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-}
-
 /* --- Largeur et gouttière ------------------------------------------------ */
 
 .wrapper {
@@ -92,24 +68,7 @@
   .with-sidebar > :last-child { min-inline-size: 100%; }
 }
 
-/* --- Région de page ------------------------------------------------------ */
-
-.region {
-  padding-block: var(--lowdit-space-7);
-}
-
-/* --- Compositions Premium ----------------------------------------------- */
-
-.split-feature {
-  --lowdit-composition-gap: var(--lowdit-grid-gap-lg);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--lowdit-composition-gap);
-  align-items: center;
-}
-
-.split-feature[data-media="start"] > :first-child { order: 2; }
-.split-feature[data-media="start"] > :last-child { order: 1; }
+/* --- Compositions du contrat (réglages publics --lowdit-composition-*) ---- */
 
 .feature-grid {
   display: grid;
@@ -144,38 +103,10 @@
   align-items: start;
 }
 
-.editorial {
-  --lowdit-composition-gap: var(--lowdit-composition-gap-calm);
-  display: grid;
-  gap: var(--lowdit-composition-gap);
-}
-
-.split-feature[data-density="calm"],
-.feature-grid[data-density="calm"],
-.comparison-board[data-density="calm"] {
-  --lowdit-composition-gap: var(--lowdit-composition-gap-calm);
-}
-
-.split-feature[data-density="dense"],
-.feature-grid[data-density="dense"],
-.comparison-board[data-density="dense"] {
-  --lowdit-composition-gap: var(--lowdit-composition-gap-dense);
-}
-
-.editorial[data-density="immersive"] {
-  --lowdit-composition-gap: var(--lowdit-composition-gap-immersive);
-}
-
 @media (max-width: 48rem) {
-  .split-feature,
   .feature-grid,
   .comparison-board {
     grid-template-columns: 1fr;
-  }
-
-  .split-feature[data-media="start"] > :first-child,
-  .split-feature[data-media="start"] > :last-child {
-    order: initial;
   }
 }
 

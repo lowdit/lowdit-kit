@@ -67,7 +67,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 0.875rem;
+  font-size: var(--lowdit-type-sm);
   line-height: 1.35;
 }
 
@@ -111,7 +111,7 @@
 @media (max-width: 48rem) {
 .lowdit-nav__list {
     gap: 0 0.5rem;
-    font-size: 1rem;
+    font-size: var(--lowdit-type-base);
   }
 
 .lowdit-nav__list li {
@@ -162,7 +162,7 @@
 .lowdit-logo__name {
   display: inline-block;
   font-family: var(--lowdit-font-display, "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif);
-  font-size: 1.05rem;
+  font-size: var(--lowdit-type-md);
   letter-spacing: var(--lowdit-tracking-tight, -0.02em);
   line-height: 1.2;
 }
@@ -171,88 +171,12 @@
   color: var(--lowdit-color-accent);
 }
 
-.lowdit-search {
-  flex: 0 1 16rem;
-  width: 100%;
-  max-width: 20rem;
-  margin-inline-start: auto;
-}
-
-/* Créneau rempli en JS (Pagefind) : vide, il ne réserve rien. */
-.lowdit-search:empty {
-  display: none;
-}
-
-.lowdit-search input {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--lowdit-color-text-subtle);
-  border-radius: var(--lowdit-radius-sm);
-  font: inherit;
-}
-
 .lowdit-main {
   max-width: var(--lowdit-width-standard);
   margin: 0 auto;
   /* Marge haute par défaut : le contenu ne touche pas l'en-tête (un modèle
      peut la régler, ex. publisher). */
   padding: var(--lowdit-space-5, 1.5rem) var(--lowdit-shell-gutter) 3rem;
-}
-
-.lowdit-main > h2 {
-  margin-block: 2.25rem 1rem;
-}
-
-.lowdit-main > h2:first-of-type {
-  margin-block-start: 1.75rem;
-}
-
-.lowdit-timeline {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.lowdit-timeline li {
-  padding: 1rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
-}
-
-.lowdit-timeline time {
-  color: var(--lowdit-color-text-subtle);
-  font-size: var(--lowdit-type-sm-2);
-}
-
-.lowdit-summary {
-  margin: 0.35rem 0 0;
-  color: color-mix(in srgb, var(--lowdit-color-text) 78%, var(--lowdit-color-text-subtle));
-  max-width: 68ch;
-  line-height: 1.5;
-  font-size: 0.9375rem;
-}
-
-.lowdit-exports {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-.lowdit-exports a {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--lowdit-radius-sm, 6px);
-  background: color-mix(in srgb, var(--lowdit-color-accent) 14%, var(--lowdit-color-background));
-  border: 1px solid color-mix(in srgb, var(--lowdit-color-accent) 30%, transparent);
-  color: var(--lowdit-color-text);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: var(--lowdit-type-sm-2);
-}
-
-.lowdit-exports a:hover {
-  background: color-mix(in srgb, var(--lowdit-color-accent) 26%, var(--lowdit-color-background));
-  border-color: var(--lowdit-color-accent);
 }
 
 .lowdit-page-header {
@@ -273,156 +197,13 @@ body:is([class^="model-"], [class*=" model-"]) .lowdit-main {
   max-width: var(--lowdit-main-max, var(--lowdit-width-large));
 }
 
-/* Hero : panneau signature par défaut (ci-dessous, après les règles de
-   base) ; variante sans panneau : .lowdit-hero--bare */
-.lowdit-hero--bare {
-  margin: 0 0 2.5rem;
-  padding: 2rem 0 1.5rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--lowdit-color-text) 10%, transparent);
-}
-
 .lowdit-hero__eyebrow {
-  font-size: 0.75rem;
+  font-size: var(--lowdit-type-xs);
   font-weight: 700;
   letter-spacing: var(--lowdit-tracking-eyebrow, 0.06em);
   text-transform: uppercase;
   color: var(--lowdit-color-accent);
   margin: 0 0 0.75rem;
-}
-
-.lowdit-hero h1 {
-  line-height: 1.15;
-  margin: 0 0 1rem;
-}
-
-.lowdit-hero__lead {
-  font-size: 1.125rem;
-  line-height: 1.5;
-  color: var(--lowdit-color-text-subtle);
-  margin: 0 0 1rem;
-  max-width: 38em;
-}
-
-.lowdit-hero__intro {
-  max-width: 40em;
-  line-height: 1.55;
-}
-
-.lowdit-hero--slides .lowdit-hero__eyebrow { color: var(--lowdit-color-highlight); }
-.lowdit-hero--publisher .lowdit-hero__eyebrow { color: var(--lowdit-color-text); }
-.lowdit-hero--cv .lowdit-hero__eyebrow { color: var(--lowdit-color-accent); }
-
-.lowdit-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--lowdit-space-3, 0.75rem);
-  margin: var(--lowdit-space-5, 1.5rem) 0 0;
-}
-
-/* Hero signature : panneau et barre au dégradé de marque (rôle signature).
-   Choix de marque à passer en données (regles.yaml, produit.marque-donnees).
-   Les modèles peuvent le réinitialiser par leur feuille (deck-studio, cv-vitrine). */
-.lowdit-hero--signature,
-.lowdit-hero:not(.lowdit-hero--bare) {
-  position: relative;
-  /* Le panneau déborde dans la gouttière : le titre reste aligné sur le
-     bord du contenu (et du logo), sans retrait propre au bloc. */
-  margin: 0 calc(-1 * var(--lowdit-shell-gutter)) var(--lowdit-space-6, 2rem);
-  padding: var(--lowdit-space-6, 2rem) var(--lowdit-shell-gutter);
-  background: var(--lowdit-color-surface);
-  border: 1px solid var(--lowdit-color-line);
-  border-radius: var(--lowdit-radius-lg, 14px);
-  box-shadow: var(--lowdit-shadow-signature);
-  overflow: hidden;
-}
-
-.lowdit-hero--signature::before,
-.lowdit-hero:not(.lowdit-hero--bare)::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: var(--lowdit-space-5, 1.5rem);
-  bottom: var(--lowdit-space-5, 1.5rem);
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background: var(--lowdit-color-signature);
-}
-
-.lowdit-hero--signature .lowdit-hero__eyebrow,
-.lowdit-hero:not(.lowdit-hero--bare) .lowdit-hero__eyebrow {
-  letter-spacing: var(--lowdit-tracking-eyebrow, 0.06em);
-  color: var(--lowdit-color-brand);
-}
-
-.lowdit-hero--signature h1,
-.lowdit-hero:not(.lowdit-hero--bare) h1 {
-  font-size: var(--lowdit-font-size-hero, clamp(1.75rem, 4vw, 2.75rem));
-  letter-spacing: var(--lowdit-tracking-display, -0.015em);
-  max-width: 22ch;
-}
-
-.lowdit-home-section__head {
-  margin-bottom: 1.25rem;
-}
-
-.lowdit-home-section__head h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.25rem;
-}
-
-.lowdit-home-section__head p {
-  margin: 0;
-  color: var(--lowdit-color-text-subtle);
-}
-
-.lowdit-home-section__more {
-  margin: 1.25rem 0 0;
-  font-weight: 600;
-}
-
-.lowdit-home-section__more a {
-  text-decoration: none;
-}
-
-.lowdit-home-section__more a:hover {
-  text-decoration: underline;
-}
-
-.lowdit-featured-book {
-  display: grid;
-  gap: 1.5rem;
-  margin: 0 0 2.5rem;
-  padding: 1.5rem;
-  border-radius: var(--lowdit-radius-md);
-  background: color-mix(in srgb, var(--lowdit-color-text) 4%, var(--lowdit-color-background));
-  border: 1px solid color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
-}
-
-@media (min-width: 40rem) {
-.lowdit-featured-book {
-    grid-template-columns: 1fr min(14rem, 35%);
-    align-items: center;
-  }
-}
-
-.lowdit-featured-book__label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin: 0 0 0.5rem;
-  color: var(--lowdit-color-text-subtle);
-}
-
-.lowdit-featured-book__desc {
-  margin: 0 0 1rem;
-  line-height: 1.5;
-}
-
-.lowdit-featured-book__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 0;
 }
 
 /* Boutons : contrat v2 dans assets/css/components/buttons.css (chargé après lowdit-shell.css). */
