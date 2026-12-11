@@ -165,13 +165,12 @@ regles:
     controle: "exemplaire: assets/css/tokens/layout.css"
   - id: css.valeurs-en-jetons
     niveau: coeur
-    regle: "Écris tailles de texte, espaces, rayons et largeurs avec un jeton `var(--lowdit-…)`, jamais une valeur en dur."
+    regle: "Écris tailles de texte et rayons avec un jeton `var(--lowdit-…)`, jamais une valeur en dur (les largeurs : css.largeurs ; les espaces : css.echelle-fluide)."
     pourquoi: "La marque change une valeur à un seul endroit."
     reference: utopia
     bon: "`font-size: var(--lowdit-type-md)`"
     mauvais: "`font-size: 1.125rem`"
     controle: "scripts/check-litteraux.mjs"
-    ecart: "Le cliquet compte tailles de texte et rayons, pas encore espaces ni largeurs."
   - id: css.echelle-fluide
     niveau: coeur
     regle: "Écris l'échelle typographique et les espacements en `clamp()` monotone, dans la clé `rythme` de la marque."
