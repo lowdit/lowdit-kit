@@ -1,0 +1,555 @@
+# Règles techniques de l'univers Lowdit, en données (plan P-recentrage-01, étape 3).
+# Seule source des règles : une règle qui n'est pas ici n'existe pas.
+#
+# Niveaux : coeur (bloque ; change par l'humain, au jalon ; a toujours un contrôle ou un
+# exemplaire qui existe) et extension (« à préciser » ; l'IA la change avec `Choix : …`).
+# Plafonds : 40 règles coeur, 40 règles extension.
+#
+# Champs d'une règle : id (domaine.mot), niveau, regle (impératif), pourquoi, reference (une seule),
+# bon et mauvais (quand la règle touche du code), controle (script qui existe, ou
+# « exemplaire: <chemin> »), ecart (facultatif : ce que le code ne respecte pas encore).
+#
+# Chemins : relatifs à la racine du kit. Un chemin qui commence par « univers/ » part de la
+# racine de l'univers (le dossier qui contient les dépôts).
+#
+# Ordre des références en cas de conflit : cube-css et every-layout, puis couches-cascade,
+# govuk, utopia, act, wsg. « interne » : règle propre à Lowdit, sans référence externe.
+
+references:
+  cube-css: "https://cube.fyi"
+  every-layout: "https://every-layout.dev"
+  couches-cascade: "https://developer.mozilla.org/docs/Web/CSS/@layer"
+  govuk: "https://design-system.service.gov.uk"
+  utopia: "https://utopia.fyi"
+  act: "https://www.w3.org/WAI/standards-guidelines/act/rules/"
+  wsg: "https://www.w3.org/TR/web-sustainability-guidelines/"
+
+exemplaires:
+  - nom: composant
+    chemins:
+      - "layouts/_partials/components/accordion.html"
+      - "assets/css/components/accordion.css"
+      - "univers/lowdit-brand/content/composants/accordions.md"
+    usage: "À copier pour écrire un composant : un partial à paramètres documentés, une feuille sous une seule classe racine `lowdit-`, du HTML natif qui marche sans JavaScript, et sa fiche."
+  - nom: modele
+    chemins:
+      - "univers/.refonte/repogo/exampleSite-rapport"
+      - "univers/.refonte/repogo/data/lowdit/modules/repogo.yaml"
+    usage: "À copier pour ajouter un modèle à un module : l'inscription en données (régions, masque, modèles, parcours de démonstration) et un exampleSite de pages réelles qui se construit seul."
+  - nom: commande
+    chemins:
+      - "univers/bin/reprise"
+    usage: "À copier pour écrire une commande : quelques lignes, un commentaire qui dit ce qu'elle fait et quand la lancer, zéro jeton, le travail délégué à un script testé."
+  - nom: fiche
+    chemins:
+      - "univers/.refonte/repogo/FICHE.md"
+    usage: "À copier pour décrire un dépôt : à quoi il sert, ce qu'il ne fait pas, comment le lancer et le vérifier. Elle sera ramenée au gabarit d'un écran à l'étape 5."
+
+regles:
+  # --- produit : couches et frontières --------------------------------------------------------
+  - id: produit.couches
+    niveau: coeur
+    regle: "Range chaque fichier dans une des six couches (données, contenu, marque, kit, module, site) et ne fais dépendre une couche que des couches inférieures."
+    pourquoi: "Une erreur se corrige à un seul endroit quand chaque couche ignore celles du dessus."
+    reference: interne
+    bon: "Un module appelle `partial \"lowdit/region\"` du kit."
+    mauvais: "Le kit appelle un partial de repogo."
+    controle: "univers/bin/check-hierarchy.mjs"
+  - id: produit.pas-vers-le-haut
+    niveau: coeur
+    regle: "N'écris dans le code du kit ou d'un module aucun nom de dépôt qui n'est ni lui-même ni une dépendance déclarée."
+    pourquoi: "Un module doit pouvoir être repris seul, sans connaître ceux qui l'utilisent."
+    reference: interne
+    bon: "Le kit lit `site.Data.lowdit.modules` sans nommer aucun module."
+    mauvais: "Une feuille du kit lit `--repogo-accent`."
+    controle: "scripts/check-frontieres.mjs"
+  - id: produit.sans-copie
+    niveau: coeur
+    regle: "Ne recopie jamais un gabarit, un partial ou une feuille d'un dépôt dans un autre ; étends par accroche, bloc, réglage de modèle ou données, et déclare tout remplacement dans `masque:`."
+    pourquoi: "Une copie diverge en silence et double chaque correction."
+    reference: interne
+    bon: "`masque: { layouts/_default/single.html: \"pourquoi\" }` dans data/lowdit/modules/<nom>.yaml."
+    mauvais: "Copier layouts/_partials/lowdit/head.html du kit dans un site pour changer une ligne."
+    controle: "scripts/check-frontieres.mjs"
+  - id: produit.dependances-declarees
+    niveau: coeur
+    regle: "Fais exister dans le dépôt ou sa cascade tout partial, toute ressource et toute variable CSS que tu lis."
+    pourquoi: "Une lecture sans définition casse en silence quand la cascade change."
+    reference: interne
+    bon: "`var(--lowdit-color-text)`, déclarée par la marque."
+    mauvais: "`var(--couleur-titre)`, déclarée nulle part."
+    controle: "scripts/check-frontieres.mjs"
+  - id: produit.marque-donnees
+    niveau: coeur
+    regle: "Écris une marque en données seulement : `data/lowdit/marque.yaml` dans le kit, `data/marque.yaml` dans un site, avec seulement ce qui change ; jamais une feuille."
+    pourquoi: "Changer de marque ne doit toucher aucun gabarit ni aucune feuille de composant."
+    reference: interne
+    bon: "`roles: { accent: \"coral\" }` dans le data/marque.yaml du site."
+    mauvais: "Une feuille `marque-client.css` qui redéclare `--lowdit-color-accent`."
+    controle: "univers/bin/check-color-roles.mjs"
+  - id: produit.mots-interdits
+    niveau: coeur
+    regle: "N'utilise dans aucune classe ni aucun sélecteur les mots premium, fondations, porte, recette, preuve, slot, coque, cibles, univers, planche."
+    pourquoi: "Un mot désigne une seule chose ; ces mots ont désigné plusieurs choses et brouillent le vocabulaire."
+    reference: interne
+    bon: "`.lowdit-region`"
+    mauvais: "`.coque-slot`"
+    controle: "commande: grep -rnoE 'class=\"[^\"]*(premium|fondations|porte|recette|preuve|slot|coque|cibles|univers|planche)|\\.[a-z-]*(premium|fondations|porte|recette|preuve|slot|coque|cibles|univers|planche)[a-z-]*\\s*[{,]' layouts assets/css"
+    ecart: "Aucun script ne lance encore ce grep ; repogo a `rapport-niveau-preuve`."
+
+  # --- css ------------------------------------------------------------------------------------
+  - id: css.couches-ordre
+    niveau: coeur
+    regle: "Range les feuilles dans les couches reset, marque, base, compositions, elements, patterns, modeles, site, dans l'ordre de `contract/api.json`."
+    pourquoi: "Une couche plus haute gagne quelle que soit la spécificité : l'ordre remplace les astuces de sélecteur."
+    reference: couches-cascade
+    bon: "Une feuille de modèle dans `modeles` bat une composition sans sélecteur plus lourd."
+    mauvais: "Ajouter une feuille « à la fin » pour qu'elle gagne."
+    controle: "scripts/check-public-api.mjs"
+  - id: css.pas-de-layer-source
+    niveau: coeur
+    regle: "N'écris jamais `@layer` dans une feuille source : déclare la feuille, le kit la range dans sa couche à l'assemblage."
+    pourquoi: "Une seule table décide des couches ; une feuille qui choisit la sienne la contredit."
+    reference: couches-cascade
+    bon: "`feuilles: [views/rapport.css]` dans data/lowdit/modules/repogo.yaml."
+    mauvais: "`@layer modeles { .model-rapport { … } }` dans la feuille du module."
+    controle: "exemplaire: assets/css/components/accordion.css"
+    ecart: "Aucun contrôle dédié : à ajouter au contrôle des couches."
+  - id: css.important
+    niveau: coeur
+    regle: "N'écris pas `!important`, sauf dans le bloc `prefers-reduced-motion` du reset."
+    pourquoi: "Les couches règlent les conflits ; `!important` les inverse et cache le vrai problème."
+    reference: couches-cascade
+    bon: "`@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; } }`"
+    mauvais: "`.repogo-titre { color: red !important; }`"
+    controle: "scripts/check-css-layers.mjs"
+  - id: css.base-sans-classe
+    niveau: coeur
+    regle: "Dans la couche de base (reset, éléments, prose), ne nomme aucune classe et ne pose aucun rythme global comme `li + li`."
+    pourquoi: "La base habille le HTML nu ; une classe y crée un second contrat caché."
+    reference: cube-css
+    bon: "`:where(h2, h3) { margin-block-start: var(--lowdit-space-5); }`"
+    mauvais: "`.lowdit-card h2 { … }` dans overgo/elements.css."
+    controle: "scripts/check-css-layers.mjs"
+  - id: css.quatre-sortes
+    niveau: coeur
+    regle: "Avant de créer une classe, choisis sa sorte : composition (mise en page), utilitaire (rare), composant (contrat) ou exception (propre à un module) ; sinon, pas de classe."
+    pourquoi: "Chaque règle a une intention lisible et un seul endroit où vivre."
+    reference: cube-css
+    bon: "`.stack[data-space]` pour l'espacement vertical."
+    mauvais: "`.mt-4`, `.mb-6`."
+    controle: "exemplaire: assets/css/compositions.css"
+  - id: css.un-composant-un-fichier
+    niveau: coeur
+    regle: "Écris les règles d'un composant dans son seul fichier `assets/css/components/<nom>.css`, sous une seule classe racine."
+    pourquoi: "Un composant stylé à deux endroits a deux contrats."
+    reference: cube-css
+    bon: "`.lowdit-accordion > summary` dans components/accordion.css."
+    mauvais: "`.model-rapport .lowdit-accordion { … }` dans la feuille d'un modèle."
+    controle: "scripts/check-un-composant.mjs"
+  - id: css.prefixes
+    niveau: coeur
+    regle: "Préfixe en `lowdit-` le contrat public (composants, jetons) et en `model-` la classe de page d'un modèle ; mets les réglages en `data-*`."
+    pourquoi: "Deux familles se lisent et s'autocomplètent sans collision avec du CSS tiers."
+    reference: govuk
+    bon: "`<body class=\"model-rapport\">`, `.lowdit-btn`, `data-width=\"lecture\"`"
+    mauvais: "`.lowdit--model-rapport`, `.tpl-rapport`, `.repogo-page`"
+    controle: "exemplaire: layouts/_partials/components/accordion.html"
+    ecart: "Le kit pose encore `lowdit--model-<x>` (déprécié) en plus de `model-<x>`."
+  - id: css.largeurs
+    niveau: coeur
+    regle: "Donne à une page une des trois largeurs `lecture`, `standard`, `large`, lue dans les jetons `--lowdit-width-lecture`, `--lowdit-width-standard`, `--lowdit-width-large` ; n'écris aucune largeur en rem dans un composant."
+    pourquoi: "Trois largeurs nommées suffisent à toute page et se changent en un seul endroit."
+    reference: every-layout
+    bon: "`<div class=\"wrapper\" data-width=\"lecture\">` ; `max-width: var(--lowdit-width-lecture)`"
+    mauvais: "`max-width: 42rem` dans components/card.css ; `data-width=\"reading\"`"
+    controle: "exemplaire: assets/css/tokens/layout.css"
+    ecart: "Le code a encore quatre jetons `--lowdit-content-narrow|default|wide|full` et `data-width=\"reading|wide|full\"` : migration à faire."
+  - id: css.valeurs-en-jetons
+    niveau: coeur
+    regle: "Écris tailles de texte, espaces, rayons et largeurs avec un jeton `var(--lowdit-…)`, jamais une valeur en dur."
+    pourquoi: "La marque change une valeur à un seul endroit."
+    reference: utopia
+    bon: "`font-size: var(--lowdit-type-md)`"
+    mauvais: "`font-size: 1.125rem`"
+    controle: "scripts/check-litteraux.mjs"
+    ecart: "Le cliquet compte tailles de texte et rayons, pas encore espaces ni largeurs."
+  - id: css.echelle-fluide
+    niveau: coeur
+    regle: "Écris l'échelle typographique et les espacements en `clamp()` monotone, dans la clé `rythme` de la marque."
+    pourquoi: "Une échelle fluide évite les paliers de points de rupture et reste ordonnée à toute largeur."
+    reference: utopia
+    bon: "`md: \"clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem)\"` sous `rythme:`"
+    mauvais: "Un `@media (min-width: 48rem) { h2 { font-size: 2rem } }` dans un composant."
+    controle: "scripts/check-fluid-scale.mjs"
+  - id: css.roles-pas-palette
+    niveau: coeur
+    regle: "Lis dans une feuille des rôles (`--lowdit-color-*`), jamais une couleur de palette ni une valeur hexadécimale."
+    pourquoi: "Une autre marque remplit les rôles sans toucher les feuilles."
+    reference: interne
+    bon: "`color: var(--lowdit-color-text)`"
+    mauvais: "`color: var(--lowdit-night)` ; `color: #1a1a2e`"
+    controle: "scripts/check-palette-use.mjs"
+  - id: css.role-une-fois
+    niveau: coeur
+    regle: "Déclare chaque rôle de couleur une seule fois, dans la marque ; une feuille de modèle ou de site ne le redéclare jamais."
+    pourquoi: "Un rôle redéclaré échappe au contrôle de contraste."
+    reference: interne
+    bon: "`roles: { text: \"night\" }` dans marque.yaml."
+    mauvais: "`.model-rapport { --lowdit-color-text: #333; }`"
+    controle: "univers/bin/check-color-roles.mjs"
+  - id: css.accent-unique
+    niveau: coeur
+    regle: "Utilise un seul rôle d'accent, `accent` ; pas d'accent par module."
+    pourquoi: "Un écran garde un point focal ; plusieurs accents multiplient les paires de contraste."
+    reference: interne
+    bon: "`var(--lowdit-color-accent)`"
+    mauvais: "`var(--lowdit-accent-repogo)`"
+    controle: "univers/bin/check-color-roles.mjs"
+    ecart: "data/lowdit/marque.yaml garde une table `accents:` par module, à retirer."
+  - id: css.contraste
+    niveau: coeur
+    regle: "Inscris chaque paire de rôles dans `data/lowdit/contraste.yaml` : la construction échoue sous 4,5:1 pour le texte et 3:1 pour l'interface."
+    pourquoi: "Le contraste se vérifie sur la marque réelle, à chaque construction, sans outil externe."
+    reference: act
+    bon: "`- { texte: text, fond: surface, seuil: 4.5 }`"
+    mauvais: "Un rôle ajouté à la marque sans paire mesurée."
+    controle: "exemplaire: data/lowdit/contraste.yaml"
+  - id: css.feuille-declaree
+    niveau: coeur
+    regle: "Déclare une feuille dans `data/lowdit/modules/<nom>.yaml` ; n'écris jamais `<link rel=stylesheet>` ni `<style>` dans un gabarit hors du kit."
+    pourquoi: "Le kit seul assemble et range les feuilles : l'ordre de la cascade reste sûr."
+    reference: interne
+    bon: "`feuilles: [views/rapport.css]`"
+    mauvais: "`<link rel=\"stylesheet\" href=\"/css/rapport.css\">` dans un gabarit de module."
+    controle: "scripts/check-frontieres.mjs"
+
+  # --- html -----------------------------------------------------------------------------------
+  - id: html.coque
+    niveau: coeur
+    regle: "Donne à chaque page de la coque un `lang` sur `<html>`, un `<title>` non vide, un premier lien d'évitement vers un id existant et un seul `<main>`."
+    pourquoi: "Ce sont les quatre repères sans lesquels une page n'est pas utilisable au clavier ni au lecteur d'écran."
+    reference: act
+    bon: "`<a href=\"#main\">Aller au contenu</a> … <main id=\"main\">`"
+    mauvais: "Deux `<main>` sur une page composée."
+    controle: "scripts/check-coque.mjs"
+  - id: html.titres
+    niveau: coeur
+    regle: "Mets un seul `<h1>` par page et ne saute aucun niveau en descendant."
+    pourquoi: "Le plan des titres est la table des matières du lecteur d'écran."
+    reference: act
+    bon: "`h1 > h2 > h3`"
+    mauvais: "`h1` puis `h4` ; un `<p class=\"h2\">`."
+    controle: "scripts/check-titres.mjs"
+  - id: html.natif
+    niveau: coeur
+    regle: "Utilise l'élément natif avant ARIA : `<button>` pour une action, `<a href>` pour aller à une adresse, `<details>` pour replier, `<label for>` pour un champ, `<table>` pour des données."
+    pourquoi: "Le natif apporte clavier, focus et annonce sans code à maintenir."
+    reference: govuk
+    bon: "`<details class=\"lowdit-accordion\"><summary>…</summary>…</details>`"
+    mauvais: "`<div class=\"btn\" onclick=\"…\">`"
+    controle: "exemplaire: layouts/_partials/components/accordion.html"
+  - id: html.sans-js
+    niveau: coeur
+    regle: "Rends le contenu lisible et l'action principale faisable sans JavaScript ; le script n'ajoute que du confort."
+    pourquoi: "Un script qui ne charge pas ne doit jamais laisser une page vide."
+    reference: govuk
+    bon: "Un repliable en `<details>` reste lisible si le script échoue."
+    mauvais: "Un contenu injecté seulement par JavaScript."
+    controle: "exemplaire: layouts/_partials/components/accordion.html"
+  - id: html.regions
+    niveau: coeur
+    regle: "Ne pose que les régions `en-tete`, `ouverture`, `corps`, `marge`, `liste`, `pied`, dans la liste de `contract/api.json`."
+    pourquoi: "Une liste unique de régions permet à tout modèle de recevoir tout contenu ; un nom inconnu arrête la construction."
+    reference: interne
+    bon: "`{{ partial \"lowdit/region\" (dict \"nom\" \"marge\" …) }}`"
+    mauvais: "Une région `sidebar` ou `hero`."
+    controle: "scripts/check-public-api.mjs"
+
+  # --- hugo -----------------------------------------------------------------------------------
+  - id: hugo.api-publique
+    niveau: coeur
+    regle: "Ne retire rien de `contract/api.json` sans l'avoir déprécié (avertissement) puis retiré, chaque étape écrite au CHANGELOG."
+    pourquoi: "Les sites qui suivent le kit ne cassent jamais sans prévenir."
+    reference: interne
+    bon: "Entrée `deprecated` avec `old`, `new`, `until`, puis entrée `removed`."
+    mauvais: "Supprimer un partial public dans un commit de nettoyage."
+    controle: "scripts/check-public-api.mjs"
+  - id: hugo.module-seul
+    niveau: coeur
+    regle: "Fais construire l'exampleSite d'un module avec un seul `theme`, le module important lui-même ses dépendances."
+    pourquoi: "Un module qui marche seul se reprend et se teste seul."
+    reference: interne
+    bon: "`theme = \"repogo\"` dans exampleSite-rapport/hugo.toml."
+    mauvais: "`theme = [\"repogo\", \"lowdit-kit\"]`"
+    controle: "scripts/check-frontieres.mjs"
+  - id: hugo.version-suivie
+    niveau: coeur
+    regle: "Ne fige aucune version d'un module `github.com/lowdit/*` dans un dépôt de l'univers ; seul un site client fige les siennes."
+    pourquoi: "Nos dépôts suivent la dernière version : une correction arrive partout."
+    reference: interne
+    bon: "go.mod sans `require github.com/lowdit/…`"
+    mauvais: "`require github.com/lowdit/lowdit-kit v0.3.0` dans un module."
+    controle: "scripts/check-frontieres.mjs"
+  - id: hugo.une-version
+    niveau: coeur
+    regle: "Utilise la même version de Hugo sur le poste, dans la CI du kit et sur l'hébergement."
+    pourquoi: "Une seule version évite les écarts de rendu impossibles à reproduire."
+    reference: interne
+    controle: "univers/bin/check-hugo-version.mjs"
+  - id: hugo.modele-un-mot
+    niveau: coeur
+    regle: "Fais choisir un modèle par un mot de configuration, `[params.lowdit] model = \"<mot>\"`, appartenant au module qui le sert ; n'utilise jamais un libellé comme identifiant."
+    pourquoi: "Un site change de modèle en changeant un mot, sans toucher un gabarit."
+    reference: interne
+    bon: "`model = \"rapport\"`"
+    mauvais: "`model = \"campagne-noel\"` ; `model = \"Rapport d'audit\"`"
+    controle: "exemplaire: univers/.refonte/repogo/data/lowdit/modules/repogo.yaml"
+
+  # --- test, perf, a11y -----------------------------------------------------------------------
+  - id: test.parcours-demonstration
+    niveau: coeur
+    regle: "Prouve un modèle par son parcours de démonstration : 5 pages réelles de l'exampleSite, construites sous au moins 2 marques."
+    pourquoi: "Un modèle n'est vrai que s'il tient sur de vraies pages, sous une autre marque que la sienne."
+    reference: interne
+    controle: "scripts/check-demonstration.mjs"
+  - id: perf.css-budget
+    niveau: coeur
+    regle: "Tiens le CSS d'une page sous 60 Ko non compressés, en 3 feuilles au plus ; un dépassement s'écrit dans `scripts/css-budget.json` et ne peut que baisser."
+    pourquoi: "Une page sobre se charge vite partout et coûte peu à servir."
+    reference: wsg
+    controle: "scripts/check-css-budget.mjs"
+  - id: a11y.focus-visible
+    niveau: coeur
+    regle: "Donne à tout élément interactif un contour `:focus-visible` lu dans `--lowdit-color-focus` ; n'écris jamais `outline: none` sans substitut."
+    pourquoi: "Sans focus visible, la navigation au clavier est impossible."
+    reference: act
+    bon: "`.lowdit-btn:focus-visible { outline: 2px solid var(--lowdit-color-focus); }`"
+    mauvais: "`button:focus { outline: none; }`"
+    controle: "scripts/check-component-contract.mjs"
+  - id: a11y.mouvement
+    niveau: coeur
+    regle: "Ne fais dépendre aucune information d'une animation, et coupe les animations sous `prefers-reduced-motion: reduce`."
+    pourquoi: "Le mouvement gêne certains lecteurs ; le contenu doit rester entier sans lui."
+    reference: act
+    controle: "exemplaire: assets/css/overgo/reset.css"
+
+  # --- contenu, données, doc ------------------------------------------------------------------
+  - id: contenu.markdown-pur
+    niveau: coeur
+    regle: "Écris le contenu en Markdown sans HTML ni shortcode qui enveloppe du texte ; un shortcode ne sert qu'à insérer une donnée dynamique à un endroit précis."
+    pourquoi: "Le contenu doit survivre à un changement de thème ou de générateur."
+    reference: interne
+    bon: "Un titre `## Constats` et une liste Markdown."
+    mauvais: "`{{< sectiongrid >}}…texte…{{< /sectiongrid >}}` ; `<div class=\"encadre\">`"
+    controle: "univers/bin/contenu-portable"
+  - id: donnees.schema
+    niveau: coeur
+    regle: "Valide une donnée échangée entre outils par son schéma versionné ; une rupture du schéma est une version majeure, un ajout facultatif une version mineure."
+    pourquoi: "Les outils qui écrivent et ceux qui lisent évoluent séparément sans se casser."
+    reference: interne
+    controle: "exemplaire: univers/lowdit-audit-kit/templates/mission/findings.schema.json"
+  - id: doc.fiche
+    niveau: coeur
+    regle: "Donne à chaque dépôt une fiche `FICHE.md` d'un écran : à quoi il sert, lancer, vérifier, ne pas faire, où reprendre ; elle fait foi pour présenter le dépôt."
+    pourquoi: "Une personne ou un agent comprend un dépôt sans lire son code."
+    reference: interne
+    controle: "exemplaire: univers/.refonte/repogo/FICHE.md"
+    ecart: "L'exemplaire n'a pas encore les cinq rubriques (étape 5)."
+
+  # === extension : à préciser ; l'IA les change avec « Choix : … » dans le commit =============
+  - id: produit.choix-boite
+    niveau: extension
+    regle: "Place un besoin dans la boîte existante qui convient : toute page → kit ; un seul usage → son module ; identité ou rythme → marque ; une nouvelle boîte se demande à l'humain."
+    pourquoi: "Choisir parmi les boîtes est une décision technique ; en créer une change l'architecture."
+    reference: interne
+  - id: produit.donnees-pas-design
+    niveau: extension
+    regle: "Génère des données (jetons, squelette de site), jamais du design (gabarits, CSS)."
+    pourquoi: "Du design généré se recopie ; des données se fusionnent."
+    reference: interne
+  - id: produit.candidats
+    niveau: extension
+    regle: "Mets un CSS qui manque de vocabulaire dans `assets/css/candidats/<nom>.css` du site, avec une entête `candidat — pourquoi : … · promouvoir vers : …`."
+    pourquoi: "Le manque se signale au lieu de se contourner, et se revoit au jalon."
+    reference: interne
+    bon: "`/* candidat — pourquoi : grille de logos · promouvoir vers : kit */`"
+  - id: produit.promotion
+    niveau: extension
+    regle: "Promeus une règle locale vers le kit seulement si elle sert dans au moins deux contextes distincts, avec un seul HTML par rôle."
+    pourquoi: "Le kit ne grossit que de ce qui a prouvé son usage."
+    reference: interne
+  - id: produit.un-mot
+    niveau: extension
+    regle: "Emploie le même mot dans le code, la doc et le menu : marque, rôle, composant, pattern, région, modèle, largeur, déclinaison, contrôle."
+    pourquoi: "Un mot qui désigne une seule chose se cherche et se comprend sans contexte."
+    reference: interne
+  - id: produit.surfaces-generees
+    niveau: extension
+    regle: "Fais dériver de la marque tout HTML produit par un outil (rapport, export, PDF, deck) : mêmes jetons, pas de palette propre."
+    pourquoi: "Une sortie d'outil est une page de l'univers comme les autres."
+    reference: interne
+  - id: produit.pattern-composant
+    niveau: extension
+    regle: "Ne redéfinis pas un composant dans un pattern ; un composant ignore le pattern qui l'utilise."
+    pourquoi: "Le composant garde un seul contrat, quel que soit l'assemblage."
+    reference: cube-css
+  - id: css.structure-avant-classe
+    niveau: extension
+    regle: "Cible les enfants d'un composant par la structure avant d'ajouter une classe."
+    pourquoi: "Moins de classes, moins de HTML à tenir synchronisé."
+    reference: cube-css
+    bon: "`.lowdit-field > label`"
+    mauvais: "`<label class=\"lowdit-field__label\">` partout."
+  - id: css.etats
+    niveau: extension
+    regle: "Exprime un état par pseudo-classe, puis attribut ARIA ou HTML, puis variable ; traite `:has()`, container queries et `@scope` en amélioration progressive."
+    pourquoi: "L'état lu sur le HTML reste juste pour les technologies d'assistance."
+    reference: cube-css
+    bon: "`[aria-expanded=\"true\"]`"
+    mauvais: "`.is-open` posé par script."
+  - id: css.prose-where
+    niveau: extension
+    regle: "Style la prose avec `:where()` pour garder une spécificité basse."
+    pourquoi: "Un composant dans la prose l'emporte sans astuce de nommage."
+    reference: cube-css
+    bon: "`.doc-body :where(h2, h3)`"
+  - id: css.mesure-prose
+    niveau: extension
+    regle: "Applique la mesure de lecture à la prose seulement ; un bloc d'interface prend la largeur de son conteneur."
+    pourquoi: "Une grille limitée à 68ch se casse sans gain de lecture."
+    reference: every-layout
+  - id: css.selecteurs-globaux
+    niveau: extension
+    regle: "N'écris pas de sélecteur global nu comme `main a` ou `table th` hors de la base."
+    pourquoi: "Il écrase un autre module sur une page composée."
+    reference: cube-css
+  - id: css.nouveau-jeton
+    niveau: extension
+    regle: "Crée un jeton seulement après une répétition prouvée, jamais pour une valeur isolée."
+    pourquoi: "Un jeton par valeur est une palette déguisée."
+    reference: utopia
+  - id: css.repli-d-abord
+    niveau: extension
+    regle: "Écris une valeur simple, puis l'amélioration (`color-mix`, `clamp`) dans la même règle ; pas de polyfill ni de `@supports` sans cas déclaré."
+    pourquoi: "Un navigateur ancien garde un rendu lisible."
+    reference: every-layout
+    bon: "`color: var(--lowdit-color-text); color: color-mix(in oklab, var(--lowdit-color-text) 80%, white);`"
+  - id: css.nom-sans-campagne
+    niveau: extension
+    regle: "Nomme les classes en kebab-case, sans couleur ni campagne dans le nom."
+    pourquoi: "Un nom de campagne fait d'une exception un pseudo-modèle."
+    reference: cube-css
+    mauvais: "`.noel-2026-banner`"
+  - id: html.libelle-visible
+    niveau: extension
+    regle: "Laisse les métadonnées utiles (PDF, poids, lien externe) dans le libellé visible ; `visually-hidden` sert à une icône seule."
+    pourquoi: "Tout le monde lit la même information."
+    reference: govuk
+  - id: html.images
+    niveau: extension
+    regle: "Décris une image informative dans `alt`, mets `alt=\"\"` à une image décorative, donne `width` et `height`."
+    pourquoi: "Le texte remplace l'image et la page ne saute pas au chargement."
+    reference: act
+  - id: html.formulaires
+    niveau: extension
+    regle: "Lie chaque champ à son `<label>` ; affiche l'erreur en texte, reliée par `aria-describedby`."
+    pourquoi: "L'erreur est perçue sans dépendre de la couleur ni du script."
+    reference: govuk
+  - id: html.entete-seo
+    niveau: extension
+    regle: "Suis `univers/lowtech-dev-method/docs/SEO-HEAD-CONTRACT.yaml` pour l'en-tête : titre unique, description, URL canonique."
+    pourquoi: "L'en-tête est déjà un contrat en données."
+    reference: interne
+  - id: hugo.inscription-module
+    niveau: extension
+    regle: "Inscris un module dans `data/lowdit/modules/<nom>.yaml` de son propre dépôt ; ne recopie rien dans le kit."
+    pourquoi: "Hugo fusionne les données des modules importés."
+    reference: interne
+  - id: hugo.polices-servies
+    niveau: extension
+    regle: "Sers les polices et logos depuis le site qui les choisit."
+    pourquoi: "Une autre marque ajoute ses fichiers sans toucher le kit."
+    reference: interne
+  - id: hugo.client-fige
+    niveau: extension
+    regle: "Fige les versions d'un site client dans `go.mod` et `go.sum`."
+    pourquoi: "Un client choisit quand il prend une mise à jour."
+    reference: interne
+  - id: perf.js
+    niveau: extension
+    regle: "Ne charge aucun JavaScript par défaut ; une amélioration se charge seulement sur la page qui l'utilise, sans gestionnaire `unload`."
+    pourquoi: "Moins de code envoyé, cache de navigation préservé."
+    reference: wsg
+  - id: perf.polices
+    niveau: extension
+    regle: "Utilise deux familles de polices au plus, en woff2, libres, servies par le site."
+    pourquoi: "Chaque fichier de police retarde le texte."
+    reference: wsg
+  - id: perf.images
+    niveau: extension
+    regle: "Charge en différé les images sous la ligne de flottaison, jamais l'image principale."
+    pourquoi: "L'image principale s'affiche vite, les autres ne coûtent que si on les voit."
+    reference: wsg
+    bon: "`<img loading=\"lazy\" decoding=\"async\" width=\"…\" height=\"…\">`"
+  - id: perf.hugo-seul
+    niveau: extension
+    regle: "Construis avec Hugo seul, sans npm."
+    pourquoi: "Une seule dépendance de construction se maintient pendant des années."
+    reference: wsg
+  - id: perf.page
+    niveau: extension
+    regle: "Vise une page HTML légère et peu de requêtes ; un dépassement s'écrit au CHANGELOG ou dans la fiche du modèle."
+    pourquoi: "La mesure se fait sur le HTML rendu, pas sur un score isolé."
+    reference: wsg
+  - id: a11y.tabindex
+    niveau: extension
+    regle: "Garde l'ordre de tabulation égal à l'ordre visuel ; pas de `tabindex` positif."
+    pourquoi: "Le clavier suit ce que l'œil voit."
+    reference: act
+  - id: a11y.liens
+    niveau: extension
+    regle: "Rends les liens de la prose discernables sans la couleur seule."
+    pourquoi: "La couleur seule échappe à une partie des lecteurs."
+    reference: act
+    bon: "`text-decoration: underline`"
+  - id: contenu.modele-pas-couleur
+    niveau: extension
+    regle: "Ne crée pas de modèle pour une couleur, une taille de titre ou une marge : une autre identité est un autre `data/marque.yaml`."
+    pourquoi: "Sinon chaque campagne devient un pseudo-thème."
+    reference: interne
+  - id: contenu.redacteur
+    niveau: extension
+    regle: "Fais choisir au rédacteur un modèle, une largeur et des régions, jamais une feuille CSS."
+    pourquoi: "Le contenu reste séparé de la mise en forme."
+    reference: interne
+  - id: design.ton
+    niveau: extension
+    regle: "Garde un ton vif, éditorial et précis : aplats nets, blanc généreux, pas de décor gratuit."
+    pourquoi: "Le contenu porte la page, pas l'effet."
+    reference: interne
+  - id: design.vrais-contenus
+    niveau: extension
+    regle: "Montre de vrais contenus et un point focal ; pas quatre cartes identiques."
+    pourquoi: "Une maquette vide cache les vrais problèmes de mise en page."
+    reference: interne
+  - id: design.pas-d-effet
+    niveau: extension
+    regle: "N'ajoute ni dégradé violet, ni orbe floue, ni texte sur fond non mesurable ; au plus deux effets de mouvement par écran."
+    pourquoi: "L'effet remplace le contenu et casse le contraste."
+    reference: interne
+  - id: design.police-logo
+    niveau: extension
+    regle: "Réserve la police du logo au logo et aux visuels, jamais au texte ni à un titre."
+    pourquoi: "Elle n'a pas d'accents."
+    reference: interne
+  - id: doc.principe
+    niveau: extension
+    regle: "D'un exemple externe, prends le principe, pas la structure."
+    pourquoi: "On copie une idée qui sert, pas une organisation faite pour d'autres."
+    reference: interne
+  - id: test.au-rendu
+    niveau: extension
+    regle: "Contrôle le HTML servi et l'ordre réel des feuilles, pas seulement les gabarits."
+    pourquoi: "Le rendu est ce que voit le lecteur."
+    reference: interne
