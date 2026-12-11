@@ -263,14 +263,14 @@ const rel = (f) => relative(repo, f)
       } catch { /* contrat illisible : check-public-api le signale */ }
     }
     // Variables générées par le kit depuis la marque (lowdit/marque-css) :
-    // palette → --lowdit-<k>, roles → --lowdit-color-<k>, accents →
-    // --lowdit-accent-<k>, polices → --lowdit-font-<k>, rythme → --lowdit-<k>.
+    // palette → --lowdit-<k>, roles → --lowdit-color-<k>,
+    // polices → --lowdit-font-<k>, rythme → --lowdit-<k>.
     for (const v of ['data/lowdit/marque.yaml', 'data/marque.yaml']) {
       const f = m.files.get(v)
       if (!f) continue
       let y
       try { y = readYaml(f) } catch { continue }
-      for (const [group, pre] of [['palette', ''], ['roles', 'color-'], ['accents', 'accent-'], ['polices', 'font-'], ['rythme', '']]) {
+      for (const [group, pre] of [['palette', ''], ['roles', 'color-'], ['polices', 'font-'], ['rythme', '']]) {
         for (const k of Object.keys(y?.[group] ?? {})) defs.add(`--lowdit-${pre}${k}`)
       }
     }

@@ -155,7 +155,6 @@ regles:
     bon: "`<body class=\"model-rapport\">`, `.lowdit-btn`, `data-width=\"lecture\"`"
     mauvais: "`.lowdit--model-rapport`, `.tpl-rapport`, `.repogo-page`"
     controle: "exemplaire: layouts/_partials/components/accordion.html"
-    ecart: "Le kit pose encore `lowdit--model-<x>` (déprécié) en plus de `model-<x>`."
   - id: css.largeurs
     niveau: coeur
     regle: "Donne à une page une des trois largeurs `lecture`, `standard`, `large`, lue dans les jetons `--lowdit-width-lecture`, `--lowdit-width-standard`, `--lowdit-width-large` ; n'écris aucune largeur en rem dans un composant."
@@ -205,7 +204,6 @@ regles:
     bon: "`var(--lowdit-color-accent)`"
     mauvais: "`var(--lowdit-accent-repogo)`"
     controle: "univers/bin/check-color-roles.mjs"
-    ecart: "data/lowdit/marque.yaml garde une table `accents:` par module, à retirer."
   - id: css.contraste
     niveau: coeur
     regle: "Inscris chaque paire de rôles dans `data/lowdit/contraste.yaml` : la construction échoue sous 4,5:1 pour le texte et 3:1 pour l'interface."
@@ -551,4 +549,11 @@ regles:
     niveau: extension
     regle: "Contrôle le HTML servi et l'ordre réel des feuilles, pas seulement les gabarits."
     pourquoi: "Le rendu est ce que voit le lecteur."
+    reference: interne
+
+  # --- audit -----------------------------------------------------------------------------------
+  - id: audit.mesure-datee
+    niveau: extension
+    regle: "Nomme l'instrument (outil et version), l'environnement et la date de toute mesure publiée (contrôle, sonde, rapport), et dis ce qu'elle ne couvre pas ; ne présente jamais un signal comme un constat confirmé."
+    pourquoi: "Une mesure sans instrument ni date ne se reproduit pas et ne se compare pas : c'est une opinion chiffrée. Et la mesure doit revenir au modèle qui a produit le défaut, pas seulement au ticket."
     reference: interne

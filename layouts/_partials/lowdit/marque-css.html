@@ -14,7 +14,7 @@
   {{- if eq $.part "identite" -}}
     {{- $lines = $lines | append (printf "  color-scheme: %s;" (index . "color-scheme" | default "light")) -}}
     {{- range $k, $v := $pal }}{{ $lines = $lines | append (printf "  --lowdit-%s: %s;" $k $v) }}{{ end -}}
-    {{- range $group, $prefix := dict "roles" "color" "accents" "accent" "polices" "font" -}}
+    {{- range $group, $prefix := dict "roles" "color" "polices" "font" -}}
       {{- range $k, $v := index $m $group | default dict -}}
         {{- $v = cond (isset $pal $v) (printf "var(--lowdit-%s)" $v) $v -}}
         {{- $lines = $lines | append (printf "  --lowdit-%s-%s: %s;" $prefix $k $v) -}}

@@ -7,6 +7,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+- **Cassé — un seul accent, un seul préfixe de modèle.** Retirés : la table `accents:` de `marque.yaml` (jetons `--lowdit-accent-<module>`) et la classe `lowdit--model-<feuille>` du `body` (seule `model-<feuille>` reste). **Où :** `data/lowdit/marque.yaml`, `lowdit/marque-css`, `lowdit/view-body-class`, `lowdit-shell.css`. **Migrer :** `var(--lowdit-color-accent)` ; `.model-<feuille>`.
 - **Cassé — trois largeurs nommées (`css.largeurs`).** `--lowdit-content-narrow|default|wide|full` deviennent `--lowdit-width-lecture|standard|large` (mêmes valeurs ; `full` est retiré) ; `data-width="reading|wide|full"` devient `lecture|large` (sans attribut : `standard`). **Où :** `tokens/layout.css`, `lowdit-shell.css`, `compositions.css`, `contract/api.json`. **Migrer :** `reading`→`lecture`, `wide`→`large`, `full`→`large`, `--lowdit-content-*`→`--lowdit-width-*`.
 ### Cassé — kit v1 par extraction (branche `v1`, 2026-12-10)
 

@@ -1,4 +1,3 @@
 {{- $view := partial "lowdit/resolve-view.html" . -}}
-{{- /* `model-<feuille>` est la classe du modèle (décision du 2026-12-10). `lowdit--model-<feuille>`
-       est dépréciée : posée en double le temps de la migration, retirée ensuite. */ -}}
-{{- if $view -}}model-{{ $view }} lowdit--model-{{ $view }}{{- end -}}
+{{- /* `model-<feuille>` est la classe du modèle (décision du 2026-12-10). */ -}}
+{{- if $view -}}model-{{ $view }}{{- end -}}

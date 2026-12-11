@@ -4,7 +4,7 @@
 > (la marque est une donnée). Vocabulaire : `PHILOSOPHIE.md`.
 
 Une marque, ce sont des **données** : l'identité (teintes, rôles de couleur,
-accents de module, polices) et le rythme (échelle, mesure, espacements,
+polices) et le rythme (échelle, mesure, espacements,
 rayons, interlignage, approche, courbes et durées). Aucune feuille ne se
 recopie, aucun CSS de composant ne s'écrit pour décliner une marque.
 
@@ -37,9 +37,6 @@ roles:                          # liste fermée du kit → --lowdit-color-<rôle
   background: sable             # un nom de teinte (→ var(--lowdit-sable)),
   action: "#4A2B1A"             # une valeur hexadécimale,
   line-strong: "color-mix(in srgb, var(--lowdit-terre) 22%, transparent)"  # ou une expression CSS
-
-accents:                        # teinte de chaque module → --lowdit-accent-<module>
-  repogo: terre
 
 polices:                        # piles CSS → --lowdit-font-<rôle>
   reading: '"Inter", system-ui, sans-serif'

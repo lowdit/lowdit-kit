@@ -5,7 +5,7 @@
 # Un site décline la marque dans SON data/marque.yaml, fusionné clé par clé
 # par-dessus ce fichier : il n'écrit que ce qui change. Les feuilles du kit,
 # des modules et des sites ne lisent que les rôles (--lowdit-color-*,
-# --lowdit-font-*, --lowdit-accent-*) et le rythme, jamais la palette.
+# --lowdit-font-*) et le rythme, jamais la palette.
 # Contraste des rôles : data/lowdit/contraste.yaml, contrôlé à chaque
 # construction (lowdit/marque-contraste). Pas de thème sombre.
 schema: lowdit-marque/1
@@ -82,14 +82,6 @@ roles:
   error-line: "ember"
   info: "#1d5bb8"
   info-line: "#3b7fdb"
-
-# Accents de module.
-accents:
-  sligo: "violet"
-  repogo: "repogo"
-  frago: "coral"
-  marque: "turquoise"
-  quizago: "violet"
 
 polices:
   logo: "\"Optician Sans\", ui-sans-serif, system-ui, sans-serif"
