@@ -32,7 +32,9 @@
 }
 
 .lowdit-header__inner {
-  max-width: var(--lowdit-width-standard, 64rem);
+  /* Largeur fixe pour tout le site : le logo ne bouge pas d'une page à
+     l'autre ; un contenu plus étroit se centre dessous. */
+  max-width: var(--lowdit-width-large);
   margin: 0 auto;
   padding-inline: var(--lowdit-shell-gutter);
   display: flex;
@@ -46,11 +48,6 @@
 .lowdit-header__inner {
     flex-wrap: nowrap;
   }
-}
-
-/* L'en-tête suit la largeur du contenu (alignement gauche/droit). */
-body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdit-header__inner {
-  max-width: var(--lowdit-main-max, var(--lowdit-width-large, 84rem));
 }
 
 .lowdit-nav {
@@ -195,7 +192,7 @@ body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdi
 }
 
 .lowdit-main {
-  max-width: var(--lowdit-width-standard, 64rem);
+  max-width: var(--lowdit-width-standard);
   margin: 0 auto;
   /* Marge haute par défaut : le contenu ne touche pas l'en-tête (un modèle
      peut la régler, ex. publisher). */
@@ -272,8 +269,8 @@ body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdi
 }
 
 /* Largeur par vue : voir css/views/*.css (priorité sur cette coque) */
-body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdit-main {
-  max-width: var(--lowdit-main-max, var(--lowdit-width-large, 84rem));
+body:is([class^="model-"], [class*=" model-"]) .lowdit-main {
+  max-width: var(--lowdit-main-max, var(--lowdit-width-large));
 }
 
 /* Hero : panneau signature par défaut (ci-dessous, après les règles de
@@ -328,8 +325,10 @@ body:is([class^="model-"], [class*=" model-"], [class*="lowdit--model-"]) .lowdi
 .lowdit-hero--signature,
 .lowdit-hero:not(.lowdit-hero--bare) {
   position: relative;
-  margin-bottom: var(--lowdit-space-6, 2rem);
-  padding: var(--lowdit-space-6, 2rem) var(--lowdit-space-5, 1.5rem);
+  /* Le panneau déborde dans la gouttière : le titre reste aligné sur le
+     bord du contenu (et du logo), sans retrait propre au bloc. */
+  margin: 0 calc(-1 * var(--lowdit-shell-gutter)) var(--lowdit-space-6, 2rem);
+  padding: var(--lowdit-space-6, 2rem) var(--lowdit-shell-gutter);
   background: var(--lowdit-color-surface);
   border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-lg, 14px);

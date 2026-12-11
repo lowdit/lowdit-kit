@@ -7,6 +7,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+- **Changé — en-tête à largeur fixe, hero sans retrait propre.** `.lowdit-header__inner` prend toujours `--lowdit-width-large` (il ne suit plus `--lowdit-main-max`) : le logo ne bouge pas d'une page à l'autre. Le panneau `.lowdit-hero` déborde dans la gouttière (`--lowdit-shell-gutter`) : son titre s'aligne sur le bord du contenu. **Où :** `lowdit-shell.css`, `contract/api.json`. **Migrer :** rien ; un modèle qui réglait l'en-tête par `--lowdit-main-max` le règle dans sa feuille.
 - **Cassé — un seul accent, un seul préfixe de modèle.** Retirés : la table `accents:` de `marque.yaml` (jetons `--lowdit-accent-<module>`) et la classe `lowdit--model-<feuille>` du `body` (seule `model-<feuille>` reste). **Où :** `data/lowdit/marque.yaml`, `lowdit/marque-css`, `lowdit/view-body-class`, `lowdit-shell.css`. **Migrer :** `var(--lowdit-color-accent)` ; `.model-<feuille>`.
 - **Cassé — trois largeurs nommées (`css.largeurs`).** `--lowdit-content-narrow|default|wide|full` deviennent `--lowdit-width-lecture|standard|large` (mêmes valeurs ; `full` est retiré) ; `data-width="reading|wide|full"` devient `lecture|large` (sans attribut : `standard`). **Où :** `tokens/layout.css`, `lowdit-shell.css`, `compositions.css`, `contract/api.json`. **Migrer :** `reading`→`lecture`, `wide`→`large`, `full`→`large`, `--lowdit-content-*`→`--lowdit-width-*`.
 ### Cassé — kit v1 par extraction (branche `v1`, 2026-12-10)

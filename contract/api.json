@@ -78,7 +78,7 @@
   ],
   "variables": {
     "$comment": "Réglages CSS publics : lus par le kit avec une valeur de repli, posés par un module, un site ou un gabarit (jamais par le kit). Contrôles : check-public-api (encore lus), check-frontieres F2 (une variable lue est définie ou déclarée ici).",
-    "--lowdit-main-max": "largeur maximale de .lowdit-main et .lowdit-header__inner sous un modèle (lowdit-shell) ; repli --lowdit-width-large",
+    "--lowdit-main-max": "largeur maximale de .lowdit-main sous un modèle (lowdit-shell) ; repli --lowdit-width-large ; l'en-tête garde --lowdit-width-large",
     "--lowdit-composition-columns": "nombre de colonnes de .feature-grid et .comparison-board (compositions) ; repli 3",
     "--lowdit-composition-border": "couleur du filet de .metric-strip (compositions) ; repli --lowdit-color-line",
     "--lowdit-composition-media-ratio": "proportions de l'image de .image-with-caption (compositions) ; repli 4 / 3",
@@ -254,7 +254,7 @@
     {
       "name": "lowdit/view-body-class",
       "kind": "partial",
-      "new": "classes model-<feuille> et, dépréciée, lowdit--model-<feuille> posées par _default/baseof",
+      "new": "classe model-<feuille> posée par _default/baseof",
       "for": "lowtus (gelé)"
     },
     {
