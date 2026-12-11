@@ -355,7 +355,6 @@ regles:
     pourquoi: "Une personne ou un agent comprend un dépôt sans lire son code."
     reference: interne
     controle: "exemplaire: univers/.refonte/repogo/FICHE.md"
-    ecart: "L'exemplaire n'a pas encore les cinq rubriques (étape 5)."
 
   # === extension : à préciser ; l'IA les change avec « Choix : … » dans le commit =============
   - id: produit.choix-boite
