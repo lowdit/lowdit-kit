@@ -43,7 +43,7 @@ exemplaires:
   - nom: fiche
     chemins:
       - "univers/.refonte/repogo/FICHE.md"
-    usage: "À copier pour décrire un dépôt : à quoi il sert, ce qu'il ne fait pas, comment le lancer et le vérifier. Elle sera ramenée au gabarit d'un écran à l'étape 5."
+    usage: "À copier pour décrire un dépôt : à quoi il sert, ce qu'il ne fait pas, comment le lancer et le vérifier."
 
 regles:
   # --- produit : couches et frontières --------------------------------------------------------
