@@ -31,29 +31,29 @@ Partout, la même mécanique : **un défaut, une surcharge déclarée**.
   disparaît.
 - **Projets** : la marque par défaut, puis le fichier du site qui n'écrit que ce qui change.
 
-Quand un besoin ne passe par aucune surcharge prévue, c'est un manque du dessous : on le signale, on
-ne le contourne pas.
+Un besoin sans surcharge prévue est un manque du dessous : on le signale, on ne le contourne pas.
 
 ## Quatre niveaux de règle
 
-| Niveau | Forme | Qui la change |
-| --- | --- | --- |
-| Cœur | une ligne et un contrôle ou un exemplaire ; elle bloque | l'humain, au jalon |
-| Extension | une ligne « à préciser » | l'IA, en écrivant son choix |
-| Candidat | du code qui tourne sur un site | l'IA |
-| Inspiration | un lien, une note, un essai ; jamais directement une règle | libre |
+Cœur (bloque ; l'humain), extension (« à préciser » ; l'IA), candidat (code sur un site ; l'IA),
+inspiration (jamais une règle). Détail : `AGENTS.md` racine. Les règles vivent dans
+`data/lowdit/regles.yaml` ; une règle qui n'est pas là n'existe pas.
 
-Les règles vivent en données, dans `data/lowdit/regles.yaml`. Une règle qui n'est pas là n'existe pas.
+## Cinq principes de lecture
+
+1. **Le contenu est le sujet** : la mise en page sert la lecture, sans hero qui le pousse hors écran.
+2. **Le contexte ne se perd pas** : section, page courante et pages sœurs restent visibles.
+3. **La forme suit la fonction** : une planche n'est pas de la prose ; pas de « dashboard SaaS » par défaut.
+4. **La sobriété est une règle d'accessibilité** : peu de couleurs, peu d'animations, jamais la couleur seule.
+5. **Le système est programmable** : données, `data-*`, jetons ; pas de CSS adopté parce que récent.
 
 ## Ce qu'est lowtech
 
 Lowtech, c'est construire pour **durer des dizaines d'années**, et pour être **repris en quelques
 minutes** par quelqu'un sans gros bagage technique.
 
-- Peu de pièces : Hugo, du HTML, du CSS, des fichiers de données. Pas de chaîne de construction à
-  entretenir.
-- Une page se lit sans JavaScript ; le script n'ajoute que du confort.
-- Le contenu survit au thème : on peut changer de site sans réécrire un texte.
+- Peu de pièces : Hugo, HTML, CSS, fichiers de données. Pas de chaîne de construction à entretenir.
+- Une page se lit sans JavaScript. Le contenu survit au thème : on change de site sans réécrire un texte.
 
 Le bancal est permis. Une règle d'extension peut être floue, un candidat imparfait. C'est la
 simplicité qui permet de corriger : il n'y a qu'un endroit où chercher, et un contrôle qui dit si

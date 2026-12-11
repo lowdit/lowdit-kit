@@ -66,7 +66,7 @@ déclare encore `demonstration:` (0 au 2026-12-10).
 | Classes `lowdit-*` hors `composants:` ni coque (liste fermée lue dans les gabarits de `contract/api.json`) | `scripts/check-demonstration.mjs` sur le build, nomme page, classe, élément | **fait** |
 | Régions dans l'ordre | impossible dans l'état : une région vide ne laisse aucune enveloppe (`lowdit/region.html`) | **décision requise** |
 | 390 / 768 / 1280 px, clavier, sans JS, `reduced-motion`, `forced-colors`, 2 marques | palier T5 (`R5-architecture-css-composants`), appliqué à la page | à rejouer par parcours |
-| Validation humaine | porte Inbox, captures des 5 pages | à chaque parcours |
+| Validation humaine | jalon, captures des 5 pages | à chaque parcours |
 
 ### Mesure du 2026-12-10 (premier passage de `check-titres`)
 
