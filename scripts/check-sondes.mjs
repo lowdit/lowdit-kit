@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Sondes d'acceptation dans Chrome (kit v1) : 5 pages × 2 marques × 7 sondes = 70.
+ * Sondes d'acceptation dans Chrome (kit v1) : 5 pages × 1 marque (Lowdit) × 7 sondes = 35.
  *
- *   node scripts/check-sondes.mjs <build-marque-1> <build-marque-2>
+ *   node scripts/check-sondes.mjs <build-lowdit>
  *
- * Chaque argument est un dossier produit par `hugo` ; les builds sont servis par un petit serveur
+ * L'argument est le dossier produit par `hugo` pour la marque Lowdit ; il est servi par un petit serveur
  * statique local. Chrome : variable CHROME, sinon le premier trouvé (macOS, google-chrome, chromium).
  * Sans Chrome : « ignorée », sortie 77 (jamais verte à vide). Rouge : sortie 1.
  *
@@ -26,7 +26,7 @@ const PAGES = ["/", "/constats/", "/constats/c-007/", "/annexes/methode/", "/404
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain" };
 
 const builds = process.argv.slice(2);
-if (builds.length < 2) { console.error("usage : check-sondes.mjs <build-marque-1> <build-marque-2>"); process.exit(2); }
+if (builds.length !== 1) { console.error("usage : check-sondes.mjs <build-lowdit> (une seule marque : décliner des marques est un chemin annexe)"); process.exit(2); }
 for (const b of builds) if (!existsSync(b)) { console.error(`build introuvable : ${b}`); process.exit(2); }
 
 function trouverChrome() {
@@ -75,7 +75,7 @@ const key = async (k, code, vk) => { for (const t of ["keyDown", "keyUp"]) await
 
 const sorties = [];
 const R = (m, pg, regle, t, v, d) => sorties.push({ ok: v, pg, ligne: [m, pg, `${t} [${regle}]`, v ? "VERT" : "ROUGE", d].join(" | ") });
-const noms = ["lowdit", "terre"];
+const noms = ["lowdit"];
 
 for (const [n, dossier] of builds.entries()) {
   const m = noms[n] ?? `marque${n + 1}`;
@@ -119,5 +119,5 @@ for (const s of sorties) console.log(s.ligne);
 const rouges = sorties.filter((s) => !s.ok).length;
 const nPages = new Set(sorties.map((s) => s.pg)).size;
 const chromeVersion = (spawnSync(chrome, ["--version"], { encoding: "utf8" }).stdout || "Chrome (version inconnue)").trim();
-console.log(`sondes Chrome : ${sorties.length} sondes, ${sorties.length - rouges} vertes, ${rouges} rouges — périmètre : ${nPages} pages × ${builds.length} marques, 3 largeurs d'écran (390/768/1280 px), ${chromeVersion}`);
+console.log(`sondes Chrome : ${sorties.length} sondes, ${sorties.length - rouges} vertes, ${rouges} rouges — périmètre : ${nPages} pages × ${builds.length} marque, 3 largeurs d'écran (390/768/1280 px), ${chromeVersion}`);
 fin(rouges ? 1 : 0);

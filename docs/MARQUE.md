@@ -26,17 +26,17 @@ feuille assemblée « base » (`lowdit/css-bundle`). Une marque qui n'écrit pas
 
 ```yaml
 schema: lowdit-marque/1
-nom: Terre                      # libre, repris dans l'en-tête de la feuille générée
+nom: Exemple                    # libre, repris dans l'en-tête de la feuille générée
 color-scheme: light             # pas de thème sombre aujourd'hui
 
 palette:                        # teintes nommées → --lowdit-<teinte>
-  terre: "#6B3E26"
+  brun: "#6B3E26"
   sable: "#F3E9D8"
 
 roles:                          # liste fermée du kit → --lowdit-color-<rôle>
   background: sable             # un nom de teinte (→ var(--lowdit-sable)),
   action: "#4A2B1A"             # une valeur hexadécimale,
-  line-strong: "color-mix(in srgb, var(--lowdit-terre) 22%, transparent)"  # ou une expression CSS
+  line-strong: "color-mix(in srgb, var(--lowdit-brun) 22%, transparent)"  # ou une expression CSS
 
 polices:                        # piles CSS → --lowdit-font-<rôle>
   reading: '"Inter", system-ui, sans-serif'

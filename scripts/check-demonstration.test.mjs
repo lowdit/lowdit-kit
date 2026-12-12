@@ -8,10 +8,12 @@ const bonne = () => ({ modele: "m", intention: "i", marques: ["a", "b"], composa
 
 test("une fiche complète est valide", () => assert.deepEqual(verifierFiche(bonne()), []));
 test("la clé absente est signalée", () => assert.match(verifierFiche(undefined)[0], /absente/));
-test("moins de 5 pages et une seule marque sont des écarts", () => {
-  const d = bonne(); d.pages.pop(); d.marques = ["a"];
+test("moins de 5 pages et aucune marque sont des écarts ; une seule marque suffit", () => {
+  const d = bonne(); d.pages.pop(); d.marques = [];
   const e = verifierFiche(d).join("|");
-  assert.match(e, /4 page/); assert.match(e, /1 marque/);
+  assert.match(e, /4 page/); assert.match(e, /0 marque\(s\) : au moins 1 attendue/);
+  const u = bonne(); u.marques = ["a"];
+  assert.deepEqual(verifierFiche(u), []);
 });
 test("région inconnue et ordre non canonique", () => {
   const d = bonne(); d.pages[0].regions = ["corps", "en-tete"]; d.pages[1].regions = ["haut"];

@@ -2,10 +2,11 @@
 /**
  * Contrôle d'un parcours de démonstration (R4.1, contrat : docs/PARCOURS-DEMONSTRATION.md).
  *
- *   node scripts/check-demonstration.mjs <module.yaml> <build-marque-1> <build-marque-2> …
+ *   node scripts/check-demonstration.mjs <module.yaml> <build-marque-1> [<build-marque-2> …]
  *
  * Sur la fiche `demonstration:` : champs obligatoires, exactement 5 pages de rôles distincts,
- * régions connues et dans l'ordre canonique, largeurs connues, au moins 2 marques.
+ * régions connues et dans l'ordre canonique, largeurs connues, au moins 1 marque (décliner d'autres
+ * marques est un chemin annexe : un build par marque déclarée, un seul suffit).
  * Sur chaque build (un par marque, dans l'ordre de `marques:`) : chaque page existe, et son plan de
  * titres est celui de la fiche, et toute classe `lowdit-*` est déclarée dans `composants:` ou est une
  * classe de la coque (liste fermée, lue dans les gabarits que `contract/api.json` déclare : layouts et
@@ -68,7 +69,7 @@ export function verifierFiche(d) {
   const e = [];
   if (!d || typeof d !== "object") return ["clé `demonstration:` absente"];
   for (const k of ["modele", "intention", "marques", "composants", "pages"]) if (d[k] === undefined || d[k] === "") e.push(`champ obligatoire absent : ${k}`);
-  if (Array.isArray(d.marques) && d.marques.length < 2) e.push(`${d.marques.length} marque(s) : au moins 2 attendues`);
+  if (Array.isArray(d.marques) && d.marques.length < 1) e.push(`${d.marques.length} marque(s) : au moins 1 attendue`);
   const pages = Array.isArray(d.pages) ? d.pages : [];
   if (pages.length !== 5) e.push(`${pages.length} page(s) : exactement 5 attendues`);
   const roles = pages.map((p) => p.role);
@@ -113,6 +114,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     builds.forEach((b, i) => verifierBuild(d, b).forEach((x) => ecarts.push(`build ${d.marques[i] ?? i} : ${x}`)));
   }
   ecarts.forEach((x) => console.log(x));
-  console.log(ecarts.length ? `${ecarts.length} écart(s)` : `parcours « ${d.modele} » : fiche valide, ${d.pages.length} pages × ${builds.length} marques conformes, classes lowdit-* hors liste : 0 (pages et marques de la fiche, classes lues dans le HTML ; pas de mesure de rendu)`);
+  console.log(ecarts.length ? `${ecarts.length} écart(s)` : `parcours « ${d.modele} » : fiche valide, ${d.pages.length} pages × ${builds.length} marque${builds.length > 1 ? "s" : ""} conformes, classes lowdit-* hors liste : 0 (pages et marques de la fiche, classes lues dans le HTML ; pas de mesure de rendu)`);
   process.exit(ecarts.length ? 1 : 0);
 }

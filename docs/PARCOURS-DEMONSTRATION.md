@@ -23,7 +23,7 @@ Chaque module qui sert un modèle la déclare dans `data/lowdit/modules/<module>
 | `intention` | une phrase : ce que le lecteur doit comprendre ou faire | oui |
 | `pages` | exactement 5 entrées (voir ci-dessous) | oui |
 | `composants` | classes `lowdit-*` autorisées dans le parcours ; tout autre composant est un écart | oui |
-| `marques` | marques testées (au moins 2 : `lowdit` et une autre) | oui |
+| `marques` | marques testées (au moins 1 : `lowdit` ; décliner d'autres marques est un chemin annexe, décision du 2026-12-12) | oui |
 | `etats` | états montrés : vide, long, erreur, impression… | non |
 | `preuves` | contrôles passés, avec renvoi à la sortie brute | oui, rempli en fin de R4.x |
 
@@ -43,7 +43,7 @@ Une entrée de `pages` :
 demonstration:
   modele: rapport
   intention: Lire un rapport d'audit et retrouver une preuve en moins de trois clics.
-  marques: [lowdit, seconde-marque-a-choisir]
+  marques: [lowdit]
   composants: [lowdit-card, lowdit-btn, lowdit-accordion]
   etats: [long, impression]
   pages:
@@ -65,7 +65,7 @@ déclare encore `demonstration:` (0 au 2026-12-10).
 | Exactement 5 pages, champs obligatoires, régions connues, largeurs connues | script à écrire en R4.1 sur le YAML | à faire |
 | Classes `lowdit-*` hors `composants:` ni coque (liste fermée lue dans les gabarits de `contract/api.json`) | `scripts/check-demonstration.mjs` sur le build, nomme page, classe, élément | **fait** |
 | Régions dans l'ordre | impossible dans l'état : une région vide ne laisse aucune enveloppe (`lowdit/region.html`) | **décision requise** |
-| 390 / 768 / 1280 px, clavier, sans JS, `reduced-motion`, `forced-colors`, 2 marques | palier T5 (`R5-architecture-css-composants`), appliqué à la page | à rejouer par parcours |
+| 390 / 768 / 1280 px, clavier, sans JS, `reduced-motion`, `forced-colors`, 1 marque (Lowdit) | palier T5 (`R5-architecture-css-composants`), appliqué à la page | à rejouer par parcours |
 | Validation humaine | jalon, captures des 5 pages | à chaque parcours |
 
 ### Mesure du 2026-12-10 (premier passage de `check-titres`)
@@ -88,5 +88,5 @@ Les 4 écarts de Brand sont des pages de démonstration de composants (titres d'
 
 1. **Ordre des régions.** Pour le contrôler, il faut que le HTML le dise (par exemple
    `data-region="corps"` sur l'enveloppe). Cela change le rendu de toutes les pages : à décider.
-2. **Marques testées.** Le plan exige 2 marques ; reste à choisir la seconde pour repogo.
+2. **Marques testées.** Une seule (Lowdit) : décision du 2026-12-12, décliner des marques est un chemin annexe. Le kit garde le mécanisme (marque en données, échelle fermée, contraste mesuré au build par `data/lowdit/contraste.yaml`), pas de marque de variante livrée ni testée.
 3. **Pages d'état limite.** `404.html` ou liste vide : à trancher par modèle.
