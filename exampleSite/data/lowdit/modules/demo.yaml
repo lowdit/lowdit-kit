@@ -33,3 +33,8 @@ feuilles:
     partial: demo/org.html
     couche: site
     optionnelle: true
+  # Candidat UI natif (veille 2026-12-11 Master UI, décision humaine
+  # « Candidat essai maintenant ») : recettes sans script, chargées par la
+  # seule page qui les demande (content/candidats/ui-natif.md).
+  - feuille: candidats/ui-natif
+    quand: { demande: true }

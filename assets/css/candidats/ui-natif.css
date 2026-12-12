@@ -1,0 +1,177 @@
+/* ============================================================================
+   CANDIDAT — UI natif, zéro script (veille 2026-12-11 : Master UI)
+   ============================================================================
+   Statut : candidat — du code qui tourne sur un site (exampleSite), pas
+   encore une règle ni un composant du kit. Chargé par la seule page qui le
+   demande (front matter lowdit.feuilles ; déclaration dans
+   exampleSite/data/lowdit/modules/demo.yaml). Assemblage : feuille
+   « feuilles de page », couche modeles.
+
+   Principe : trois recettes du navigateur, réécrites avec les jetons du kit,
+   sans une ligne de JavaScript ni de dépendance (source d'inspiration :
+   ui.master.co, MIT ; fiche : lowtech-dev-method/revues/veille/
+   VEILLE-2026-12-11-master-ui.md). Chaque recette est un ajout progressif :
+   sans le CSS récent, l'élément natif marche quand même.
+
+   Choix :
+   - une racine par recette, sélecteurs structurels (style du kit) ;
+   - mouvement seulement sous prefers-reduced-motion: no-preference, même
+     garde que components/accordion.css ;
+   - aucun repli à écrire.
+
+   À valider avant promotion : noms des classes, place de chaque recette
+   (accordion existant ? forms ? un composant menu ?), supports réels des
+   cibles navigateurs (Firefox : menu centré, champ à défilement).
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   1. Accordéon exclusif animé
+   Des <details> qui partagent un name : le navigateur n'en ouvre qu'un à la
+   fois (repli : chaque panneau s'ouvre indépendamment — rien à écrire).
+   interpolate-size (Chrome 131+) autorise block-size: auto à s'interpoler ;
+   ::details-content anime le panneau (le kit anime déjà son opacité dans
+   accordion.css : ici la hauteur suit).
+   --------------------------------------------------------------------------- */
+
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+
+.candidat-accordeon {
+  border: 1px solid var(--lowdit-color-line-control);
+  border-radius: var(--lowdit-radius-md);
+  background: var(--lowdit-color-surface);
+  margin-bottom: var(--lowdit-space-2);
+}
+
+.candidat-accordeon[open] {
+  border-color: var(--lowdit-color-action);
+}
+
+.candidat-accordeon > summary {
+  cursor: pointer;
+  padding: var(--lowdit-space-3) var(--lowdit-space-4);
+  font-weight: 600;
+}
+
+.candidat-accordeon > summary:focus-visible {
+  outline: 2px solid var(--lowdit-color-focus);
+  outline-offset: -2px;
+  border-radius: inherit;
+}
+
+.candidat-accordeon > div {
+  padding: 0 var(--lowdit-space-4) var(--lowdit-space-4);
+}
+
+.candidat-accordeon > div > :last-child {
+  margin-bottom: 0;
+}
+
+@supports selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .candidat-accordeon::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size var(--lowdit-duration-ui, 200ms) var(--lowdit-ease-out, ease-out),
+        opacity var(--lowdit-duration-ui, 200ms) var(--lowdit-ease-out, ease-out),
+        content-visibility var(--lowdit-duration-ui, 200ms) allow-discrete;
+    }
+
+    .candidat-accordeon[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    @starting-style {
+      .candidat-accordeon[open]::details-content {
+        block-size: 0;
+        opacity: 0;
+      }
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   2. Menu ancré, sans script
+   popovertarget + popover : ouverture, couche supérieure, Escape et
+   fermeture au clic dehors sont au navigateur (Chrome 114+, Firefox 125+,
+   Safari 17+). L'ancrage près du bouton (anchor positioning) est un
+   ajout : sans support, le panneau s'ouvre au centre de la fenêtre —
+   fonctionnel, moins élégant (Firefox aujourd'hui).
+   --------------------------------------------------------------------------- */
+
+.candidat-menu > button {
+  anchor-name: --candidat-menu;
+}
+
+.candidat-menu > [popover] {
+  border: 1px solid var(--lowdit-color-line-control);
+  border-radius: var(--lowdit-radius-md);
+  background: var(--lowdit-color-surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--lowdit-color-text) 6%, transparent);
+  padding: var(--lowdit-space-2);
+  min-inline-size: 14rem;
+}
+
+@supports (anchor-name: --candidat-menu) {
+  .candidat-menu > [popover] {
+    position: fixed;
+    position-anchor: --candidat-menu;
+    position-area: block-end span-inline-end;
+    margin: var(--lowdit-space-2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .candidat-menu > [popover] {
+    transition:
+      opacity var(--lowdit-duration-ui, 200ms) var(--lowdit-ease-out, ease-out),
+      translate var(--lowdit-duration-ui, 200ms) var(--lowdit-ease-out, ease-out),
+      display var(--lowdit-duration-ui, 200ms) allow-discrete;
+  }
+
+  @starting-style {
+    .candidat-menu > [popover] {
+      opacity: 0;
+      translate: 0 var(--lowdit-space-1, 0.25rem);
+    }
+  }
+}
+
+.candidat-menu > [popover] > a {
+  display: block;
+  padding: var(--lowdit-space-2) var(--lowdit-space-3);
+  border-radius: var(--lowdit-radius-sm, 4px);
+  color: var(--lowdit-color-text);
+  text-decoration: none;
+}
+
+.candidat-menu > [popover] > a:focus-visible {
+  outline: 2px solid var(--lowdit-color-focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .candidat-menu > [popover] > a:hover {
+    background: color-mix(in srgb, var(--lowdit-color-accent) 12%, transparent);
+    text-decoration: underline;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   3. Champ qui grandit avec sa saisie
+   field-sizing: content (Chrome 123+) : la zone suit son contenu jusqu'au
+   plafond, puis défile. Sans support (Firefox aujourd'hui), un <textarea>
+   ordinaire — l'attribut rows reste la valeur de repli.
+   --------------------------------------------------------------------------- */
+
+.candidat-champ > textarea {
+  field-sizing: content;
+  min-block-size: 3lh;
+  max-block-size: 12rem;
+}

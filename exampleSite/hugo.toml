@@ -29,6 +29,11 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
 [params.demo]
   apresBuild = true
 
+# HTML brut dans le contenu de démonstration (même réglage que minigo et les
+# sites : la page candidats/ui-natif y pose le balisage de ses recettes).
+[markup.goldmark.renderer]
+  unsafe = true
+
 [[menus.main]]
   name = "Accueil"
   url = "/"
