@@ -26,6 +26,7 @@
   /* Grammaire Premium : la densité varie par composition, jamais par valeur
      magique dans un composant. « Calm » reste aéré sans trouer la grille :
      un pas de 70 px séparait trop les cartes dans une colonne de doc. */
+  --lowdit-composition-gap: var(--lowdit-space-4); /* réglage public : la valeur par défaut, surchargée par composition */
   --lowdit-composition-gap-calm: var(--lowdit-space-5);
   --lowdit-composition-gap-balanced: var(--lowdit-space-4);
   --lowdit-composition-gap-dense: var(--lowdit-space-3);
