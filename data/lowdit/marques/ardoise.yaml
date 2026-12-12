@@ -1,0 +1,29 @@
+# Ardoise — marque d'exemple du kit : froide, institutionnelle, rayons ronds.
+# Choisie par un site avec params.lowdit.marque = "ardoise" (lowdit/marque).
+# N'écrit que ce qui change par rapport à Lowdit (data/lowdit/marque.yaml).
+nom: Ardoise
+palette:
+  ardoise: "#1E293B"
+  brume: "#EEF2F6"
+  blanc: "#FFFFFF"
+  acier: "#475569"
+  ciel: "#1D4ED8"
+  lagon: "#0F766E"
+roles:
+  background: brume
+  surface: blanc
+  text: ardoise
+  text-muted: acier
+  link: ciel
+  link-hover: ardoise
+  accent: ciel
+  highlight: lagon
+  brand: lagon
+  signature: "linear-gradient(165deg, var(--lowdit-lagon) 0%, var(--lowdit-ciel) 55%, var(--lowdit-ardoise) 100%)"
+  action: ciel
+  action-hover: ardoise
+  focus: ciel
+rythme:
+  radius-sm: "6px"
+  radius-md: "12px"
+  radius-lg: "18px"

@@ -1,4 +1,14 @@
-{{- /* La marque du site : la marque Lowdit du kit (data/lowdit/marque.yaml),
-       complétée ou remplacée clé par clé par data/marque.yaml du site
-       (merge profond : un site n'écrit que ce qui change). */ -}}
-{{- return merge (hugo.Data.lowdit.marque | default dict) (hugo.Data.marque | default dict) -}}
+{{- /* La marque du site, en trois couches fusionnées clé par clé (merge profond) :
+       1. Lowdit, la marque par défaut du kit (data/lowdit/marque.yaml) ;
+       2. la marque d'exemple choisie par params.lowdit.marque (data/lowdit/marques/<nom>.yaml), facultative ;
+       3. data/marque.yaml du site, qui n'écrit que ce qui change.
+       Un nom inconnu arrête la construction. */ -}}
+{{- $m := hugo.Data.lowdit.marque | default dict -}}
+{{- with site.Params.lowdit.marque -}}
+  {{- $choix := index (hugo.Data.lowdit.marques | default dict) . -}}
+  {{- if not $choix -}}
+    {{- errorf "Lowdit : marque « %s » inconnue (data/lowdit/marques/%s.yaml absent)" . . -}}
+  {{- end -}}
+  {{- $m = merge $m $choix -}}
+{{- end -}}
+{{- return merge $m (hugo.Data.marque | default dict) -}}

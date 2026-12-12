@@ -13,6 +13,7 @@ recopie, aucun CSS de composant ne s'écrit pour décliner une marque.
 | Fichier | Rôle |
 | --- | --- |
 | `lowdit-kit/data/lowdit/marque.yaml` | la marque par défaut, Lowdit, complète |
+| `lowdit-kit/data/lowdit/marques/<nom>.yaml` | marques d'exemple (Terre, Ardoise), choisies par `[params.lowdit] marque = "<nom>"` ; fusionnées entre Lowdit et le site |
 | `<site>/data/marque.yaml` | la marque du site : **seulement ce qui change** |
 | `lowdit-kit/data/lowdit/contraste.yaml` | les paires de rôles à contrôler et leurs seuils |
 

@@ -1,0 +1,32 @@
+# Terre — marque d'exemple du kit : chaude, éditoriale, rayons serrés.
+# Choisie par un site avec params.lowdit.marque = "terre" (lowdit/marque).
+# N'écrit que ce qui change par rapport à Lowdit (data/lowdit/marque.yaml).
+nom: Terre
+palette:
+  terre: "#5C3A21"
+  sable: "#F5EEDF"
+  creme: "#FFFBF3"
+  mousse: "#3F6B3A"
+  brique: "#A8442A"
+  argile: "#7A5A44"
+roles:
+  background: sable
+  surface: creme
+  text: terre
+  text-muted: argile
+  link: terre
+  link-hover: brique
+  accent: brique
+  highlight: mousse
+  brand: mousse
+  signature: "linear-gradient(165deg, var(--lowdit-mousse) 0%, var(--lowdit-brique) 60%, var(--lowdit-terre) 100%)"
+  action: mousse
+  action-hover: terre
+  focus: mousse
+polices:
+  display: 'Georgia, "Times New Roman", serif'
+  expressive: 'Georgia, "Times New Roman", serif'
+rythme:
+  radius-sm: "2px"
+  radius-md: "2px"
+  radius-lg: "4px"
