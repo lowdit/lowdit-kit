@@ -1,0 +1,35 @@
+{{- /* Tableau Markdown (render hook, Hugo ≥ 0.134) : le <table> reste intact (display: table,
+       rôle conservé) ; il est enveloppé dans une région focusable qui défile en largeur
+       (overgo/elements.css, [data-defile] ; css.largeurs). Nom accessible : la légende si
+       l'auteur en donne une (attribut {caption="…"} après le tableau ; le site active
+       [markup.goldmark.parser.attribute] block = true, Hugo ne fusionne pas markup d'un thème),
+       sinon « Tableau » (i18n table-label).
+       Alignement de colonne : attribut data-align, jamais de style en ligne. */ -}}
+{{- $caption := .Attributes.caption -}}
+<div data-defile tabindex="0" role="region" aria-label="{{ $caption | default (T "table-label") }}">
+<table
+  {{- range $k, $v := .Attributes }}{{ if ne $k "caption" }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>
+  {{- with $caption }}
+  <caption>{{ . }}</caption>
+  {{- end }}
+  <thead>
+    {{- range .THead }}
+    <tr>
+      {{- range . }}
+      <th{{ with .Alignment }} data-align="{{ . }}"{{ end }}>{{ .Text }}</th>
+      {{- end }}
+    </tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+    <tr>
+      {{- range . }}
+      <td{{ with .Alignment }} data-align="{{ . }}"{{ end }}>{{ .Text }}</td>
+      {{- end }}
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>
+{{- /**/ -}}

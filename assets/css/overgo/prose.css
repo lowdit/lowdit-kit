@@ -152,6 +152,16 @@ a {
   vertical-align: top;
 }
 
+/* Alignement de colonne d'un tableau Markdown (render-table : data-align,
+   jamais de style en ligne). */
+:is(.lowdit-body, .lowdit-intro, .doc-body) :where(table:not([class])) :is(th, td)[data-align="center"] {
+  text-align: center;
+}
+
+:is(.lowdit-body, .lowdit-intro, .doc-body) :where(table:not([class])) :is(th, td)[data-align="right"] {
+  text-align: right;
+}
+
 /* Cible tactile ≥ 24×24 (WCAG 2.5.8) : les liens dans les cellules
    occupent la largeur et la hauteur de ligne (cellules denses lisibles). */
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(table:not([class])) td a:where(:not([class])) {

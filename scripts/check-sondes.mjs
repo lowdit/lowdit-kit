@@ -6,7 +6,10 @@
  *
  * Avec --brand : 3 sondes de plus, « tableau large » sur la page Règles de Brand v1 (/regles/), la plus
  * large du site (code long dans des cellules) : pas de défilement horizontal de la page à 390, 768 et
- * 1280 px [css.largeurs] ; un tableau trop large défile dans sa propre boîte.
+ * 1280 px [css.largeurs] ; un tableau trop large défile dans sa propre boîte. Puis 4 sondes « tableau »
+ * (Règles, Marque, Modèle, Contrôles) : chaque <table> est dans un [data-defile] focusable, nommé, rôle
+ * region, et garde display: table ; et 1 sonde « démonstrations » : chaque partial public components/* et
+ * catalog/card de contract/api.json a une démo rendue (classe lowdit-*) dans [data-demo] sur /composants/.
  *
  * L'argument est le dossier produit par `hugo` pour la marque Lowdit ; il est servi par un petit serveur
  * statique local. Chrome : variable CHROME, sinon le premier trouvé (macOS, google-chrome, chromium).
@@ -27,6 +30,7 @@ import { tmpdir } from "node:os";
 import { createServer as net } from "node:net";
 
 const PAGES = ["/", "/constats/", "/constats/c-007/", "/annexes/methode/", "/404.html"];
+const BRAND_PAGES = ["/regles/", "/marque/", "/modele/", "/controles/"];
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain" };
 
 const argv = process.argv.slice(2);
@@ -132,6 +136,21 @@ if (brand) {
     const j = JSON.parse(await ev(`JSON.stringify({sw:document.documentElement.scrollWidth,iw:innerWidth,tables:document.querySelectorAll('table').length})`));
     R("brand", "/regles/", "css.largeurs", `tableau large : pas de défilement horizontal ${w}`, j.tables > 0 && j.sw <= j.iw, JSON.stringify(j));
   }
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+  // Tableau défilant sans perte de rôle : chaque <table> est dans un [data-defile] focusable, nommé,
+  // rôle region, et garde display: table (un display: block peut lui retirer son rôle « table »).
+  for (const pg of BRAND_PAGES) {
+    await send("Page.navigate", { url: `http://127.0.0.1:${port}${pg}` }); await wait(600);
+    const t = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('table')].map(t=>{const d=t.parentElement;const nom=d?.getAttribute('aria-label')||(d?.getAttribute('aria-labelledby')&&document.getElementById(d.getAttribute('aria-labelledby'))?.textContent.trim());return {display:getComputedStyle(t).display,defile:!!d?.matches('[data-defile]'),tab:d?.tabIndex,role:d?.getAttribute('role'),nom:!!nom}}))`));
+    const bad = t.filter((x) => !(x.display === "table" && x.defile && x.tab === 0 && x.role === "region" && x.nom));
+    R("brand", pg, "css.largeurs", "tableau : dans [data-defile] focusable nommé, display: table", t.length > 0 && bad.length === 0, JSON.stringify({ tables: t.length, ecarts: bad.slice(0, 2) }));
+  }
+  // Une démonstration par composant public (api.json : components/*, catalog/card) sur la page Composants.
+  const publics = JSON.parse(readFileSync(new URL("../contract/api.json", import.meta.url), "utf8")).partials.filter((p) => p.startsWith("components/") || p === "catalog/card");
+  await send("Page.navigate", { url: `http://127.0.0.1:${port}/composants/` }); await wait(600);
+  const demos = JSON.parse(await ev(`JSON.stringify(${JSON.stringify(publics)}.map(p=>[p,!!document.querySelector('[data-demo="'+p+'"] [class^="lowdit-"], [data-demo="'+p+'"] [class*=" lowdit-"]')]))`));
+  const sans = demos.filter(([, ok]) => !ok).map(([p]) => p);
+  R("brand", "/composants/", "produit.sans-copie", `démonstrations : une démo lowdit-* par composant public (${publics.length})`, sans.length === 0, JSON.stringify({ sans }));
   srv.close();
 }
 for (const s of sorties) console.log(s.ligne);

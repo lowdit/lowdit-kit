@@ -107,19 +107,32 @@ li {
 }
 
 /* --- Tableaux ------------------------------------------------------------- */
-/* Un tableau plus large que sa colonne défile dans sa propre boîte : la page
-   ne défile jamais en largeur (regles.yaml, css.largeurs). Spécificité nulle. */
-:where(table) {
-  display: block;
+/* Un tableau plus large que sa colonne défile dans son enveloppe
+   `<div data-defile tabindex="0" role="region" aria-label…>` (render hook
+   _markup/render-table.html, ou écrite par le gabarit) : la page ne défile
+   jamais en largeur (css.largeurs). Le <table> garde display: table, donc son
+   rôle pour les lecteurs d'écran. L'enveloppe est focusable : le clavier la
+   fait défiler (flèches), avec un contour visible (a11y.focus-visible). */
+:where([data-defile]) {
   max-inline-size: 100%;
   overflow-x: auto;
 }
 
+:where([data-defile]):focus-visible {
+  outline: 2px solid var(--lowdit-color-focus);
+  outline-offset: 2px;
+}
+
 /* Un code long (commande, chemin) revient à la ligne dans une cellule de
    données au lieu d'élargir le tableau (css.largeurs). Une cellule d'en-tête
-   (`th`, souvent un identifiant) reste entière : le tableau défile plutôt. */
+   (`th`, souvent un identifiant) reste entière, sans coupure au trait d'union :
+   le tableau s'élargit et son enveloppe [data-defile] défile. */
 :where(td) code {
   overflow-wrap: anywhere;
+}
+
+:where(th) code {
+  white-space: nowrap;
 }
 
 /* --- Listes --------------------------------------------------------------- */

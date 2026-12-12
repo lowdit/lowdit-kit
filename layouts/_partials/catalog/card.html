@@ -1,42 +1,19 @@
-{{/* Tuile catalogue — lien dans le titre (RGAA 6.1 / 9.1), zone étendue ::after.
-     Dict : page (Page), index (int), visualLabel (string), extraClass (string),
-     heading ("h2"|"h3"), showSummary (bool),
-     forme (optionnel) : "lowdit" = carte lowdit-card avec visuel (R5a K1) ; sinon catalog-card. */}}
+{{- /* Carte (components/card.css) : un titre en heading dont le lien couvre la carte (::after,
+       RGAA 6.1 / 9.1), un seul texte, une méta hors du lien. Sans visuel (kit v1).
+       Dict : page (Page, requis), heading ("h2" défaut, "h3" ou "h4"), showSummary (bool : le résumé
+       à défaut de description), meta (texte court, hors du lien), extraClass (classe en plus). */ -}}
 {{- $p := .page -}}
-{{- $i := int (default 0 .index) -}}
-{{- $heading := .heading | default "h2" -}}
-{{- $key := $p.RelPermalink -}}
-{{- $art := partial "catalog/visual-art.html" (dict "key" $key "index" $i "accent" ($p.Params.accent | default "")) -}}
-{{- $motif := upper (substr ($p.File.ContentBaseName | default "DOC") 0 6) -}}
-{{- $label := .visualLabel | default "DOC" -}}
-{{- if eq .forme "lowdit" -}}
+{{- if not $p }}{{ errorf "catalog/card : paramètre « page » manquant" }}{{ end -}}
+{{- $h := .heading | default "h2" -}}
+{{- if not (in (slice "h2" "h3" "h4") $h) }}{{ errorf "catalog/card : heading %q (h2, h3 ou h4)" $h }}{{ end -}}
+{{- $texte := $p.Description -}}
+{{- if and (not $texte) .showSummary }}{{ $texte = $p.Summary }}{{ end -}}
 <article class="lowdit-card{{ with .extraClass }} {{ . }}{{ end }}">
-  {{ partial "catalog/card-visual.html" (dict "art" $art "motif" $motif "label" $label "thumbnail" $p.Params.thumbnail "forme" "lowdit") }}
-  <div>
-    {{- if eq $heading "h3" -}}
-    <h3><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>
-    {{- else -}}
-    <h2><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h2>
-    {{- end -}}
-    {{- /* Un seul texte par carte (R5a K1, contrat à cinq emplacements) : la description, à défaut le résumé. */ -}}
-    {{- with $p.Description -}}<p class="lowdit-card__body">{{ . }}</p>
-    {{- else -}}{{- if $.showSummary -}}{{- with $p.Summary -}}<p class="lowdit-card__body">{{ . }}</p>{{- end -}}{{- end -}}
-    {{- end -}}
-  </div>
+  {{ printf "<%s>" $h | safeHTML }}<a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a>{{ printf "</%s>" $h | safeHTML }}
+  {{- with $texte }}
+  <p class="lowdit-card__body">{{ . }}</p>
+  {{- end }}
+  {{- with .meta }}
+  <p class="lowdit-card__meta">{{ . }}</p>
+  {{- end }}
 </article>
-{{- else -}}
-<article class="catalog-card{{ with .extraClass }} {{ . }}{{ end }}">
-  {{ partial "catalog/card-visual.html" (dict "art" $art "motif" $motif "label" $label "thumbnail" $p.Params.thumbnail) }}
-  <div class="catalog-card__body">
-    {{- if eq $heading "h3" -}}
-    <h3 class="catalog-card__title"><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>
-    {{- else -}}
-    <h2 class="catalog-card__title"><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h2>
-    {{- end -}}
-    {{- with $p.Description -}}<p class="catalog-card__meta">{{ . }}</p>{{- end -}}
-    {{- if .showSummary -}}
-      {{- with $p.Summary -}}<p class="catalog-card__meta">{{ . }}</p>{{- end -}}
-    {{- end -}}
-  </div>
-</article>
-{{- end -}}

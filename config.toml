@@ -10,7 +10,7 @@
 [module]
   [module.hugoVersion]
     extended = false
-    min = "0.128.0"
+    min = "0.134.0"  # render hook des tableaux (_markup/render-table.html)
 
   [[module.mounts]]
     source = "assets"
