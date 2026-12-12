@@ -3,7 +3,7 @@
 #
 # Niveaux : coeur (bloque ; change par l'humain, au jalon ; a toujours un contrôle ou un
 # exemplaire qui existe) et extension (« à préciser » ; l'IA la change avec `Choix : …`).
-# Plafonds : 40 règles coeur, 40 règles extension.
+# Plafonds : 40 règles coeur, 45 règles extension (relevé de 40 à 45 le 2026-12-11, décision humaine, pour audit.mesure-datee).
 #
 # Champs d'une règle : id (domaine.mot), niveau, regle (impératif), pourquoi, reference (une seule),
 # bon et mauvais (quand la règle touche du code), controle (script qui existe, ou
@@ -601,6 +601,6 @@ regles:
   # --- audit -----------------------------------------------------------------------------------
   - id: audit.mesure-datee
     niveau: extension
-    regle: "Nomme l'instrument (outil et version), l'environnement et la date de toute mesure publiée (contrôle, sonde, rapport), et dis ce qu'elle ne couvre pas ; ne présente jamais un signal comme un constat confirmé."
-    pourquoi: "Une mesure sans instrument ni date ne se reproduit pas et ne se compare pas : c'est une opinion chiffrée. Et la mesure doit revenir au modèle qui a produit le défaut, pas seulement au ticket."
+    regle: "Nomme l'instrument (outil et version), l'environnement et la date de toute mesure publiée (contrôle, sonde, rapport), dis ce qu'elle ne couvre pas, et renvoie la correction au modèle qui a produit le défaut (gabarit, composant, méthode), pas seulement au ticket ; ne présente jamais un signal comme un constat confirmé."
+    pourquoi: "Une mesure sans instrument ni date ne se reproduit pas et ne se compare pas : c'est une opinion chiffrée. Et corriger page par page laisse le défaut dans le gabarit qui le reproduira."
     reference: interne
