@@ -3,6 +3,7 @@
  * Contrôle d'un parcours de démonstration (R4.1, contrat : docs/PARCOURS-DEMONSTRATION.md).
  *
  *   node scripts/check-demonstration.mjs <module.yaml> <build-marque-1> [<build-marque-2> …]
+ *   node scripts/check-demonstration.mjs --classes-kit <build>   (site de contrôle : classes lowdit-* ⊂ kit)
  *
  * Sur la fiche `demonstration:` : champs obligatoires, exactement 5 pages de rôles distincts,
  * régions connues et dans l'ordre canonique, largeurs connues, au moins 1 marque (décliner d'autres
@@ -14,7 +15,7 @@
  * région, voir le contrat).
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readYaml } from "./lib/yaml-mini.mjs";
 import { controler } from "./check-titres.mjs";
@@ -50,6 +51,29 @@ export function classesDeCoque(racine = KIT) {
     }
   }
   return { exactes, prefixes };
+}
+
+/** Classes `lowdit-*` du kit : celles que ses feuilles (assets/css/**) définissent, plus la coque. Un site de
+ *  contrôle (Brand v1) n'a ni feuille ni script : toute classe `lowdit-*` de son HTML doit être de cet ensemble. */
+export function classesDuKit(racine = KIT) {
+  const k = classesDeCoque(racine);
+  const parcourir = (d) => readdirSync(d).forEach((n) => {
+    const f = join(d, n);
+    if (statSync(f).isDirectory()) return parcourir(f);
+    if (n.endsWith(".css")) for (const m of readFileSync(f, "utf8").matchAll(/\.(lowdit-[\w-]*)/g)) k.exactes.add(m[1]);
+  });
+  if (existsSync(join(racine, "assets/css"))) parcourir(join(racine, "assets/css"));
+  return k;
+}
+
+/** Classes `lowdit-*` hors du kit dans tous les .html d'un dossier : { pages, hors: [{ page, classe, element }] }. */
+export function classesHorsKit(dossier, racine = KIT) {
+  const kit = classesDuKit(racine), hors = [];
+  const fichiers = [];
+  const parcourir = (d) => readdirSync(d).forEach((n) => { const f = join(d, n); statSync(f).isDirectory() ? parcourir(f) : n.endsWith(".html") && fichiers.push(f); });
+  parcourir(dossier);
+  for (const f of fichiers) for (const h of classesHorsListe(readFileSync(f, "utf8"), [], kit)) hors.push({ page: relative(dossier, f), ...h });
+  return { pages: fichiers.length, hors };
 }
 
 /** Classes `lowdit-*` d'un HTML qui ne sont ni déclarées ni de coque : [{ classe, element }]. */
@@ -105,6 +129,14 @@ export function verifierBuild(d, dossier, coque = classesDeCoque()) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  if (process.argv[2] === "--classes-kit") { // site de contrôle : classes lowdit-* du HTML ⊂ classes du kit
+    const dossier = process.argv[3];
+    if (!dossier || !existsSync(dossier)) { console.error("Usage : check-demonstration.mjs --classes-kit <build>"); process.exit(2); }
+    const r = classesHorsKit(dossier);
+    r.hors.forEach((h) => console.log(`${h.page} : classe ${h.classe} hors du kit, élément ${h.element}`));
+    console.log(`classes lowdit-* hors du kit : ${r.hors.length} (${r.pages} pages .html lues, classes comparées aux feuilles et à la coque du kit ; pas de mesure de rendu)`);
+    process.exit(r.hors.length ? 1 : 0);
+  }
   const [yaml, ...builds] = process.argv.slice(2);
   if (!yaml || !builds.length) { console.error("Usage : check-demonstration.mjs <module.yaml> <build>…"); process.exit(2); }
   const d = readYaml(yaml).demonstration;

@@ -73,3 +73,21 @@ test("verifierBuild nomme la page et la classe hors liste", () => {
   assert.match(e, /\/ : classe lowdit-zzz hors composants/);
   assert.doesNotMatch(e, /\/l\//);
 });
+
+// --- classes `lowdit-*` d'un site de contrôle (Brand v1) ⊂ classes du kit (feuilles + coque) ---
+import { classesDuKit, classesHorsKit } from "./check-demonstration.mjs";
+test("les classes du kit : feuilles .lowdit-* et coque", () => {
+  const k = classesDuKit(new URL("..", import.meta.url).pathname);
+  assert.ok(k.exactes.has("lowdit-btn") && k.exactes.has("lowdit-header"));
+  assert.ok(k.prefixes.includes("lowdit--"));
+  assert.ok(!k.exactes.has("lowdit-zzz"));
+});
+test("classesHorsKit lit tous les .html du dossier, sous-dossiers compris", () => {
+  const dir = mkdtempSync(join(tmpdir(), "horskit-"));
+  mkdirSync(join(dir, "a"));
+  writeFileSync(join(dir, "index.html"), '<body class="lowdit--home"><a class="lowdit-btn">x</a></body>');
+  writeFileSync(join(dir, "a", "autre.html"), '<p class="lowdit-zzz">y</p>');
+  const r = classesHorsKit(dir, new URL("..", import.meta.url).pathname);
+  assert.equal(r.pages, 2);
+  assert.deepEqual(r.hors.map((h) => [h.page, h.classe]), [["a/autre.html", "lowdit-zzz"]]);
+});

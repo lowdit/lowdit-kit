@@ -86,7 +86,7 @@ const ev = async (x) => (await send("Runtime.evaluate", { expression: x, returnB
 const key = async (k, code, vk) => { for (const t of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type: t, key: k, code, windowsVirtualKeyCode: vk }); };
 
 const sorties = [];
-const R = (m, pg, regle, t, v, d) => sorties.push({ ok: v, pg, ligne: [m, pg, `${t} [${regle}]`, v ? "VERT" : "ROUGE", d].join(" | ") });
+const R = (m, pg, regle, t, v, d) => sorties.push({ ok: v, pg, m, ligne: [m, pg, `${t} [${regle}]`, v ? "VERT" : "ROUGE", d].join(" | ") });
 const noms = ["lowdit"];
 
 for (const [n, dossier] of builds.entries()) {
@@ -155,7 +155,8 @@ if (brand) {
 }
 for (const s of sorties) console.log(s.ligne);
 const rouges = sorties.filter((s) => !s.ok).length;
-const nPages = new Set(sorties.map((s) => s.pg)).size;
+const pagesDe = (f) => new Set(sorties.filter(f).map((s) => s.pg)).size;
+const perimetre = brand ? `${pagesDe((s) => s.m !== "brand")} pages du rapport × ${builds.length} marque + ${pagesDe((s) => s.m === "brand")} pages Brand v1` : `${pagesDe(() => true)} pages × ${builds.length} marque`;
 const chromeVersion = (spawnSync(chrome, ["--version"], { encoding: "utf8" }).stdout || "Chrome (version inconnue)").trim();
-console.log(`sondes Chrome : ${sorties.length} sondes, ${sorties.length - rouges} vertes, ${rouges} rouges — périmètre : ${nPages} pages × ${builds.length} marque${brand ? " (dont Brand /regles/ : tableau large)" : ""}, 3 largeurs d'écran (390/768/1280 px), ${chromeVersion}`);
+console.log(`sondes Chrome : ${sorties.length} sondes, ${sorties.length - rouges} vertes, ${rouges} rouges — périmètre : ${perimetre}, 3 largeurs d'écran (390/768/1280 px), ${chromeVersion}`);
 fin(rouges ? 1 : 0);
