@@ -1,0 +1,10 @@
+{{- /* Une page par composant du kit (data/lowdit/composants.yaml) : la liste n'est écrite qu'une fois. */ -}}
+{{- range $i, $c := hugo.Data.lowdit.composants.composants }}
+  {{- $.AddPage (dict
+      "path" $c.ancre
+      "title" $c.nom
+      "kind" "page"
+      "weight" (add $i 1)
+      "params" (dict "composant" $c.ancre "description" ($c.role | plainify))
+  ) }}
+{{- end }}

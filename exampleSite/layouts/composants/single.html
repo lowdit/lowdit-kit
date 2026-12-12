@@ -1,0 +1,22 @@
+{{- /* Page de démonstration d'un composant : le composant en situation, puis son contrat.
+       Les données viennent du kit (data/lowdit/composants.yaml) ; le rendu, de lowdit/demonstration. */ -}}
+{{ define "main" }}
+{{- $c := index (where hugo.Data.lowdit.composants.composants "ancre" .Params.composant) 0 }}
+<article>
+  <header class="lowdit-page-header">
+    <h1>{{ .Title }}</h1>
+    <p class="lowdit-desc">{{ $c.role | markdownify }}</p>
+  </header>
+  <div class="lowdit-body">
+    <h2 id="demonstration">Démonstration</h2>
+    {{ partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h3") }}
+    <h2 id="contrat">Contrat</h2>
+    <ul>
+      {{- range $c.contrat }}
+      <li>{{ . | markdownify }}</li>
+      {{- end }}
+    </ul>
+    <p>Partial public : <code>{{ $c.partial }}</code> ; feuille : <code>{{ $c.feuille }}</code>.</p>
+  </div>
+</article>
+{{ end }}

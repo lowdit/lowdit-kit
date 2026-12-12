@@ -1,0 +1,71 @@
+# Composants du kit v1 : la SEULE liste (regles.yaml, produit.sans-copie).
+# Lue par la page de démonstration de chaque composant (exampleSite du kit) et par Brand.
+# « demos » : les arguments passés au partial public ; « page » se résout en page du site qui affiche.
+# « regles » : des id de regles.yaml ; « contrat » : HTML, paramètres, états.
+composants:
+  - nom: Accordéon
+    ancre: accordeon
+    partial: components/accordion
+    feuille: assets/css/components/accordion.css
+    role: "Replie une suite de blocs titrés ; chaque bloc s'ouvre seul, au clavier et sans JavaScript."
+    demos:
+      - heading: h4
+        items:
+          - title: "Pourquoi un élément natif ?"
+            body: "<p><code>&lt;details&gt;</code> apporte le clavier (Entrée, Espace) et l'annonce de l'état ouvert ou fermé sans une ligne de script.</p>"
+          - title: "Quel niveau de titre ?"
+            body: "<p>Celui qui suit le titre au-dessus : ici <code>h4</code> sous le <code>h3</code> « Démonstration ».</p>"
+    contrat:
+      - "HTML : un `<details class=\"lowdit-accordion\">` par bloc, `<summary>` qui contient le titre, puis un `<div>` pour le contenu."
+      - "Paramètres : `heading` (`h2` à `h6`, défaut `h3`), `items` (liste de `title` et `body`, HTML permis)."
+      - "Réglage : `--lowdit-accordion-surface` (fond), posé sur le `<details>`, jamais par une classe de variante."
+      - "États : ouvert `[open]` (posé par le navigateur) ; `:focus-visible` sur le `<summary>`."
+    regles: [html.natif, html.sans-js, html.titres, css.prefixes, css.pas-de-layer-source, css.un-composant-un-fichier]
+  - nom: Bouton
+    ancre: bouton
+    partial: components/button
+    feuille: assets/css/components/buttons.css
+    role: "Déclenche une action (`<button>`) ou mène à une adresse (`<a href>`) avec la même apparence."
+    demos:
+      - text: "Lire les règles"
+        href: "/"
+      - text: "Action secondaire"
+        variant: ghost
+      - text: "Action indisponible"
+        disabled: true
+    contrat:
+      - "HTML : `<a class=\"lowdit-btn lowdit-btn--primary\" href>` si `href` est donné, sinon `<button type=\"button\" class=\"lowdit-btn lowdit-btn--primary\">`."
+      - "Paramètres : `text`, `variant` (`primary` par défaut, `ghost`), `href`, `type`, `disabled`, `external` (ajoute « (nouvelle fenêtre) » au libellé), `download`, `supplement`, `class`."
+      - "États : survol (pointeur fin seulement), appui `:active`, `:focus-visible`, désactivé (`disabled`, ou lien sans `href` avec `aria-disabled=\"true\"`)."
+    regles: [html.natif, a11y.focus-visible, html.libelle-visible, css.prefixes, css.un-composant-un-fichier]
+  - nom: Disclosure
+    ancre: disclosure
+    partial: components/disclosure
+    feuille: assets/css/components/disclosure.css
+    role: "Cache un complément sous un résumé cliquable ; un seul panneau, sans titre."
+    demos:
+      - id: demo-disclosure
+        title: "Voir comment la page est construite"
+        body: "<p>Hugo appelle le partial public <code>components/disclosure</code> avec un résumé et ce texte. Rien n'est recopié dans la page.</p>"
+    contrat:
+      - "HTML : `<details class=\"lowdit-disclosure\">`, un `<summary>` (le résumé), un `<div id>` (le panneau)."
+      - "Paramètres : `id` (unique dans la page), `title` (résumé), `body` (HTML du panneau)."
+      - "États : ouvert `[open]` ; survol et `:focus-visible` sur le `<summary>`."
+    regles: [html.natif, html.sans-js, css.prefixes, css.un-composant-un-fichier]
+  - nom: Carte
+    ancre: carte
+    partial: catalog/card
+    feuille: assets/css/components/card.css
+    role: "Présente une page dans une grille : un titre lien qui couvre toute la carte et un texte court."
+    demos:
+      - page: /
+        heading: h4
+        meta: "Une page du site"
+      - page: /composants
+        heading: h4
+    contrat:
+      - "HTML : `<article class=\"lowdit-card\">`, un `h2`, `h3` ou `h4` dont le lien couvre la carte (`::after`), puis un `<p class=\"lowdit-card__body\">` (la description) et un `<p class=\"lowdit-card__meta\">` hors du lien."
+      - "Grille : une liste `<ul class=\"lowdit-cards\">`, `data-columns=\"2\"` ou `\"3\"`."
+      - "Paramètres : `page` (requis), `heading` (`h2` par défaut, `h3` ou `h4`), `showSummary` (le résumé à défaut de description), `meta` (texte court), `extraClass`. Dans la démonstration, la page qui affiche passe un chemin ; `lowdit/demonstration` le résout en page."
+      - "États : survol (pointeur fin), `:focus-within:has(:focus-visible)` sur la carte, `:focus-visible` sur le lien du titre."
+    regles: [design.vrais-contenus, css.prefixes, css.un-composant-un-fichier]

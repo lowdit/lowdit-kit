@@ -1,0 +1,22 @@
+{{- /* Démonstration d'un composant du kit (data/lowdit/composants.yaml) : appelle son partial
+       public avec chaque jeu d'arguments, sans recopier de HTML (produit.sans-copie).
+       Arguments : dict "composant" <entrée de composants.yaml> "heading" <h2…h6, facultatif>.
+       « heading » remplace le niveau de titre des démonstrations qui en ont un (le niveau dépend de la page qui affiche).
+       « page » (chemin) se résout dans le site qui affiche.
+       Un partial ou une page introuvable arrête la construction. */ -}}
+{{- $c := .composant -}}
+{{- $h := .heading -}}
+{{- $p := printf "%s.html" $c.partial -}}
+{{- if not (templates.Exists (printf "_partials/%s" $p)) }}{{ errorf "Lowdit : partial du composant introuvable %q" $c.partial }}{{ end -}}
+{{- with $c.absente }}
+<p>{{ . | markdownify }}</p>
+{{- else }}
+<div class="stack" data-space="1" data-demo="{{ $c.partial }}">
+  {{- range $c.demos }}
+  {{- $args := . }}
+  {{- if and $h (isset . "heading") }}{{ $args = merge $args (dict "heading" $h) }}{{ end }}
+  {{- with .page }}{{ $chemin := . }}{{ with site.GetPage $chemin }}{{ $args = merge $args (dict "page" .) }}{{ else }}{{ errorf "Lowdit : page de démonstration introuvable %q" $chemin }}{{ end }}{{ end }}
+  <div>{{ partial $p $args }}</div>
+  {{- end }}
+</div>
+{{- end -}}
