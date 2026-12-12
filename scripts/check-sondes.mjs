@@ -2,7 +2,11 @@
 /**
  * Sondes d'acceptation dans Chrome (kit v1) : 5 pages × 1 marque (Lowdit) × 7 sondes = 35.
  *
- *   node scripts/check-sondes.mjs <build-lowdit>
+ *   node scripts/check-sondes.mjs <build-lowdit> [--brand <build-brand>]
+ *
+ * Avec --brand : 3 sondes de plus, « tableau large » sur la page Règles de Brand v1 (/regles/), la plus
+ * large du site (code long dans des cellules) : pas de défilement horizontal de la page à 390, 768 et
+ * 1280 px [css.largeurs] ; un tableau trop large défile dans sa propre boîte.
  *
  * L'argument est le dossier produit par `hugo` pour la marque Lowdit ; il est servi par un petit serveur
  * statique local. Chrome : variable CHROME, sinon le premier trouvé (macOS, google-chrome, chromium).
@@ -25,7 +29,11 @@ import { createServer as net } from "node:net";
 const PAGES = ["/", "/constats/", "/constats/c-007/", "/annexes/methode/", "/404.html"];
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain" };
 
-const builds = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const iBrand = argv.indexOf("--brand");
+const brand = iBrand >= 0 ? argv.splice(iBrand, 2)[1] : null;
+if (iBrand >= 0 && (!brand || !existsSync(brand))) { console.error(`build Brand introuvable : ${brand}`); process.exit(2); }
+const builds = argv;
 if (builds.length !== 1) { console.error("usage : check-sondes.mjs <build-lowdit> (une seule marque : décliner des marques est un chemin annexe)"); process.exit(2); }
 for (const b of builds) if (!existsSync(b)) { console.error(`build introuvable : ${b}`); process.exit(2); }
 
@@ -115,9 +123,20 @@ for (const [n, dossier] of builds.entries()) {
   }
   srv.close();
 }
+// Tableau large (Brand v1, page Règles) : la page ne défile pas, le tableau défile dans sa boîte.
+if (brand) {
+  const { srv, port } = await servir(brand);
+  for (const w of [390, 768, 1280]) {
+    await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: false });
+    await send("Page.navigate", { url: `http://127.0.0.1:${port}/regles/` }); await wait(900);
+    const j = JSON.parse(await ev(`JSON.stringify({sw:document.documentElement.scrollWidth,iw:innerWidth,tables:document.querySelectorAll('table').length})`));
+    R("brand", "/regles/", "css.largeurs", `tableau large : pas de défilement horizontal ${w}`, j.tables > 0 && j.sw <= j.iw, JSON.stringify(j));
+  }
+  srv.close();
+}
 for (const s of sorties) console.log(s.ligne);
 const rouges = sorties.filter((s) => !s.ok).length;
 const nPages = new Set(sorties.map((s) => s.pg)).size;
 const chromeVersion = (spawnSync(chrome, ["--version"], { encoding: "utf8" }).stdout || "Chrome (version inconnue)").trim();
-console.log(`sondes Chrome : ${sorties.length} sondes, ${sorties.length - rouges} vertes, ${rouges} rouges — périmètre : ${nPages} pages × ${builds.length} marque, 3 largeurs d'écran (390/768/1280 px), ${chromeVersion}`);
+console.log(`sondes Chrome : ${sorties.length} sondes, ${sorties.length - rouges} vertes, ${rouges} rouges — périmètre : ${nPages} pages × ${builds.length} marque${brand ? " (dont Brand /regles/ : tableau large)" : ""}, 3 largeurs d'écran (390/768/1280 px), ${chromeVersion}`);
 fin(rouges ? 1 : 0);

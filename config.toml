@@ -32,3 +32,9 @@
   [[module.mounts]]
     source = "assets/css"
     target = "static/assets/css"
+
+  # Contrôles du kit lisibles par un site (resources.Match "lowdit-kit/scripts/check-*.mjs") :
+  # Brand v1 génère sa page Contrôles de l'en-tête de chaque script. Jamais publiés seuls.
+  [[module.mounts]]
+    source = "scripts"
+    target = "assets/lowdit-kit/scripts"

@@ -106,6 +106,22 @@ li {
   text-wrap: pretty;
 }
 
+/* --- Tableaux ------------------------------------------------------------- */
+/* Un tableau plus large que sa colonne défile dans sa propre boîte : la page
+   ne défile jamais en largeur (regles.yaml, css.largeurs). Spécificité nulle. */
+:where(table) {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+/* Un code long (commande, chemin) revient à la ligne dans une cellule de
+   données au lieu d'élargir le tableau (css.largeurs). Une cellule d'en-tête
+   (`th`, souvent un identifiant) reste entière : le tableau défile plutôt. */
+:where(td) code {
+  overflow-wrap: anywhere;
+}
+
 /* --- Listes --------------------------------------------------------------- */
 
 /* Indentation et puces : listes de prose uniquement (sans classe, hors
