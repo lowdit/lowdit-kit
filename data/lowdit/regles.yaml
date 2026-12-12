@@ -330,7 +330,7 @@ regles:
   - id: test.parcours-demonstration
     niveau: coeur
     regle: "Prouve un modèle par son parcours de démonstration : 5 pages réelles de l'exampleSite, construites sous au moins une marque."
-    pourquoi: "Un modèle n'est vrai que s'il tient sur de vraies pages, sous une autre marque que la sienne."
+    pourquoi: "Un modèle n'est vrai que s'il tient sur de vraies pages, sur des données réelles, pas sur une maquette."
     reference: interne
     controle: "scripts/check-demonstration.mjs"
   - id: perf.css-budget
