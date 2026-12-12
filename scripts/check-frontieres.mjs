@@ -312,6 +312,8 @@ if (role !== 'site' && connus) {
       ...[...CONFIGS.map((c) => join(repo, c)), ...walk(join(repo, 'config'))].filter((f) => existsSync(f) && /\.(toml|ya?ml)$/.test(f)).map((f) => [f, stripHash]),
     ]
     for (const [f, strip] of code) {
+      // regles.yaml documente les règles et cite leurs exemplaires (repogo, Brand…) : de la documentation, pas un appel (choix : exempté de F3).
+      if (rel(f) === 'data/lowdit/regles.yaml') continue
       const src = strip(read(f))
       const found = new Map()
       for (const x of src.matchAll(re)) {
