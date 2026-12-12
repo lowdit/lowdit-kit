@@ -1,10 +1,5 @@
 # Inscription du kit dans lui-même (regles.yaml, css.feuille-declaree).
-# `product-doc` (déprécié, retiré au plus tard en v1.0.0) ne sert plus que les
-# pages qui demandent la mise en page « produit » : `layout: product`
-# (single.product.html et section/installation.html). La base `.doc-body`,
-# elle, est restée dans le groupe « shell » (feuille doc-body). R2, D21.
+# Aucune feuille de page : `product-doc` (mise en page « produit ») est retirée en v1.
+# La base `.doc-body` reste dans le groupe « shell » (feuille doc-body).
 nom: lowdit-kit
-feuilles:
-  - feuille: product-doc
-    couche: modeles
-    quand: { layouts: [product] }
+feuilles: []
