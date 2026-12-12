@@ -163,6 +163,22 @@ regles:
     bon: "`<div class=\"wrapper\" data-width=\"lecture\">` ; `max-width: var(--lowdit-width-lecture)`"
     mauvais: "`max-width: 42rem` dans components/card.css ; `data-width=\"reading\"`"
     controle: "exemplaire: assets/css/tokens/layout.css"
+  - id: css.gouttiere
+    niveau: coeur
+    regle: "Pose la gouttière de page une seule fois, avec le jeton `--lowdit-page-gutter` : la coque la met sur `main`, un `wrapper` placé dans la coque n'en ajoute pas."
+    pourquoi: "Logo, navigation et contenu partagent les mêmes bords ; une seconde gouttière décale le contenu sur mobile."
+    reference: every-layout
+    bon: "`.lowdit-main .wrapper { --lowdit-wrapper-gutter: 0px; }`"
+    mauvais: "`.model-rapport main { padding-inline: 1.5rem; }` sous une coque qui pose déjà la gouttière."
+    controle: "exemplaire: assets/css/compositions.css"
+  - id: css.ancres
+    niveau: coeur
+    regle: "Décale toute cible d'ancre de la hauteur de l'en-tête collant par le jeton `--lowdit-anchor-offset` (`:where([id])`) ; une vue peut le dépasser si son en-tête est plus haut, jamais descendre dessous."
+    pourquoi: "Un titre atteint par `#ancre` ne doit pas passer sous l'en-tête collant."
+    reference: interne
+    bon: "`:where([id]) { scroll-margin-block-start: var(--lowdit-anchor-offset, 5rem); }`"
+    mauvais: "`.ma-vue [id] { scroll-margin-top: 2.5rem; }` sous un en-tête de 5 rem."
+    controle: "exemplaire: assets/css/overgo/elements.css"
   - id: css.valeurs-en-jetons
     niveau: coeur
     regle: "Écris tailles de texte et rayons avec un jeton `var(--lowdit-…)`, jamais une valeur en dur (les largeurs : css.largeurs ; les espaces : css.echelle-fluide)."
@@ -423,6 +439,22 @@ regles:
     regle: "Applique la mesure de lecture à la prose seulement ; un bloc d'interface prend la largeur de son conteneur."
     pourquoi: "Une grille limitée à 68ch se casse sans gain de lecture."
     reference: every-layout
+  - id: css.rayons-concentriques
+    niveau: extension
+    regle: "Dérive le rayon d'un élément posé dans un panneau : rayon intérieur = rayon du panneau − gouttière qui les sépare ; une ligne de menu dans un panneau suit la même formule."
+    pourquoi: "Un rayon intérieur égal à l'extérieur déborde à l'œil ; une ligne en pilule dans un panneau casse la courbe et le rythme vertical."
+    reference: interne
+    bon: "Panneau 24px, gouttière 8px : élément 16px ; panneau 16px, gouttière 8px : ligne 8px."
+    mauvais: "Panneau 14px et carte intérieure 14px ; ligne de menu en `border-radius: 999px` dans un panneau de 16px."
+    controle: "à préciser : calcul sur un composant et capture ; aucun composant du kit v1 n'emboîte encore deux rayons."
+  - id: css.icone-optique
+    niveau: extension
+    regle: "Centre une icône dans un contrôle pilule à l'œil, pas à la géométrie : `padding-inline` asymétrique, vérifié par capture à 3 tailles."
+    pourquoi: "Avec un padding symétrique, une icône à forme pleine d'un côté (flèche, triangle) paraît décentrée."
+    reference: interne
+    bon: "`.lowdit-btn--icone { padding-inline: 0.75rem 0.625rem; }` validé par capture en petite, moyenne et grande taille."
+    mauvais: "`padding-inline: 0.7rem` symétrique sur un bouton lecture ▶."
+    controle: "à préciser : capture à 3 tailles ; le kit v1 n'a pas encore de bouton à icône seule."
   - id: css.selecteurs-globaux
     niveau: extension
     regle: "N'écris pas de sélecteur global nu comme `main a` ou `table th` hors de la base."
