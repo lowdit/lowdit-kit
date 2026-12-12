@@ -105,7 +105,7 @@ regles:
     reference: couches-cascade
     bon: "Une feuille de modèle dans `modeles` bat une composition sans sélecteur plus lourd."
     mauvais: "Ajouter une feuille « à la fin » pour qu'elle gagne."
-    controle: "scripts/check-public-api.mjs"
+    controle: "scripts/check-cascade-baseof.mjs"
   - id: css.pas-de-layer-source
     niveau: extension
     regle: "N'écris jamais `@layer` dans une feuille source : déclare la feuille, le kit la range dans sa couche à l'assemblage."
@@ -162,7 +162,7 @@ regles:
     reference: every-layout
     bon: "`<div class=\"wrapper\" data-width=\"lecture\">` ; `max-width: var(--lowdit-width-lecture)`"
     mauvais: "`max-width: 42rem` dans components/card.css ; `data-width=\"reading\"`"
-    controle: "exemplaire: assets/css/tokens/layout.css"
+    controle: "scripts/check-layout-templates.mjs"
   - id: css.gouttiere
     niveau: coeur
     regle: "Pose la gouttière de page une seule fois, avec le jeton `--lowdit-page-gutter` : la coque la met sur `main`, un `wrapper` placé dans la coque n'en ajoute pas."
@@ -348,6 +348,14 @@ regles:
     mauvais: "`button:focus { outline: none; }`"
     controle: "scripts/check-component-contract.mjs"
     ecart: "Le contrôle ne vérifie que boutons et navigation ; à étendre à tout composant avant de promouvoir au cœur."
+  - id: a11y.tableau-defilant
+    niveau: extension
+    regle: "Enveloppe un tableau trop large dans `<div data-defile tabindex=\"0\" role=\"region\">` nommé ; le `<table>` garde `display: table`."
+    pourquoi: "Un `display: block` sur un tableau peut lui retirer son rôle pour les lecteurs d'écran ; la région focusable laisse défiler au clavier."
+    reference: act
+    bon: "`<div data-defile tabindex=\"0\" role=\"region\" aria-label=\"Tableau\"><table>…</table></div>`"
+    mauvais: "`table { display: block; overflow-x: auto; }`"
+    controle: "scripts/check-sondes.mjs"
   - id: a11y.mouvement
     niveau: coeur
     regle: "Ne fais dépendre aucune information d'une animation, et coupe les animations sous `prefers-reduced-motion: reduce`."
