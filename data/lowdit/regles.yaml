@@ -29,12 +29,12 @@ exemplaires:
     chemins:
       - "layouts/_partials/components/accordion.html"
       - "assets/css/components/accordion.css"
-      - "univers/lowdit-brand/content/composants/accordions.md"
+      - "univers/lowdit-brand/content/composants/_index.md"
     usage: "À copier pour écrire un composant : un partial à paramètres documentés, une feuille sous une seule classe racine `lowdit-`, du HTML natif qui marche sans JavaScript, et sa fiche."
   - nom: modele
     chemins:
-      - "univers/.refonte/repogo/exampleSite-rapport"
-      - "univers/.refonte/repogo/data/lowdit/modules/repogo.yaml"
+      - "univers/repogo/exampleSite-rapport"
+      - "univers/repogo/data/lowdit/modules/repogo.yaml"
     usage: "À copier pour ajouter un modèle à un module : l'inscription en données (régions, masque, modèles, parcours de démonstration) et un exampleSite de pages réelles qui se construit seul."
   - nom: commande
     chemins:
@@ -42,7 +42,7 @@ exemplaires:
     usage: "À copier pour écrire une commande : quelques lignes, un commentaire qui dit ce qu'elle fait et quand la lancer, zéro jeton, le travail délégué à un script testé."
   - nom: fiche
     chemins:
-      - "univers/.refonte/repogo/FICHE.md"
+      - "univers/repogo/FICHE.md"
     usage: "À copier pour décrire un dépôt : à quoi il sert, ce qu'il ne fait pas, comment le lancer et le vérifier."
 
 regles:
@@ -324,7 +324,7 @@ regles:
     reference: interne
     bon: "`model = \"rapport\"`"
     mauvais: "`model = \"campagne-noel\"` ; `model = \"Rapport d'audit\"`"
-    controle: "exemplaire: univers/.refonte/repogo/data/lowdit/modules/repogo.yaml"
+    controle: "exemplaire: univers/repogo/data/lowdit/modules/repogo.yaml"
 
   # --- test, perf, a11y -----------------------------------------------------------------------
   - id: test.parcours-demonstration
@@ -383,7 +383,7 @@ regles:
     regle: "Donne à chaque dépôt une fiche `FICHE.md` d'un écran : à quoi il sert, lancer, vérifier, ne pas faire, où reprendre ; elle fait foi pour présenter le dépôt."
     pourquoi: "Une personne ou un agent comprend un dépôt sans lire son code."
     reference: interne
-    controle: "exemplaire: univers/.refonte/repogo/FICHE.md"
+    controle: "exemplaire: univers/repogo/FICHE.md"
 
   # === extension : à préciser ; l'IA les change avec « Choix : … » dans le commit =============
   - id: produit.choix-boite

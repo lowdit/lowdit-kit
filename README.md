@@ -49,7 +49,7 @@ Ses feuilles se déclarent en données (`data/lowdit/modules/<nom>.yaml`,
 deck, document paginé) : le gabarit du document appelle
 `lowdit/document-feuilles` (`regles.yaml`, `css.feuille-declaree`).
 Démonstration : `exampleSite/`
-(`HUGO_MODULE_WORKSPACE=../../hugo.work hugo` dans ce dossier, depuis `.refonte/` ; hors refonte, `../../bin/hugo.work`).
+(`HUGO_MODULE_WORKSPACE=../../bin/hugo.work hugo` dans ce dossier).
 
 ## Décliner une marque
 

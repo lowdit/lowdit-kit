@@ -9,8 +9,8 @@ Un module (repogo) ou un site l'importe ; rien n'est recopié.
 Ne fait pas : de contenu, de marque client, ni de page propre à un seul module.
 
 ## Lancer
-Depuis `.refonte/lowdit-kit` (la branche `v1`) :
-- `cd exampleSite && HUGO_MODULE_WORKSPACE=../../hugo.work hugo --noBuildLock -d /tmp/kit-demo` : construit le site de démonstration du kit (lancé, sortie 0).
+Depuis `lowdit-kit` :
+- `cd exampleSite && HUGO_MODULE_WORKSPACE=../../bin/hugo.work hugo --noBuildLock -d /tmp/kit-demo` : construit le site de démonstration du kit (lancé, sortie 0).
 - `hugo server` dans le même dossier : non vérifié.
 
 ## Vérifier
@@ -29,4 +29,3 @@ Depuis `.refonte/lowdit-kit` (la branche `v1`) :
 ## Où reprendre
 - État : `lowtech-dev-method/plans/ETAT.yaml`, étapes KitV1 et Recentrage ; commande `bin/reprise`.
 - À lire d'abord : `data/lowdit/regles.yaml`, `PHILOSOPHIE.md`, `contract/api.json`, `docs/MARQUE.md`.
-- Dette : `bin/hugo.work` de la racine résout le kit de `main` ; le kit v1 se résout par `.refonte/hugo.work`.
