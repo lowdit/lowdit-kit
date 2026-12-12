@@ -49,12 +49,16 @@ inspiration (jamais une règle). Détail : `AGENTS.md` racine. Les règles viven
 
 ## Ce qu'est lowtech
 
-Lowtech, c'est construire pour **durer des dizaines d'années**, et pour être **repris en quelques
-minutes** par quelqu'un sans gros bagage technique.
+Construire pour **durer des dizaines d'années** et pour être **repris en quelques minutes** par quelqu'un
+sans gros bagage technique : peu de pièces (Hugo, HTML, CSS, données), une page lisible sans JavaScript,
+un contenu qui survit au thème. Le bancal est permis ; la simplicité permet de corriger (un seul endroit
+où chercher, un contrôle qui dit si c'est réparé).
 
-- Peu de pièces : Hugo, HTML, CSS, fichiers de données. Pas de chaîne de construction à entretenir.
-- Une page se lit sans JavaScript. Le contenu survit au thème : on change de site sans réécrire un texte.
+## Humain et IA
 
-Le bancal est permis. Une règle d'extension peut être floue, un candidat imparfait. C'est la
-simplicité qui permet de corriger : il n'y a qu'un endroit où chercher, et un contrôle qui dit si
-c'est réparé.
+- On élargit dans le Cerveau (veille, idées), puis on concentre à un jalon : une règle entre si elle
+  devient un contrôle ou en remplace une autre.
+- L'humain décide du cap, du périmètre et de ce qui est irréversible ; l'IA décide du détail (noms,
+  valeurs) et le note.
+- Ce qui décide est hors de la session et se vérifie : contrôle, exemplaire, preuve rejouée.
+- Tout ce qui se fait avec l'IA se fait aussi sans elle : mêmes fichiers, mêmes contrôles.
