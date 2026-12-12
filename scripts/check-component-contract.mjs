@@ -20,7 +20,16 @@ const checks = [
   [nav, "text-decoration: underline"],
 ];
 
+// Un nom de balise ne se pose pas avec `<{{ $x }}>` : Hugo échappe le « < » et affiche « &lt;h3> »
+// (trouvé par la recette du 2026-12-11). Le niveau de titre passe par printf + safeHTML.
+const accordion = readFileSync(join(root, "layouts/_partials/components/accordion.html"), "utf8");
+const balisesDynamiques = /<\/?\{\{/.test(accordion.replace(/\{\{-?\s*\/\*[\s\S]*?\*\/\s*-?\}\}/g, ""));
+
 let failed = 0;
+if (balisesDynamiques) {
+  console.error("accordion.html : nom de balise dynamique `<{{ … }}>` (échappé par Hugo) : utiliser printf + safeHTML");
+  failed++;
+}
 for (const [css, needle] of checks) {
   if (!css.includes(needle)) {
     console.error(`MISSING in contract: ${needle}`);

@@ -20,10 +20,13 @@
    CSS : assets/css/components/accordion.css (partial component-styles.html)
    ============================================================================ */}}
 {{- $heading := .heading | default "h3" -}}
+{{- if not (in (slice "h2" "h3" "h4" "h5" "h6") $heading) }}{{ $heading = "h3" }}{{ end -}}
+{{- $ouvre := printf "<%s>" $heading | safeHTML -}}
+{{- $ferme := printf "</%s>" $heading | safeHTML -}}
 {{- range .items -}}
 <details class="lowdit-accordion">
   <summary>
-    <{{ $heading }}>{{ .title }}</{{ $heading }}>
+    {{ $ouvre }}{{ .title }}{{ $ferme }}
   </summary>
   <div>{{ .body | safeHTML }}</div>
 </details>
