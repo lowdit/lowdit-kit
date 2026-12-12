@@ -179,6 +179,14 @@ regles:
     bon: "`md: \"clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem)\"` sous `rythme:`"
     mauvais: "Un `@media (min-width: 48rem) { h2 { font-size: 2rem } }` dans un composant."
     controle: "scripts/check-fluid-scale.mjs"
+  - id: css.echelle-fermee
+    niveau: coeur
+    regle: "Lis chaque taille de texte, espace, rayon, durée ou courbe dans un pas nommé de la clé `rythme` ; une marque de site règle la valeur d'un pas, elle n'en ajoute pas."
+    pourquoi: "Une échelle courte et fermée garde un rendu cohérent, et une marque se décline sans créer de valeur orpheline."
+    reference: utopia
+    bon: "`font-size: var(--lowdit-type-sm)` ; `rythme: { radius-md: \"10px\" }`"
+    mauvais: "`--lowdit-type-sm-1` (pas supprimé) ; `rythme: { radius-xl: \"22px\" }` (build en erreur)"
+    controle: "scripts/check-fluid-scale.mjs"
   - id: css.roles-pas-palette
     niveau: coeur
     regle: "Lis dans une feuille des rôles (`--lowdit-color-*`), jamais une couleur de palette ni une valeur hexadécimale."
