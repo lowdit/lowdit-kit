@@ -15,7 +15,7 @@
     --lowdit-transition-control: background-color var(--lowdit-duration-micro) ease-out,
       color var(--lowdit-duration-micro) ease-out,
       border-color var(--lowdit-duration-micro) ease-out,
-      box-shadow var(--lowdit-duration-fast) var(--lowdit-ease-out),
+      box-shadow var(--lowdit-duration-micro) var(--lowdit-ease-out),
       transform var(--lowdit-duration-micro) ease-out,
       text-decoration-color var(--lowdit-duration-micro) ease-out,
       text-decoration-thickness var(--lowdit-duration-micro) ease-out,
@@ -23,7 +23,7 @@
     /* Accordéons, onglets, dialog */
     --lowdit-transition-panel: opacity var(--lowdit-duration-ui) var(--lowdit-ease-out),
       transform var(--lowdit-duration-ui) var(--lowdit-ease-out);
-    --lowdit-transition-disclosure-icon: transform var(--lowdit-duration-fast) var(--lowdit-ease-control);
+    --lowdit-transition-disclosure-icon: transform var(--lowdit-duration-micro) var(--lowdit-ease-out);
   }
 }
 

@@ -161,6 +161,90 @@
     {
       "name": "section/installation",
       "since": "v1.0.0 (kit v1 par extraction)"
+    },
+    {
+      "name": "--lowdit-type-sm-1",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-type-sm-2",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-type-sm-3",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-type-4xl",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-grid-gap",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-grid-gap-lg",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-radius-xl",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-radius-pill",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-tracking-display",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-ease-control",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-duration-fast",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-duration-error",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-duration-medium",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-duration-slow",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-space-8",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-space-9",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-shell-gutter",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-font-size-sm",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-font-size-lead",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-font-size-display",
+      "since": "non publié (R3t2, échelle fermée)"
+    },
+    {
+      "name": "--lowdit-font-size-hero",
+      "since": "non publié (R3t2, échelle fermée)"
     }
   ],
   "layers": {

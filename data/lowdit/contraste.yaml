@@ -7,6 +7,8 @@ paires:
   - [text, surface, texte]
   - [text-muted, background, texte]
   - [text-muted, surface, texte]
+  - [text-subtle, background, texte]  # R3t2 (2026-12-12) : légendes, métadonnées, pied
+  - [text-subtle, surface, texte]
   - [link, background, texte]
   - [link, surface, texte]
   - [link-hover, background, texte]

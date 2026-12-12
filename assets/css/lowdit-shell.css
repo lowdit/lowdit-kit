@@ -36,7 +36,7 @@
      l'autre ; un contenu plus étroit se centre dessous. */
   max-width: var(--lowdit-width-large);
   margin: 0 auto;
-  padding-inline: var(--lowdit-shell-gutter);
+  padding-inline: var(--lowdit-page-gutter);
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
@@ -83,7 +83,7 @@
 .lowdit-nav__list {
     flex-wrap: nowrap;
     gap: 0.35rem 1rem;
-    font-size: var(--lowdit-type-sm-2);
+    font-size: var(--lowdit-type-sm);
   }
 }
 
@@ -176,7 +176,7 @@
   margin: 0 auto;
   /* Marge haute par défaut : le contenu ne touche pas l'en-tête (un modèle
      peut la régler, ex. publisher). */
-  padding: var(--lowdit-space-5, 1.5rem) var(--lowdit-shell-gutter) 3rem;
+  padding: var(--lowdit-space-5, 1.5rem) var(--lowdit-page-gutter) 3rem;
 }
 
 .lowdit-page-header {

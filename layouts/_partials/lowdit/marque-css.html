@@ -21,6 +21,9 @@
       {{- end -}}
     {{- end -}}
   {{- else -}}
+    {{- /* Échelle fermée (R3t2) : un site ne règle que les pas du kit, il n'en ajoute pas. */ -}}
+    {{- $pas := hugo.Data.lowdit.marque.rythme | default dict -}}
+    {{- with hugo.Data.marque }}{{ range $k, $_ := .rythme | default dict }}{{ if not (isset $pas $k) }}{{ errorf "marque : pas de rythme inconnu « %s » ; l'échelle est fermée, voir lowdit-kit/docs/MARQUE.md" $k }}{{ end }}{{ end }}{{ end -}}
     {{- range $k, $v := .rythme | default dict }}{{ $lines = $lines | append (printf "  --lowdit-%s: %s;" $k $v) }}{{ end -}}
   {{- end -}}
   {{- if $lines -}}

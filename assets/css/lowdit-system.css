@@ -9,7 +9,7 @@
 }
 
 .lowdit-eyebrow {
-  font-size: 0.75rem;
+  font-size: var(--lowdit-type-xs);
   font-weight: 700;
   letter-spacing: var(--lowdit-tracking-eyebrow, 0.06em);
   text-transform: uppercase;
@@ -17,7 +17,7 @@
 }
 
 .lowdit-lead {
-  font-size: var(--lowdit-font-size-lead);
+  font-size: var(--lowdit-type-md);
   line-height: var(--lowdit-line-body);
   color: var(--lowdit-color-text-subtle);
   max-width: 38em;

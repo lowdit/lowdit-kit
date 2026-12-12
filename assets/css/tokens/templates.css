@@ -20,7 +20,7 @@
 .lowdit-cq-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--lowdit-grid-gap);
+  gap: var(--lowdit-space-4);
 }
 
 @container lowdit (min-width: 36rem) {
@@ -38,7 +38,7 @@
 /* Grille adaptative interne (2 → 3 colonnes) */
 .lowdit-cq-grid {
   display: grid;
-  gap: var(--lowdit-grid-gap);
+  gap: var(--lowdit-space-4);
   grid-template-columns: 1fr;
 }
 

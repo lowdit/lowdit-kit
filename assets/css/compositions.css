@@ -30,7 +30,7 @@
   margin-inline: auto;
 }
 
-/* Dans la coque, `main` pose déjà la gouttière (--lowdit-shell-gutter) : un
+/* Dans la coque, `main` pose déjà la gouttière (--lowdit-page-gutter) : un
    `wrapper` n'en ajoute pas une seconde (R5a, revue d'homogénéité H1). */
 .lowdit-main .wrapper {
   --lowdit-wrapper-gutter: 0px;
@@ -49,7 +49,7 @@
 .with-sidebar {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--lowdit-grid-gap-lg);
+  gap: var(--lowdit-space-5);
   align-items: flex-start;
 }
 
@@ -73,13 +73,13 @@
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(var(--lowdit-composition-columns, 3), minmax(0, 1fr));
-  gap: var(--lowdit-composition-gap, var(--lowdit-grid-gap));
+  gap: var(--lowdit-composition-gap, var(--lowdit-space-4));
 }
 
 .metric-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: var(--lowdit-composition-gap, var(--lowdit-grid-gap));
+  gap: var(--lowdit-composition-gap, var(--lowdit-space-4));
   border-block: 1px solid var(--lowdit-composition-border, var(--lowdit-color-line));
   padding-block: var(--lowdit-space-4);
 }
@@ -99,7 +99,7 @@
 .comparison-board {
   display: grid;
   grid-template-columns: repeat(var(--lowdit-composition-columns, 3), minmax(0, 1fr));
-  gap: var(--lowdit-composition-gap, var(--lowdit-grid-gap));
+  gap: var(--lowdit-composition-gap, var(--lowdit-space-4));
   align-items: start;
 }
 

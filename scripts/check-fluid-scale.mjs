@@ -3,7 +3,7 @@
  * Vérifie les clamp() des tokens typo + espacement aux viewports cibles.
  * Sans dépendance npm.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -89,7 +89,6 @@ const TYPE_ORDER = [
   "--lowdit-type-xl",
   "--lowdit-type-2xl",
   "--lowdit-type-3xl",
-  "--lowdit-type-4xl",
 ];
 
 function readToken(css, token) {
@@ -104,7 +103,7 @@ const typeSteps = TYPE_ORDER.map((token) => ({
 
 const SPACE_ORDER = [
   "--lowdit-space-unit",
-  ...["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n) => `--lowdit-space-${n}`),
+  ...["1", "2", "3", "4", "5", "6", "7"].map((n) => `--lowdit-space-${n}`),
 ];
 
 let failed = 0;
@@ -168,9 +167,22 @@ for (const vp of VIEWPORTS) {
     }
   }
   console.log(
-    `Espace @${vp}px : unit=${sizes[0]?.rem?.toFixed(3)} … space-9=${sizes.at(-1)?.rem?.toFixed(3)}rem`,
+    `Espace @${vp}px : unit=${sizes[0]?.rem?.toFixed(3)} … space-7=${sizes.at(-1)?.rem?.toFixed(3)}rem`,
   );
 }
+
+// Échelle fermée (R3t2, 2026-12-12) : toute valeur lue par une feuille du kit est un pas défini
+// (rythme de la marque ou pas dérivé de tokens/layout.css), et tout pas du rythme est lu au moins une fois.
+const FAMILLES = /var\(\s*(--lowdit-(?:type|space|radius|duration|ease|tracking|line)-[\w-]+)/g;
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith(".css") ? [join(d, e.name)] : []);
+const feuilles = walk(join(root, "assets/css")).map((f) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")).join("\n");
+const definis = new Set([...layout.matchAll(/(--lowdit-[\w-]+)\s*:/g)].map((m) => m[1]));
+const lus = new Set([...feuilles.matchAll(FAMILLES)].map((m) => m[1]).filter((t) => !/^--lowdit-line-(strong|control)$/.test(t)));
+for (const t of lus) if (!definis.has(t)) { console.error(`FAIL échelle fermée : ${t} lu mais n'est pas un pas`); failed++; }
+for (const [, k] of rythmeBlock.matchAll(/^\s+([\w-]+):/gm)) {
+  if (!new RegExp(`var\\(\\s*--lowdit-${k}\\b`).test(feuilles)) { console.error(`FAIL échelle fermée : pas --lowdit-${k} jamais lu (à supprimer)`); failed++; }
+}
+console.log(`Échelle fermée : ${typeSteps.length} pas de texte, ${[...rythmeBlock.matchAll(/^\s+[\w-]+:/gm)].length} clés de rythme, ${lus.size} pas lus par le kit`);
 
 const measureRaw = /--lowdit-measure:\s*([^;]+);/.exec(typography)?.[1]?.trim();
 if (measureRaw?.startsWith("clamp(")) {

@@ -45,12 +45,22 @@ rythme:                         # facultatif → --lowdit-<jeton>
   radius-md: "6px"
 ```
 
-**Contraste (R3, 2026-12-09)** : `data/lowdit/contraste.yaml` contrôle à la construction, entre autres, `accent` sur `background` et sur `surface` et `surface` sur fond d'`accent` (4,5 : les modules lisent l'accent en texte et en fond de bouton). Une marque à l'accent pâle est refusée.
+**Contraste (R3, 2026-12-09)** : `data/lowdit/contraste.yaml` contrôle à la construction, entre autres, `text-subtle` sur `background` et `surface` (4,5, R3t2), `accent` sur `background` et sur `surface` et `surface` sur fond d'`accent` (4,5 : les modules lisent l'accent en texte et en fond de bouton). Une marque à l'accent pâle est refusée.
 
-**R3 (2026-12-08)** : l'échelle de texte gagne trois pas fixes, `type-sm-1` (0,85 rem), `type-sm-2` (0,9 rem)
-et `type-sm-3` (0,95 rem), qui reprennent des valeurs déjà écrites en dur ; ils seront repliés sur les pas
-fluides au temps 2 (simplification validée à l'écran). Les rayons gagnent `radius-pill` (999 px). Le cliquet
-`scripts/check-litteraux.mjs` interdit d'ajouter une taille ou un rayon littéral.
+**Échelle fermée (R3t2, 2026-12-12)** : le `rythme` est un ensemble fermé de pas nommés, et toute
+taille de texte, tout espace, rayon, durée ou courbe d'une feuille en sort. Une marque de site règle la
+valeur d'un pas ; elle n'en ajoute pas (la construction échoue sur une clé inconnue).
+
+| Échelle | Pas |
+| --- | --- |
+| texte (fluide) | `type-xs`, `type-sm`, `type-base`, `type-md`, `type-lg`, `type-xl`, `type-2xl`, `type-3xl` |
+| espaces | `space-unit` (fluide) et `page-gutter` ; pas dérivés `space-1` à `space-7` (`tokens/layout.css`) |
+| rayons | `radius-sm`, `radius-md`, `radius-lg` |
+| mouvement | `duration-micro`, `duration-ui`, `ease-out` |
+| lecture | `measure`, `line-tight`, `line-body`, `tracking-tight`, `tracking-eyebrow`, `tracking-label` |
+
+Exemple : une marque aux angles plus doux écrit `rythme: { radius-md: "10px" }` ; `radius-xl` est refusé.
+Le cliquet `scripts/check-litteraux.mjs` interdit d'ajouter une taille ou un rayon littéral.
 
 Rôles : `background`, `surface`, `text`, `text-muted`, `text-subtle`, `link`,
 `link-hover`, `accent`, `highlight`, `brand`, `signature`, `action`,
@@ -73,7 +83,7 @@ et `assets/favicons/<nom>/` au même chemin que ceux du kit
   hexadécimal), la construction échoue avec le nom de la paire.
 - **Personne d'autre ne déclare un rôle** : `bin/check-color-roles.mjs`.
 - **Les feuilles ne lisent que des rôles** : `scripts/check-palette-use.mjs`.
-- **Échelle monotone** : `scripts/check-fluid-scale.mjs` (lit la clé `rythme`).
+- **Échelle monotone et fermée** : `scripts/check-fluid-scale.mjs` (lit la clé `rythme` : pas fluides croissants, tout pas lu par une feuille du kit est défini, tout pas défini est lu) ; une clé de rythme inconnue dans la marque d'un site fait échouer la construction (`lowdit/marque-css`).
 
 ## Décliner (prompt type)
 
