@@ -17,12 +17,11 @@ se supprime.
 | 5 · Module | un moteur et ses modèles | le modèle `rapport` |
 | 6 · Site | le contenu, la marque et le modèle choisis | un site client |
 
-Une couche ne dépend que des couches du dessous. Elle reçoit un défaut et le surcharge ; elle ne le
-recopie jamais.
+Une couche ne dépend que de celles du dessous : elle surcharge un défaut, elle ne le recopie jamais.
 
 ## Une cascade à tous les niveaux
 
-Partout, la même mécanique : **un défaut, une surcharge déclarée**.
+Partout : **un défaut, une surcharge déclarée**.
 
 - **CSS** : des couches dans un ordre fixe ; la plus haute gagne, sans astuce de sélecteur.
 - **Modules Hugo** : le site l'emporte sur le module, le module sur le kit. On remplace un fichier en
@@ -35,9 +34,8 @@ Un besoin sans surcharge prévue est un manque du dessous : on le signale, on ne
 
 ## Quatre niveaux de règle
 
-Cœur (bloque ; l'humain), extension (« à préciser » ; l'IA), candidat (code sur un site ; l'IA),
-inspiration (jamais une règle). Détail : `AGENTS.md` racine. Les règles vivent dans
-`data/lowdit/regles.yaml` ; une règle qui n'est pas là n'existe pas.
+Cœur (bloque), extension (à préciser), candidat (code sur un site), inspiration (jamais une règle) :
+`AGENTS.md` racine. Les règles vivent dans `data/lowdit/regles.yaml` ; hors de là, elles n'existent pas.
 
 ## Cinq principes de lecture
 
@@ -56,9 +54,7 @@ où chercher, un contrôle qui dit si c'est réparé).
 
 ## Humain et IA
 
-- On élargit dans le Cerveau (veille, idées), puis on concentre à un jalon : une règle entre si elle
-  devient un contrôle ou en remplace une autre.
-- L'humain décide du cap, du périmètre et de ce qui est irréversible ; l'IA décide du détail (noms,
-  valeurs) et le note.
+- On élargit dans le Cerveau (veille, idées), puis on concentre à un jalon : une règle entre si elle devient un contrôle ou en remplace une autre.
+- L'humain décide du cap, du périmètre et de l'irréversible ; l'IA décide du détail (noms, valeurs) et le note.
 - Ce qui décide est hors de la session et se vérifie : contrôle, exemplaire, preuve rejouée.
 - Tout ce qui se fait avec l'IA se fait aussi sans elle : mêmes fichiers, mêmes contrôles.
