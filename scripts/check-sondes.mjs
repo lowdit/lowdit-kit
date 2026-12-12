@@ -145,12 +145,23 @@ if (brand) {
     const bad = t.filter((x) => !(x.display === "table" && x.defile && x.tab === 0 && x.role === "region" && x.nom));
     R("brand", pg, "css.largeurs", "tableau : dans [data-defile] focusable nommé, display: table", t.length > 0 && bad.length === 0, JSON.stringify({ tables: t.length, ecarts: bad.slice(0, 2) }));
   }
-  // Une démonstration par composant public (api.json : components/*, catalog/card) sur la page Composants.
+  // Une démonstration par composant public (api.json : components/*, catalog/card), sur la page du
+  // composant dans Brand (/composants/<ancre>/, ancre lue dans data/lowdit/composants.yaml).
+  // Un composant public sans entrée dans composants.yaml compte comme sans démo.
   const publics = JSON.parse(readFileSync(new URL("../contract/api.json", import.meta.url), "utf8")).partials.filter((p) => p.startsWith("components/") || p === "catalog/card");
-  await send("Page.navigate", { url: `http://127.0.0.1:${port}/composants/` }); await wait(600);
-  const demos = JSON.parse(await ev(`JSON.stringify(${JSON.stringify(publics)}.map(p=>[p,!!document.querySelector('[data-demo="'+p+'"] [class^="lowdit-"], [data-demo="'+p+'"] [class*=" lowdit-"]')]))`));
-  const sans = demos.filter(([, ok]) => !ok).map(([p]) => p);
-  R("brand", "/composants/", "produit.sans-copie", `démonstrations : une démo lowdit-* par composant public (${publics.length})`, sans.length === 0, JSON.stringify({ sans }));
+  const ancres = {};
+  for (const bloc of readFileSync(new URL("../data/lowdit/composants.yaml", import.meta.url), "utf8").split(/\n  - /).slice(1)) {
+    const a = bloc.match(/^\s*ancre:\s*(\S+)/m), p = bloc.match(/^\s*partial:\s*(\S+)/m);
+    if (a && p) ancres[p[1]] = a[1];
+  }
+  const sans = [];
+  for (const p of publics) {
+    if (!ancres[p]) { sans.push(p); continue; }
+    await send("Page.navigate", { url: `http://127.0.0.1:${port}/composants/${ancres[p]}/` }); await wait(600);
+    const ok = JSON.parse(await ev(`JSON.stringify(!!document.querySelector('[data-demo="${p}"] [class^="lowdit-"], [data-demo="${p}"] [class*=" lowdit-"]'))`));
+    if (!ok) sans.push(p);
+  }
+  R("brand", "/composants/<ancre>/", "produit.sans-copie", `démonstrations : une démo lowdit-* par composant public (${publics.length})`, sans.length === 0, JSON.stringify({ sans }));
   srv.close();
 }
 for (const s of sorties) console.log(s.ligne);

@@ -212,6 +212,11 @@ samp {
   font-size: 0.9em;
 }
 
+/* Un nom technique long dans le texte revient à la ligne au lieu d'élargir la page. */
+:where(p, li, dd) > code {
+  overflow-wrap: anywhere;
+}
+
 /* --- Emphase et marquage -------------------------------------------------- */
 
 strong, b { font-weight: 700; }

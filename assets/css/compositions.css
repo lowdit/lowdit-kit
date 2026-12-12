@@ -44,6 +44,22 @@
   width: min(100% - (var(--lowdit-wrapper-gutter) * 2), var(--lowdit-width-large));
 }
 
+/* --- Bande : un aplat de la marque ---------------------------------------- */
+/* Un bloc pleine largeur de son conteneur, peint par un rôle. Les couleurs de
+   texte suivent les paires contrôlées (contraste.yaml) : texte sur surface,
+   surface sur accent. Variante : data-surface="surface" (défaut) ou "accent". */
+
+.bande {
+  padding: var(--lowdit-space-6);
+  border-radius: var(--lowdit-radius-lg);
+  background: var(--lowdit-color-surface);
+  color: var(--lowdit-color-text);
+}
+.bande[data-surface="accent"] {
+  background: var(--lowdit-color-accent);
+  color: var(--lowdit-color-surface);
+}
+
 /* --- Colonne principale + colonne secondaire ----------------------------- */
 
 .with-sidebar {

@@ -24,6 +24,7 @@
   border-radius: var(--lowdit-radius-md);
   --lowdit-accordion-surface: var(--lowdit-color-surface);
   background: var(--lowdit-accordion-surface);
+  color: var(--lowdit-color-text); /* lisible sur tout conteneur, même un aplat d'accent */
   margin-bottom: var(--lowdit-space-2);
 }
 
