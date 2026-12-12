@@ -1,0 +1,25 @@
+{{- /* La marque du site en mesures, pour qu'un site la montre sans lire un
+       partial interne. Aucun paramètre. Renvoie un dict :
+         nom       nom de la marque (« Lowdit »)
+         roles     liste de dict { nom, valeur (telle qu'écrite), hex ("" si non mesurable) }, triée par nom
+         polices   la table polices (rôle → pile)
+         rythme    la table rythme (pas nommé → valeur)
+         contraste liste de dict { avant, fond, seuil (texte|interface), min, ratio (float, 0 si non mesurable), ok }
+                   dans l'ordre de data/lowdit/contraste.yaml
+       Exemple : {{ range (partial "lowdit/marque-mesures.html" .).contraste }}{{ .avant }} {{ printf "%.2f" .ratio }}{{ end }} */ -}}
+{{- $m := partialCached "lowdit/marque.html" "marque" -}}
+{{- $roles := slice -}}
+{{- range $nom, $v := $m.roles | default dict -}}
+  {{- $roles = $roles | append (dict "nom" $nom "valeur" $v "hex" (partial "lowdit/marque-hex.html" (dict "role" $nom))) -}}
+{{- end -}}
+{{- $c := hugo.Data.lowdit.contraste | default dict -}}
+{{- $paires := slice -}}
+{{- range $p := $c.paires -}}
+  {{- $fg := partial "lowdit/marque-hex.html" (dict "role" (index $p 0)) -}}
+  {{- $bg := partial "lowdit/marque-hex.html" (dict "role" (index $p 1)) -}}
+  {{- $min := index $c (index $p 2) -}}
+  {{- $r := 0.0 -}}
+  {{- if and $fg $bg }}{{ $r = partial "lowdit/contraste-ratio.html" (dict "a" $fg "b" $bg) }}{{ end -}}
+  {{- $paires = $paires | append (dict "avant" (index $p 0) "fond" (index $p 1) "seuil" (index $p 2) "min" $min "ratio" $r "ok" (ge $r (sub $min 0.0001))) -}}
+{{- end -}}
+{{- return dict "nom" ($m.nom | default "") "roles" $roles "polices" ($m.polices | default dict) "rythme" ($m.rythme | default dict) "contraste" $paires -}}

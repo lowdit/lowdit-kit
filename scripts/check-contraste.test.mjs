@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -24,5 +24,31 @@ test("une marque sous le seuil de contraste fait échouer la construction", { sk
     });
     assert.notEqual(r.status, 0, "la construction aurait dû échouer");
     assert.match(r.stdout + r.stderr, /Lowdit marque : contraste text-subtle \/ background = [\d.]+, sous 4\.5/);
+  } finally { rmSync(site, { recursive: true, force: true }); }
+});
+
+// Preuve que lowdit/marque-mesures (public) donne les rôles et les ratios mesurés, tels que le contrôle les calcule.
+test("lowdit/marque-mesures rend les rôles et le ratio de chaque paire", { skip: hugo.status !== 0 && "hugo absent" }, () => {
+  const site = mkdtempSync(join(tmpdir(), "mesures-fixture-"));
+  try {
+    mkdirSync(join(site, "content")); mkdirSync(join(site, "layouts"));
+    writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.20\n");
+    writeFileSync(join(site, "go.work"), `go 1.20\n\nuse ${KIT}\n`);
+    writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ndisableKinds = ["taxonomy", "term", "rss", "sitemap", "404"]\ntheme = ["github.com/lowdit/lowdit-kit"]\n');
+    writeFileSync(join(site, "content", "_index.md"), "---\ntitle: A\n---\n");
+    writeFileSync(join(site, "layouts", "index.html"),
+      '{{ $m := partial "lowdit/marque-mesures.html" . }}nom={{ $m.nom }}\n'
+      + '{{ range $m.roles }}{{ if eq .nom "text" }}role={{ .nom }}:{{ .hex }}{{ end }}{{ end }}\n'
+      + '{{ range $m.contraste }}{{ if and (eq .avant "text") (eq .fond "background") }}paire={{ printf "%.2f" .ratio }}:{{ .ok }}{{ end }}{{ end }}\n'
+      + 'pas={{ len $m.rythme }}\n');
+    const r = spawnSync("hugo", ["--noBuildLock", "-d", join(site, "out")], {
+      cwd: site, encoding: "utf8", env: { ...process.env, HUGO_MODULE_WORKSPACE: join(site, "go.work") },
+    });
+    assert.equal(r.status, 0, r.stderr);
+    const html = readFileSync(join(site, "out", "index.html"), "utf8");
+    assert.match(html, /nom=Lowdit/);
+    assert.match(html, /role=text:#[0-9a-fA-F]{6}/);
+    assert.match(html, /paire=\d+\.\d\d:true/);
+    assert.match(html, /pas=[1-9]\d*/);
   } finally { rmSync(site, { recursive: true, force: true }); }
 });
