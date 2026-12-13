@@ -30,7 +30,8 @@ import { tmpdir } from "node:os";
 import { createServer as net } from "node:net";
 
 const PAGES = ["/", "/constats/", "/constats/c-007/", "/annexes/methode/", "/404.html"];
-const BRAND_PAGES = ["/regles/", "/marque/", "/modele/", "/controles/"];
+const MARQUE_PAGES = ["couleurs", "typographie", "espacement", "logos", "langue"];
+const BRAND_PAGES = ["/regles/", "/marque/langue/", "/modele/", "/controles/", "/marque/couleurs/", "/marque/typographie/", "/marque/espacement/"];
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain" };
 
 const argv = process.argv.slice(2);
@@ -174,6 +175,18 @@ if (brand) {
   const okAv = av.radios === 3 && av.iframe && av.details && tab.valeur === "tablette" && tab.focus && Math.abs(tab.w - 768) <= 2 && tel.valeur === "telephone" && Math.abs(tel.w - 384) <= 2 && av.bureau > 768;
   R("brand", "/composants/bouton/", "html.sans-js", "aperçu sans script : 3 largeurs au clavier, cadre à 768 puis 384 px, code dans <details>", okAv, JSON.stringify({ av, tab, tel }));
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+  // Marque en cinq pages (B5) : couleurs, typographie, espacement, logos, langue. Chacune a un seul h1, un lien
+  // dans la navigation de la marque (la page courante marquée aria-current) et le menu « Marque » les liste toutes.
+  const absentes = [];
+  for (const nom of MARQUE_PAGES) {
+    await send("Page.navigate", { url: `http://127.0.0.1:${port}/marque/${nom}/` }); await wait(500);
+    const m = JSON.parse(await ev(`JSON.stringify({h1:document.querySelectorAll('h1').length,titre:document.querySelector('h1')?.textContent.trim(),courant:document.querySelector('.lowdit-doc__nav [aria-current]')?.textContent.trim(),liens:[...document.querySelectorAll('main a[href^="/marque/"]')].map(a=>a.getAttribute('href'))})`));
+    if (m.h1 !== 1 || !m.courant) absentes.push(`${nom} : h1 ${m.h1}, page courante ${m.courant ?? "absente de la navigation"}`);
+  }
+  await send("Page.navigate", { url: `http://127.0.0.1:${port}/marque/` }); await wait(500);
+  const idx = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('.lowdit-doc__article a[href^="/marque/"]')].map(a=>a.getAttribute('href')))`));
+  for (const nom of MARQUE_PAGES) if (!idx.includes(`/marque/${nom}/`)) absentes.push(`${nom} : pas listée sur /marque/`);
+  R("brand", "/marque/<page>/", "html.titres", `marque en ${MARQUE_PAGES.length} pages : un h1 chacune, toutes listées sur /marque/`, absentes.length === 0, JSON.stringify({ absentes }));
   // Page composant complète (B3) : chaque composant de composants.yaml a, sur sa page de Brand, les quatre blocs
   // (voir, intégrer, programmer, ia), « Quand l'utiliser » (oui et non), « Accessibilité » et « Paramètres » en
   // tableaux focalisables nommés, et une navigation précédent / suivant (sauf avant le premier, après le dernier).
