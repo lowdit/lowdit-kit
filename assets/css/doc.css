@@ -1,0 +1,51 @@
+/* Page de documentation (règle css.doc-large) : feuille de page, chargée seulement par les pages qui la
+   demandent (data/lowdit/modules/lowdit-kit.yaml : `layout: doc` ; un site ou Brand la déclare avec sa
+   condition). Couche `patterns` : elle l'emporte sur la largeur par vue de lowdit-shell.css. */
+
+.lowdit-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lowdit-space-5);
+}
+
+.lowdit-doc__nav ul,
+.lowdit-doc__toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lowdit-doc__label {
+  margin: 0 0 var(--lowdit-space-2);
+  font-weight: 600;
+}
+
+.lowdit-doc [aria-current="page"] {
+  font-weight: 600;
+}
+
+@media (min-width: 80rem) {
+  .lowdit-doc {
+    grid-template-columns: var(--lowdit-doc-nav) minmax(0, 1fr) var(--lowdit-doc-toc);
+    align-items: start;
+  }
+  .lowdit-doc:not(:has(.lowdit-doc__toc)) {
+    grid-template-columns: var(--lowdit-doc-nav) minmax(0, 1fr);
+  }
+  .lowdit-doc__nav,
+  .lowdit-doc__toc {
+    position: sticky;
+    top: var(--lowdit-anchor-offset);
+  }
+}
+
+/* Page de documentation (css.doc-large) : largeur `doc`, quelle que soit la vue. Après la règle des vues,
+   à spécificité égale, pour l'emporter sur elle. */
+body .lowdit-main:has(> .lowdit-doc) {
+  max-width: var(--lowdit-width-doc);
+}
+
+/* L'en-tête suit la largeur de la page de doc : logo, navigation et contenu gardent les mêmes bords (css.gouttiere). */
+body:has(.lowdit-doc) .lowdit-header__inner {
+  max-width: var(--lowdit-width-doc);
+}
