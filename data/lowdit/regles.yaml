@@ -163,6 +163,14 @@ regles:
     bon: "`<div class=\"wrapper\" data-width=\"lecture\">` ; `max-width: var(--lowdit-width-lecture)`"
     mauvais: "`max-width: 42rem` dans components/card.css ; `data-width=\"reading\"`"
     controle: "scripts/check-layout-templates.mjs"
+  - id: css.doc-large
+    niveau: extension
+    regle: "Une page de documentation (`layout: doc`) a la largeur `large`, la navigation de sa section à gauche et son sommaire à droite dès 80rem ; en dessous, une seule colonne dans l'ordre navigation, contenu, sommaire, sans défilement horizontal."
+    pourquoi: "Une page de doc lue à 64rem sans repère latéral oblige à scroller pour s'orienter ; trois colonnes nommées règlent la lecture, sans script."
+    reference: every-layout
+    bon: "`layout: doc` dans le front matter ; le gabarit `_default/doc.html` pose `.lowdit-doc` (nav, article, sommaire)."
+    mauvais: "Recopier `.with-sidebar` dans un site pour obtenir la nav à gauche ; élargir `main` par un style de site."
+    controle: "scripts/check-sondes.mjs --doc <build du exampleSite du kit> (3 sondes : largeur large, ordre des colonnes à 1280, une colonne à 390)"
   - id: css.gouttiere
     niveau: coeur
     regle: "Pose la gouttière de page une seule fois, avec le jeton `--lowdit-page-gutter` : la coque la met sur `main`, un `wrapper` placé dans la coque n'en ajoute pas."

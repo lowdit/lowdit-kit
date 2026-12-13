@@ -192,6 +192,11 @@
   margin: 0;
 }
 
+/* Page de documentation (css.doc-large) : largeur `large`, quelle que soit la vue. */
+.lowdit-main:has(> .lowdit-doc) {
+  max-width: var(--lowdit-width-large);
+}
+
 /* Largeur par vue : voir css/views/*.css (priorité sur cette coque) */
 body:is([class^="model-"], [class*=" model-"]) .lowdit-main {
   max-width: var(--lowdit-main-max, var(--lowdit-width-large));

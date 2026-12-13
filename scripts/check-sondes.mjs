@@ -37,6 +37,9 @@ const argv = process.argv.slice(2);
 const iBrand = argv.indexOf("--brand");
 const brand = iBrand >= 0 ? argv.splice(iBrand, 2)[1] : null;
 if (iBrand >= 0 && (!brand || !existsSync(brand))) { console.error(`build Brand introuvable : ${brand}`); process.exit(2); }
+const iDoc = argv.indexOf("--doc");
+const doc = iDoc >= 0 ? argv.splice(iDoc, 2)[1] : null;
+if (iDoc >= 0 && (!doc || !existsSync(doc))) { console.error(`build du exampleSite introuvable : ${doc}`); process.exit(2); }
 const builds = argv;
 if (builds.length !== 1) { console.error("usage : check-sondes.mjs <build-lowdit> (une seule marque : décliner des marques est un chemin annexe)"); process.exit(2); }
 for (const b of builds) if (!existsSync(b)) { console.error(`build introuvable : ${b}`); process.exit(2); }
@@ -164,10 +167,29 @@ if (brand) {
   R("brand", "/composants/<ancre>/", "produit.sans-copie", `démonstrations : une démo lowdit-* par composant public (${publics.length})`, sans.length === 0, JSON.stringify({ sans }));
   srv.close();
 }
+// Page de documentation (css.doc-large) : sur la page /guide/un/ de l'exampleSite du kit (layout: doc).
+// 1280 px : main à la largeur `large` (jeton), navigation à gauche, article au centre, sommaire à droite.
+// 390 px : une colonne (navigation, article, sommaire dans l'ordre), pas de défilement horizontal.
+if (doc) {
+  const { srv, port } = await servir(doc);
+  const mesure = `JSON.stringify((()=>{const r=(s)=>document.querySelector(s)?.getBoundingClientRect();const m=document.querySelector('.lowdit-main');const probe=document.createElement('div');probe.style.width='var(--lowdit-width-large)';document.body.append(probe);const large=probe.getBoundingClientRect().width;probe.remove();return {large:Math.round(large),main:Math.round(parseFloat(getComputedStyle(m).maxWidth)),nav:r('.lowdit-doc__nav'),art:r('.lowdit-doc__article'),toc:r('.lowdit-doc__toc'),sw:document.documentElement.scrollWidth,iw:innerWidth}})())`;
+  const lire = async (w) => {
+    await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: false });
+    await send("Page.navigate", { url: `http://127.0.0.1:${port}/guide/un/` }); await wait(900);
+    return JSON.parse(await ev(mesure));
+  };
+  const g = await lire(1280);
+  R("doc", "/guide/un/", "css.doc-large", "1280 : main à la largeur large, dans le gabarit doc", !!g.art && g.main === g.large, JSON.stringify({ main: g.main, large: g.large }));
+  R("doc", "/guide/un/", "css.doc-large", "1280 : navigation à gauche, article au centre, sommaire à droite", !!(g.nav && g.art && g.toc && g.nav.right <= g.art.left && g.art.right <= g.toc.left), JSON.stringify({ nav: g.nav && [g.nav.left, g.nav.right], art: g.art && [g.art.left, g.art.right], toc: g.toc && [g.toc.left, g.toc.right] }));
+  const p = await lire(390);
+  R("doc", "/guide/un/", "css.doc-large", "390 : une colonne dans l'ordre, pas de défilement horizontal", !!(p.nav && p.art && p.toc && p.nav.bottom <= p.art.top + 1 && p.art.bottom <= p.toc.top + 1 && p.sw <= p.iw), JSON.stringify({ sw: p.sw, iw: p.iw }));
+  srv.close();
+}
 for (const s of sorties) console.log(s.ligne);
 const rouges = sorties.filter((s) => !s.ok).length;
 const pagesDe = (f) => new Set(sorties.filter(f).map((s) => s.pg)).size;
-const perimetre = brand ? `${pagesDe((s) => s.m !== "brand")} pages du rapport × ${builds.length} marque + ${pagesDe((s) => s.m === "brand")} pages Brand v1` : `${pagesDe(() => true)} pages × ${builds.length} marque`;
+const perimetre = brand ? `${pagesDe((s) => s.m !== "brand" && s.m !== "doc")} pages du rapport × ${builds.length} marque + ${pagesDe((s) => s.m === "brand")} pages Brand v1` : `${pagesDe((s) => s.m !== "doc")} pages × ${builds.length} marque`;
+const perimetreDoc = doc ? " + 1 page de doc du kit (/guide/un/)" : "";
 const chromeVersion = (spawnSync(chrome, ["--version"], { encoding: "utf8" }).stdout || "Chrome (version inconnue)").trim();
-console.log(`sondes Chrome : ${sorties.length} sondes, ${sorties.length - rouges} vertes, ${rouges} rouges — périmètre : ${perimetre}, 3 largeurs d'écran (390/768/1280 px), ${chromeVersion}`);
+console.log(`sondes Chrome : ${sorties.length} sondes, ${sorties.length - rouges} vertes, ${rouges} rouges — périmètre : ${perimetre}${perimetreDoc}, 3 largeurs d'écran (390/768/1280 px), ${chromeVersion}`);
 fin(rouges ? 1 : 0);

@@ -4,6 +4,7 @@
     "_default/baseof.html",
     "_default/single.html",
     "_default/list.html",
+    "_default/doc.html",
     "404.html",
     "_markup/render-table.html"
   ],
