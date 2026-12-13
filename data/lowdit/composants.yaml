@@ -69,3 +69,17 @@ composants:
       - "Paramètres : `page` (requis), `heading` (`h2` par défaut, `h3` ou `h4`), `showSummary` (le résumé à défaut de description), `meta` (texte court), `extraClass`. Dans la démonstration, la page qui affiche passe un chemin ; `lowdit/demonstration` le résout en page."
       - "États : survol (pointeur fin), `:focus-within:has(:focus-visible)` sur la carte, `:focus-visible` sur le lien du titre."
     regles: [design.vrais-contenus, css.prefixes, css.un-composant-un-fichier]
+  - nom: Aperçu
+    ancre: apercu
+    partial: components/apercu
+    feuille: assets/css/components/apercu.css
+    role: "Montre un document seul dans un cadre à trois largeurs au choix (Bureau, Tablette, Téléphone), puis le code HTML qu'il produit ; sans JavaScript."
+    demos:
+      - page: /composants/bouton
+        titre: "Bouton"
+    contrat:
+      - "HTML : un `<div class=\"lowdit-apercu\">` avec un `<fieldset>` de trois boutons radio (la largeur), un cadre `<iframe>` dans une région défilante, puis un `<details>` pour le code."
+      - "Paramètres : `src` (adresse du document seul) ou `page` (une page du site), `titre` (nom du cadre), `id` (unique dans la page), `code` (HTML à montrer, facultatif : le HTML réellement produit)."
+      - "Réglages : `--lowdit-apercu-tablette`, `--lowdit-apercu-telephone`, `--lowdit-apercu-hauteur`, posés sur `.lowdit-apercu`."
+      - "États : largeur choisie (radio `:checked`), `:focus-visible` sur le choix et sur la région défilante ; code ouvert `[open]`."
+    regles: [html.natif, html.sans-js, a11y.focus-visible, css.prefixes, css.un-composant-un-fichier]

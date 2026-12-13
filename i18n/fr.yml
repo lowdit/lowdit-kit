@@ -10,3 +10,9 @@ nav-menu: Menu
 table-label: Tableau
 doc-nav: Dans cette section
 doc-toc: Sur cette page
+apercu-largeur: Largeur de l’aperçu
+apercu-bureau: Bureau
+apercu-tablette: Tablette
+apercu-telephone: Téléphone
+apercu-cadre: "Aperçu : %s"
+apercu-code: Code HTML

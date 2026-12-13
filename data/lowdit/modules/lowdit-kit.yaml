@@ -7,3 +7,7 @@ feuilles:
   - feuille: doc
     couche: patterns
     quand: { layouts: [doc] }
+  # Aperçu (composant) : une feuille de page, sur les pages de composants.
+  - feuille: components/apercu
+    couche: elements
+    quand: { sections: [composants] }

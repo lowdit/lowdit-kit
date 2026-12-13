@@ -1,0 +1,41 @@
+{{/* ============================================================================
+   Partial — Aperçu (Lowdit)
+   ============================================================================
+   Montre un document seul dans un cadre, à trois largeurs au choix (Bureau,
+   Tablette, Téléphone), puis le code HTML qu'il produit. Sans script : les
+   largeurs sont des boutons radio natifs (clavier : flèches), le code est un
+   <details>. Le cadre est un <iframe> : le document y garde sa propre cascade.
+
+   Utilisation (depuis un layout) :
+     {{ partial "components/apercu.html" (dict
+        "src" "/composants/apercu-bouton/"
+        "titre" "Bouton"
+        "code" $html) }}
+
+   Paramètres :
+     "src"    adresse du document seul (ou "page" : une page du site, son adresse est lue)
+     "titre"  nom du cadre (lu par les lecteurs d'écran)
+     "id"     identifiant du groupe de largeurs (unique dans la page ; défaut : dérivé de l'adresse)
+     "code"   HTML à montrer sous le cadre (facultatif) : le HTML réellement produit, jamais recopié
+   CSS : assets/css/components/apercu.css (feuille de page, voir data/lowdit/modules/lowdit-kit.yaml)
+   ============================================================================ */}}
+{{- $src := .src | default (.page.RelPermalink) -}}
+{{- $id := .id | default (printf "apercu-%s" (anchorize $src)) -}}
+{{- $titre := .titre | default "Aperçu" -}}
+<div class="lowdit-apercu">
+  <fieldset class="lowdit-apercu__largeur">
+    <legend>{{ i18n "apercu-largeur" }}</legend>
+    {{- range $i, $l := slice (dict "v" "bureau" "t" (i18n "apercu-bureau")) (dict "v" "tablette" "t" (i18n "apercu-tablette")) (dict "v" "telephone" "t" (i18n "apercu-telephone")) }}
+    <label><input type="radio" name="{{ $id }}" value="{{ $l.v }}"{{ if eq $i 0 }} checked{{ end }}> {{ $l.t }}</label>
+    {{- end }}
+  </fieldset>
+  <div class="lowdit-apercu__cadre" data-defile tabindex="0" role="region" aria-label="{{ printf (i18n "apercu-cadre") $titre }}">
+    <iframe src="{{ $src }}" title="{{ $titre }}" loading="lazy"></iframe>
+  </div>
+  {{- with .code }}
+  <details class="lowdit-apercu__code">
+    <summary>{{ i18n "apercu-code" }}</summary>
+    <pre><code>{{ . | string | strings.TrimSpace }}</code></pre>
+  </details>
+  {{- end }}
+</div>

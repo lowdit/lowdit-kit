@@ -157,6 +157,23 @@ if (brand) {
     const a = bloc.match(/^\s*ancre:\s*(\S+)/m), p = bloc.match(/^\s*partial:\s*(\S+)/m);
     if (a && p) ancres[p[1]] = a[1];
   }
+  // Aperçu (composant components/apercu) sans script : trois largeurs au clavier (boutons radio natifs),
+  // le cadre prend la largeur choisie, le code est dans un <details>. Page : /composants/bouton/.
+  await send("Emulation.setScriptExecutionDisabled", { value: true });
+  await send("Page.navigate", { url: `http://127.0.0.1:${port}/composants/bouton/` }); await wait(900);
+  await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await wait(300);
+  const iframeW = `Math.round(document.querySelector('.lowdit-apercu iframe').getBoundingClientRect().width)`;
+  const av = JSON.parse(await ev(`JSON.stringify({radios:document.querySelectorAll('.lowdit-apercu input[type=radio]').length,iframe:!!document.querySelector('.lowdit-apercu iframe'),details:!!document.querySelector('.lowdit-apercu details > pre'),bureau:${iframeW}})`));
+  await ev(`document.querySelector('.lowdit-apercu input[type=radio]').focus()`);
+  await key("ArrowRight", "ArrowRight", 39); await wait(150);
+  const tab = JSON.parse(await ev(`JSON.stringify({valeur:document.querySelector('.lowdit-apercu input:checked')?.value,focus:document.activeElement.matches(':focus-visible'),w:${iframeW}})`));
+  await key("ArrowRight", "ArrowRight", 39); await wait(150);
+  const tel = JSON.parse(await ev(`JSON.stringify({valeur:document.querySelector('.lowdit-apercu input:checked')?.value,w:${iframeW}})`));
+  await send("Emulation.setScriptExecutionDisabled", { value: false });
+  const okAv = av.radios === 3 && av.iframe && av.details && tab.valeur === "tablette" && tab.focus && Math.abs(tab.w - 768) <= 2 && tel.valeur === "telephone" && Math.abs(tel.w - 384) <= 2 && av.bureau > 768;
+  R("brand", "/composants/bouton/", "html.sans-js", "aperçu sans script : 3 largeurs au clavier, cadre à 768 puis 384 px, code dans <details>", okAv, JSON.stringify({ av, tab, tel }));
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
   const sans = [];
   for (const p of publics) {
     if (!ancres[p]) { sans.push(p); continue; }

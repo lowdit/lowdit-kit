@@ -7,6 +7,7 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+- **Ajouté — composant Aperçu · `layouts/_partials/components/apercu.html`, `assets/css/components/apercu.css` (feuille de page, sections `composants`), `data/lowdit/composants.yaml`, `i18n/*.yml`, `contract/api.json` (partials) · migrer : rien.** Un cadre (`<iframe>`) à trois largeurs au choix (Bureau, Tablette, Téléphone), puis le code HTML en `<details>`. Sans JavaScript : les largeurs sont des boutons radio natifs. Contrôle : sonde « aperçu sans script » de `check-sondes.mjs --brand` (règle `html.sans-js`).
 - **Ajouté — 4e largeur `doc` et page de documentation à trois colonnes · `assets/css/tokens/layout.css` (`--lowdit-width-doc`, `--lowdit-doc-nav`, `--lowdit-doc-toc`), `assets/css/compositions.css` (`.wrapper[data-width="doc"]`, `.lowdit-doc`), `assets/css/lowdit-shell.css`, règle `css.largeurs` (4 largeurs, décision humaine 2026-12-13) · migrer : rien.** `main` d'une page `layout: doc` prend la largeur `doc` (90rem au plus) ; navigation 14rem, sommaire 13rem. Contrôle de gabarits : lit aussi `tokens/layout.css`.
 - **Ajouté — contrôle `check-bordure-arrondie.mjs` et règle `css.bordure-arrondie` · migrer : rien.** Une boîte à coins arrondis n'a pas de bordure d'un seul côté ni de couleur de rôle. Écart connu : `.lowdit-accordion[open]`.
 - **Changé — règles `produit.candidats` et `produit.promotion` fusionnées en `produit.candidat-promotion` (plafond d'extension 45/45) · migrer : un renvoi à l'ancien id → le nouvel id.**

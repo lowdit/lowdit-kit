@@ -48,6 +48,7 @@
     "components/accordion",
     "components/button",
     "components/disclosure",
+    "components/apercu",
     "catalog/card"
   ],
   "internal": [

@@ -1,0 +1,82 @@
+/* ============================================================================
+   COMPOSANT — Aperçu (Lowdit)
+   ============================================================================
+   Un cadre (<iframe>) à trois largeurs au choix, puis le code. Sans script : les
+   boutons radio natifs posent la largeur par :has(:checked).
+
+   <div class="lowdit-apercu">
+     <fieldset class="lowdit-apercu__largeur"><legend>…</legend><label><input type="radio">…</label>…</fieldset>
+     <div class="lowdit-apercu__cadre"><iframe></iframe></div>
+     <details class="lowdit-apercu__code"><summary>…</summary><pre><code>…</code></pre></details>
+   </div>
+   ============================================================================ */
+
+.lowdit-apercu {
+  /* Largeurs du cadre : réglages du composant, surchargés par la largeur choisie. */
+  --lowdit-apercu-largeur: 100%;
+  --lowdit-apercu-tablette: 48rem;
+  --lowdit-apercu-telephone: 24rem;
+  --lowdit-apercu-hauteur: 24rem;
+  display: grid;
+  gap: var(--lowdit-space-3);
+}
+
+.lowdit-apercu:has([value="tablette"]:checked) { --lowdit-apercu-largeur: var(--lowdit-apercu-tablette); }
+.lowdit-apercu:has([value="telephone"]:checked) { --lowdit-apercu-largeur: var(--lowdit-apercu-telephone); }
+
+.lowdit-apercu__largeur {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lowdit-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lowdit-apercu__largeur legend {
+  float: inline-start;
+  margin-inline-end: var(--lowdit-space-3);
+  padding: 0;
+  font-weight: 600;
+}
+
+.lowdit-apercu__largeur label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lowdit-space-2);
+  padding: var(--lowdit-space-2) var(--lowdit-space-3);
+  border: 1px solid var(--lowdit-color-line-control);
+  border-radius: var(--lowdit-radius-md);
+  background: var(--lowdit-color-surface);
+  color: var(--lowdit-color-text);
+  cursor: pointer;
+}
+
+.lowdit-apercu__largeur label:has(:checked) {
+  background: var(--lowdit-color-action);
+  color: var(--lowdit-color-action-foreground);
+}
+
+.lowdit-apercu__largeur label:has(:focus-visible) {
+  outline: 2px solid var(--lowdit-color-focus);
+  outline-offset: 2px;
+}
+
+.lowdit-apercu__cadre {
+  overflow-x: auto;
+}
+
+.lowdit-apercu__cadre iframe {
+  display: block;
+  inline-size: min(100%, var(--lowdit-apercu-largeur));
+  block-size: var(--lowdit-apercu-hauteur);
+  margin-inline: auto;
+  border: 1px solid var(--lowdit-color-line-control);
+  border-radius: var(--lowdit-radius-md);
+  background: var(--lowdit-color-surface);
+}
+
+.lowdit-apercu__code > summary {
+  cursor: pointer;
+  font-weight: 600;
+}

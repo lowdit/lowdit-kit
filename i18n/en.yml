@@ -10,3 +10,9 @@ nav-menu: Menu
 table-label: Table
 doc-nav: In this section
 doc-toc: On this page
+apercu-largeur: Preview width
+apercu-bureau: Desktop
+apercu-tablette: Tablet
+apercu-telephone: Phone
+apercu-cadre: "Preview: %s"
+apercu-code: HTML code
