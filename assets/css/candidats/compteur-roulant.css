@@ -1,0 +1,148 @@
+/* ============================================================================
+   CANDIDAT — compteur roulant, chiffres en CSS pur
+   ============================================================================
+   Statut : candidat — du code qui tourne sur un site (exampleSite), pas
+   encore une règle ni un composant du kit. Chargé par la seule page qui le
+   demande (front matter lowdit.feuilles ; déclaration dans
+   exampleSite/data/lowdit/modules/demo.yaml). Assemblage : feuille
+   « feuilles de page », couche modeles.
+
+   Source : diegohaz, « Rolling numbers in pure CSS » (CodePen ogWOQWw),
+   lu dans le code le 2026-12-13 ; fiche :
+   lowtech-dev-method/revues/veille/
+   VEILLE-2026-12-13-x-likes-plateforme-css-a11y.md (§ 1).
+   Rien n'est copié : les jetons, les noms et la garde de mouvement sont
+   ceux du kit.
+
+   Principe : la valeur est écrite une fois (`--lowdit-compteur-valeur`),
+   le CSS en déduit la colonne de chaque chiffre. La valeur lisible est
+   écrite à part, pour l'arbre d'accessibilité ; le texte des colonnes ne
+   doit jamais être lu.
+
+   Choix :
+   - la valeur lisible est un vrai texte (`.visually-hidden` d'utils.css),
+     pas `counter()` + `clip-path` comme la source : `counter-reset` avec
+     `calc()` sur une variable enregistrée n'est pas acquis sur les cibles
+     de l'univers, et un compteur muet laisserait le chiffre sans nom ;
+   - les colonnes sont dans un conteneur `aria-hidden="true"` : le masquage
+     ne dépend pas du texte alternatif de `content`, gardé en second rideau ;
+   - une position n'apparaît qu'une fois atteinte (`max-inline-size` +
+     `opacity`) : 42 s'affiche « 42 », jamais « 0 042 » ;
+   - `1ch` et non `1em` : les chiffres sont tabulaires, la largeur d'un
+     chiffre est connue ;
+   - mouvement seulement sous `prefers-reduced-motion: no-preference`,
+     même garde que components/accordion.css ; sans elle, la valeur change
+     d'un coup.
+
+   À valider avant promotion : nom du composant, place (un composant
+   `lowdit-compteur` ? une composition ?), écriture de la valeur lisible
+   par le gabarit (aujourd'hui à la charge de l'appelant), et relevé des
+   supports `round()`/`mod()` sur les cibles navigateurs de l'univers.
+   ============================================================================ */
+
+/* La variable doit être enregistrée pour que le navigateur sache
+   l'interpoler : sans `@property`, elle saute d'une valeur à l'autre. */
+@property --lowdit-compteur-valeur {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.lowdit-compteur {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lowdit-compteur {
+    transition: --lowdit-compteur-valeur
+      var(--lowdit-duration-ui, 250ms) var(--lowdit-ease-out, ease-out);
+  }
+}
+
+/* La rangée des chiffres : c'est un décor, la valeur est lue plus haut. */
+.lowdit-compteur__chiffres {
+  display: inline-flex;
+  gap: 0;
+}
+
+.lowdit-compteur__chiffre,
+.lowdit-compteur__separateur {
+  /* Une position disparaît tant que la valeur ne l'atteint pas. Le max()
+     garde l'unité visible quand la valeur vaut 0. */
+  --lowdit-compteur-atteint: max(var(--lowdit-compteur-valeur), 1) - var(--lowdit-compteur-place) + 1;
+  --lowdit-compteur-visible: clamp(0, var(--lowdit-compteur-atteint), 1);
+  max-inline-size: calc(var(--lowdit-compteur-visible) * 1ch);
+  opacity: var(--lowdit-compteur-visible);
+}
+
+.lowdit-compteur__chiffre {
+  display: inline-flex;
+  block-size: 1lh;
+  overflow: clip;
+}
+
+.lowdit-compteur__chiffre::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0";
+  /* Second rideau : un texte alternatif vide retire la colonne de l'arbre,
+     même si le conteneur venait à ne plus être masqué. */
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0" / "";
+  white-space: pre;
+  --lowdit-compteur-colonne: round(down, var(--lowdit-compteur-valeur) / var(--lowdit-compteur-place));
+  --lowdit-compteur-reste: mod(var(--lowdit-compteur-valeur), var(--lowdit-compteur-place));
+  --lowdit-compteur-retenue: max(0, var(--lowdit-compteur-reste) - var(--lowdit-compteur-place) + 1);
+  --lowdit-compteur-lignes: calc(mod(var(--lowdit-compteur-colonne), 10) + var(--lowdit-compteur-retenue));
+  translate: 0 calc(var(--lowdit-compteur-lignes) * -1lh);
+}
+
+.lowdit-compteur__separateur {
+  display: inline-flex;
+  block-size: 1lh;
+  overflow: clip;
+}
+/* ---------------------------------------------------------------------------
+   Démonstration (cette page seulement) : la valeur vient du HTML, le script
+   ne fait que la poser, comme le ferait une application.
+   --------------------------------------------------------------------------- */
+
+.candidat-compteur-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lowdit-space-3);
+  margin-block: var(--lowdit-space-4);
+  padding: var(--lowdit-space-4);
+  border: 1px solid var(--lowdit-color-line-control);
+  border-radius: var(--lowdit-radius-md);
+  background: var(--lowdit-color-surface);
+  color: var(--lowdit-color-text);
+}
+
+.candidat-compteur-demo__nombre {
+  font-size: var(--lowdit-type-xl);
+  font-weight: 600;
+}
+
+.candidat-compteur-demo__legende {
+  color: var(--lowdit-color-text-subtle);
+}
+
+.candidat-compteur-demo__pas {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid var(--lowdit-color-line-control);
+  border-radius: 50%;
+  background: var(--lowdit-color-background);
+  color: var(--lowdit-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.candidat-compteur-demo__pas:hover {
+  border-color: var(--lowdit-color-action);
+}
+
+.candidat-compteur-demo__pas:focus-visible {
+  outline: 2px solid var(--lowdit-color-focus);
+  outline-offset: 2px;
+}

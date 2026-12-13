@@ -32,3 +32,8 @@ feuilles:
     partial: demo/org.html
     couche: site
     optionnelle: true
+  # Candidat compteur roulant (veille 2026-12-13, décision humaine « Approuver »
+  # du même jour) : feuille chargée par la seule page qui la demande
+  # (content/candidats/compteur-roulant.md).
+  - feuille: candidats/compteur-roulant
+    quand: { demande: true }

@@ -28,6 +28,11 @@ disableKinds = ["taxonomy", "term", "rss", "sitemap"]
 [params.demo]
   apresBuild = true
 
+# HTML brut dans le contenu de démonstration (même réglage que minigo et les
+# sites : la page candidats/compteur-roulant y pose le balisage de son motif).
+[markup.goldmark.renderer]
+  unsafe = true
+
 [[menus.main]]
   name = "Accueil"
   url = "/"
