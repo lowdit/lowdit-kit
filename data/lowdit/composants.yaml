@@ -2,6 +2,8 @@
 # Lue par la page de démonstration de chaque composant (exampleSite du kit) et par Brand.
 # « demos » : les arguments passés au partial public ; « page » se résout en page du site qui affiche.
 # « regles » : des id de regles.yaml ; « contrat » : HTML, paramètres, états.
+# Page de composant de Brand (B3) : « quand » (oui, non : quand l'utiliser), « accessibilite » (touche, effet),
+# « limites » (ce qu'on sait ne pas tenir), « parametres » (nom, type, role).
 composants:
   - nom: Accordéon
     ancre: accordeon
@@ -20,6 +22,23 @@ composants:
       - "Paramètres : `heading` (`h2` à `h6`, défaut `h3`), `items` (liste de `title` et `body`, HTML permis)."
       - "Réglage : `--lowdit-accordion-surface` (fond), posé sur le `<details>`, jamais par une classe de variante."
       - "États : ouvert `[open]` (posé par le navigateur) ; `:focus-visible` sur le `<summary>`."
+    quand:
+      oui:
+        - "FAQ : des questions indépendantes les unes des autres"
+        - "Détails qu'on peut sauter sans perdre le fil"
+      non:
+        - "Un contenu que tout le monde doit lire"
+        - "Des étapes ordonnées : préférer une liste ordonnée"
+    accessibilite:
+      - { touche: "Tab", effet: "Place le focus sur le résumé suivant" }
+      - { touche: "Entrée ou Espace", effet: "Ouvre ou ferme le bloc (natif, sans script)" }
+    limites:
+      - "Le titre est dans le `<summary>` : certains lecteurs d'écran ne l'annoncent pas comme un titre. Non testé avec une aide technique."
+    parametres:
+      - { nom: "heading", type: "`h2` à `h6`, défaut `h3`", role: "Niveau du titre de chaque bloc" }
+      - { nom: "items", type: "liste", role: "Une entrée par bloc" }
+      - { nom: "items[].title", type: "texte", role: "Titre du bloc" }
+      - { nom: "items[].body", type: "HTML", role: "Contenu du bloc" }
     regles: [html.natif, html.sans-js, html.titres, css.prefixes, css.pas-de-layer-source, css.un-composant-un-fichier]
   - nom: Bouton
     ancre: bouton
@@ -37,6 +56,28 @@ composants:
       - "HTML : `<a class=\"lowdit-btn lowdit-btn--primary\" href>` si `href` est donné, sinon `<button type=\"button\" class=\"lowdit-btn lowdit-btn--primary\">`."
       - "Paramètres : `text`, `variant` (`primary` par défaut, `ghost`), `href`, `type`, `disabled`, `external` (ajoute « (nouvelle fenêtre) » au libellé), `download`, `supplement`, `class`."
       - "États : survol (pointeur fin seulement), appui `:active`, `:focus-visible`, désactivé (`disabled`, ou lien sans `href` avec `aria-disabled=\"true\"`)."
+    quand:
+      oui:
+        - "Une action (`button`) ou une navigation (`a href`) à mettre en avant"
+      non:
+        - "Un lien dans un texte courant : un lien simple suffit"
+        - "La navigation principale du site : `lowdit/main-nav`"
+    accessibilite:
+      - { touche: "Tab", effet: "Place le focus sur le bouton ou le lien" }
+      - { touche: "Entrée", effet: "Active le bouton ou suit le lien" }
+      - { touche: "Espace", effet: "Active le bouton (pas le lien)" }
+    limites:
+      - "Un lien désactivé (`aria-disabled`) reste cliquable à la souris : décision de design en attente."
+    parametres:
+      - { nom: "text", type: "texte", role: "Libellé du bouton" }
+      - { nom: "variant", type: "`primary` ou `ghost`", role: "Apparence, `primary` par défaut" }
+      - { nom: "href", type: "adresse", role: "Rend un lien au lieu d'un bouton" }
+      - { nom: "type", type: "texte", role: "Type du `<button>`, défaut `button`" }
+      - { nom: "disabled", type: "booléen", role: "Désactive le bouton ou le lien" }
+      - { nom: "external", type: "booléen", role: "Ajoute « (nouvelle fenêtre) » au libellé" }
+      - { nom: "download", type: "booléen", role: "Lien de téléchargement" }
+      - { nom: "supplement", type: "texte", role: "Complément lu par les lecteurs d'écran" }
+      - { nom: "class", type: "texte", role: "Classe de forme, par exemple `lowdit-btn--icon-only`" }
     regles: [html.natif, a11y.focus-visible, html.libelle-visible, css.prefixes, css.un-composant-un-fichier]
   - nom: Disclosure
     ancre: disclosure
@@ -51,6 +92,19 @@ composants:
       - "HTML : `<details class=\"lowdit-disclosure\">`, un `<summary>` (le résumé), un `<div id>` (le panneau)."
       - "Paramètres : `id` (unique dans la page), `title` (résumé), `body` (HTML du panneau)."
       - "États : ouvert `[open]` ; survol et `:focus-visible` sur le `<summary>`."
+    quand:
+      oui:
+        - "Un complément facultatif sous un résumé cliquable"
+      non:
+        - "Plusieurs blocs titrés : un accordéon"
+        - "Une information essentielle : l'afficher"
+    accessibilite:
+      - { touche: "Tab", effet: "Place le focus sur le résumé" }
+      - { touche: "Entrée ou Espace", effet: "Ouvre ou ferme le panneau (natif, sans script)" }
+    parametres:
+      - { nom: "id", type: "texte", role: "Identifiant du panneau, unique dans la page" }
+      - { nom: "title", type: "texte", role: "Texte du résumé" }
+      - { nom: "body", type: "HTML", role: "Contenu du panneau" }
     regles: [html.natif, html.sans-js, css.prefixes, css.un-composant-un-fichier]
   - nom: Carte
     ancre: carte
@@ -68,6 +122,21 @@ composants:
       - "Grille : une liste `<ul class=\"lowdit-cards\">`, `data-columns=\"2\"` ou `\"3\"`."
       - "Paramètres : `page` (requis), `heading` (`h2` par défaut, `h3` ou `h4`), `showSummary` (le résumé à défaut de description), `meta` (texte court), `extraClass`. Dans la démonstration, la page qui affiche passe un chemin ; `lowdit/demonstration` le résout en page."
       - "États : survol (pointeur fin), `:focus-within:has(:focus-visible)` sur la carte, `:focus-visible` sur le lien du titre."
+    quand:
+      oui:
+        - "Présenter une page dans une grille, avec un titre et un texte court"
+      non:
+        - "Un lien isolé : un lien simple suffit"
+        - "Un contenu long : la page elle-même"
+    accessibilite:
+      - { touche: "Tab", effet: "Un seul arrêt : le titre, dont le lien couvre toute la carte" }
+      - { touche: "Entrée", effet: "Suit le lien de la carte" }
+    parametres:
+      - { nom: "page", type: "page", role: "Page présentée (requis)" }
+      - { nom: "heading", type: "`h2`, `h3` ou `h4`", role: "Niveau du titre, `h2` par défaut" }
+      - { nom: "showSummary", type: "booléen", role: "Prend le résumé à défaut de description" }
+      - { nom: "meta", type: "texte", role: "Texte court hors du lien" }
+      - { nom: "extraClass", type: "texte", role: "Classe ajoutée" }
     regles: [design.vrais-contenus, css.prefixes, css.un-composant-un-fichier]
   - nom: Aperçu
     ancre: apercu
@@ -82,4 +151,22 @@ composants:
       - "Paramètres : `src` (adresse du document seul) ou `page` (une page du site), `titre` (nom du cadre), `id` (unique dans la page), `code` (HTML à montrer, facultatif : le HTML réellement produit)."
       - "Réglages : `--lowdit-apercu-tablette`, `--lowdit-apercu-telephone`, `--lowdit-apercu-hauteur`, posés sur `.lowdit-apercu`."
       - "États : largeur choisie (radio `:checked`), `:focus-visible` sur le choix et sur la région défilante ; code ouvert `[open]`."
+    quand:
+      oui:
+        - "Montrer un document seul à plusieurs largeurs, avec son code"
+      non:
+        - "Montrer un composant sans cadre : appeler son partial"
+        - "Comparer deux marques : deux pages, pas un cadre"
+    accessibilite:
+      - { touche: "Tab", effet: "Entre dans le groupe des largeurs, puis dans la région défilante du cadre, puis sur le résumé du code" }
+      - { touche: "Flèches", effet: "Changent la largeur choisie (boutons radio natifs)" }
+      - { touche: "Entrée ou Espace", effet: "Ouvre ou ferme le code (sur le résumé)" }
+    limites:
+      - "Le contenu du cadre est un autre document : son accessibilité est celle de ce document."
+    parametres:
+      - { nom: "src", type: "adresse", role: "Document seul à montrer (ou `page`)" }
+      - { nom: "page", type: "page", role: "Page du site dont l'adresse est lue" }
+      - { nom: "titre", type: "texte", role: "Nom du cadre, lu par les lecteurs d'écran" }
+      - { nom: "id", type: "texte", role: "Identifiant du groupe de largeurs, unique dans la page" }
+      - { nom: "code", type: "HTML", role: "Code à montrer sous le cadre (facultatif)" }
     regles: [html.natif, html.sans-js, a11y.focus-visible, css.prefixes, css.un-composant-un-fichier]

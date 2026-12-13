@@ -174,6 +174,24 @@ if (brand) {
   const okAv = av.radios === 3 && av.iframe && av.details && tab.valeur === "tablette" && tab.focus && Math.abs(tab.w - 768) <= 2 && tel.valeur === "telephone" && Math.abs(tel.w - 384) <= 2 && av.bureau > 768;
   R("brand", "/composants/bouton/", "html.sans-js", "aperçu sans script : 3 largeurs au clavier, cadre à 768 puis 384 px, code dans <details>", okAv, JSON.stringify({ av, tab, tel }));
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+  // Page composant complète (B3) : chaque composant de composants.yaml a, sur sa page de Brand, les quatre blocs
+  // (voir, intégrer, programmer, ia), « Quand l'utiliser » (oui et non), « Accessibilité » et « Paramètres » en
+  // tableaux focalisables nommés, et une navigation précédent / suivant (sauf avant le premier, après le dernier).
+  const nomsAncres = Object.values(ancres);
+  const manque = [];
+  for (const [i, anc] of nomsAncres.entries()) {
+    await send("Page.navigate", { url: `http://127.0.0.1:${port}/composants/${anc}/` }); await wait(500);
+    const pg = JSON.parse(await ev(`JSON.stringify({blocs:['voir','integrer','programmer','ia'].filter(x=>!document.getElementById(x)),quand:['quand-oui','quand-non'].filter(x=>!document.getElementById(x)),acc:!!document.querySelector('#accessibilite ~ [data-defile] table'),param:!!document.querySelector('#parametres ~ [data-defile] table'),prec:!!document.querySelector('nav[aria-label="Composants voisins"] [rel=prev]'),suiv:!!document.querySelector('nav[aria-label="Composants voisins"] [rel=next]')})`));
+    const att = [];
+    if (pg.blocs.length) att.push("blocs " + pg.blocs);
+    if (pg.quand.length) att.push("quand " + pg.quand);
+    if (!pg.acc) att.push("tableau accessibilité");
+    if (!pg.param) att.push("tableau paramètres");
+    if (i > 0 && !pg.prec) att.push("précédent");
+    if (i < nomsAncres.length - 1 && !pg.suiv) att.push("suivant");
+    if (att.length) manque.push(`${anc} : ${att.join(", ")}`);
+  }
+  R("brand", "/composants/<ancre>/", "produit.sans-copie", `page composant complète : quatre blocs, quand l'utiliser, accessibilité, paramètres, voisins (${nomsAncres.length} composants)`, nomsAncres.length > 0 && manque.length === 0, JSON.stringify({ manque }));
   const sans = [];
   for (const p of publics) {
     if (!ancres[p]) { sans.push(p); continue; }
