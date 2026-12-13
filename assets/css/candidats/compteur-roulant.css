@@ -51,6 +51,10 @@
 .lowdit-compteur {
   display: inline-flex;
   font-variant-numeric: tabular-nums;
+  /* Positions des colonnes : l'appelant les pose en style inline sur chaque
+     colonne (--lowdit-compteur-place: 1000, 100, 10, 1). Ce défaut évite
+     une position lue mais définie nulle part (contrôle F2). */
+  --lowdit-compteur-place: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
