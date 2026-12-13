@@ -172,14 +172,14 @@ if (brand) {
 // 390 px : une colonne (navigation, article, sommaire dans l'ordre), pas de défilement horizontal.
 if (doc) {
   const { srv, port } = await servir(doc);
-  const mesure = `JSON.stringify((()=>{const r=(s)=>document.querySelector(s)?.getBoundingClientRect();const m=document.querySelector('.lowdit-main');const probe=document.createElement('div');probe.style.width='var(--lowdit-width-large)';document.body.append(probe);const large=probe.getBoundingClientRect().width;probe.remove();return {large:Math.round(large),main:Math.round(parseFloat(getComputedStyle(m).maxWidth)),nav:r('.lowdit-doc__nav'),art:r('.lowdit-doc__article'),toc:r('.lowdit-doc__toc'),sw:document.documentElement.scrollWidth,iw:innerWidth}})())`;
+  const mesure = `JSON.stringify((()=>{const r=(s)=>document.querySelector(s)?.getBoundingClientRect();const m=document.querySelector('.lowdit-main');const probe=document.createElement('div');probe.style.width='var(--lowdit-width-doc)';document.body.append(probe);const large=probe.getBoundingClientRect().width;probe.remove();return {large:Math.round(large),main:Math.round(parseFloat(getComputedStyle(m).maxWidth)),nav:r('.lowdit-doc__nav'),art:r('.lowdit-doc__article'),toc:r('.lowdit-doc__toc'),sw:document.documentElement.scrollWidth,iw:innerWidth}})())`;
   const lire = async (w) => {
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: false });
     await send("Page.navigate", { url: `http://127.0.0.1:${port}/guide/un/` }); await wait(900);
     return JSON.parse(await ev(mesure));
   };
   const g = await lire(1280);
-  R("doc", "/guide/un/", "css.doc-large", "1280 : main à la largeur large, dans le gabarit doc", !!g.art && g.main === g.large, JSON.stringify({ main: g.main, large: g.large }));
+  R("doc", "/guide/un/", "css.doc-large", "1280 : main à la largeur doc, article d'au moins 576 px (36rem), dans le gabarit doc", !!g.art && g.main === g.large && g.art.width >= 576, JSON.stringify({ main: g.main, doc: g.large, article: g.art && Math.round(g.art.width) }));
   R("doc", "/guide/un/", "css.doc-large", "1280 : navigation à gauche, article au centre, sommaire à droite", !!(g.nav && g.art && g.toc && g.nav.right <= g.art.left && g.art.right <= g.toc.left), JSON.stringify({ nav: g.nav && [g.nav.left, g.nav.right], art: g.art && [g.art.left, g.art.right], toc: g.toc && [g.toc.left, g.toc.right] }));
   const p = await lire(390);
   R("doc", "/guide/un/", "css.doc-large", "390 : une colonne dans l'ordre, pas de défilement horizontal", !!(p.nav && p.art && p.toc && p.nav.bottom <= p.art.top + 1 && p.art.bottom <= p.toc.top + 1 && p.sw <= p.iw), JSON.stringify({ sw: p.sw, iw: p.iw }));

@@ -157,20 +157,30 @@ regles:
     controle: "exemplaire: layouts/_partials/components/accordion.html"
   - id: css.largeurs
     niveau: coeur
-    regle: "Donne à une page une des trois largeurs `lecture`, `standard`, `large`, lue dans les jetons `--lowdit-width-lecture`, `--lowdit-width-standard`, `--lowdit-width-large` ; n'écris aucune largeur en rem dans un composant."
-    pourquoi: "Trois largeurs nommées suffisent à toute page et se changent en un seul endroit."
+    regle: "Donne à une page une des quatre largeurs `lecture`, `standard`, `large`, `doc` (la page de documentation), lue dans les jetons `--lowdit-width-lecture`, `--lowdit-width-standard`, `--lowdit-width-large`, `--lowdit-width-doc` ; n'écris aucune largeur en rem dans un composant."
+    pourquoi: "Quatre largeurs nommées suffisent à toute page (la 4e, `doc`, ajoutée par décision humaine le 2026-12-13 : trois colonnes ne tiennent pas dans `large`) et se changent en un seul endroit."
     reference: every-layout
     bon: "`<div class=\"wrapper\" data-width=\"lecture\">` ; `max-width: var(--lowdit-width-lecture)`"
     mauvais: "`max-width: 42rem` dans components/card.css ; `data-width=\"reading\"`"
     controle: "scripts/check-layout-templates.mjs"
   - id: css.doc-large
     niveau: extension
-    regle: "Une page de documentation (`layout: doc`) a la largeur `large`, la navigation de sa section à gauche et son sommaire à droite dès 80rem ; en dessous, une seule colonne dans l'ordre navigation, contenu, sommaire, sans défilement horizontal."
+    regle: "Une page de documentation (`layout: doc`) a la largeur `doc`, la navigation de sa section à gauche et son sommaire à droite dès 80rem ; en dessous, une seule colonne dans l'ordre navigation, contenu, sommaire, sans défilement horizontal."
     pourquoi: "Une page de doc lue à 64rem sans repère latéral oblige à scroller pour s'orienter ; trois colonnes nommées règlent la lecture, sans script."
     reference: every-layout
     bon: "`layout: doc` dans le front matter ; le gabarit `_default/doc.html` pose `.lowdit-doc` (nav, article, sommaire)."
     mauvais: "Recopier `.with-sidebar` dans un site pour obtenir la nav à gauche ; élargir `main` par un style de site."
-    controle: "scripts/check-sondes.mjs --doc <build du exampleSite du kit> (3 sondes : largeur large, ordre des colonnes à 1280, une colonne à 390)"
+    controle: "scripts/check-sondes.mjs --doc <build du exampleSite du kit> (3 sondes : largeur doc et article d'au moins 576 px, ordre des colonnes à 1280, une colonne à 390)"
+  - id: css.bordure-arrondie
+    niveau: extension
+    regle: "Une boîte à coins arrondis n'a ni bordure d'un seul côté ni bordure d'une couleur de rôle (`accent`, `action`) : sa bordure entière prend `--lowdit-color-line`, `--lowdit-color-line-control`, `transparent` ou `currentColor`."
+    pourquoi: "Une barre de couleur sur un coin arrondi se courbe mal et se lit comme un défaut ; la couleur se porte par le fond ou un marqueur interne."
+    reference: interne
+    bon: "`border: 1px solid var(--lowdit-color-line)` avec `border-radius: var(--lowdit-radius-md)`."
+    mauvais: "`border-radius: 8px; border-left: 4px solid var(--lowdit-color-accent)`."
+    controle: "scripts/check-bordure-arrondie.mjs"
+    ecart: "Le contrôle lit un bloc à la fois : `.lowdit-accordion[open] { border-color: var(--lowdit-color-action) }` (accordion.css) n'est pas rattaché au rayon du bloc de base et passe ; à corriger avec la revue de l'accordéon (R5, C8)."
+
   - id: css.gouttiere
     niveau: coeur
     regle: "Pose la gouttière de page une seule fois, avec le jeton `--lowdit-page-gutter` : la coque la met sur `main`, un `wrapper` placé dans la coque n'en ajoute pas."
@@ -404,17 +414,13 @@ regles:
     regle: "Génère des données (jetons, squelette de site), jamais du design (gabarits, CSS)."
     pourquoi: "Du design généré se recopie ; des données se fusionnent."
     reference: interne
-  - id: produit.candidats
+  - id: produit.candidat-promotion
     niveau: extension
-    regle: "Mets un CSS qui manque de vocabulaire dans `assets/css/candidats/<nom>.css` du site, avec une entête `candidat — pourquoi : … · promouvoir vers : …`."
-    pourquoi: "Le manque se signale au lieu de se contourner, et se revoit au jalon."
+    regle: "Mets un CSS qui manque de vocabulaire dans `assets/css/candidats/<nom>.css` du site, avec une entête `candidat — pourquoi : … · promouvoir vers : …` ; promeus-le vers le kit seulement s'il sert dans au moins deux contextes distincts, avec un seul HTML par rôle."
+    pourquoi: "Le manque se signale au lieu de se contourner, se revoit au jalon, et le kit ne grossit que de ce qui a prouvé son usage."
     reference: interne
     bon: "`/* candidat — pourquoi : grille de logos · promouvoir vers : kit */`"
-  - id: produit.promotion
-    niveau: extension
-    regle: "Promeus une règle locale vers le kit seulement si elle sert dans au moins deux contextes distincts, avec un seul HTML par rôle."
-    pourquoi: "Le kit ne grossit que de ce qui a prouvé son usage."
-    reference: interne
+
   - id: produit.un-mot
     niveau: extension
     regle: "Emploie le même mot dans le code, la doc et le menu : marque, rôle, composant, pattern, région, modèle, largeur, déclinaison, contrôle."

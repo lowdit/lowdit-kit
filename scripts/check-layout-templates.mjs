@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const css = [
   readFileSync(join(root, "assets/css/tokens/templates.css"), "utf8"),
+  readFileSync(join(root, "assets/css/tokens/layout.css"), "utf8"),
   readFileSync(join(root, "assets/css/compositions.css"), "utf8"),
 ].join("\n");
 
@@ -17,12 +18,16 @@ const requiredTokens = [
   "--lowdit-cq-md",
   "--lowdit-cq-lg",
   "--lowdit-cq-xl",
+  "--lowdit-width-doc",
+  "--lowdit-doc-nav",
+  "--lowdit-doc-toc",
 ];
 
 const requiredClasses = [
   ".wrapper",
   '.wrapper[data-width="lecture"]',
   '.wrapper[data-width="large"]',
+  '.wrapper[data-width="doc"]',
   ".with-sidebar",
   ".stack",
   ".lowdit-cq",
