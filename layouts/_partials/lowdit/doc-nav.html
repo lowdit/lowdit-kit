@@ -1,0 +1,16 @@
+{{- /* Navigation d'une page de documentation (règle css.doc-large) : une liste de pages, la page courante
+       marquée. Arguments (dict) : page (la page courante), titre (défaut : celui de la section de la
+       page), pages (défaut : les pages de sa section, par poids). Rendue dans `.lowdit-doc` par
+       _default/doc.html ; un site ou un module qui compose sa propre page de doc l'appelle de même. */ -}}
+{{- $page := .page -}}
+{{- $section := $page.CurrentSection -}}
+{{- $titre := .titre | default $section.Title -}}
+{{- $pages := .pages | default $section.Pages.ByWeight -}}
+<nav class="lowdit-doc__nav" aria-label="{{ i18n "doc-nav" }}">
+  <p class="lowdit-doc__label">{{ $titre }}</p>
+  <ul>
+    {{- range $pages }}
+    <li><a href="{{ .RelPermalink }}"{{ if or (eq .RelPermalink $page.RelPermalink) (and .IsSection (hasPrefix $page.RelPermalink .RelPermalink)) }} aria-current="{{ if eq .RelPermalink $page.RelPermalink }}page{{ else }}true{{ end }}"{{ end }}>{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+</nav>

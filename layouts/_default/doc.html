@@ -3,18 +3,8 @@
        au centre, le sommaire de la page à droite. En dessous : une colonne, dans cet ordre.
        Régions (lowdit/region) : ouverture et corps comme _default/single, marge après le bloc. */ -}}
 {{ define "main" }}
-{{- $page := . }}
 <div class="lowdit-doc">
-  {{- with .CurrentSection }}
-  <nav class="lowdit-doc__nav" aria-label="{{ i18n "doc-nav" }}">
-    <p class="lowdit-doc__label"><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a></p>
-    <ul>
-      {{- range .Pages.ByWeight }}
-      <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
-      {{- end }}
-    </ul>
-  </nav>
-  {{- end }}
+  {{ partial "lowdit/doc-nav.html" (dict "page" .) }}
   <article class="lowdit-doc__article">
     <header class="lowdit-page-header">
       <h1>{{ .Title }}</h1>
@@ -28,12 +18,7 @@
       {{- partial "lowdit/region.html" (dict "name" "corps" "page" .) }}
     </div>
   </article>
-  {{- if .Fragments.Headings }}
-  <div class="lowdit-doc__toc">
-    <p class="lowdit-doc__label" id="doc-toc-titre">{{ i18n "doc-toc" }}</p>
-    {{ .TableOfContents | replaceRE `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-labelledby="doc-toc-titre">` | safeHTML }}
-  </div>
-  {{- end }}
+  {{ partial "lowdit/doc-toc.html" . }}
 </div>
 {{- partial "lowdit/region.html" (dict "name" "marge" "page" .) }}
 {{ end }}

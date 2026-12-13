@@ -118,6 +118,9 @@
     grid-template-columns: var(--lowdit-doc-nav) minmax(0, 1fr) var(--lowdit-doc-toc);
     align-items: start;
   }
+  .lowdit-doc:not(:has(.lowdit-doc__toc)) {
+    grid-template-columns: var(--lowdit-doc-nav) minmax(0, 1fr);
+  }
   .lowdit-doc__nav,
   .lowdit-doc__toc {
     position: sticky;

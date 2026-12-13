@@ -43,6 +43,8 @@
     "lowdit/document-feuilles",
     "lowdit/marque-mesures",
     "lowdit/demonstration",
+    "lowdit/doc-nav",
+    "lowdit/doc-toc",
     "components/accordion",
     "components/button",
     "components/disclosure",

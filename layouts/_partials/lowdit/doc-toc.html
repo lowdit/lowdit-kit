@@ -1,0 +1,8 @@
+{{- /* Sommaire d'une page de documentation (règle css.doc-large) : les titres de niveau 2 et 3 du contenu
+       Markdown de la page. Ne rend rien si la page n'en a pas (un titre posé par un gabarit n'y est pas). */ -}}
+{{- if .Fragments.Headings }}
+<div class="lowdit-doc__toc">
+  <p class="lowdit-doc__label" id="doc-toc-titre">{{ i18n "doc-toc" }}</p>
+  {{ .TableOfContents | replaceRE `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-labelledby="doc-toc-titre">` | safeHTML }}
+</div>
+{{- end }}
