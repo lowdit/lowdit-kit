@@ -203,6 +203,11 @@ body .lowdit-main:has(> .lowdit-doc) {
   max-width: var(--lowdit-width-doc);
 }
 
+/* L'en-tête suit la largeur de la page de doc : logo, navigation et contenu gardent les mêmes bords (css.gouttiere). */
+body:has(.lowdit-doc) .lowdit-header__inner {
+  max-width: var(--lowdit-width-doc);
+}
+
 .lowdit-hero__eyebrow {
   font-size: var(--lowdit-type-xs);
   font-weight: 700;
