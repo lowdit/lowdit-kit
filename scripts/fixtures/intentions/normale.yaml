@@ -1,0 +1,12 @@
+# Intention extrême pour la matrice (BR3) : valeurs moyennes (affirmé, normale, standard, douce). Pas une décision de marque.
+schema: lowdit-intention/1
+marque: matrice-normale
+support: ecran
+intention:
+  titrage: affirme
+  densite: normale
+  voix: neutre
+  mesure: standard
+  contraste: normal
+  forme: douce
+  energie: equilibree
