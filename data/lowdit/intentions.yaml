@@ -11,7 +11,7 @@ axes:
   titrage:
     sobre: { h1-px: [28, 34], line-tight: 1.16 }
     affirme: { h1-px: [40, 64], line-tight: 1.1 }
-    monumental: { h1-px: [44, 96], line-tight: 0.92 }
+    monumental: { h1-px: [44, 72], line-tight: 0.92 }
   # pas-max-px = plus grand pas utilisé (space-6 = 8 unités) à l'écran large ; l'unité en découle, le pas
   # le plus petit (1 unité) n'est pas libre : l'échelle est fermée. Le rapport étroit/large de l'unité
   # reste celui du kit (4 → 5 px, soit 1,25).
