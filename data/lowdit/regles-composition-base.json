@@ -1,0 +1,7 @@
+{
+  "note": "Violations existantes par règle ; ne peut que baisser (check-regles-composition.mjs --maj après correction).",
+  "espace-parent": 4,
+  "doublon": 0,
+  "surcharge": 0,
+  "boites": 19
+}
