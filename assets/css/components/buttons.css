@@ -2,7 +2,10 @@
    Variantes : --primary, --ghost. États : survol (pointeur fin),
    appui, focus clavier, désactivé. Centrage : min-height + flex, line-height 1.
    La prose (overgo/prose.css) ne stylise que les liens sans classe : un lien
-   bouton n'a besoin d'aucune compensation. */
+   bouton n'a besoin d'aucune compensation.
+   Réglages publics (BR2, fiche bouton §3), tous lus avec repli = valeur du kit :
+   --lowdit-button-min-size, -padding-inline, -radius, -font-size, -font-weight,
+   -border-width, -focus-offset, et les couleurs de repos de la variante -bg, -fg, -border. */
 
 .lowdit-btn {
   box-sizing: border-box;
@@ -10,15 +13,17 @@
   align-items: center;
   justify-content: center;
   gap: 0.35em;
-  min-height: 2.75rem;
+  min-height: var(--lowdit-button-min-size, 2.75rem);
   padding-block: 0;
-  padding-inline: 1.125rem;
-  font-size: var(--lowdit-type-sm);
-  font-weight: 600;
+  padding-inline: var(--lowdit-button-padding-inline, 1.125rem);
+  font-size: var(--lowdit-button-font-size, var(--lowdit-type-sm));
+  font-weight: var(--lowdit-button-font-weight, 600);
   line-height: 1;
   text-align: center;
   text-decoration: none;
-  border: 2px solid transparent;
+  border: solid transparent;
+  border-width: var(--lowdit-button-border-width, 2px);
+  border-radius: var(--lowdit-button-radius, var(--lowdit-radius-md));
   transition: var(--lowdit-transition-control);
 }
 
@@ -30,15 +35,16 @@
 }
 
 .lowdit-btn--primary {
-  background: var(--lowdit-color-action);
-  color: var(--lowdit-color-action-foreground);
-  border-color: var(--lowdit-color-action);
+  background: var(--lowdit-button-bg, var(--lowdit-color-action));
+  color: var(--lowdit-button-fg, var(--lowdit-color-action-foreground));
+  /* Bouton arrondi : la couleur d'action passe par le fond, la bordure reste neutre (css.bordure-arrondie). */
+  border-color: var(--lowdit-button-border, transparent);
 }
 
 .lowdit-btn--ghost {
-  border-color: var(--lowdit-color-line-control);
-  color: var(--lowdit-color-text);
-  background: var(--lowdit-color-surface);
+  border-color: var(--lowdit-button-border, var(--lowdit-color-line-control));
+  color: var(--lowdit-button-fg, var(--lowdit-color-text));
+  background: var(--lowdit-button-bg, var(--lowdit-color-surface));
 }
 
 /* --- Survol (pointeur fin uniquement) ----------------------------------- */
@@ -90,7 +96,7 @@
 
 .lowdit-btn:focus-visible {
   outline: 2px solid var(--lowdit-color-focus);
-  outline-offset: 2px;
+  outline-offset: var(--lowdit-button-focus-offset, 2px);
 }
 
 .lowdit-btn:is(:disabled, [aria-disabled="true"]) {
