@@ -6,7 +6,7 @@
  *   node scripts/check-boites.mjs --site <dossier>  contrôle un site déjà construit (public/)
  *   node scripts/check-boites.mjs --maj | --detail
  * Cliquet : data/lowdit/regles-composition-base.json, clé « boites » (nombre d'enfants de main hors boîte). Règle : html.regions, guide principe 2. */
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -44,10 +44,15 @@ const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return
 
 let site = iSite >= 0 ? args[iSite + 1] : null, temp = null;
 if (!site) {
+  // Construction dans un site jetable (copie de l'exampleSite, go.mod et go.work neufs) : jamais d'écriture dans le dépôt.
   temp = mkdtempSync(join(tmpdir(), "boites-"));
-  const r = spawnSync("hugo", ["--noBuildLock", "-d", temp], { cwd: join(racine, "exampleSite"), encoding: "utf8", env: { ...process.env, HUGO_MODULE_WORKSPACE: "off" } });
-  if (r.status !== 0) { console.log("boîtes : IGNORÉ (Hugo absent ou construction impossible)"); console.error(r.stderr?.slice(0, 400)); process.exit(77); }
-  site = temp;
+  const src = join(temp, "src"), sortie = join(temp, "out");
+  cpSync(join(racine, "exampleSite"), src, { recursive: true, filter: (f) => !/[\\/]go\.(mod|sum)$/.test(f) });
+  writeFileSync(join(src, "go.mod"), "module example.org/boites\n\ngo 1.20\n");
+  writeFileSync(join(src, "go.work"), `go 1.20\n\nuse ${racine}\n`);
+  const r = spawnSync("hugo", ["--noBuildLock", "-d", sortie], { cwd: src, encoding: "utf8", env: { ...process.env, HUGO_MODULE_WORKSPACE: join(src, "go.work") } });
+  if (r.status !== 0) { console.log("boîtes : IGNORÉ (Hugo absent ou construction impossible)"); console.error(r.stderr?.slice(0, 400)); rmSync(temp, { recursive: true, force: true }); process.exit(77); }
+  site = sortie;
 }
 const permises = boites(readFileSync(join(racine, "assets/css/compositions.css"), "utf8"));
 permises.delete("lowdit-main"); // la coque elle-même, pas une boîte de page
