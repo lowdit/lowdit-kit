@@ -83,7 +83,7 @@ window.addEventListener("load", () => Promise.all([${LARGEURS.map((W, i) => `mes
   if (!m) { srv.close(); rmSync(tmp, { recursive: true, force: true }); throw new Error("aucun résultat lu : " + (run.stdout || "").replace(/\s+/g, " ").slice(-700)); }
   const cellules = JSON.parse(m[1]).map((r, i) => {
     // vw se lit sur la largeur du cadre, avec ou sans sa barre de défilement selon le navigateur : on accepte l'intervalle.
-    const W = LARGEURS[i], e = [...r.e], a1 = evalPx(rythme["type-3xl"], W), a2 = evalPx(rythme["type-3xl"], r.utile), attendu = a1;
+    const W = LARGEURS[i], e = [...r.e], a1 = evalPx(rythme["type-3xl"], W), a2 = Math.min(evalPx(rythme["type-3xl"], r.utile), evalPx(rythme["type-3xl"], W - 17)), attendu = a1;
     if (r.taille < Math.min(a1, a2) - 0.5 || r.taille > Math.max(a1, a2) + 0.5) e.push(`h1 ${r.taille.toFixed(1)} px, attendu ${Math.min(a1, a2).toFixed(1)} à ${Math.max(a1, a2).toFixed(1)} px (type-3xl de l'intention)`);
     return { W, taille: r.taille, attendu, e };
   });
