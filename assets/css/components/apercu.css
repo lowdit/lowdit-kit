@@ -42,7 +42,7 @@
 
 .lowdit-apercu__largeur label {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--lowdit-space-2);
   padding: var(--lowdit-space-2) var(--lowdit-space-3);
   border: 1px solid var(--lowdit-color-line-control);
@@ -50,6 +50,16 @@
   background: var(--lowdit-color-surface);
   color: var(--lowdit-color-text);
   cursor: pointer;
+}
+
+/* La case se centre sur la première ligne du libellé (1lh), jamais sur le libellé entier (fiche case à cocher, règle A). */
+.lowdit-apercu__largeur input {
+  flex: none;
+  font: inherit; /* 1lh se lit sur la case : même interligne que le libellé */
+  inline-size: 1em;
+  block-size: 1em;
+  margin: 0;
+  margin-block-start: calc((1lh - 1em) / 2);
 }
 
 .lowdit-apercu__largeur label:has(:checked) {

@@ -1,0 +1,12 @@
+# Intention extrême pour la matrice (BR3) : sobre, dense, mesure étroite, formes nettes. Pas une décision de marque.
+schema: lowdit-intention/1
+marque: matrice-sobre-dense
+support: ecran
+intention:
+  titrage: sobre
+  densite: dense
+  voix: neutre
+  mesure: etroite
+  contraste: normal
+  forme: nette
+  energie: equilibree

@@ -1,0 +1,19 @@
+# Intention de marque : projection de deck (présentation en salle). Exemple BR1, pas une décision.
+# La dérive d'affichage est déclarée ; la structure (régions, titres, natif) ne change jamais.
+schema: lowdit-intention/1
+marque: exemple-projection-deck
+support: projection
+intention:
+  titrage: monumental
+  densite: aeree
+  voix: impact
+  mesure: etroite
+  contraste: fort
+  forme: nette
+  energie: vive
+modeles:
+  vitrine: { energie: equilibree }
+derogations:
+  - { regle: css.echelle-fluide, raison: "taille fixe : la fenêtre est celle du projecteur, pas celle d'un lecteur" }
+  - { regle: css.largeurs, raison: "diapositive plein cadre, pas de largeur de page lisible en colonne" }
+  - { regle: perf.images, raison: "visuels pleine page chargés d'avance, le réseau de la salle est connu" }

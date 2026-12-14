@@ -88,10 +88,29 @@
   "variables": {
     "$comment": "Réglages CSS publics : lus par le kit avec une valeur de repli, posés par un module, un site ou un gabarit (jamais par le kit). Contrôles : check-public-api (encore lus), check-frontieres F2 (une variable lue est définie ou déclarée ici).",
     "--lowdit-main-max": "largeur maximale de .lowdit-main sous un modèle (lowdit-shell) ; repli --lowdit-width-large ; l'en-tête garde --lowdit-width-large",
+    "--lowdit-columns-min": "largeur minimale d'une colonne de .columns (compositions) ; repli 12rem",
+    "--lowdit-composition-gap": "espace entre les éléments de .columns, .feature-grid, .metric-strip et .comparison-board (compositions) ; repli --lowdit-space-4",
     "--lowdit-composition-columns": "nombre de colonnes de .feature-grid et .comparison-board (compositions) ; repli 3",
     "--lowdit-composition-border": "couleur du filet de .metric-strip (compositions) ; repli --lowdit-color-line",
     "--lowdit-composition-media-ratio": "proportions de l'image de .image-with-caption (compositions) ; repli 4 / 3",
-    "--lowdit-composition-radius": "rayon de l'image de .image-with-caption (compositions) ; repli --lowdit-radius-lg"
+    "--lowdit-composition-radius": "rayon de l'image de .image-with-caption (compositions) ; repli --lowdit-radius-lg",
+    "--lowdit-button-min-size": "hauteur minimale du bouton (components/buttons) ; repli 2.75rem",
+    "--lowdit-button-padding-inline": "marge latérale du bouton ; repli 1.125rem",
+    "--lowdit-button-radius": "rayon du bouton ; repli --lowdit-radius-md",
+    "--lowdit-button-font-size": "taille du texte du bouton ; repli --lowdit-type-sm",
+    "--lowdit-button-font-weight": "graisse du texte du bouton ; repli 600",
+    "--lowdit-button-border-width": "épaisseur de bordure du bouton ; repli 2px",
+    "--lowdit-button-focus-offset": "décalage du contour de focus du bouton ; repli 2px",
+    "--lowdit-button-bg": "fond de repos de la variante ; repli selon la variante (action pour primary, surface pour ghost)",
+    "--lowdit-button-fg": "couleur du texte de repos de la variante ; repli selon la variante (action-foreground, text)",
+    "--lowdit-button-border": "couleur de bordure de repos de la variante ; repli selon la variante (transparent, line-control)",
+    "--lowdit-card-padding": "marge intérieure de la carte (components/card) ; repli --lowdit-space-5",
+    "--lowdit-card-gap": "espace entre les enfants de la carte ; repli --lowdit-space-3",
+    "--lowdit-card-radius": "rayon de la carte ; repli --lowdit-radius-lg",
+    "--lowdit-card-surface": "fond de la carte ; repli --lowdit-color-surface",
+    "--lowdit-card-shadow": "ombre de la carte ; repli --lowdit-shadow-card",
+    "--lowdit-card-title-size": "taille du titre de la carte ; repli --lowdit-type-lg",
+    "--lowdit-card-title-weight": "graisse du titre de la carte ; repli 700"
   },
   "deprecated": [
     {

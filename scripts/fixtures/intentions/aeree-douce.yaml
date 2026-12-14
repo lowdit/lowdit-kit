@@ -1,0 +1,17 @@
+# Intention de marque : aérée douce (service, santé, culture). Exemple BR1, pas une décision.
+schema: lowdit-intention/1
+marque: exemple-aeree-douce
+support: ecran
+intention:
+  titrage: affirme
+  densite: aeree
+  voix: douce
+  mesure: etroite
+  contraste: doux
+  forme: ronde
+  energie: calme
+modeles:
+  vitrine: { titrage: monumental, energie: equilibree }
+  lecture: { titrage: sobre, densite: normale }
+derogations:
+  - { regle: css.rayons-concentriques, raison: "cartes à rayon uniforme pour rappeler le logo, validé au jalon" }

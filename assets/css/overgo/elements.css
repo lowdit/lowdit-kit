@@ -217,6 +217,12 @@ samp {
   overflow-wrap: anywhere;
 }
 
+/* Un titre, un paragraphe ou un lien dont le texte est un mot ou une adresse longue revient à la ligne : il n'élargit pas la page (BR3, étalon des limites). */
+:where(h1, h2, h3, h4, h5, h6, p, li, dd, blockquote),
+:where(td) > a {
+  overflow-wrap: anywhere;
+}
+
 /* --- Emphase et marquage -------------------------------------------------- */
 
 strong, b { font-weight: 700; }

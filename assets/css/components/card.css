@@ -1,5 +1,9 @@
 /* Carte éditoriale — canon Brand (banc polices + tuiles Minigo).
-   .lowdit-card = coque ; le lien du titre est étendu à toute la carte (::after). */
+   .lowdit-card = coque ; le lien du titre est étendu à toute la carte (::after).
+   Réglages publics (BR2, fiche carte §3), tous lus avec repli = valeur du kit :
+   --lowdit-card-padding, -gap, -radius, -surface, -shadow, -title-size, -title-weight.
+   (pas de -line : une couleur libre sur une bordure arrondie contredit css.bordure-arrondie, décision à l'humain)
+   La carte répond à la place qu'elle occupe : le <li> de la grille est son conteneur (@container). */
 
 .lowdit-cards {
   display: grid;
@@ -47,6 +51,18 @@
 
 .lowdit-cards > li {
   margin: 0;
+  container: lowdit-card / inline-size;
+}
+
+/* Sous 24rem de place (fiche carte §4, palier --lowdit-cq-sm) : le texte s'abrège à 3 lignes. */
+@container lowdit-card (max-width: 24rem) {
+  .lowdit-card__body {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
 }
 
 .lowdit-card {
@@ -55,12 +71,12 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--lowdit-space-3);
-  padding: var(--lowdit-space-5);
-  background: var(--lowdit-color-surface);
+  gap: var(--lowdit-card-gap, var(--lowdit-space-3));
+  padding: var(--lowdit-card-padding, var(--lowdit-space-5));
+  background: var(--lowdit-card-surface, var(--lowdit-color-surface));
   border: 1px solid var(--lowdit-color-line);
-  border-radius: var(--lowdit-radius-lg);
-  box-shadow: var(--lowdit-shadow-card);
+  border-radius: var(--lowdit-card-radius, var(--lowdit-radius-lg));
+  box-shadow: var(--lowdit-card-shadow, var(--lowdit-shadow-card));
   transition:
     border-color var(--lowdit-duration-ui) ease,
     box-shadow var(--lowdit-duration-ui) ease,
@@ -70,8 +86,8 @@
 .lowdit-card__title,
 .lowdit-card :is(h2, h3, h4) {
   margin: 0;
-  font-size: var(--lowdit-type-lg, 1.15rem);
-  font-weight: 700;
+  font-size: var(--lowdit-card-title-size, var(--lowdit-type-lg, 1.15rem));
+  font-weight: var(--lowdit-card-title-weight, 700);
   letter-spacing: var(--lowdit-tracking-tight, -0.01em);
   line-height: var(--lowdit-line-tight, 1.15);
   color: var(--lowdit-color-text);

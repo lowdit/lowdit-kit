@@ -87,6 +87,33 @@
   .with-sidebar > :last-child { min-inline-size: 100%; }
 }
 
+/* --- Colonnes selon le nombre d'éléments --------------------------------- */
+/* Une rangée d'éléments de même poids (cartes, chiffres, étapes). Le nombre de
+   colonnes suit le nombre d'enfants, jamais l'écran : 1 → 1, 2 → 2, 3 → 3, 4 → 2
+   (deux fois deux, pas trois et un orphelin), 5 et 6 → 3, 7 et 8 → 4, 9 et plus → 3.
+   La boîte répond à sa propre largeur : une colonne ne descend pas sous
+   --lowdit-columns-min (repli 12rem), le reste passe à la ligne. Aucun point de rupture.
+   Réglages publics : --lowdit-columns-min, --lowdit-composition-gap. `--_n` est privé. */
+
+.columns {
+  --_n: 3;
+  --_gap: var(--lowdit-composition-gap, var(--lowdit-space-4));
+  display: grid;
+  gap: var(--_gap);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      min(100%, max(var(--lowdit-columns-min, 12rem), calc((100% - (var(--_n) - 1) * var(--_gap)) / var(--_n)))),
+      1fr
+    )
+  );
+}
+
+.columns:has(> :nth-child(1):last-child) { --_n: 1; }
+.columns:has(> :nth-child(2):last-child),
+.columns:has(> :nth-child(4):last-child) { --_n: 2; }
+.columns:has(> :nth-child(7)):not(:has(> :nth-child(9))) { --_n: 4; }
+
 /* --- Compositions du contrat (réglages publics --lowdit-composition-*) ---- */
 
 .feature-grid {
