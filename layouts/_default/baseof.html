@@ -7,6 +7,7 @@
   Points d'accroche (partials vides dans le kit, à redéfinir par un module) :
     lowdit/hooks/head.html      dans <head>, avant les feuilles du module
     lowdit/hooks/header.html    fin de l'en-tête (recherche, sélecteur…)
+    lowdit/footer-nav.html      navigation secondaire (menu « footer »), avant le pied
     lowdit/hooks/footer.html    pied de page (si aucun bloc « footer »)
     lowdit/hooks/body-end.html  fin de <body> (scripts du module)
   Ce sont des registres : un module ou un site y inscrit ses partials dans
@@ -51,6 +52,7 @@
   <main id="main" class="lowdit-main">
     {{ block "main" . }}{{ end }}
   </main>
+  {{ partial "lowdit/footer-nav.html" . }}
   {{ block "footer" . }}{{ partial "lowdit/region.html" (dict "name" "pied" "page" .) }}{{ end }}
   {{- with resources.Get "js/nav-toggle.js" | minify }}
   <script src="{{ .RelPermalink }}" defer></script>

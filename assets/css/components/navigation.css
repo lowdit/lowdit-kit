@@ -98,3 +98,34 @@
     color: var(--lowdit-color-text);
   }
 }
+
+/* Navigation secondaire (partial lowdit/footer-nav) : une rangée de liens en bas
+   de page, stylée par la structure (nav, ul, a), sans classe d'élément. */
+
+.lowdit-nav-secondaire {
+  max-inline-size: var(--lowdit-width-large);
+  margin-inline: auto;
+  padding: var(--lowdit-space-6) var(--lowdit-space-4);
+  font-size: var(--lowdit-type-sm);
+}
+
+.lowdit-nav-secondaire ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lowdit-space-2) var(--lowdit-space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lowdit-nav-secondaire a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: inherit;
+}
+
+.lowdit-nav-secondaire a[aria-current="page"] {
+  color: var(--lowdit-color-link);
+  font-weight: 700;
+}
