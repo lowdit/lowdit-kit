@@ -45,7 +45,7 @@ function servir(dir) {
 const mesures = `async function mesurer(f, W) {
   const d = f.contentDocument, w = f.contentWindow; await w.document.fonts.ready;
   const e = []; const cs = (x) => w.getComputedStyle(x);
-  const trop = d.documentElement.scrollWidth - W; if (trop > 0) e.push("débordement de " + trop + " px");
+  const trop = d.documentElement.scrollWidth - W; if (trop > 0) { const f1 = [...d.body.querySelectorAll("*")].filter((x) => x.getBoundingClientRect().right > W + 0.5 && !x.closest("[tabindex],.lowdit-table-scroll") ).slice(0, 3).map((x) => x.tagName.toLowerCase() + (x.className ? "." + String(x.className).split(" ")[0] : "")); e.push("débordement de " + trop + " px" + (f1.length ? " (" + f1.join(", ") + ")" : "")); }
   const h1 = d.querySelectorAll("h1"); if (h1.length !== 1) e.push(h1.length + " <h1>");
   const taille = h1[0] ? parseFloat(cs(h1[0]).fontSize) : 0;
   for (const b of d.querySelectorAll(".lowdit-btn")) { const r = b.getBoundingClientRect(); if (r.height < 24 || r.right > W + 0.5 || r.left < -0.5) e.push("bouton « " + b.textContent.trim() + " » " + Math.round(r.width) + "×" + Math.round(r.height) + " à " + Math.round(r.left)); }
