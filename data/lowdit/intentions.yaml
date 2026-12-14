@@ -1,0 +1,29 @@
+# Intentions de marque → jetons du rythme (BR2/jetons). Proposition issue de BR1 : valeurs à valider au jalon J6.
+# Source des nombres : lowtech-dev-method/plans/drafts/intentions/intentions.schema.yaml (VEILLE-2026-12-14-mesure-etalons-ds.md).
+# Lu par scripts/intention-vers-jetons.mjs ; contrôlé par scripts/check-derivation-intention.mjs.
+# Un axe dont une valeur est « a-mesurer » n'est pas dérivé : le jeton garde la valeur de la marque.
+schema: lowdit-intentions-kit/1
+ecran-px: [390, 1440]
+# Mesure : bornes invariantes (VEILLE §2).
+mesure-ch: [30, 75]
+unite-rapport: 1.25
+axes:
+  titrage:
+    sobre: { h1-px: [28, 34], line-tight: 1.16 }
+    affirme: { h1-px: [40, 64], line-tight: 1.1 }
+    monumental: { h1-px: [49, 148], line-tight: 0.92 }
+  # pas-max-px = plus grand pas utilisé (space-6 = 8 unités) à l'écran large ; l'unité en découle, le pas
+  # le plus petit (1 unité) n'est pas libre : l'échelle est fermée. Le rapport étroit/large de l'unité
+  # reste celui du kit (4 → 5 px, soit 1,25).
+  densite:
+    dense: { pas-max-px: 24, line-body: 1.4 }
+    normale: { pas-max-px: 48, line-body: 1.55 }
+    aeree: { pas-max-px: 80, line-body: 1.75 }
+  mesure:
+    etroite: { ch: 45 }
+    standard: { ch: 60 }
+    large: { ch: 70 }
+  forme:
+    nette: { rayons-px: [0, 2, 4] }
+    douce: { rayons-px: [4, 8, 14] }
+    ronde: { rayons-px: [8, 16, 28] }

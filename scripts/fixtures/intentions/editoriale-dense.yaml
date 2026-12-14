@@ -1,0 +1,17 @@
+# Intention de marque : éditoriale dense (journal, dossier, doc technique). Exemple BR1, pas une décision.
+schema: lowdit-intention/1
+marque: exemple-editoriale-dense
+support: ecran
+intention:
+  titrage: sobre
+  densite: dense
+  voix: neutre
+  mesure: standard
+  contraste: normal
+  forme: nette
+  energie: calme
+# Le modèle module : l'accueil monte le titrage d'un cran (TetraLogical : 107 px accueil, 55 px article).
+modeles:
+  vitrine: { titrage: affirme }
+  lecture: { mesure: etroite }
+derogations: []
