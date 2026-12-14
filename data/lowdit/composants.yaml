@@ -62,6 +62,7 @@ composants:
       non:
         - "Un lien dans un texte courant : un lien simple suffit"
         - "La navigation principale du site : `lowdit/main-nav`"
+        - "La navigation secondaire en bas de page : `lowdit/footer-nav` (menu `footer` du site)"
     accessibilite:
       - { touche: "Tab", effet: "Place le focus sur le bouton ou le lien" }
       - { touche: "Entrée", effet: "Active le bouton ou suit le lien" }

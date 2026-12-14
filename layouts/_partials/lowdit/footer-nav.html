@@ -1,0 +1,16 @@
+{{- /* Navigation secondaire, en bas de page : le menu « footer » du site
+       ([[menus.footer]]). Rien n'est rendu si le site n'en déclare pas : aucun
+       changement de rendu. Un `<nav>` seul, sans `<footer>` : un module qui pose
+       son propre pied (région « pied ») ne double donc pas le repère contentinfo.
+       Appelé par _default/baseof.html, avant le bloc « footer ». */ -}}
+{{- with site.Menus.footer -}}
+<nav class="lowdit-nav-secondaire" aria-label="{{ i18n "nav-footer" | default "Navigation secondaire" }}">
+  <ul>
+    {{- range . -}}
+    {{- $url := .URL | relLangURL -}}
+    {{- $current := or ($.IsMenuCurrent "footer" .) (and (ne $url "/") (hasPrefix $.RelPermalink $url)) }}
+    <li><a href="{{ $url }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end -}}
