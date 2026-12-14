@@ -11,7 +11,7 @@
              couche: modeles                # défaut : modeles
              accueil: home/<partial>.html   # accueil du modèle (lu par minigo)
          feuilles:                          # feuilles assemblées sur toute page
-           - { feuille: components/<x>, couche: elements }
+           - { feuille: components/<x>, couche: composants }
            - feuille: views/<y>             # feuille de page : avec `quand`
              quand: { sections: [docs] }    # (lowdit/feuille-quand) ou `partial`
              partial: <partial>.html        # (feuille générée) ; regles.yaml
