@@ -1,0 +1,25 @@
+/*
+ * Candidat marque : Curto Serif (https://devc.in/curto/ — SIL OFL 1.1)
+ * Usage : titres uniquement (fort contraste, déconseillé en corps de texte).
+ * Source WOFF2 : https://github.com/dqev/curto
+ */
+
+@font-face {
+  font-family: "Curto";
+  src: url("/fonts/curto-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Curto";
+  src: url("/fonts/curto-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-titre-marque: "Curto", Georgia, serif;
+}
