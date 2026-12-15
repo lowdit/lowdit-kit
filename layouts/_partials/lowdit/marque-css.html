@@ -14,6 +14,11 @@
   {{- if eq $.part "identite" -}}
     {{- $lines = $lines | append (printf "  color-scheme: %s;" (index . "color-scheme" | default "light")) -}}
     {{- range $k, $v := $pal }}{{ $lines = $lines | append (printf "  --lowdit-%s: %s;" $k $v) }}{{ end -}}
+    {{- /* Alias dépréciés (BR2/charte) : ancien rôle → rôle qui le remplace (`highlight` est fondu dans `accent`).
+           Écrits avant les rôles : une marque qui nomme encore l'ancien rôle l'emporte. À retirer quand plus aucun site ne le lit. */ -}}
+    {{- range $ancien, $nouveau := dict "highlight" "accent" -}}
+      {{- $lines = $lines | append (printf "  --lowdit-color-%s: var(--lowdit-color-%s);" $ancien $nouveau) -}}
+    {{- end -}}
     {{- range $group, $prefix := dict "roles" "color" "polices" "font" -}}
       {{- range $k, $v := index $m $group | default dict -}}
         {{- $v = cond (isset $pal $v) (printf "var(--lowdit-%s)" $v) $v -}}

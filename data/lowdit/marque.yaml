@@ -64,7 +64,6 @@ roles:
   link: "night"
   link-hover: "repogo-700"
   accent: "violet"
-  highlight: "turquoise"
   brand: "sage"
   signature: "linear-gradient( 165deg, var(--lowdit-turquoise) 0%, var(--lowdit-violet) 55%, var(--lowdit-night) 100% )"
   action: "sage-800"
@@ -82,6 +81,14 @@ roles:
   error-line: "ember"
   info: "#1d5bb8"
   info-line: "#3b7fdb"
+  # Données (graphiques, illustrations) : six teintes distinguables, chacune à 3:1 au moins sur `surface`
+  # (contraste.yaml). Choix : valeurs tirées de la palette ; l'or n'y est pas, il n'atteint que 1,9:1.
+  data-1: "violet"
+  data-2: "turquoise-700"
+  data-3: "coral-600"
+  data-4: "repogo"
+  data-5: "sage-700"
+  data-6: "neutral-600"
 
 polices:
   logo: "\"Optician Sans\", ui-sans-serif, system-ui, sans-serif"

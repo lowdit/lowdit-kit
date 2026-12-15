@@ -64,11 +64,17 @@ Exemple : une marque aux angles plus doux écrit `rythme: { radius-md: "10px" }`
 Le cliquet `scripts/check-litteraux.mjs` interdit d'ajouter une taille ou un rayon littéral.
 
 Rôles : `background`, `surface`, `text`, `text-muted`, `text-subtle`, `link`,
-`link-hover`, `accent`, `highlight`, `brand`, `signature`, `action`,
+`link-hover`, `accent`, `brand`, `signature`, `action`,
 `action-foreground`, `action-hover`, `focus`, `line`, `line-strong`,
 `line-control`, `success`, `success-line`, `warning`, `warning-line`, `error`,
-`error-line`, `info`, `info-line`. Polices : `logo`, `display`, `expressive`,
+`error-line`, `info`, `info-line`, `data-1`, `data-2`, `data-3`, `data-4`, `data-5`, `data-6`. Polices : `logo`, `display`, `expressive`,
 `reading`, `mono`. Rythme : voir la clé `rythme` de la marque Lowdit.
+
+**Rôles de données (BR2/charte, 2026-12-15)** : `data-1` à `data-6` colorent les graphiques et les
+illustrations ; chacun tient 3:1 sur `surface` (`contraste.yaml`, seuil interface). Pas de rôle `highlight` :
+il est fondu dans `accent`. `--lowdit-color-highlight` subsiste, déprécié, comme alias de
+`--lowdit-color-accent` (généré par `lowdit/marque-css`) pour les sites qui le lisent encore ; une marque qui
+écrit `highlight:` dans ses `roles` l'emporte sur l'alias.
 
 Les polices sont servies par le site : une autre famille ajoute ses
 `@font-face` (fichiers dans `static/assets/fonts/`, déclarations dans la

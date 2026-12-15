@@ -58,5 +58,5 @@
   height: min(35vw, 16rem);
   bottom: 8%;
   left: -4%;
-  background: color-mix(in srgb, var(--lowdit-color-highlight) 30%, transparent);
+  background: color-mix(in srgb, var(--lowdit-color-accent) 30%, transparent);
 }

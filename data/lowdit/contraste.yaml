@@ -31,3 +31,9 @@ paires:
   - [error-line, surface, interface]
   - [info, surface, texte]
   - [info-line, surface, interface]
+  - [data-1, surface, interface]  # BR2/charte (2026-12-15) : graphiques et illustrations
+  - [data-2, surface, interface]
+  - [data-3, surface, interface]
+  - [data-4, surface, interface]
+  - [data-5, surface, interface]
+  - [data-6, surface, interface]

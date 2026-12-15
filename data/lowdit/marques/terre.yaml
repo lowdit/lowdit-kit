@@ -17,7 +17,6 @@ roles:
   link: terre
   link-hover: brique
   accent: brique
-  highlight: mousse
   brand: mousse
   signature: "linear-gradient(165deg, var(--lowdit-mousse) 0%, var(--lowdit-brique) 60%, var(--lowdit-terre) 100%)"
   action: mousse
