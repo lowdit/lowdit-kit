@@ -1,0 +1,14 @@
+{{- /* Liste de règles liées : reçoit une slice d'id de regles.yaml, rend un lien
+       vers chaque règle de la page Règles avec son niveau et son contrôle. Un id
+       inconnu fait échouer la construction (pas de renvoi mort). */ -}}
+{{- $regles := hugo.Data.lowdit.regles.regles -}}
+<ul>
+  {{- range . }}
+  {{- $id := . }}
+  {{- with index (where $regles "id" $id) 0 }}
+  <li><a href="{{ (site.GetPage "/regles").RelPermalink }}#{{ replace .id "." "-" }}"><code>{{ .id }}</code></a> ({{ cond (eq .niveau "coeur") "cœur" .niveau }}) : contrôle {{ with .controle }}<code>{{ . }}</code>{{ else }}aucun{{ end }}.</li>
+  {{- else }}
+  {{- errorf "Catalogue : règle inconnue %q (data/lowdit/regles.yaml du kit)" $id }}
+  {{- end }}
+  {{- end }}
+</ul>

@@ -1,0 +1,17 @@
+{{- /* Changer de marque sans script : le site se construit une fois par marque listée dans
+       [params.lowdit.catalogue] marques = [{ id = "", nom = "Lowdit" }, { id = "terre", nom = "Terre" }]
+       (id vide : la racine ; sinon /<id>/). Sans liste : rien n'est rendu. */ -}}
+{{- $page := . -}}
+{{- with site.Params.lowdit.catalogue.marques -}}
+{{- $active := site.Params.lowdit.marque | default "" -}}
+{{- $racine := strings.TrimSuffix "/" (cond (eq $active "") (relURL "") (strings.TrimSuffix (printf "%s/" $active) (relURL ""))) -}}
+{{- $chemin := strings.TrimPrefix (relURL "") $page.RelPermalink -}}
+<p>Même page sous une autre marque :
+  {{- range $i, $m := . }}
+  {{- if $i }} ·{{ end }}
+  {{- if eq $m.id $active }} <strong aria-current="page">{{ $m.nom }}</strong>
+  {{- else }} <a href="{{ $racine }}/{{ with $m.id }}{{ . }}/{{ end }}{{ $chemin }}">{{ $m.nom }}</a>
+  {{- end }}
+  {{- end }}
+</p>
+{{- end -}}

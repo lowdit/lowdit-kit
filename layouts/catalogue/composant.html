@@ -1,0 +1,111 @@
+{{- /* Modèle catalogue, page d'un composant : le même plan pour chaque composant, un bloc par public
+       (P-ds-premium-01 §4) : Voir (designer), Intégrer (intégrateur), Programmer (dev),
+       Donner à l'IA (IA). Les données viennent du kit ; le site n'écrit ni HTML de composant ni CSS. */ -}}
+{{ define "main" }}
+{{- $c := index (where hugo.Data.lowdit.composants.composants "ancre" .Params.composant) 0 }}
+{{- $apercu := site.GetPage (printf "/composants/apercu-%s" $c.ancre) }}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" "Composants" "pages" (where .CurrentSection.Pages "Layout" "!=" "apercu").ByWeight) }}
+<article class="lowdit-doc__article">
+  <header class="lowdit-page-header">
+    <h1>{{ .Title }}</h1>
+    <p class="lowdit-desc">{{ $c.role | markdownify }}</p>
+    <nav aria-label="Publics de la page">
+      <p><a href="#voir">Voir</a> (designer) · <a href="#integrer">Intégrer</a> (intégrateur) · <a href="#programmer">Programmer</a> (dev) · <a href="#principe">Principe</a> · <a href="#ia">Donner à l'IA</a></p>
+    </nav>
+  </header>
+  <div class="lowdit-body stack" data-space="3">
+    <section aria-labelledby="voir">
+      <h2 id="voir">Voir</h2>
+      <p>Pour le designer : le composant en situation d'abord, puis quand l'utiliser.</p>
+      <h3 id="variantes">En situation</h3>
+
+      <div class="bande">{{ partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h3") }}</div>
+      {{ partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h3") }}
+      <h3 id="quand">Quand l'utiliser</h3>
+      <div class="stack" data-space="1">
+        <div>
+          <h4 id="quand-oui">Oui</h4>
+          <ul>{{ range $c.quand.oui }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        </div>
+        <div>
+          <h4 id="quand-non">Non</h4>
+          <ul>{{ range $c.quand.non }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+        </div>
+      </div>
+      {{ partial "lowdit/catalogue/marques.html" . }}
+    </section>
+
+    <section aria-labelledby="integrer">
+      <h2 id="integrer">Intégrer</h2>
+      <p>Pour l'intégrateur : le composant dans un cadre à la largeur de votre choix (Bureau, Tablette, Téléphone), puis le HTML qu'il produit.</p>
+      {{- $html := partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h3") }}
+      {{ partial "components/apercu.html" (dict "src" $apercu.RelPermalink "titre" $c.nom "id" (printf "largeur-%s" $c.ancre) "code" $html) }}
+      <h3 id="accessibilite">Accessibilité</h3>
+      <div data-defile tabindex="0" role="region" aria-labelledby="accessibilite">
+        <table>
+          <thead><tr><th scope="col">Touche</th><th scope="col">Effet</th></tr></thead>
+          <tbody>{{ range $c.accessibilite }}<tr><td>{{ .touche | markdownify }}</td><td>{{ .effet | markdownify }}</td></tr>{{ end }}</tbody>
+        </table>
+      </div>
+      {{- with $c.limites }}
+      <p><strong>Limites connues :</strong></p>
+      <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      {{- end }}
+    </section>
+
+    <section aria-labelledby="programmer">
+      <h2 id="programmer">Programmer</h2>
+      <p>Pour le dev : l'appel du partial public, son contrat et les règles qui le gardent.</p>
+      <div data-defile tabindex="0" role="region" aria-label="Appel du partial">
+        <pre><code>{{ printf "{{ partial \"%s.html\" (dict …) }}" $c.partial }}</code></pre>
+      </div>
+      <p>Partial public : <code>{{ $c.partial }}</code> ; feuille : <code>{{ $c.feuille }}</code>.</p>
+      <h3 id="parametres">Paramètres</h3>
+      <div data-defile tabindex="0" role="region" aria-labelledby="parametres">
+        <table>
+          <thead><tr><th scope="col">Nom</th><th scope="col">Type</th><th scope="col">Rôle</th></tr></thead>
+          <tbody>{{ range $c.parametres }}<tr><td><code>{{ .nom }}</code></td><td>{{ .type | markdownify }}</td><td>{{ .role | markdownify }}</td></tr>{{ end }}</tbody>
+        </table>
+      </div>
+      <h3 id="programmer-contrat">Contrat</h3>
+      <ul>
+        {{- range $c.contrat }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+    </section>
+
+    <section aria-labelledby="principe">
+      <h2 id="principe">Principe</h2>
+      <p>Ce que le kit garantit pour ce composant, et ce qui échoue si on le casse : chaque règle a son contrôle.</p>
+      {{ partial "lowdit/catalogue/regles-liees.html" $c.regles }}
+    </section>
+
+    <section aria-labelledby="ia">
+      <h2 id="ia">Donner à l'IA</h2>
+      <p>Pour une IA : le texte à lui donner tel quel. Il dit quoi lire, quoi copier et quel contrôle dit oui ou non.</p>
+      <div data-defile tabindex="0" role="region" aria-labelledby="ia">
+<pre><code>Tâche : poser le composant « {{ $c.nom }} » dans une page d'un site Lowdit.
+Lis d'abord : AGENTS.md (racine), lowdit-kit/data/lowdit/regles.yaml, lowdit-kit/data/lowdit/composants.yaml (entrée « {{ $c.ancre }} »).
+Appelle le partial public, ne recopie jamais son HTML : {{ printf "{{ partial \"%s.html\" (dict …) }}" $c.partial }}
+Paramètres et états : le contrat de l'entrée « {{ $c.ancre }} ».
+N'écris aucune CSS pour ce composant : sa feuille est {{ $c.feuille }}, dans le kit.
+Règles à respecter : {{ delimit $c.regles ", " }}.
+Contrôle : node lowdit-kit/scripts/check-demonstration.mjs --classes-kit &lt;build&gt; ; node lowdit-kit/scripts/check-titres.mjs &lt;build&gt;.</code></pre>
+      </div>
+    </section>
+  </div>
+  {{- $liste := (where .CurrentSection.Pages "Layout" "!=" "apercu").ByWeight }}
+  {{- $prev := "" }}{{ $next := "" }}
+  {{- range $i, $p := $liste }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ if gt $i 0 }}{{ $prev = index $liste (sub $i 1) }}{{ end }}{{ if lt (add $i 1) (len $liste) }}{{ $next = index $liste (add $i 1) }}{{ end }}{{ end }}{{ end }}
+  <nav aria-label="Composants voisins">
+    <ul>
+      {{- with $prev }}<li><a rel="prev" href="{{ .RelPermalink }}">Précédent : {{ .Title }}</a></li>{{ end }}
+      {{- with $next }}<li><a rel="next" href="{{ .RelPermalink }}">Suivant : {{ .Title }}</a></li>{{ end }}
+    </ul>
+  </nav>
+</article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

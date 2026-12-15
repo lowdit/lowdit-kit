@@ -6,7 +6,10 @@
     "_default/list.html",
     "_default/doc.html",
     "404.html",
-    "_markup/render-table.html"
+    "_markup/render-table.html",
+    "catalogue/composants.html",
+    "catalogue/composant.html",
+    "catalogue/apercu.html"
   ],
   "blocks": [
     "title",
@@ -68,7 +71,10 @@
     "debug/test-plan",
     "lowdit/feuille-quand",
     "lowdit/feuilles-liens",
-    "lowdit/document-assemble"
+    "lowdit/document-assemble",
+    "lowdit/catalogue/instruments",
+    "lowdit/catalogue/marques",
+    "lowdit/catalogue/regles-liees"
   ],
   "params": [
     "logo",
@@ -83,7 +89,8 @@
     "siteProfile",
     "showDate",
     "showSummary",
-    "cascade"
+    "cascade",
+    "catalogue"
   ],
   "variables": {
     "$comment": "Réglages CSS publics : lus par le kit avec une valeur de repli, posés par un module, un site ou un gabarit (jamais par le kit). Contrôles : check-public-api (encore lus), check-frontieres F2 (une variable lue est définie ou déclarée ici).",
