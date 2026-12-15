@@ -4,6 +4,7 @@
  * Table des valeurs : data/lowdit/intentions.yaml. Ne produit que des clés existantes du rythme (échelle fermée).
  * Règle : titrage → type-xl..3xl = h1 en 3 pas égaux (rapport constant) depuis type-lg, qui ne bouge pas.
  *         densité → space-unit (space-6 = 8 unités = pas max) et page-gutter (4 à 8 unités) ; line-body.
+ *                   --lowdit-composition-gap (= space-4) en dérive : pas d'échelle de densité parallèle.
  *         mesure → measure ; forme → radius-sm/md/lg. voix, contraste, énergie, support : non dérivés ici. */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

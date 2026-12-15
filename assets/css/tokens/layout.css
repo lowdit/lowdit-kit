@@ -27,14 +27,10 @@
      haut, le décalage suit. C2 — 2026-12-04. */
   --lowdit-anchor-offset: 5rem;
 
-  /* Grammaire Premium : la densité varie par composition, jamais par valeur
-     magique dans un composant. « Calm » reste aéré sans trouer la grille :
-     un pas de 70 px séparait trop les cartes dans une colonne de doc. */
-  --lowdit-composition-gap: var(--lowdit-space-4); /* réglage public : la valeur par défaut, surchargée par composition */
-  --lowdit-composition-gap-calm: var(--lowdit-space-5);
-  --lowdit-composition-gap-balanced: var(--lowdit-space-4);
-  --lowdit-composition-gap-dense: var(--lowdit-space-3);
-  --lowdit-composition-gap-immersive: var(--lowdit-space-7);
+  /* Écart des compositions : une seule densité (BR2/charte, 2026-12-15). L'axe `densite` de l'intention règle
+     `space-unit` (data/lowdit/intentions.yaml) ; cet écart en dérive par le pas space-4. Une composition le
+     surcharge en réglage public, jamais par une échelle parallèle. */
+  --lowdit-composition-gap: var(--lowdit-space-4);
 }
 
 .lowdit-grid-12 {
