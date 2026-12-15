@@ -472,16 +472,12 @@ regles:
     reference: cube-css
     bon: "`[aria-expanded=\"true\"]`"
     mauvais: "`.is-open` posé par script."
-  - id: css.prose-where
-    niveau: extension
-    regle: "Style la prose avec `:where()` pour garder une spécificité basse."
-    pourquoi: "Un composant dans la prose l'emporte sans astuce de nommage."
-    reference: cube-css
-    bon: "`.doc-body :where(h2, h3)`"
   - id: css.mesure-prose
     niveau: extension
-    regle: "Applique la mesure de lecture à la prose seulement ; un bloc d'interface prend la largeur de son conteneur."
-    pourquoi: "Une grille limitée à 68ch se casse sans gain de lecture."
+    regle: "Applique la mesure de lecture à la prose seulement, stylée avec `:where()` pour garder une spécificité basse ; un bloc d'interface prend la largeur de son conteneur."
+    pourquoi: "Une grille limitée à 68ch se casse sans gain de lecture, et un composant posé dans la prose l'emporte sans astuce de nommage."
+    absorbe: [css.prose-where]
+    bon: "`.doc-body :where(h2, h3)`"
     reference: every-layout
   - id: css.rayons-concentriques
     niveau: extension
@@ -605,13 +601,9 @@ regles:
     reference: interne
   - id: design.ton
     niveau: extension
-    regle: "Garde un ton vif, éditorial et précis : aplats nets, blanc généreux, pas de décor gratuit."
-    pourquoi: "Le contenu porte la page, pas l'effet."
-    reference: interne
-  - id: design.vrais-contenus
-    niveau: extension
-    regle: "Montre de vrais contenus et un point focal ; pas quatre cartes identiques."
-    pourquoi: "Une maquette vide cache les vrais problèmes de mise en page."
+    regle: "Garde un ton vif, éditorial et précis : aplats nets, blanc généreux, pas de décor gratuit ; montre de vrais contenus et un point focal, pas quatre cartes identiques."
+    pourquoi: "Le contenu porte la page, pas l'effet ; une maquette vide cache les vrais problèmes de mise en page."
+    absorbe: [design.vrais-contenus]
     reference: interne
   - id: design.pas-d-effet
     niveau: extension

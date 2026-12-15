@@ -138,7 +138,7 @@ composants:
       - { nom: "showSummary", type: "booléen", role: "Prend le résumé à défaut de description" }
       - { nom: "meta", type: "texte", role: "Texte court hors du lien" }
       - { nom: "extraClass", type: "texte", role: "Classe ajoutée" }
-    regles: [design.vrais-contenus, css.prefixes, css.un-composant-un-fichier]
+    regles: [design.ton, css.prefixes, css.un-composant-un-fichier]
   - nom: Aperçu
     ancre: apercu
     partial: components/apercu
