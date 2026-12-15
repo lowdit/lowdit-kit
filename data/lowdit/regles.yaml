@@ -181,6 +181,28 @@ regles:
     controle: "scripts/check-bordure-arrondie.mjs"
     ecart: "Le contrôle lit un bloc à la fois : `.lowdit-accordion[open] { border-color: var(--lowdit-color-action) }` (accordion.css) n'est pas rattaché au rayon du bloc de base et passe ; à corriger avec la revue de l'accordéon (R5, C8)."
 
+  - id: css.graisses
+    niveau: extension
+    nature: invariant
+    regle: "Donne au texte une graisse de 400 ou de 700 (`normal`, `bold` ou `inherit` aussi) ; `bolder` et `lighter` sont refusés."
+    pourquoi: "Deux graisses se lisent à toute taille, se chargent en deux fichiers par famille et ne laissent pas la hiérarchie dépendre d'une nuance que l'écran rend mal ; `bolder` et `lighter` dépendent du parent, donc d'un contexte qu'on ne voit pas."
+    reference: interne
+    bon: "`font-weight: 700` ; `font-weight: var(--lowdit-card-title-weight, 700)`."
+    mauvais: "`font-weight: 600` ; `font-weight: 300` ; `font-weight: bolder`."
+    controle: "scripts/check-graisses.mjs"
+    contextes:
+      - { id: face-police, bloc: "^@font-face$", pourquoi: "Le descripteur `font-weight` d'un `@font-face` dit quel fichier de police sert quelle graisse ; ce n'est pas un emploi." }
+  - id: css.capitales
+    niveau: extension
+    nature: invariant
+    regle: "N'écris pas `text-transform: uppercase` et n'espace pas les lettres au-delà de `0.02em` ; une marque d'étiquette se porte par la graisse, la taille ou la couleur."
+    pourquoi: "Un texte en capitales espacées se lit plus lentement, se prononce mal avec un lecteur d'écran qui épelle certaines capitales et pèse sur un petit libellé ; le jeton `tracking-eyebrow` n'existe plus."
+    reference: interne
+    bon: "`.lowdit-eyebrow { font-weight: 700; }` ; `h5 { letter-spacing: 0.01em; }`"
+    mauvais: "`text-transform: uppercase; letter-spacing: 0.06em;`"
+    controle: "scripts/check-capitales.mjs"
+    contextes: []
+
   - id: css.gouttiere
     niveau: coeur
     regle: "Pose la gouttière de page une seule fois, avec le jeton `--lowdit-page-gutter` : la coque la met sur `main`, un `wrapper` placé dans la coque n'en ajoute pas."
