@@ -1,0 +1,14 @@
+{{- /* Le thème sombre est-il PRÉPARÉ par la marque du site ? Vrai si au moins un rôle est une paire
+       { clair: …, sombre: … } (rendue par light-dark()). Faux sinon : la marque ne change alors en rien.
+       Échoue (errorf) si une paire n'a pas ses deux côtés. Aucun paramètre. */ -}}
+{{- $m := partialCached "lowdit/marque.html" "marque" -}}
+{{- $paire := false -}}
+{{- range $nom, $v := $m.roles | default dict -}}
+  {{- if reflect.IsMap $v -}}
+    {{- if not (and (isset $v "clair") (isset $v "sombre")) -}}
+      {{- errorf "Lowdit marque : rôle « %s » en paire : clair et sombre sont requis (data/marque.yaml)" $nom -}}
+    {{- end -}}
+    {{- $paire = true -}}
+  {{- end -}}
+{{- end -}}
+{{- return $paire -}}

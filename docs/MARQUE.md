@@ -48,6 +48,15 @@ rythme:                         # facultatif → --lowdit-<jeton>
 
 **Contraste (R3, 2026-12-09)** : `data/lowdit/contraste.yaml` contrôle à la construction, entre autres, `text-subtle` sur `background` et `surface` (4,5, R3t2), `accent` sur `background` et sur `surface` et `surface` sur fond d'`accent` (4,5 : les modules lisent l'accent en texte et en fond de bouton). Une marque à l'accent pâle est refusée.
 
+**Thème sombre préparé, pas livré (BR2/charte, 2026-12-15)** : un rôle vaut une valeur simple, ou une paire
+`{ clair: …, sombre: … }` (nom de teinte, hexadécimal ou expression CSS de couleur). `css/marque.css` écrit alors
+`--lowdit-color-<rôle>: light-dark(<clair>, <sombre>)`, et `color-scheme: light dark` seulement si au moins un rôle
+est en paire ; sans paire, la sortie est identique à celle d'avant. Le contraste est mesuré dans les deux
+schémas (message « contraste a / b (sombre) = … ») : un rôle simple vaut pour les deux, donc tout rôle d'une paire
+de `contraste.yaml` doit être en paire dès que le fond l'est. Une paire sans `clair` ou sans `sombre` arrête la
+construction. Il n'y a ni bouton de bascule ni Lowdit sombre : `light-dark()` suit la préférence du système
+(Baseline « largement disponible » depuis mai 2024, MDN, 2026-12-15). Exemple : `scripts/fixtures/marques/duo.yaml`.
+
 **Échelle fermée (R3t2, 2026-12-12)** : le `rythme` est un ensemble fermé de pas nommés, et toute
 taille de texte, tout espace, rayon, durée ou courbe d'une feuille en sort. Une marque de site règle la
 valeur d'un pas ; elle n'en ajoute pas (la construction échoue sur une clé inconnue).

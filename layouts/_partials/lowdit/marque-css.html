@@ -3,16 +3,20 @@
   data/lowdit/marque.yaml du kit + data/marque.yaml du site).
   dict "part" "identite"|"rythme" → ressource css/marque.css ou css/rythme.css.
   Un rôle vaut un nom de teinte (→ var(--lowdit-<teinte>)), une valeur
-  hexadécimale ou une expression CSS.
+  hexadécimale ou une expression CSS. Thème sombre PRÉPARÉ (BR2/charte) : un rôle peut être une paire
+  { clair: …, sombre: … }, rendue par light-dark(<clair>, <sombre>) ; `color-scheme: light dark` n'est écrit
+  que si au moins un rôle est en paire. Sans paire, la sortie est celle d'avant. light-dark() prend deux couleurs (ou deux images,
+  jamais l'une et l'autre) : un rôle de dégradé comme signature reste simple, le garder en paire est inutile ici.
 */ -}}
 {{- $m := partialCached "lowdit/marque.html" "marque" -}}
+{{- $sombre := partialCached "lowdit/marque-sombre.html" "sombre" -}}
 {{- partialCached "lowdit/marque-contraste.html" "contraste" -}}
 {{- $out := false -}}
 {{- with $m -}}
   {{- $pal := .palette | default dict -}}
   {{- $lines := slice -}}
   {{- if eq $.part "identite" -}}
-    {{- $lines = $lines | append (printf "  color-scheme: %s;" (index . "color-scheme" | default "light")) -}}
+    {{- $lines = $lines | append (printf "  color-scheme: %s;" (cond $sombre "light dark" (index . "color-scheme" | default "light"))) -}}
     {{- range $k, $v := $pal }}{{ $lines = $lines | append (printf "  --lowdit-%s: %s;" $k $v) }}{{ end -}}
     {{- /* Alias dépréciés (BR2/charte) : ancien rôle → rôle qui le remplace (`highlight` est fondu dans `accent`).
            Écrits avant les rôles : une marque qui nomme encore l'ancien rôle l'emporte. À retirer quand plus aucun site ne le lit. */ -}}
@@ -21,7 +25,12 @@
     {{- end -}}
     {{- range $group, $prefix := dict "roles" "color" "polices" "font" -}}
       {{- range $k, $v := index $m $group | default dict -}}
-        {{- $v = cond (isset $pal $v) (printf "var(--lowdit-%s)" $v) $v -}}
+        {{- if reflect.IsMap $v -}}
+          {{- $c := $v.clair -}}{{- $s := $v.sombre -}}
+          {{- $v = printf "light-dark(%s, %s)" (cond (isset $pal $c) (printf "var(--lowdit-%s)" $c) $c) (cond (isset $pal $s) (printf "var(--lowdit-%s)" $s) $s) -}}
+        {{- else -}}
+          {{- $v = cond (isset $pal $v) (printf "var(--lowdit-%s)" $v) $v -}}
+        {{- end -}}
         {{- $lines = $lines | append (printf "  --lowdit-%s-%s: %s;" $prefix $k $v) -}}
       {{- end -}}
     {{- end -}}

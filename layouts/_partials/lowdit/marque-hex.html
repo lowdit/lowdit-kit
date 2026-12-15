@@ -1,9 +1,14 @@
 {{- /* Valeur hexadécimale d'un rôle (ou d'une teinte) de la marque du site,
-       "" si elle n'est pas mesurable. dict "role" "text" | dict "teinte" "night" */ -}}
+       "" si elle n'est pas mesurable. dict "role" "text" | dict "teinte" "night"
+       Un rôle en paire { clair, sombre } rend le côté du schéma demandé : "scheme" "clair" (défaut) ou "sombre". */ -}}
 {{- $m := partialCached "lowdit/marque.html" "marque" -}}
 {{- $pal := $m.palette | default dict -}}
 {{- $v := "" -}}
-{{- with .role }}{{ $v = index ($m.roles | default dict) . | default "" }}{{ end -}}
+{{- $sombre := eq (.scheme | default "clair") "sombre" -}}
+{{- with .role -}}
+  {{- $v = index ($m.roles | default dict) . | default "" -}}
+  {{- if reflect.IsMap $v }}{{ if $sombre }}{{ $v = $v.sombre }}{{ else }}{{ $v = $v.clair }}{{ end }}{{ end -}}
+{{- end -}}
 {{- with .teinte }}{{ $v = . }}{{ end -}}
 {{- $v = index $pal $v | default $v -}}
 {{- return cond (gt (len (findRE `^#[0-9a-fA-F]{6}$` $v)) 0) $v "" -}}

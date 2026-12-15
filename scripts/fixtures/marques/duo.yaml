@@ -1,0 +1,37 @@
+# Marque de fixture du thème sombre PRÉPARÉ (BR2/charte, 2026-12-15) : sert aux tests, n'est pas livrée.
+# Un rôle vaut une valeur simple, ou une paire { clair: …, sombre: … } rendue par light-dark().
+# Posée en data/marque.yaml d'un site jetable, par-dessus Lowdit. Tout rôle d'une paire de contraste.yaml
+# doit être en paire ici : sur le fond sombre, la valeur claire de Lowdit (success, warning…) ne passerait pas.
+nom: Duo
+palette:
+  nuit-profonde: "#0B1220"
+  nuit-carte: "#111A2B"
+  brume: "#F2F5FA"
+roles:
+  background: { clair: cream, sombre: nuit-profonde }
+  surface: { clair: white, sombre: nuit-carte }
+  text: { clair: night, sombre: brume }
+  text-muted: { clair: "#4a5c75", sombre: "#B8C4D6" }
+  text-subtle: { clair: neutral-700, sombre: "#A3B0C4" }
+  link: { clair: night, sombre: "#9DB9FF" }
+  link-hover: { clair: repogo-700, sombre: "#C4D4FF" }
+  accent: { clair: violet, sombre: "#A99BFF" }
+  action: { clair: sage-800, sombre: "#8FB0FF" }
+  action-foreground: { clair: white, sombre: nuit-profonde }
+  action-hover: { clair: sage-900, sombre: "#B5CBFF" }
+  focus: { clair: sage-700, sombre: "#8FB0FF" }
+  line-control: { clair: neutral-600, sombre: "#7A8AA3" }
+  success: { clair: "#1a7a52", sombre: "#5FD39B" }
+  success-line: { clair: "#239159", sombre: "#3FBF86" }
+  warning: { clair: "#8a5a00", sombre: "#F2B84B" }
+  warning-line: { clair: "#c47f00", sombre: "#D99A1E" }
+  error: { clair: ember, sombre: "#FF8A80" }
+  error-line: { clair: ember, sombre: "#FF6B60" }
+  info: { clair: "#1d5bb8", sombre: "#7FB2FF" }
+  info-line: { clair: "#3b7fdb", sombre: "#5C9BF0" }
+  data-1: { clair: violet, sombre: "#A99BFF" }
+  data-2: { clair: turquoise-700, sombre: "#3FD0BE" }
+  data-3: { clair: coral-600, sombre: "#FF8A7A" }
+  data-4: { clair: repogo, sombre: "#7FA6FF" }
+  data-5: { clair: sage-700, sombre: "#8FC0C2" }
+  data-6: { clair: neutral-600, sombre: "#A3B0C4" }

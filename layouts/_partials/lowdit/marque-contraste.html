@@ -1,16 +1,22 @@
 {{- /* Contraste des rôles de la marque du site, à la construction (sans npm).
        Échoue (errorf) si une paire de data/lowdit/contraste.yaml passe sous
-       son seuil, ou si un rôle de la paire n'est pas mesurable (hexadécimal). */ -}}
+       son seuil, ou si un rôle de la paire n'est pas mesurable (hexadécimal).
+       Si la marque prépare un thème sombre (au moins un rôle en paire { clair, sombre }),
+       chaque paire est mesurée dans les deux schémas ; un rôle simple vaut alors pour les deux. */ -}}
 {{- $c := hugo.Data.lowdit.contraste -}}
-{{- range $p := $c.paires -}}
-  {{- $fg := partial "lowdit/marque-hex.html" (dict "role" (index $p 0)) -}}
-  {{- $bg := partial "lowdit/marque-hex.html" (dict "role" (index $p 1)) -}}
-  {{- if not (and $fg $bg) -}}
-    {{- errorf "Lowdit marque : paire %s / %s non mesurable (valeur non hexadécimale) — contraste impossible" (index $p 0) (index $p 1) -}}
-  {{- end -}}
-  {{- $r := partial "lowdit/contraste-ratio.html" (dict "a" $fg "b" $bg) -}}
-  {{- $min := index $c (index $p 2) -}}
-  {{- if lt $r (sub $min 0.0001) -}}
-    {{- errorf "Lowdit marque : contraste %s / %s = %.2f, sous %v (data/marque.yaml)" (index $p 0) (index $p 1) $r $min -}}
+{{- $schemas := cond (partialCached "lowdit/marque-sombre.html" "sombre") (slice "clair" "sombre") (slice "clair") -}}
+{{- range $schema := $schemas -}}
+  {{- $etiquette := cond (eq $schema "sombre") " (sombre)" "" -}}
+  {{- range $p := $c.paires -}}
+    {{- $fg := partial "lowdit/marque-hex.html" (dict "role" (index $p 0) "scheme" $schema) -}}
+    {{- $bg := partial "lowdit/marque-hex.html" (dict "role" (index $p 1) "scheme" $schema) -}}
+    {{- if not (and $fg $bg) -}}
+      {{- errorf "Lowdit marque : paire %s / %s%s non mesurable (valeur non hexadécimale) — contraste impossible" (index $p 0) (index $p 1) $etiquette -}}
+    {{- end -}}
+    {{- $r := partial "lowdit/contraste-ratio.html" (dict "a" $fg "b" $bg) -}}
+    {{- $min := index $c (index $p 2) -}}
+    {{- if lt $r (sub $min 0.0001) -}}
+      {{- errorf "Lowdit marque : contraste %s / %s%s = %.2f, sous %v (data/marque.yaml)" (index $p 0) (index $p 1) $etiquette $r $min -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
