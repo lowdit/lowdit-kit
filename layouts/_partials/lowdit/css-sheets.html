@@ -11,7 +11,7 @@
 
   Couches (regles.yaml, css.couches-ordre) : l'ordre est déclaré une fois, en tête de la
   feuille assemblée « base » (argument "order" true, lowdit/css-bundle) :
-    @layer reset, marque, base, compositions, elements, patterns, modeles, site;
+    @layer reset, marque, base, compositions, composants, patterns, modeles, site;
   Le kit range chaque feuille dans sa couche ici, à l'assemblage : les
   feuilles sources n'écrivent jamais @layer. Une règle d'une couche plus
   haute gagne quelle que soit sa spécificité. Table cible ($layers) : la
@@ -64,7 +64,7 @@
   polices, marque, rythme, jetons (base de marque d'un document, sans
   couche). Appel public : lowdit/document-feuilles.
 */ -}}
-{{- $order := "reset, marque, base, compositions, elements, patterns, modeles, site" -}}
+{{- $order := "reset, marque, base, compositions, composants, patterns, modeles, site" -}}
 {{- $names := dict
   "fonts"  (slice "fonts")
   "tokens" (slice "marque" "rythme" "tokens/layout" "tokens/templates" "tokens/motion" "tokens/elevation")
@@ -78,9 +78,10 @@
   "tokens/layout" "marque" "tokens/templates" "marque" "tokens/motion" "marque" "tokens/elevation" "marque"
   "overgo/reset" "reset" "overgo/elements" "base" "overgo/prose" "base"
   "compositions" "compositions"
-  "lowdit-system" "elements"
-  "components/buttons" "elements" "components/card" "elements"
-  "lowdit-shell" "patterns" "components/navigation" "patterns" "components/accordion" "patterns" "components/disclosure" "patterns"
+  "lowdit-system" "composants"
+  "components/buttons" "composants" "components/card" "composants"
+  "components/navigation" "composants" "components/accordion" "composants" "components/disclosure" "composants"
+  "lowdit-shell" "patterns"
   "utils" "site"
 -}}
 {{- range index $names "site" }}{{ $layers = merge $layers (dict . "site") }}{{ end -}}
@@ -91,6 +92,11 @@
 {{- $pageSheets := slice -}}
 {{- $docSheets := slice -}}
 {{- range $f := (partialCached "lowdit/modules.html" "modules").feuilles -}}
+  {{- if eq $f.couche "elements" -}}
+    {{- /* Alias déprécié (api.json « deprecated », layer-elements) : l'ancienne couche « elements » rangeait des composants. */ -}}
+    {{- partial "lowdit/deprecated.html" (dict "id" "layer-elements" "old" (printf "la couche « elements » (feuille %s, module %s)" $f.feuille $f.module) "new" "la couche « composants »" "until" "lowdit-kit v0.4.0") -}}
+    {{- $f = merge $f (dict "couche" "composants") -}}
+  {{- end -}}
   {{- with $f.feuille -}}
     {{- if $f.document -}}
       {{- /* Document : `couche` n'est qu'un rang (ordre des liens) ; il ne

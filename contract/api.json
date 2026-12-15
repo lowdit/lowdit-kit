@@ -119,6 +119,13 @@
       "new": "[params.lowdit] model",
       "until": "v0.4.0",
       "file": "layouts/_partials/lowdit/resolve-view.html"
+    },
+    {
+      "id": "layer-elements",
+      "old": "couche « elements » (data/lowdit/modules/*.yaml, couche:)",
+      "new": "couche « composants »",
+      "until": "v0.4.0",
+      "file": "layouts/_partials/lowdit/css-sheets.html"
     }
   ],
   "removed": [
@@ -282,7 +289,7 @@
       "marque",
       "base",
       "compositions",
-      "elements",
+      "composants",
       "patterns",
       "modeles",
       "site"
@@ -300,13 +307,13 @@
       "overgo/elements": "base",
       "overgo/prose": "base",
       "compositions": "compositions",
-      "lowdit-system": "elements",
-      "components/buttons": "elements",
-      "components/card": "elements",
+      "lowdit-system": "composants",
+      "components/buttons": "composants",
+      "components/card": "composants",
       "lowdit-shell": "patterns",
-      "components/navigation": "patterns",
-      "components/accordion": "patterns",
-      "components/disclosure": "patterns",
+      "components/navigation": "composants",
+      "components/accordion": "composants",
+      "components/disclosure": "composants",
       "utils": "site",
       "views/* (feuille du modèle)": "modeles",
       "[params.lowdit] styles (feuilles du site)": "site"
