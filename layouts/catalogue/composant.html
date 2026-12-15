@@ -3,7 +3,7 @@
        Donner à l'IA (IA). Les données viennent du kit ; le site n'écrit ni HTML de composant ni CSS. */ -}}
 {{ define "main" }}
 {{- $c := index (where hugo.Data.lowdit.composants.composants "ancre" .Params.composant) 0 }}
-{{- $apercu := site.GetPage (printf "/composants/apercu-%s" $c.ancre) }}
+{{- $apercu := site.GetPage (partial "lowdit/catalogue/chemin.html" (printf "composants/apercu-%s" $c.ancre)) }}
 <div class="lowdit-doc">
   {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" "Composants" "pages" (where .CurrentSection.Pages "Layout" "!=" "apercu").ByWeight) }}
 <article class="lowdit-doc__article">

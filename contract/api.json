@@ -9,7 +9,13 @@
     "_markup/render-table.html",
     "catalogue/composants.html",
     "catalogue/composant.html",
-    "catalogue/apercu.html"
+    "catalogue/apercu.html",
+    "catalogue/accueil.html",
+    "catalogue/marque.html",
+    "catalogue/marque-page.html",
+    "catalogue/regles.html",
+    "catalogue/controles.html",
+    "catalogue/modele.html"
   ],
   "blocks": [
     "title",
@@ -74,7 +80,12 @@
     "lowdit/document-assemble",
     "lowdit/catalogue/instruments",
     "lowdit/catalogue/marques",
-    "lowdit/catalogue/regles-liees"
+    "lowdit/catalogue/regles-liees",
+    "lowdit/catalogue/chemin",
+    "lowdit/catalogue/marque-roles",
+    "lowdit/catalogue/marque-contraste",
+    "lowdit/catalogue/marque-polices",
+    "lowdit/catalogue/marque-echelle"
   ],
   "params": [
     "logo",

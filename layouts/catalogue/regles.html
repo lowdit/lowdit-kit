@@ -1,0 +1,68 @@
+{{- /* Règles du kit : data/lowdit/regles.yaml, regroupées par domaine (le mot
+       avant le point de l'id), un tableau par domaine, une ancre par règle. */ -}}
+{{ define "main" }}
+{{- $d := hugo.Data.lowdit.regles -}}
+{{- $regles := $d.regles -}}
+{{- $refs := $d.references | default dict -}}
+{{- $domaines := slice -}}
+{{- range $regles }}{{ $x := index (split .id ".") 0 }}{{ if not (in $domaines $x) }}{{ $domaines = $domaines | append $x }}{{ end }}{{ end -}}
+{{- $nc := len (where $regles "niveau" "coeur") -}}
+{{- $ne := len (where $regles "niveau" "extension") -}}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  <article class="lowdit-doc__article">
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  <p><strong>{{ len $regles }} règles</strong> : {{ $nc }} cœur{{ with .Params.plafonds }} sur {{ .coeur }} au plus{{ end }}, {{ $ne }} extension{{ with .Params.plafonds }} sur {{ .extension }} au plus{{ end }}.</p>
+  <nav aria-labelledby="domaines">
+    <h2 id="domaines">Domaines</h2>
+    <ul>
+      {{- range $domaines }}
+      {{- $x := . }}{{ $n := 0 }}{{ range $regles }}{{ if hasPrefix .id (printf "%s." $x) }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+      <li><a href="#domaine-{{ $x }}">{{ $x }}</a> ({{ $n }})</li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- range $domaines }}
+  {{- $x := . }}
+  <section aria-labelledby="domaine-{{ $x }}">
+    <h2 id="domaine-{{ $x }}">{{ $x }}</h2>
+    <div data-defile tabindex="0" role="region" aria-labelledby="domaine-{{ $x }}">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Id</th>
+          <th scope="col">Niveau</th>
+          <th scope="col">Règle et pourquoi</th>
+          <th scope="col">Référence, contrôle, écart</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range $regles }}{{ if hasPrefix .id (printf "%s." $x) }}
+        <tr id="{{ replace .id "." "-" }}">
+          <th scope="row"><code>{{ .id }}</code></th>
+          <td>{{ cond (eq .niveau "coeur") "cœur" .niveau }}</td>
+          <td>{{ .regle | markdownify }}<br><strong>Pourquoi :</strong> {{ .pourquoi | markdownify }}</td>
+          {{- $ref := .reference }}
+          <td><strong>Référence :</strong> {{ with index $refs $ref }}<a href="{{ . }}">{{ $ref }}</a>{{ else }}{{ $ref }}{{ end }}<br>
+            <strong>Contrôle :</strong> {{ with .controle }}<code>{{ . }}</code>{{ else }}aucun{{ end }}
+            {{- with .ecart }}<br><strong>Écart :</strong> {{ . | markdownify }}{{ end }}</td>
+        </tr>
+        {{- end }}{{ end }}
+      </tbody>
+    </table>
+    </div>
+  </section>
+  {{- end }}
+  {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
+  </article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

@@ -2,7 +2,7 @@
        public avec chaque jeu d'arguments, sans recopier de HTML (produit.sans-copie).
        Arguments : dict "composant" <entrée de composants.yaml> "heading" <h2…h6, facultatif>.
        « heading » remplace le niveau de titre des démonstrations qui en ont un (le niveau dépend de la page qui affiche).
-       « page » (chemin) se résout dans le site qui affiche.
+       « page » (chemin) se résout dans le site qui affiche ; si le catalogue est activé sous un chemin (/ds/), le chemin du catalogue est essayé ensuite.
        Un partial ou une page introuvable arrête la construction. */ -}}
 {{- $c := .composant -}}
 {{- $h := .heading -}}
@@ -15,7 +15,7 @@
   {{- range $c.demos }}
   {{- $args := . }}
   {{- if and $h (isset . "heading") }}{{ $args = merge $args (dict "heading" $h) }}{{ end }}
-  {{- with .page }}{{ $chemin := . }}{{ with site.GetPage $chemin }}{{ $args = merge $args (dict "page" .) }}{{ else }}{{ errorf "Lowdit : page de démonstration introuvable %q" $chemin }}{{ end }}{{ end }}
+  {{- with .page }}{{ $chemin := . }}{{ $trouvee := site.GetPage $chemin }}{{ if and (not $trouvee) site.Params.lowdit.catalogue }}{{ $trouvee = site.GetPage (partial "lowdit/catalogue/chemin.html" (strings.TrimPrefix "/" $chemin)) }}{{ end }}{{ with $trouvee }}{{ $args = merge $args (dict "page" .) }}{{ else }}{{ errorf "Lowdit : page de démonstration introuvable %q" $chemin }}{{ end }}{{ end }}
   <div>{{ partial $p $args }}</div>
   {{- end }}
 </div>

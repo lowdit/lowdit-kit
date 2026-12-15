@@ -1,0 +1,4 @@
+{{- /* Chemin de page d'une page du catalogue, ex. "regles" -> "/regles" ou "/ds/regles" selon
+       [params.lowdit.catalogue] chemin. Argument : le nom de la section ou de la page, sans barre. Retourne le chemin. */ -}}
+{{- $r := strings.Trim (site.Params.lowdit.catalogue.chemin | default "") "/" -}}
+{{- return (cond (eq $r "") (printf "/%s" .) (printf "/%s/%s" $r .)) -}}

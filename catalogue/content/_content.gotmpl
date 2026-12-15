@@ -5,11 +5,23 @@
 {{- with site.Params.lowdit.catalogue -}}
 {{- $racine := strings.Trim (.chemin | default "") "/" -}}
 {{- $p := cond (eq $racine "") "" (printf "%s/" $racine) -}}
-{{- $.AddPage (dict "path" (printf "%scomposants" $p) "kind" "section" "title" "Composants" "type" "catalogue" "layout" "composants") -}}
+{{- $.AddPage (dict "path" (printf "%scomposants" $p) "kind" "section" "title" "Composants" "weight" 3 "type" "catalogue" "layout" "composants") -}}
 {{- range $i, $c := hugo.Data.lowdit.composants.composants }}
   {{- $.AddPage (dict "path" (printf "%scomposants/%s" $p $c.ancre) "title" $c.nom "kind" "page" "type" "catalogue" "layout" "composant" "weight" (add $i 1)
       "params" (dict "composant" $c.ancre "description" ($c.role | plainify))) }}
   {{- $.AddPage (dict "path" (printf "%scomposants/apercu-%s" $p $c.ancre) "title" (printf "Aperçu : %s" $c.nom) "kind" "page" "type" "catalogue" "layout" "apercu"
       "params" (dict "composant" $c.ancre)) }}
+{{- end }}
+{{- /* Les autres sections du catalogue : lues des données du kit (regles.yaml, marque.yaml, modules/*.yaml,
+       scripts/). Le site peut les surcharger par un fichier de même chemin (introduction, plafonds, « non couvert »). */ -}}
+{{- if $racine }}
+  {{- $.AddPage (dict "path" $racine "kind" "section" "title" (.titre | default site.Title) "type" "catalogue" "layout" "accueil") }}
+{{- end }}
+{{- $.AddPage (dict "path" (printf "%sregles" $p) "kind" "section" "title" "Règles" "type" "catalogue" "layout" "regles" "weight" 1 "description" "Toutes les règles techniques du kit, lues dans data/lowdit/regles.yaml.") }}
+{{- $.AddPage (dict "path" (printf "%scontroles" $p) "kind" "section" "title" "Contrôles" "type" "catalogue" "layout" "controles" "weight" 5 "description" "Les contrôles du kit, ce que chacun vérifie, et la règle qu'il garde.") }}
+{{- $.AddPage (dict "path" (printf "%smodele" $p) "kind" "section" "title" "Modèle" "type" "catalogue" "layout" "modele" "weight" 4 "description" "Le parcours de démonstration de chaque modèle, lu dans l'inscription de son module.") }}
+{{- $.AddPage (dict "path" (printf "%smarque" $p) "kind" "section" "title" "Marque" "type" "catalogue" "layout" "marque" "weight" 2 "description" "La marque active du site, ses rôles de couleur, son échelle et ses contrastes mesurés.") }}
+{{- range $i, $m := slice (dict "id" "couleurs" "nom" "Couleurs" "d" "Les rôles de couleur de la marque active et leurs contrastes mesurés.") (dict "id" "typographie" "nom" "Typographie" "d" "Les polices par rôle et l'échelle fermée du texte.") (dict "id" "espacement" "nom" "Espacement" "d" "Le pas d'espace, la gouttière, les rayons, le mouvement et les largeurs de page.") (dict "id" "logos" "nom" "Logos" "d" "Le logo de la marque active en situation : fond d'accent, surface, fond de page.") }}
+  {{- $.AddPage (dict "path" (printf "%smarque/%s" $p $m.id) "kind" "page" "title" $m.nom "type" "catalogue" "layout" "marque-page" "weight" (add $i 1) "params" (dict "partie" $m.id "description" $m.d) "description" $m.d) }}
 {{- end }}
 {{- end -}}

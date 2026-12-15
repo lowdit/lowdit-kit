@@ -1,0 +1,27 @@
+{{- /* Rôles de couleur de la marque active. Contexte : lowdit/marque-mesures. */ -}}
+{{- $m := . -}}
+<section aria-labelledby="roles">
+  <h2 id="roles">Rôles de couleur</h2>
+  <div data-defile tabindex="0" role="region" aria-labelledby="roles">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Rôle</th>
+        <th scope="col">Valeur écrite</th>
+        <th scope="col">Hexadécimal</th>
+        <th scope="col">Échantillon</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $m.roles }}
+      <tr id="role-{{ .nom }}">
+        <th scope="row"><code>{{ .nom }}</code></th>
+        <td><code>{{ .valeur }}</code></td>
+        <td>{{ with .hex }}<code>{{ . }}</code>{{ else }}non mesurable{{ end }}</td>
+        <td>{{ with .hex }}<svg width="48" height="24" viewBox="0 0 48 24" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="47" height="23" fill="{{ . }}" stroke="currentColor"/></svg>{{ else }}aucun{{ end }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+  </div>
+</section>

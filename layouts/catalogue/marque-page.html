@@ -1,0 +1,45 @@
+{{- /* Une des cinq parties de /marque/ (`partie:` dans le front matter). Les mesures viennent du kit
+       (lowdit/marque-mesures) ; le site n'écrit ni composant ni CSS. */ -}}
+{{ define "main" }}
+{{- $m := partial "lowdit/marque-mesures.html" . -}}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  <article class="lowdit-doc__article">
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  {{- if eq .Params.partie "couleurs" }}
+  {{ partial "lowdit/catalogue/marque-roles.html" $m }}
+  {{ partial "lowdit/catalogue/marque-contraste.html" $m }}
+  {{- else if eq .Params.partie "typographie" }}
+  {{ partial "lowdit/catalogue/marque-polices.html" $m }}
+  {{ partial "lowdit/catalogue/marque-echelle.html" (dict "m" $m "prefixes" (slice "type" "line" "tracking" "measure") "id" "echelle-texte" "titre" "Échelle du texte" "intro" "Tailles, interlignes, approche et longueur de ligne : la liste fermée du texte. Une feuille ne lit qu'un de ces pas.") }}
+  {{- else if eq .Params.partie "espacement" }}
+  {{ partial "lowdit/catalogue/marque-echelle.html" (dict "m" $m "prefixes" (slice "space" "page" "radius") "id" "echelle-espace" "titre" "Espace, gouttière et rayons" "intro" "Le pas d'espace (`space-unit`) donne tous les espaces par multiples entiers ; la gouttière de page et les rayons complètent la liste.") }}
+  {{ partial "lowdit/catalogue/marque-echelle.html" (dict "m" $m "prefixes" (slice "ease" "duration") "id" "echelle-mouvement" "titre" "Mouvement" "intro" "Courbe et durées des transitions.") }}
+  <section aria-labelledby="largeurs">
+    <h2 id="largeurs">Largeurs de page</h2>
+    {{- range where hugo.Data.lowdit.regles.regles "id" "css.largeurs" }}
+    <p>{{ .regle | markdownify }}</p>
+    <p>Contrôle : <code>{{ .controle }}</code>.</p>
+    {{- end }}
+  </section>
+  {{- else if eq .Params.partie "logos" }}
+  <section aria-labelledby="logo-situations">
+    <h2 id="logo-situations">Le logo en situation</h2>
+    <div class="bande" data-surface="accent"><p>{{ partial "lowdit/logo.html" . }}</p></div>
+    <div class="bande"><p>{{ partial "lowdit/logo.html" . }}</p></div>
+    <p>{{ partial "lowdit/logo.html" . }}</p>
+    {{ partial "lowdit/catalogue/marques.html" . }}
+  </section>
+  {{- end }}
+</div>
+  </article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

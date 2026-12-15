@@ -6,7 +6,7 @@
   {{- range . }}
   {{- $id := . }}
   {{- with index (where $regles "id" $id) 0 }}
-  <li><a href="{{ (site.GetPage "/regles").RelPermalink }}#{{ replace .id "." "-" }}"><code>{{ .id }}</code></a> ({{ cond (eq .niveau "coeur") "cœur" .niveau }}) : contrôle {{ with .controle }}<code>{{ . }}</code>{{ else }}aucun{{ end }}.</li>
+  <li><a href="{{ (site.GetPage (partial "lowdit/catalogue/chemin.html" "regles")).RelPermalink }}#{{ replace .id "." "-" }}"><code>{{ .id }}</code></a> ({{ cond (eq .niveau "coeur") "cœur" .niveau }}) : contrôle {{ with .controle }}<code>{{ . }}</code>{{ else }}aucun{{ end }}.</li>
   {{- else }}
   {{- errorf "Catalogue : règle inconnue %q (data/lowdit/regles.yaml du kit)" $id }}
   {{- end }}

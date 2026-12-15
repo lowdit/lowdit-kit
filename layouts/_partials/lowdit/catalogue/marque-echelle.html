@@ -1,0 +1,30 @@
+{{- /* Pas de l'échelle fermée dont la clé commence par un des préfixes. Arguments : m, prefixes, id, titre, intro. */ -}}
+{{- $m := .m -}}
+<section aria-labelledby="{{ .id }}">
+  <h2 id="{{ .id }}">{{ .titre }}</h2>
+  <p>{{ .intro | markdownify }}</p>
+  <div data-defile tabindex="0" role="region" aria-labelledby="{{ .id }}">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Pas</th>
+        <th scope="col">Variable CSS</th>
+        <th scope="col">Valeur</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- $px := .prefixes }}
+    {{- range $k, $v := $m.rythme }}
+    {{- $garde := false }}{{ range $px }}{{ if or (eq $k .) (hasPrefix $k (printf "%s-" .)) }}{{ $garde = true }}{{ end }}{{ end }}
+    {{- if $garde }}
+      <tr>
+        <th scope="row"><code>{{ $k }}</code></th>
+        <td><code>--lowdit-{{ $k }}</code></td>
+        <td><code>{{ $v }}</code></td>
+      </tr>
+      {{- end }}
+      {{- end }}
+    </tbody>
+  </table>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+{{- /* Accueil du site du DS : ce qu'est le site, ses zones (les sections qui
+       existent), ses instruments. Remplit le bloc « main » de la coque du kit. */ -}}
+{{ define "main" }}
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  <section aria-labelledby="zones">
+    <h2 id="zones">Zones</h2>
+    <ul>
+      {{- range site.Sections.ByWeight }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> : {{ .Description }}</li>
+      {{- end }}
+    </ul>
+  </section>
+  {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
+{{ end }}

@@ -1,0 +1,75 @@
+{{- /* Parcours de démonstration : clé `demonstration:` de chaque
+       data/lowdit/modules/<module>.yaml (aujourd'hui repogo, modèle rapport).
+       Une table par page, le plan de ses régions en liste ordonnée. Chemins en
+       texte : le site du rapport n'est servi nulle part (pas de lien mort). */ -}}
+{{ define "main" }}
+{{- $ex := site.Params.lowdit.catalogue.exemples | default "" -}}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  <article class="lowdit-doc__article">
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  {{- range $module, $m := hugo.Data.lowdit.modules }}
+  {{- with $m.demonstration }}
+  {{- $d := . }}
+  <section aria-labelledby="{{ $d.modele }}-{{ .role }}">
+    <h2 id="modele-{{ .modele }}">Modèle <code>{{ .modele }}</code></h2>
+    <p><strong>Intention :</strong> {{ .intention }}</p>
+    <ul>
+      <li>Module : <code>{{ $module }}</code> (<code>data/lowdit/modules/{{ $module }}.yaml</code>, clé <code>demonstration:</code>).</li>
+      <li>Marques : {{ range $i, $x := .marques }}{{ if $i }}, {{ end }}<code>{{ $x }}</code>{{ end }}.</li>
+      <li>Composants posés par les gabarits du modèle : {{ range $i, $x := .composants }}{{ if $i }}, {{ end }}<code>{{ $x }}</code>{{ end }}.</li>
+      {{- with .etats }}
+      <li>États montrés : {{ range $i, $x := . }}{{ if $i }}, {{ end }}<code>{{ $x }}</code>{{ end }}.</li>
+      {{- end }}
+      <li>Parcours : {{ len .pages }} pages.</li>
+    </ul>
+    {{- if $ex }}
+    <div class="bande">
+      <p><strong>Voir les vraies pages du modèle <code>{{ .modele }}</code> :</strong>
+        {{- $modele := .modele }}
+        {{- range $i, $x := site.Params.lowdit.catalogue.marques }}{{ if $i }} · {{ else }} {{ end }}<a href="{{ printf "%s%s/%s/" $ex $modele (.id | default "lowdit") }}">sous {{ .nom }}</a>{{ end }}.</p>
+    </div>
+    {{- end }}
+    {{- range .pages }}
+    <h3 id="{{ $d.modele }}-{{ .role }}">Page {{ .role }}</h3>
+    {{- if $ex }}
+    {{- $rel := cond (eq (site.Params.lowdit.marque | default "") "") "lowdit" site.Params.lowdit.marque }}
+    {{ partial "components/apercu.html" (dict "src" (printf "%s%s/%s%s" $ex $d.modele $rel .chemin) "titre" (printf "Modèle %s, page %s" $d.modele .role) "id" (printf "largeur-%s-%s" $d.modele .role)) }}
+    {{- end }}
+    <div data-defile tabindex="0" role="region" aria-labelledby="{{ $d.modele }}-{{ .role }}">
+    <table>
+      <tbody>
+        <tr><th scope="row">Rôle</th><td><code>{{ .role }}</code></td></tr>
+        <tr><th scope="row">Chemin</th><td><code>{{ .chemin }}</code>{{ if not $ex }} (texte : site non servi){{ end }}</td></tr>
+        <tr><th scope="row">Largeur</th><td><code>{{ .largeur }}</code></td></tr>
+        <tr><th scope="row">Titres attendus</th><td>{{ range $i, $x := .titres }}{{ if $i }}<br>{{ end }}{{ $x }}{{ end }}</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Plan des régions, dans l'ordre de la page :</p>
+    <ol>
+      {{- range .regions }}
+      <li><code>{{ . }}</code></li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </section>
+  {{- end }}
+  {{- end }}
+  <section aria-labelledby="preuves">
+    <h2 id="preuves">Ce qui garde un parcours</h2>
+    {{ partial "lowdit/catalogue/regles-liees.html" .Params.regles }}
+  </section>
+  {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
+  </article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

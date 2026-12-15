@@ -1,0 +1,46 @@
+{{- /* Marque active du site, lue par lowdit/marque-mesures (partial public du
+       kit) : rôles de couleur, polices, échelle fermée (rythme), contrastes
+       mesurés au build. Échantillon : un rectangle SVG peint par l'attribut
+       fill (attribut de présentation, ni feuille ni style). */ -}}
+{{ define "main" }}
+{{- $m := partial "lowdit/marque-mesures.html" . -}}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  <article class="lowdit-doc__article">
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  <p>Marque active : <strong>{{ $m.nom }}</strong>. {{ len $m.roles }} rôles de couleur, {{ len $m.rythme }} pas d'échelle, {{ len $m.contraste }} paires de contraste.</p>
+  <section aria-labelledby="affiche">
+    <h2 id="affiche">Affiche</h2>
+    <p>La marque en situation : le logo et le titre sur un aplat d'accent, sur une surface, puis sur le fond de la page. Les couleurs viennent des rôles, contrôlés en contraste.</p>
+    <div class="bande" data-surface="accent">
+      <p>{{ partial "lowdit/logo.html" . }}</p>
+      <p>{{ $m.nom }} : une donnée entre dans un gabarit et devient une page.</p>
+    </div>
+    <div class="bande">
+      <p>{{ partial "lowdit/logo.html" . }}</p>
+      <p>{{ $m.nom }} : une donnée entre dans un gabarit et devient une page.</p>
+    </div>
+    <p>{{ partial "lowdit/logo.html" . }}</p>
+    {{ partial "lowdit/catalogue/marques.html" . }}
+  </section>
+  <section aria-labelledby="parties">
+    <h2 id="parties">La marque en cinq pages</h2>
+    <ul>
+      {{- range .Pages.ByWeight }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> : {{ .Description }}</li>
+      {{- end }}
+    </ul>
+  </section>
+  {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
+  </article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

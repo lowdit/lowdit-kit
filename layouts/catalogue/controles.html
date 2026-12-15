@@ -1,0 +1,84 @@
+{{- /* Contrôles du kit v1 : chaque scripts/check-*.mjs du kit (monté par le kit
+       sous assets/lowdit-kit/scripts). Ce qu'il vérifie : le premier paragraphe
+       de son commentaire d'en-tête. Règles gardées : celles de regles.yaml dont
+       le contrôle cite le script, et les id que l'en-tête cite. */ -}}
+{{ define "main" }}
+{{- $regles := hugo.Data.lowdit.regles.regles -}}
+{{- $ids := slice -}}{{- range $regles }}{{ $ids = $ids | append .id }}{{ end -}}
+{{- $scripts := slice -}}
+{{- range resources.Match "lowdit-kit/scripts/check-*.mjs" }}{{ if not (strings.HasSuffix .Name ".test.mjs") }}{{ $scripts = $scripts | append . }}{{ end }}{{ end -}}
+{{- if not $scripts }}{{ errorf "Catalogue : aucun contrôle lu dans le kit (montage assets/lowdit-kit/scripts)" }}{{ end -}}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  <article class="lowdit-doc__article">
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  <section aria-labelledby="scripts">
+    <h2 id="scripts">Scripts du kit</h2>
+    <p>{{ len $scripts }} scripts. « Test » : le script a son fichier <code>.test.mjs</code>, lancé par <code>node --test scripts/</code>.</p>
+    <div data-defile tabindex="0" role="region" aria-labelledby="scripts">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Script</th>
+          <th scope="col">Ce qu'il vérifie (en-tête du script)</th>
+          <th scope="col">Règles gardées</th>
+          <th scope="col">Test</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range $scripts }}
+        {{- $nom := path.Base .Name }}
+        {{- /* Premier paragraphe du commentaire d'en-tête (après le shebang). */}}
+        {{- $lignes := slice }}{{ $vu := false }}{{ $fin := false }}
+        {{- range split .Content "\n" }}
+          {{- if $fin }}{{ continue }}{{ end }}
+          {{- $l := strings.TrimSpace . }}
+          {{- if hasPrefix $l "#!" }}{{ continue }}{{ end }}
+          {{- if or (hasPrefix $l "/*") (hasPrefix $l "*") (hasPrefix $l "//") }}
+            {{- $t := $l | replaceRE `^(/\*\*?|\*/|\*|//)\s?` "" | replaceRE `\s*\*/$` "" | strings.TrimSpace }}
+            {{- if $t }}{{ $lignes = $lignes | append $t }}{{ $vu = true }}{{ else if $vu }}{{ $fin = true }}{{ end }}
+            {{- if hasSuffix $l "*/" }}{{ $fin = true }}{{ end }}
+          {{- else }}{{ $fin = true }}{{ end }}
+        {{- end }}
+        {{- $entete := delimit $lignes " " }}
+        {{- $gardees := slice }}
+        {{- range $regles }}{{ if and .controle (strings.Contains .controle (printf "scripts/%s" $nom)) }}{{ $gardees = $gardees | append .id }}{{ end }}{{ end }}
+        {{- range findRE `[a-z0-9]+\.[a-z][a-z0-9-]+` .Content }}{{ if and (in $ids .) (not (in $gardees .)) }}{{ $gardees = $gardees | append . }}{{ end }}{{ end }}
+        <tr id="{{ strings.TrimSuffix ".mjs" $nom }}">
+          <th scope="row"><code>{{ $nom }}</code></th>
+          <td>{{ with $entete }}{{ . | htmlEscape | replaceRE "`([^`]+)`" "<code>$1</code>" | safeHTML }}{{ else }}non documenté{{ end }}</td>
+          <td>{{ with $gardees }}{{ range $i, $x := . }}{{ if $i }}, {{ end }}<a href="{{ (site.GetPage (partial "lowdit/catalogue/chemin.html" "regles")).RelPermalink }}#{{ replace $x "." "-" }}"><code>{{ $x }}</code></a>{{ end }}{{ else }}aucune règle ne le cite{{ end }}</td>
+          <td>{{ if resources.Get (printf "lowdit-kit/scripts/%s" (replace $nom ".mjs" ".test.mjs")) }}oui{{ else }}non{{ end }}</td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+    </div>
+  </section>
+  <section aria-labelledby="test-all">
+    <h2 id="test-all">Sondes et test-all</h2>
+    <p>Les <strong>sondes</strong> (<code>check-sondes.mjs</code>) ouvrent les pages construites dans Chrome sans interface : largeur d'écran, clavier, sans JavaScript, mouvement réduit, couleurs forcées. <code>test-all.sh</code> (dépôt <code>lowdit-univers</code>) enchaîne tous ces contrôles sur l'univers et imprime ses instruments.</p>
+  </section>
+  {{- with .Params.non_couvert }}
+  <section aria-labelledby="non-couvert">
+    <h2 id="non-couvert">Non couvert</h2>
+    <ul>
+      {{- range . }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
+  </article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

@@ -1,0 +1,19 @@
+{{- /* Polices de la marque active. Contexte : lowdit/marque-mesures. */ -}}
+{{- $m := . -}}
+{{- with $m.polices }}
+<section aria-labelledby="polices">
+  <h2 id="polices">Polices</h2>
+  <div data-defile tabindex="0" role="region" aria-labelledby="polices">
+  <table>
+    <thead>
+      <tr><th scope="col">Rôle</th><th scope="col">Pile de polices</th></tr>
+    </thead>
+    <tbody>
+      {{- range $k, $v := . }}
+      <tr><th scope="row"><code>{{ $k }}</code></th><td><code>{{ $v }}</code></td></tr>
+      {{- end }}
+    </tbody>
+  </table>
+  </div>
+</section>
+{{- end }}
