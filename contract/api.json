@@ -117,7 +117,7 @@
     "--lowdit-button-padding-inline": "marge latérale du bouton ; repli 1.125rem",
     "--lowdit-button-radius": "rayon du bouton ; repli --lowdit-radius-md",
     "--lowdit-button-font-size": "taille du texte du bouton ; repli --lowdit-type-sm",
-    "--lowdit-button-font-weight": "graisse du texte du bouton ; repli 600",
+    "--lowdit-button-font-weight": "graisse du texte du bouton ; repli 700",
     "--lowdit-button-border-width": "épaisseur de bordure du bouton ; repli 2px",
     "--lowdit-button-focus-offset": "décalage du contour de focus du bouton ; repli 2px",
     "--lowdit-button-bg": "fond de repos de la variante ; repli selon la variante (action pour primary, surface pour ghost)",

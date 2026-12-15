@@ -58,7 +58,7 @@ valeur d'un pas ; elle n'en ajoute pas (la construction échoue sur une clé inc
 | espaces | `space-unit` (fluide) et `page-gutter` ; pas dérivés `space-1` à `space-7` (`tokens/layout.css`) |
 | rayons | `radius-sm`, `radius-md`, `radius-lg` |
 | mouvement | `duration-micro`, `duration-ui`, `ease-out` |
-| lecture | `measure`, `line-tight`, `line-body`, `tracking-tight`, `tracking-eyebrow`, `tracking-label` |
+| lecture | `measure`, `line-tight`, `line-body`, `tracking-tight` |
 
 Exemple : une marque aux angles plus doux écrit `rythme: { radius-md: "10px" }` ; `radius-xl` est refusé.
 Le cliquet `scripts/check-litteraux.mjs` interdit d'ajouter une taille ou un rayon littéral.

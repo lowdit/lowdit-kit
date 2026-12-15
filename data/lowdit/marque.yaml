@@ -110,8 +110,6 @@ rythme:
   line-tight: "1.12"
   line-body: "1.55"
   tracking-tight: "-0.02em"
-  tracking-eyebrow: "0.06em"
-  tracking-label: "0.04em"
   ease-out: "cubic-bezier(0.22, 1, 0.36, 1)"
   duration-micro: "120ms"
   duration-ui: "200ms"

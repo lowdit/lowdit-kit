@@ -17,7 +17,7 @@
   padding-block: 0;
   padding-inline: var(--lowdit-button-padding-inline, 1.125rem);
   font-size: var(--lowdit-button-font-size, var(--lowdit-type-sm));
-  font-weight: var(--lowdit-button-font-weight, 600);
+  font-weight: var(--lowdit-button-font-weight, 700);
   line-height: 1;
   text-align: center;
   text-decoration: none;

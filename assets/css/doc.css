@@ -17,11 +17,11 @@
 
 .lowdit-doc__label {
   margin: 0 0 var(--lowdit-space-2);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .lowdit-doc [aria-current="page"] {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 @media (min-width: 80rem) {

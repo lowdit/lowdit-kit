@@ -196,7 +196,7 @@ regles:
     niveau: extension
     nature: invariant
     regle: "N'écris pas `text-transform: uppercase` et n'espace pas les lettres au-delà de `0.02em` ; une marque d'étiquette se porte par la graisse, la taille ou la couleur."
-    pourquoi: "Un texte en capitales espacées se lit plus lentement, se prononce mal avec un lecteur d'écran qui épelle certaines capitales et pèse sur un petit libellé ; le jeton `tracking-eyebrow` n'existe plus."
+    pourquoi: "Un texte en capitales espacées se lit plus lentement et se tasse en bloc visuel sur un petit libellé ; les jetons `tracking-eyebrow` et `tracking-label` n'existent plus."
     reference: interne
     bon: "`.lowdit-eyebrow { font-weight: 700; }` ; `h5 { letter-spacing: 0.01em; }`"
     mauvais: "`text-transform: uppercase; letter-spacing: 0.06em;`"

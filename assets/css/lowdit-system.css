@@ -11,8 +11,6 @@
 .lowdit-eyebrow {
   font-size: var(--lowdit-type-xs);
   font-weight: 700;
-  letter-spacing: var(--lowdit-tracking-eyebrow, 0.06em);
-  text-transform: uppercase;
   margin: 0 0 var(--lowdit-space-3);
 }
 

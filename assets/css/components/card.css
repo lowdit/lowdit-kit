@@ -124,8 +124,6 @@
   margin-block-end: 0.4rem;
   font-size: var(--lowdit-type-xs);
   font-weight: 700;
-  letter-spacing: var(--lowdit-tracking-label, 0.04em);
-  text-transform: uppercase;
   color: color-mix(in srgb, var(--lowdit-color-text) 62%, var(--lowdit-color-text-subtle));
 }
 
