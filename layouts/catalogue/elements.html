@@ -1,0 +1,32 @@
+{{- /* Modèle catalogue : page Éléments (data/lowdit/elements.yaml). Chaque élément est rendu en vraies
+       balises, à partir d'un exemple Markdown ; la doc (balises, feuille) est repliée. */ -}}
+{{ define "main" }}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  <article class="lowdit-doc__article">
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  {{- range hugo.Data.lowdit.elements.elements }}
+  <section aria-labelledby="element-{{ .ancre }}">
+    <h2 id="element-{{ .ancre }}">{{ .nom }}</h2>
+    <p>{{ .role | markdownify }}</p>
+    <div class="lowdit-body">{{ .exemple | markdownify }}{{ with .html }}{{ . | safeHTML }}{{ end }}</div>
+    <details>
+      <summary>Balises et feuille</summary>
+      <p>Balises : {{ range $i, $b := .balises }}{{ if $i }}, {{ end }}<code>{{ $b }}</code>{{ end }}.</p>
+      <p>Feuille : <code>{{ .feuille }}</code>.</p>
+    </details>
+  </section>
+  {{- end }}
+  {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
+  </article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

@@ -1,0 +1,73 @@
+# Éléments du kit : les balises HTML natives habillées sans classe (couche CSS « base »).
+# Lue par la page Éléments du modèle catalogue (layouts/catalogue/elements.html).
+# « exemple » : du Markdown (rendu en vraies balises) ; « html » : les balises que le Markdown ne sait pas écrire
+# (dl, small, abbr, mark, kbd), seulement des balises natives sans classe ;
+# « balises » : ce que la feuille habille ; « feuille » : où.
+# Plafond : un élément n'a pas de classe ; une balise qui en porte une est un composant.
+elements:
+  - nom: Titres
+    ancre: titres
+    balises: [h1, h2, h3, h4, h5, h6]
+    feuille: assets/css/overgo/elements.css
+    role: "Six niveaux, taille fluide prise dans l'échelle de la marque, jamais sautés. Le h1 est le titre de la page, un seul."
+    exemple: |
+      ### Un titre de niveau 3
+      Le texte qui suit garde son interligne et son espace.
+
+      #### Un titre de niveau 4
+      Chaque niveau est un pas de l'échelle, jamais une taille libre.
+
+      ##### Un titre de niveau 5
+      ###### Un titre de niveau 6
+  - nom: Texte et liens
+    ancre: texte
+    balises: [p, a, strong, em, small, mark, abbr]
+    feuille: assets/css/overgo/elements.css
+    role: "Le texte courant tient sur 45 à 75 caractères ; un lien se lit sans la couleur seule."
+    exemple: |
+      Une **donnée** entre dans un gabarit et devient une page : [lire la règle](https://example.org/). Le texte garde sa mesure, quelle que soit la largeur de l'écran.
+    html: '<p><small>Petit texte pour une précision.</small> Un terme <abbr title="Design system">DS</abbr> et un mot <mark>marqué</mark>.</p>'
+  - nom: Listes
+    ancre: listes
+    balises: [ul, ol, dl, li, dt, dd]
+    feuille: assets/css/overgo/elements.css
+    role: "Puces, numéros et définitions ; l'espace entre les éléments est celui de la marque."
+    exemple: |
+      - Un premier point, court.
+      - Un deuxième point, avec un [lien](https://example.org/).
+          - Un point imbriqué.
+
+      1. Première étape.
+      2. Deuxième étape.
+
+    html: "<dl><dt>Rôle</dt><dd>L'usage d'une couleur, jamais la teinte elle-même.</dd></dl>"
+  - nom: Citation et figure
+    ancre: citation
+    balises: [blockquote, figure, figcaption]
+    feuille: assets/css/overgo/elements.css
+    role: "Une citation se distingue par sa mise en retrait, pas par une couleur seule."
+    exemple: |
+      > La marque habille, le modèle compose, le site choisit.
+  - nom: Code
+    ancre: code
+    balises: [code, kbd, samp, pre]
+    feuille: assets/css/overgo/elements.css
+    role: "Chasse fixe ; un nom long revient à la ligne, un bloc défile sans élargir la page."
+    exemple: |
+      Appeler `lowdit/logo.html` dans un gabarit.
+
+      ```html
+      <button class="lowdit-btn">Valider</button>
+      ```
+    html: "<p>Pour atteindre le lien suivant, appuyer sur <kbd>Tab</kbd>.</p>"
+  - nom: Tableau
+    ancre: tableau
+    balises: [table, thead, th, td]
+    feuille: assets/css/overgo/elements.css
+    role: "Un tableau large défile dans une région focusable et nommée ; il garde son rôle pour les lecteurs d'écran."
+    exemple: |
+      | Composant | Rôle | Quand |
+      | --- | --- | --- |
+      | Bouton | une action | une seule par zone |
+      | Accordéon | replier des blocs | une FAQ |
+      | Disclosure | montrer un détail | une précision |

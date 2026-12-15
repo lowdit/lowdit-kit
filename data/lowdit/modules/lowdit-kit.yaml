@@ -2,11 +2,15 @@
 # Aucune feuille de page : `product-doc` (mise en page « produit ») est retirée en v1.
 # La base `.doc-body` reste dans le groupe « shell » (feuille doc-body).
 nom: lowdit-kit
-# Page de documentation (css.doc-large) : une feuille de page, seulement sur `layout: doc`.
+# Page de documentation (css.doc-large) : une feuille de page, sur `layout: doc` et sur les pages du modèle catalogue
+# (type: catalogue), qui posent le même gabarit (navigation, contenu, sommaire). Deux entrées : « quand » est un ET.
 feuilles:
   - feuille: doc
     couche: patterns
     quand: { layouts: [doc] }
+  - feuille: doc
+    couche: patterns
+    quand: { types: [catalogue] }
   # Aperçu (composant) : une feuille de page, sur les pages de composants.
   - feuille: components/apercu
     couche: composants
