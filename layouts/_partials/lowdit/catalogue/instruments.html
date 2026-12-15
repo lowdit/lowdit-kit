@@ -1,0 +1,10 @@
+{{- /* Instruments de la page (regles.yaml, audit.mesure-datee) : outil,
+       version et date de génération. */ -}}
+<section aria-labelledby="instruments">
+  <h2 id="instruments">Instruments</h2>
+  <ul>
+    <li>Générateur : Hugo {{ hugo.Version }}, environnement {{ hugo.Environment }}.</li>
+    <li>Date de génération : <time datetime="{{ now.Format "2006-01-02T15:04:05Z07:00" }}">{{ now.Format "2006-01-02 à 15:04 (MST)" }}</time>.</li>
+    <li>Source : les données du kit lowdit-kit, lues au build ; rien n'est recopié ici.</li>
+  </ul>
+</section>

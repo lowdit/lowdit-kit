@@ -1,0 +1,19 @@
+{{- /* Aperçu seul d'un composant : un document hors coque, affiché dans les cadres
+       du bloc « Intégrer ». Ses feuilles sont celles d'une page du site (lowdit/css-bundle) :
+       aucune feuille ni style écrit ici. */ -}}
+{{- $c := index (where hugo.Data.lowdit.composants.composants "ancre" .Params.composant) 0 -}}
+<!doctype html>
+<html lang="{{ site.Language.Lang | default "fr" }}">
+<head>
+  {{ partial "lowdit/head.html" . }}
+  <meta name="robots" content="noindex">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  {{ partial "lowdit/css-bundle.html" (dict "which" "page" "page" .) }}
+</head>
+<body class="lowdit">
+  <main class="lowdit-main">
+    <h1>{{ $c.nom }}</h1>
+    {{ partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h2") }}
+  </main>
+</body>
+</html>

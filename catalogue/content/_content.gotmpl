@@ -1,0 +1,15 @@
+{{- /* Modèle « catalogue » (SPEC-ds-lowdit-2026-12-15 §0, I16) : rien n'est généré si le site ne déclare pas
+       [params.lowdit.catalogue]. chemin = "" : à la racine ; chemin = "/ds/" : sous /ds/.
+       Un fichier du site au même chemin (ex. content/composants/_index.md) l'emporte : le site y écrit
+       son introduction et garde `type: catalogue`. */ -}}
+{{- with site.Params.lowdit.catalogue -}}
+{{- $racine := strings.Trim (.chemin | default "") "/" -}}
+{{- $p := cond (eq $racine "") "" (printf "%s/" $racine) -}}
+{{- $.AddPage (dict "path" (printf "%scomposants" $p) "kind" "section" "title" "Composants" "type" "catalogue" "layout" "composants") -}}
+{{- range $i, $c := hugo.Data.lowdit.composants.composants }}
+  {{- $.AddPage (dict "path" (printf "%scomposants/%s" $p $c.ancre) "title" $c.nom "kind" "page" "type" "catalogue" "layout" "composant" "weight" (add $i 1)
+      "params" (dict "composant" $c.ancre "description" ($c.role | plainify))) }}
+  {{- $.AddPage (dict "path" (printf "%scomposants/apercu-%s" $p $c.ancre) "title" (printf "Aperçu : %s" $c.nom) "kind" "page" "type" "catalogue" "layout" "apercu"
+      "params" (dict "composant" $c.ancre)) }}
+{{- end }}
+{{- end -}}

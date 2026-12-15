@@ -1,0 +1,25 @@
+{{- /* Modèle catalogue : liste des composants (data/lowdit/composants.yaml). Une carte par
+       composant (partial public catalog/card) mène à sa page. */ -}}
+{{ define "main" }}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  <article class="lowdit-doc__article">
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  <ul class="lowdit-cards" data-columns="2">
+    {{- range where .RegularPages "Layout" "!=" "apercu" }}
+    <li>{{ partial "catalog/card.html" (dict "page" . "heading" "h2" "meta" (printf "Partial %s" (index (where hugo.Data.lowdit.composants.composants "ancre" .Params.composant) 0).partial)) }}</li>
+    {{- end }}
+  </ul>
+  {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
+  </article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

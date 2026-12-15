@@ -38,3 +38,9 @@
   [[module.mounts]]
     source = "scripts"
     target = "assets/lowdit-kit/scripts"
+
+  # Modèle « catalogue » : les pages du site du DS (Brand ou un site client), générées des données du kit,
+  # seulement si le site déclare [params.lowdit.catalogue] (chemin = "" pour la racine, "/ds/" sinon).
+  [[module.mounts]]
+    source = "catalogue/content"
+    target = "content"
