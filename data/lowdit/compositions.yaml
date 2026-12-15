@@ -1,0 +1,57 @@
+# Compositions du kit (couche CSS « compositions », assets/css/compositions.css) : la mise en page, sans contenu propre.
+# Une composition possède l'espace entre ses enfants ; ses variantes passent par `data-*`, jamais par une classe.
+# Lue par la page Compositions du modèle catalogue. Plafond : 8 compositions (SPEC §2) ; ici 5.
+# « html » : un exemple en blocs réels, posé dans un aperçu seul (cadre à trois largeurs).
+compositions:
+  - nom: Pile
+    ancre: pile
+    classe: stack
+    role: "Empile ses enfants à la verticale et règle l'espace entre eux."
+    reglages: ["`data-space=\"1\"` (serré), `\"2\"`, `\"3\"` (large) ; sans attribut, l'espace courant", "`--lowdit-composition-gap`"]
+    html: |
+      <div class="stack" data-space="2">
+        <h2>Une donnée devient une page</h2>
+        <p>La pile espace ses enfants ; ni le titre ni les paragraphes n'écrivent de marge.</p>
+        <p>Un deuxième paragraphe, pour juger l'écart entre deux blocs de texte.</p>
+        <p><a href="#">Un lien d'action</a></p>
+      </div>
+  - nom: Colonnes
+    ancre: colonnes
+    classe: columns
+    role: "Répartit ses enfants en colonnes : le nombre suit le nombre d'enfants et la largeur de la boîte, sans point de rupture. Ici deux enfants, donc deux colonnes ; un troisième passerait à la ligne dans ce cadre étroit."
+    reglages: ["`--lowdit-columns-min` (largeur minimale d'une colonne, 12rem par défaut)", "`--lowdit-composition-gap`"]
+    html: |
+      <div class="columns">
+        <article class="lowdit-card"><h2>Données</h2><p>Une donnée entre dans un gabarit.</p></article>
+        <article class="lowdit-card"><h2>Marque</h2><p>La marque habille chaque page.</p></article>
+      </div>
+  - nom: Barre latérale
+    ancre: barre-laterale
+    classe: with-sidebar
+    role: "Une colonne principale et une colonne secondaire ; la seconde passe dessous quand la place manque."
+    reglages: ["aucun réglage : la première colonne prend la place, la dernière garde sa largeur"]
+    html: |
+      <div class="with-sidebar">
+        <div class="stack"><h2>Le contenu</h2><p>La colonne principale porte le texte. Elle reste lisible à toute largeur.</p></div>
+        <aside class="stack"><h2>À côté</h2><p>Un sommaire, une note ou un lien utile.</p></aside>
+      </div>
+  - nom: Bande
+    ancre: bande
+    classe: bande
+    role: "Un aplat de la marque pleine largeur de son conteneur ; les couleurs suivent les paires de contraste contrôlées."
+    reglages: ["`data-surface=\"surface\"` (défaut) ou `\"accent\"`"]
+    html: |
+      <div class="stack" data-space="2">
+        <div class="bande" data-surface="accent"><h2>Sur l'accent</h2><p>Texte et fond viennent des rôles de la marque.</p></div>
+        <div class="bande"><h2>Sur la surface</h2><p>Le même contenu, sur la surface.</p></div>
+      </div>
+  - nom: Enveloppe
+    ancre: enveloppe
+    classe: wrapper
+    role: "Fixe la largeur du contenu et le centre ; trois largeurs, prises dans la liste fermée du kit."
+    reglages: ["`data-width=\"lecture\"`, `\"large\"` ou `\"doc\"`"]
+    html: |
+      <div class="wrapper" data-width="lecture">
+        <h2>Une ligne qui se lit</h2>
+        <p>L'enveloppe de lecture borne la ligne à la mesure du texte, quelle que soit la largeur de l'écran : l'œil ne perd pas sa place en revenant à gauche.</p>
+      </div>

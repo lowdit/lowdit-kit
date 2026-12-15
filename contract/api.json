@@ -12,6 +12,8 @@
     "catalogue/apercu.html",
     "catalogue/accueil.html",
     "catalogue/elements.html",
+    "catalogue/compositions.html",
+    "catalogue/apercu-composition.html",
     "catalogue/marque.html",
     "catalogue/marque-page.html",
     "catalogue/regles.html",

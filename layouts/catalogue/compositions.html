@@ -1,0 +1,38 @@
+{{- /* Modèle catalogue : page Compositions (data/lowdit/compositions.yaml). Chaque composition est montrée
+       en blocs réels dans un aperçu à trois largeurs (cadre seul, page apercu-<ancre>) ; réglages et HTML repliés. */ -}}
+{{ define "main" }}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  <article class="lowdit-doc__article">
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  {{- range hugo.Data.lowdit.compositions.compositions }}
+  {{- $c := . }}
+  {{- $apercu := site.GetPage (partial "lowdit/catalogue/chemin.html" (printf "compositions/apercu-%s" $c.ancre)) }}
+  <section aria-labelledby="composition-{{ $c.ancre }}">
+    <h2 id="composition-{{ $c.ancre }}">{{ $c.nom }}</h2>
+    <p>{{ $c.role | markdownify }}</p>
+    {{ partial "components/apercu.html" (dict "src" $apercu.RelPermalink "titre" $c.nom "id" (printf "largeur-%s" $c.ancre) "code" $c.html) }}
+    <details>
+      <summary>Classe et réglages</summary>
+      <p>Classe : <code>.{{ $c.classe }}</code>.</p>
+      <ul>
+        {{- range $c.reglages }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+    </details>
+  </section>
+  {{- end }}
+  {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
+  </article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

@@ -18,6 +18,10 @@
   {{- $.AddPage (dict "path" $racine "kind" "section" "title" (.titre | default site.Title) "type" "catalogue" "layout" "accueil") }}
 {{- end }}
 {{- $.AddPage (dict "path" (printf "%selements" $p) "kind" "section" "title" "Éléments" "type" "catalogue" "layout" "elements" "weight" 1 "description" "Les balises natives habillées par le kit : titres, texte, listes, tableaux, code.") }}
+{{- $.AddPage (dict "path" (printf "%scompositions" $p) "kind" "section" "title" "Compositions" "type" "catalogue" "layout" "compositions" "weight" 2 "description" "Comment le kit range les blocs dans la page : pile, colonnes, barre latérale, bande, enveloppe.") }}
+{{- range hugo.Data.lowdit.compositions.compositions }}
+  {{- $.AddPage (dict "path" (printf "%scompositions/apercu-%s" $p .ancre) "kind" "page" "title" (printf "Aperçu : %s" .nom) "type" "catalogue" "layout" "apercu-composition" "params" (dict "composition" .ancre)) }}
+{{- end }}
 {{- $.AddPage (dict "path" (printf "%sregles" $p) "kind" "section" "title" "Règles" "type" "catalogue" "layout" "regles" "weight" 1 "description" "Toutes les règles techniques du kit, lues dans data/lowdit/regles.yaml.") }}
 {{- $.AddPage (dict "path" (printf "%scontroles" $p) "kind" "section" "title" "Contrôles" "type" "catalogue" "layout" "controles" "weight" 5 "description" "Les contrôles du kit, ce que chacun vérifie, et la règle qu'il garde.") }}
 {{- $.AddPage (dict "path" (printf "%smodele" $p) "kind" "section" "title" "Modèle" "type" "catalogue" "layout" "modele" "weight" 4 "description" "Le parcours de démonstration de chaque modèle, lu dans l'inscription de son module.") }}
