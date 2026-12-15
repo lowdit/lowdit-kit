@@ -1,0 +1,42 @@
+{{- /* Modèle catalogue : page Patterns (data/lowdit/patterns.yaml). Chaque pattern est montré en situation
+       (une vraie page du site, dans le cadre Aperçu à trois largeurs) ; ce qu'il contient, ses règles et sa feuille sont repliés. */ -}}
+{{ define "main" }}
+<div class="lowdit-doc">
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  <article class="lowdit-doc__article">
+<header class="lowdit-page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lowdit-desc">{{ . }}</p>
+  {{- end }}
+</header>
+<div class="lowdit-body">
+  {{ .Content }}
+  {{- range hugo.Data.lowdit.patterns.patterns }}
+  {{- $p := . }}
+  {{- $page := site.GetPage $p.page }}
+  {{- if not $page }}{{ $page = site.GetPage (partial "lowdit/catalogue/chemin.html" (strings.TrimPrefix "/" $p.page)) }}{{ end }}
+  {{- if not $page }}{{ errorf "Catalogue : page de démonstration du pattern %q introuvable (%s)" $p.nom $p.page }}{{ end }}
+  <section aria-labelledby="pattern-{{ $p.ancre }}">
+    <h2 id="pattern-{{ $p.ancre }}">{{ $p.nom }}</h2>
+    <p>{{ $p.role | markdownify }}</p>
+    <p><strong>Besoin de l'usager :</strong> {{ $p.besoin }}</p>
+    {{ partial "components/apercu.html" (dict "src" $page.RelPermalink "titre" $p.nom "id" (printf "largeur-%s" $p.ancre)) }}
+    <details>
+      <summary>Ce qu'il contient et ses règles</summary>
+      <p>Classe : <code>.{{ $p.classe }}</code> · feuille : <code>{{ $p.feuille }}</code>.</p>
+      <ul>
+        {{- range $p.contient }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+      {{ partial "lowdit/catalogue/regles-liees.html" $p.regles }}
+    </details>
+  </section>
+  {{- end }}
+  {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
+  </article>
+  {{ partial "lowdit/doc-toc.html" . }}
+</div>
+{{ end }}

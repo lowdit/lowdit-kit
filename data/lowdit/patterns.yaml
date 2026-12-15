@@ -1,0 +1,24 @@
+# Patterns du kit (couche CSS « patterns ») : un assemblage de composants et d'éléments qui répond à un besoin
+# d'usager. Seuls les patterns que le kit sert vraiment sont listés (SPEC §3 : on n'invente rien) ; plafond : 6.
+# Lue par la page Patterns du modèle catalogue.
+# « page » : une vraie page du site qui montre le pattern en situation (chemin, résolu aussi sous le chemin du catalogue) ;
+# « contient » : ce qu'il assemble (texte) ; « regles » : id de regles.yaml ; « feuille » : où il vit.
+patterns:
+  - nom: Coque de page
+    ancre: coque
+    classe: lowdit-header
+    feuille: assets/css/lowdit-shell.css
+    role: "L'enveloppe de toute page : lien d'évitement, en-tête avec navigation, contenu principal, navigation secondaire."
+    page: /
+    contient: ["Navigation principale (`components/navigation.css`)", "Lien d'évitement (`utils.css`)", "Navigation secondaire (`lowdit/footer-nav`)"]
+    regles: [html.coque, html.regions, a11y.focus-visible]
+    besoin: "Retrouver le même repère sur chaque page : où je suis, où aller, où est le contenu."
+  - nom: Page de documentation
+    ancre: documentation
+    classe: lowdit-doc
+    feuille: assets/css/doc.css
+    role: "Navigation de la section à gauche, contenu au centre, sommaire à droite dès 80 rem ; une colonne en dessous."
+    page: /composants/bouton
+    contient: ["Navigation de la section (`lowdit/doc-nav`)", "Contenu (`.lowdit-body`)", "Sommaire de la page (`lowdit/doc-toc`)"]
+    regles: [css.doc-large, css.largeurs, html.titres]
+    besoin: "Lire un long contenu en gardant la section et le plan de la page sous les yeux."

@@ -14,4 +14,4 @@ feuilles:
   # Aperçu (composant) : une feuille de page, sur les pages de composants.
   - feuille: components/apercu
     couche: composants
-    quand: { sections: [composants, compositions] }
+    quand: { sections: [composants, compositions, patterns] }

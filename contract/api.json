@@ -13,6 +13,7 @@
     "catalogue/accueil.html",
     "catalogue/elements.html",
     "catalogue/compositions.html",
+    "catalogue/patterns.html",
     "catalogue/apercu-composition.html",
     "catalogue/marque.html",
     "catalogue/marque-page.html",
