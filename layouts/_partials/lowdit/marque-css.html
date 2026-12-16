@@ -6,7 +6,9 @@
   hexadécimale ou une expression CSS. Thème sombre PRÉPARÉ (BR2/charte) : un rôle peut être une paire
   { clair: …, sombre: … }, rendue par light-dark(<clair>, <sombre>) ; `color-scheme: light dark` n'est écrit
   que si au moins un rôle est en paire. Sans paire, la sortie est celle d'avant. light-dark() prend deux couleurs (ou deux images,
-  jamais l'une et l'autre) : un rôle de dégradé comme signature reste simple, le garder en paire est inutile ici.
+  jamais l'une et l'autre).
+  Surfaces (étage d'expression, 2026-12-16) : chaque entrée de `surfaces` devient un bloc
+  [data-surface="<nom>"] qui redéfinit ses rôles et se peint de son background et de son text.
 */ -}}
 {{- $m := partialCached "lowdit/marque.html" "marque" -}}
 {{- $sombre := partialCached "lowdit/marque-sombre.html" "sombre" -}}
@@ -15,6 +17,7 @@
 {{- with $m -}}
   {{- $pal := .palette | default dict -}}
   {{- $lines := slice -}}
+  {{- $blocs := "" -}}
   {{- if eq $.part "identite" -}}
     {{- $lines = $lines | append (printf "  color-scheme: %s;" (cond $sombre "light dark" (index . "color-scheme" | default "light"))) -}}
     {{- range $k, $v := $pal }}{{ $lines = $lines | append (printf "  --lowdit-%s: %s;" $k $v) }}{{ end -}}
@@ -34,6 +37,14 @@
         {{- $lines = $lines | append (printf "  --lowdit-%s-%s: %s;" $prefix $k $v) -}}
       {{- end -}}
     {{- end -}}
+    {{- range $nom, $roles := .surfaces | default dict -}}
+      {{- $sl := slice -}}
+      {{- range $k, $v := $roles -}}
+        {{- $sl = $sl | append (printf "  --lowdit-color-%s: %s;" $k (cond (isset $pal $v) (printf "var(--lowdit-%s)" $v) $v)) -}}
+      {{- end -}}
+      {{- $sl = $sl | append "  background-color: var(--lowdit-color-background);" "  color: var(--lowdit-color-text);" -}}
+      {{- $blocs = printf "%s[data-surface=%q] {\n%s\n}\n" $blocs $nom (delimit $sl "\n") -}}
+    {{- end -}}
   {{- else -}}
     {{- /* Échelle fermée (R3t2) : un site ne règle que les pas du kit, il n'en ajoute pas. */ -}}
     {{- $pas := hugo.Data.lowdit.marque.rythme | default dict -}}
@@ -42,7 +53,7 @@
   {{- end -}}
   {{- if $lines -}}
     {{- $name := cond (eq $.part "identite") "css/marque.css" "css/rythme.css" -}}
-    {{- $css := printf "/* Généré depuis data/marque.yaml (%s) — ne pas éditer. */\n:root {\n%s\n}\n" (.nom | default "marque") (delimit $lines "\n") -}}
+    {{- $css := printf "/* Généré depuis data/marque.yaml (%s) — ne pas éditer. */\n:root {\n%s\n}\n%s" (.nom | default "marque") (delimit $lines "\n") $blocs -}}
     {{- $out = resources.FromString $name $css -}}
   {{- end -}}
 {{- end -}}

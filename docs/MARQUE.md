@@ -73,7 +73,7 @@ Exemple : une marque aux angles plus doux écrit `rythme: { radius-md: "10px" }`
 Le cliquet `scripts/check-litteraux.mjs` interdit d'ajouter une taille ou un rayon littéral.
 
 Rôles : `background`, `surface`, `text`, `text-muted`, `text-subtle`, `link`,
-`link-hover`, `accent`, `brand`, `signature`, `action`,
+`link-hover`, `accent`, `brand`, `action`,
 `action-foreground`, `action-hover`, `focus`, `line`, `line-strong`,
 `line-control`, `success`, `success-line`, `warning`, `warning-line`, `error`,
 `error-line`, `info`, `info-line`, `data-1`, `data-2`, `data-3`, `data-4`, `data-5`, `data-6`. Polices : `logo`, `display`, `expressive`,
@@ -84,6 +84,15 @@ illustrations ; chacun tient 3:1 sur `surface` (`contraste.yaml`, seuil interfac
 il est fondu dans `accent`. `--lowdit-color-highlight` subsiste, déprécié, comme alias de
 `--lowdit-color-accent` (généré par `lowdit/marque-css`) pour les sites qui le lisent encore ; une marque qui
 écrit `highlight:` dans ses `roles` l'emporte sur l'alias.
+
+**Surfaces (étage d'expression, 2026-12-16)** : la clé `surfaces` nomme des zones qui redéfinissent des
+rôles pour tout ce qu'elles contiennent. `<section data-surface="nuit">` peint son fond et son texte, et un
+bouton ou un lien posé dedans lit les rôles de la zone sans réglage. Ce n'est pas un thème : la page reste
+claire. Une surface ne redéfinit que des rôles existants ; chaque paire de `contraste.yaml` dont les deux rôles
+sont redéfinis est mesurée à la construction. Les rôles d'état (`success`…) et de données (`data-1`…) ne sont
+pas redéfinis : messages d'état et graphiques restent sur les surfaces claires. Lowdit livre `nuit` (fond
+`night`, texte `cream`, accent et action `turquoise`). Le rôle `signature` (dégradé) est retiré le 2026-12-16.
+La composition `bande` garde ses deux réglages propres (`data-surface="surface"` ou `"accent"`).
 
 Les polices sont servies par le site : une autre famille ajoute ses
 `@font-face` (fichiers dans `static/assets/fonts/`, déclarations dans la

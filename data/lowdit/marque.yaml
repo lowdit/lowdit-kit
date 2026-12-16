@@ -24,6 +24,7 @@ palette:
   violet: "#5B3DF5"
   repogo: "#2F6BFF"
   white: "#ffffff"
+  turquoise-300: "#5FE0D0"
   turquoise-600: "#10a08f"
   turquoise-700: "#0d9488"
   turquoise-800: "#0d7f72"
@@ -44,6 +45,10 @@ palette:
   repogo-700: "#1d52d6"
   repogo-800: "#1640a8"
   repogo-900: "#0f2f7a"
+  night-200: "#B8C4D3"
+  night-300: "#9AAAC0"
+  night-400: "#7F93AE"
+  night-800: "#112E54"
   neutral-100: "#ebe9e4"
   neutral-200: "#e4e2dc"
   neutral-300: "#dfe3ea"
@@ -65,7 +70,6 @@ roles:
   link-hover: "repogo-700"
   accent: "violet"
   brand: "sage"
-  signature: "linear-gradient( 165deg, var(--lowdit-turquoise) 0%, var(--lowdit-violet) 55%, var(--lowdit-night) 100% )"
   action: "sage-800"
   action-foreground: "white"
   action-hover: "sage-900"
@@ -89,6 +93,30 @@ roles:
   data-4: "repogo"
   data-5: "sage-700"
   data-6: "neutral-600"
+
+# Surfaces (étage d'expression, décision du 2026-12-16) : une zone `data-surface="<nom>"` redéfinit des rôles
+# pour tout ce qu'elle contient, et se peint de son `background` et de son `text`. Ce n'est pas un thème :
+# la page reste claire. Contrôle : chaque paire de contraste.yaml dont les deux rôles sont redéfinis par la
+# surface est mesurée sur ses valeurs (lowdit/marque-contraste). Les rôles d'état et de données ne sont pas
+# redéfinis : messages d'état et graphiques restent sur les surfaces claires.
+# Nuit : la seule surface où la turquoise (7,14:1) et le corail (5,06:1) passent ; sur crème, 1,99 et 2,81.
+surfaces:
+  nuit:
+    background: night
+    surface: night-800
+    text: cream
+    text-muted: night-200
+    text-subtle: night-300
+    link: cream
+    link-hover: turquoise
+    accent: turquoise
+    action: turquoise
+    action-foreground: night
+    action-hover: turquoise-300
+    focus: turquoise
+    line: "color-mix(in srgb, var(--lowdit-cream) 20%, transparent)"
+    line-strong: "color-mix(in srgb, var(--lowdit-cream) 40%, transparent)"
+    line-control: night-400
 
 polices:
   logo: "\"Optician Sans\", ui-sans-serif, system-ui, sans-serif"

@@ -20,3 +20,29 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- /* Surfaces (étage d'expression, 2026-12-16) : une surface ne redéfinit que des rôles existants ; chaque paire dont
+       les deux rôles sont redéfinis par la surface est mesurée sur ses valeurs (teinte de la palette ou hexadécimal). */ -}}
+{{- $m := partialCached "lowdit/marque.html" "marque" -}}
+{{- $pal := $m.palette | default dict -}}
+{{- range $nom, $roles := $m.surfaces | default dict -}}
+  {{- range $k, $_ := $roles -}}
+    {{- if not (isset ($m.roles | default dict) $k) -}}
+      {{- errorf "Lowdit marque : surface « %s » : rôle « %s » inconnu (data/marque.yaml)" $nom $k -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $p := $c.paires -}}
+    {{- $a := index $roles (index $p 0) -}}{{- $b := index $roles (index $p 1) -}}
+    {{- if and $a $b -}}
+      {{- $fg := index $pal $a | default $a -}}{{- $bg := index $pal $b | default $b -}}
+      {{- $hex := `^#[0-9a-fA-F]{6}$` -}}
+      {{- if not (and (findRE $hex $fg) (findRE $hex $bg)) -}}
+        {{- errorf "Lowdit marque : surface « %s » : paire %s / %s non mesurable (valeur non hexadécimale)" $nom (index $p 0) (index $p 1) -}}
+      {{- end -}}
+      {{- $r := partial "lowdit/contraste-ratio.html" (dict "a" $fg "b" $bg) -}}
+      {{- $min := index $c (index $p 2) -}}
+      {{- if lt $r (sub $min 0.0001) -}}
+        {{- errorf "Lowdit marque : surface « %s » : contraste %s / %s = %.2f, sous %v (data/marque.yaml)" $nom (index $p 0) (index $p 1) $r $min -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

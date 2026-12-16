@@ -18,7 +18,6 @@ roles:
   link-hover: ardoise
   accent: ciel
   brand: lagon
-  signature: "linear-gradient(165deg, var(--lowdit-lagon) 0%, var(--lowdit-ciel) 55%, var(--lowdit-ardoise) 100%)"
   action: ciel
   action-hover: ardoise
   focus: ciel
