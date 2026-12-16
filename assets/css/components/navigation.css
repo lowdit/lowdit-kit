@@ -91,7 +91,7 @@
   }
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav a {
     display: block;
-    padding: 0.65rem 0.5rem;
+    padding: var(--lowdit-space-2) var(--lowdit-space-1);
     color: var(--lowdit-color-text);
   }
 }

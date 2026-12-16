@@ -80,7 +80,7 @@ h5, h6 {
 
 /* — Titres d'article : espacement haut/bas, sans l'isoler du contexte prose — */
 h1, h2, h3, h4, h5, h6 {
-  margin-block: 0 0.5rem;
+  margin-block: 0 var(--lowdit-space-1);
 }
 
 /* --- Blocs de texte : rythme vertical de base ----------------------------- */
@@ -94,7 +94,7 @@ figure,
 blockquote,
 pre,
 table {
-  margin-block: 0 1.1rem;
+  margin-block: 0 var(--lowdit-space-3);
 }
 
 p,
@@ -137,7 +137,7 @@ li {
    navigation). Une liste à classe ou de navigation est un composant : elle
    part de zéro et porte sa propre mise en forme. Spécificité nulle. */
 :where(ul:not([class], nav *), ol:not([class], nav *)) {
-  padding-inline-start: 1.4rem;
+  padding-inline-start: var(--lowdit-space-4);
 }
 
 :where(ul[class], ol[class], nav ul, nav ol) {
@@ -149,7 +149,7 @@ li {
    navigation (Markdown). Une liste à classe est un composant : elle porte son
    propre espacement (gap), sans exception à maintenir ici. Spécificité 0,0,2. */
 :where(ul:not([class], nav *), ol:not([class], nav *)) > li + li {
-  margin-block-start: 0.3rem;
+  margin-block-start: var(--lowdit-space-1);
 }
 
 /* --- Listes de définitions (restaurées après le reset) -------------------- */
@@ -159,18 +159,18 @@ dt {
 }
 
 dd {
-  margin-inline-start: 1.4rem;
+  margin-inline-start: var(--lowdit-space-4);
 }
 
 dd + dt {
-  margin-block-start: 0.8rem;
+  margin-block-start: var(--lowdit-space-2);
 }
 
 /* --- Citations ------------------------------------------------------------ */
 
 blockquote {
-  margin: 1.4rem 0;
-  padding: 0.3rem 0 0.3rem 1.1rem;
+  margin: var(--lowdit-space-4) 0;
+  padding: var(--lowdit-space-1) 0 var(--lowdit-space-1) var(--lowdit-space-3);
   border-inline-start: 3px solid var(--lowdit-color-accent);
   color: var(--lowdit-color-text-subtle);
   max-width: 66ch;
@@ -183,12 +183,12 @@ blockquote > :last-child {
 /* --- Médias et légendes --------------------------------------------------- */
 
 figure {
-  margin: 1.4rem 0;
+  margin: var(--lowdit-space-4) 0;
   max-width: 100%;
 }
 
 figcaption {
-  margin-block-start: 0.5rem;
+  margin-block-start: var(--lowdit-space-1);
   font-size: var(--lowdit-type-sm);
   color: var(--lowdit-color-text-subtle);
 }

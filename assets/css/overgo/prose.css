@@ -166,7 +166,7 @@ a {
    occupent la largeur et la hauteur de ligne (cellules denses lisibles). */
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(table:not([class])) td a:where(:not([class])) {
   display: inline-block;
-  padding-block: 0.35rem;
+  padding-block: var(--lowdit-space-1);
   min-height: 24px;
   min-width: 24px;
 }

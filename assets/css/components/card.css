@@ -11,7 +11,7 @@
   gap: var(--lowdit-space-5, 1.375rem);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--lowdit-cards-min)), 1fr));
   margin: 0;
-  margin-block: 0.75rem 2.75rem;
+  margin-block: var(--lowdit-space-2) var(--lowdit-space-6);
   padding: 0;
   list-style: none;
 }
@@ -20,7 +20,7 @@
 .lowdit-card-grid {
   list-style: none;
   padding: 0;
-  margin-block: 0.75rem 2.75rem;
+  margin-block: var(--lowdit-space-2) var(--lowdit-space-6);
 }
 
 .lowdit-cards[data-columns="2"] {
@@ -121,7 +121,7 @@
 
 .lowdit-card__kicker {
   display: block;
-  margin-block-end: 0.4rem;
+  margin-block-end: var(--lowdit-space-1);
   font-size: var(--lowdit-type-xs);
   font-weight: 700;
   color: color-mix(in srgb, var(--lowdit-color-text) 62%, var(--lowdit-color-text-subtle));

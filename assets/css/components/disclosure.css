@@ -26,7 +26,7 @@
   gap: var(--lowdit-space-3, 0.75rem);
   width: 100%;
   margin: 0;
-  padding: 0.75rem 1rem;
+  padding: var(--lowdit-space-2) var(--lowdit-space-3);
   font: inherit;
   font-weight: 700;
   text-align: left;
@@ -74,7 +74,7 @@
 }
 
 .lowdit-disclosure > div {
-  padding: 1rem;
+  padding: var(--lowdit-space-3);
   line-height: var(--lowdit-line-body, 1.55);
   border: 1px solid var(--lowdit-color-line-control);
   border-top: 0;

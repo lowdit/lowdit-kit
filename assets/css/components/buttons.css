@@ -15,7 +15,7 @@
   gap: 0.35em;
   min-height: var(--lowdit-button-min-size, 2.75rem);
   padding-block: 0;
-  padding-inline: var(--lowdit-button-padding-inline, 1.125rem);
+  padding-inline: var(--lowdit-button-padding-inline, var(--lowdit-space-3));
   font-size: var(--lowdit-button-font-size, var(--lowdit-type-sm));
   font-weight: var(--lowdit-button-font-weight, 700);
   line-height: 1;

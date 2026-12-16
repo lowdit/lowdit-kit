@@ -21,7 +21,7 @@
   background: color-mix(in srgb, var(--lowdit-color-background) 88%, var(--lowdit-color-surface));
   border-bottom: 1px solid color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--lowdit-color-surface) 60%, transparent);
-  padding-block: 1rem;
+  padding-block: var(--lowdit-space-3);
 }
 
 @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
@@ -39,7 +39,7 @@
   padding-inline: var(--lowdit-page-gutter);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1rem;
+  gap: var(--lowdit-space-2) var(--lowdit-space-3);
   align-items: center;
   justify-content: flex-start;
 }
@@ -61,7 +61,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.35rem 0.85rem;
+  gap: var(--lowdit-space-1) var(--lowdit-space-3);
   align-items: center;
   width: 100%;
   list-style: none;
@@ -82,7 +82,7 @@
 @media (min-width: 48rem) {
 .lowdit-nav__list {
     flex-wrap: nowrap;
-    gap: 0.35rem 1rem;
+    gap: var(--lowdit-space-1) var(--lowdit-space-3);
     font-size: var(--lowdit-type-sm);
   }
 }
@@ -110,7 +110,7 @@
    44 × 44 px (recommandation doigt), avec une typographie à 1 rem. */
 @media (max-width: 48rem) {
 .lowdit-nav__list {
-    gap: 0 0.5rem;
+    gap: 0 var(--lowdit-space-1);
     font-size: var(--lowdit-type-base);
   }
 
@@ -120,7 +120,7 @@
 
 .lowdit-nav a {
     min-height: 44px;
-    padding-inline: 0.5rem;
+    padding-inline: var(--lowdit-space-1);
   }
 
 .lowdit-logo {
@@ -142,7 +142,7 @@
 .lowdit-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: var(--lowdit-space-2);
   font-family: var(--lowdit-font-logo, "Optician Sans", ui-sans-serif, system-ui, sans-serif);
   font-weight: 700;
   color: var(--lowdit-color-text);
@@ -154,7 +154,7 @@
   display: inline-block;
   width: 2.75rem;
   height: 2.75rem;
-  padding: 0.35rem;
+  padding: var(--lowdit-space-1);
   border-radius: var(--lowdit-radius-md, 8px);
   background: var(--lowdit-color-surface);
   border: 1px solid color-mix(in srgb, var(--lowdit-color-text) 12%, transparent);
@@ -187,15 +187,15 @@
   margin: 0 auto;
   /* Marge haute par défaut : le contenu ne touche pas l'en-tête (un modèle
      peut la régler, ex. publisher). */
-  padding: var(--lowdit-space-5, 1.5rem) var(--lowdit-page-gutter) 3rem;
+  padding: var(--lowdit-space-5, 1.5rem) var(--lowdit-page-gutter) var(--lowdit-space-6);
 }
 
 .lowdit-page-header {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--lowdit-space-4);
 }
 
 .lowdit-page-header h1 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--lowdit-space-1);
 }
 
 .lowdit-desc {
@@ -212,7 +212,7 @@ body:is([class^="model-"], [class*=" model-"]) .lowdit-main {
   font-size: var(--lowdit-type-xs);
   font-weight: 700;
   color: var(--lowdit-color-accent);
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--lowdit-space-2);
 }
 
 /* Boutons : contrat v2 dans assets/css/components/buttons.css (chargé après lowdit-shell.css). */

@@ -23,7 +23,7 @@
   display:inline-block;
   overflow:hidden;
   clip:rect(1px,1px,1px,1px);
-  padding:var(--baseline,1.5em);
+  padding:var(--lowdit-space-4);
   text-decoration:none;
   color:var(--lowdit-color-surface);
   background:var(--lowdit-color-text)
