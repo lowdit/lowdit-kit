@@ -1,0 +1,39 @@
+# Cas de rendu du kit (check-kit-rendu.mjs) : un cas = une page, une intention, une largeur, un contrôle déterministe.
+# Pas de juge, pas de score : chaque cas dit OK ou ROUGE avec la mesure. Une intention absente = marque par défaut.
+# Les seuils sont des mesures de la page /elements/ (avant : +4,5 % de hauteur par cran de densité ; après la prose
+# branchée sur les jetons : +30 %). 10 % tient entre les deux.
+schema: lowdit-rendu/1
+cas:
+  - id: menu-768-monumental-aeree
+    controle: recouvrement
+    page: /
+    intention: monumental-aeree
+    largeur: 768
+  - id: menu-320-monumental-aeree
+    controle: recouvrement
+    page: /
+    intention: monumental-aeree
+    largeur: 320
+  - id: menu-1440-monumental-aeree
+    controle: recouvrement
+    page: /
+    intention: monumental-aeree
+    largeur: 1440
+  - id: ecart-densite-elements-1440
+    controle: ecart-intentions
+    page: /elements/
+    intentions: [sobre-dense, normale, monumental-aeree]
+    largeur: 1440
+    ecart-hauteur-min-pct: 10
+    ecart-interligne-min: 0.1
+  - id: ecart-densite-elements-768
+    controle: ecart-intentions
+    page: /elements/
+    intentions: [sobre-dense, normale, monumental-aeree]
+    largeur: 768
+    ecart-hauteur-min-pct: 10
+    ecart-interligne-min: 0.1
+  - id: teinte-apercu-composants
+    controle: teinte
+    page: /composants/apercu/
+    largeur: 1440
