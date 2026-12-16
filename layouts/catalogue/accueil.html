@@ -1,6 +1,7 @@
 {{- /* Accueil du site du DS, page d'affiche (étage d'expression, décision humaine du 2026-12-16).
        Trois boîtes, enfants de <main> : une manchette (surtitre, titre d'affiche, chapô, deux actions, un signe) ; un aplat nuit
-       (la suite des étapes) ; les entrées, chacune avec un spécimen posé sur un plateau.
+       (la suite des étapes) ; les entrées, chacune avec un spécimen posé sur un plateau, puis, si le front matter
+       les nomme, les habits (la même carte sous plusieurs marques, inerte).
        Tout le texte vient du front matter de la page (clé `accueil`) : rien de propre à un site n'est écrit ici.
        Le site déclare `energie: affiche` : sans elle, gestes et mouvements ne sont pas chargés et la construction
        s'arrête. Feuille de page : css/catalogue/accueil.css (data/lowdit/modules/lowdit-kit.yaml).
@@ -82,7 +83,36 @@
       </article>
       {{- end }}
     </div>
-    <p class="lowdit-accueil__date">Généré le <time datetime="{{ now.Format "2006-01-02T15:04:05Z07:00" }}">{{ now.Format "2006-01-02" }}</time> à partir des données du kit.</p>
   </section>
   {{- end }}
+
+  {{- with $a.habits }}
+  <section class="stack lowdit-accueil__habits" data-space="3" aria-labelledby="accueil-habits">
+    <div class="lowdit-accueil__entete">
+      <h2 id="accueil-habits">{{ .titre }}</h2>
+      {{- with .texte }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </div>
+    {{- $carte := .carte }}
+    <ul class="habits">
+      {{- range .marques }}
+      {{- $nom := hugo.Data.lowdit.marque.nom }}{{ with index (hugo.Data.lowdit.marques | default dict) . }}{{ $nom = .nom }}{{ end }}
+      <li data-marque="{{ . }}">
+        <h3>Sous {{ $nom }}</h3>
+        <div class="lowdit-card" inert>
+          <span class="lowdit-card__kicker">{{ $carte.surtitre }}</span>
+          <p class="lowdit-accueil__habit-titre">{{ $carte.titre }}</p>
+          <p class="lowdit-card__body">{{ $carte.texte }}</p>
+          <p>{{ partial "components/button.html" (dict "text" $carte.action) }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <footer class="stack lowdit-accueil__fin">
+    <p class="lowdit-accueil__date">Généré le <time datetime="{{ now.Format "2006-01-02T15:04:05Z07:00" }}">{{ now.Format "2006-01-02" }}</time> à partir des données du kit.</p>
+  </footer>
 {{ end }}

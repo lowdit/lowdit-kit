@@ -37,8 +37,13 @@
   font-weight: 700;
 }
 
-.lowdit-accueil__entrees {
-  padding-block: var(--lowdit-space-section);
+.lowdit-accueil__entrees,
+.lowdit-accueil__habits {
+  padding-block-start: var(--lowdit-space-section);
+}
+
+.lowdit-accueil__fin {
+  padding-block: var(--lowdit-space-section) var(--lowdit-space-6);
 }
 
 .lowdit-accueil__entete {
@@ -119,4 +124,13 @@
 [data-forme="bande"] > i {
   block-size: calc(var(--lowdit-space-unit) * 11);
   background: var(--lowdit-color-data-3);
+}
+
+/* Titre de la carte montrée en habit : la police de titrage de la marque de la zone. */
+.lowdit-accueil__habit-titre {
+  margin: 0;
+  font-family: var(--lowdit-font-display);
+  font-size: var(--lowdit-type-xl);
+  font-weight: 700;
+  line-height: var(--lowdit-line-tight);
 }

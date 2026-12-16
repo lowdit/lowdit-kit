@@ -1,0 +1,27 @@
+{{- /* Feuille du geste « habits » (étage d'expression, décision du 2026-12-16) : la même pièce montrée sous
+       plusieurs marques. Une zone [data-marque="<id>"] par marque nommée dans le front matter
+       (accueil.habits.marques) reprend ce que la marque écrit (data/lowdit/marques/<id>.yaml) : palette,
+       rôles, polices, rayons. « lowdit » est la marque du kit : sa zone ne redéfinit rien.
+       Exception déclarée à « une zone change des rôles, pas des valeurs » : un habit montre une AUTRE marque,
+       ses rayons en font partie. Les contrastes de chaque marque sont mesurés par scripts/marques.test.mjs.
+       Feuille de page (data/lowdit/modules/lowdit-kit.yaml), générée : rien n'est chargé ailleurs. */ -}}
+{{- $css := "" -}}
+{{- $marques := hugo.Data.lowdit.marques | default dict -}}
+{{- with .Params.accueil }}{{ with .habits }}
+  {{- range .marques -}}
+    {{- $id := . -}}
+    {{- $l := slice -}}
+    {{- if ne $id "lowdit" -}}
+      {{- $m := index $marques $id -}}
+      {{- if not $m }}{{ errorf "lowdit/habits-css : marque « %s » inconnue (data/lowdit/marques/%s.yaml absent)" $id $id }}{{ end -}}
+      {{- $pal := $m.palette | default dict -}}
+      {{- range $k, $v := $pal }}{{ $l = $l | append (printf "  --lowdit-%s: %s;" $k $v) }}{{ end -}}
+      {{- range $k, $v := $m.roles | default dict }}{{ $l = $l | append (printf "  --lowdit-color-%s: %s;" $k (cond (isset $pal $v) (printf "var(--lowdit-%s)" $v) $v)) }}{{ end -}}
+      {{- range $k, $v := $m.polices | default dict }}{{ $l = $l | append (printf "  --lowdit-font-%s: %s;" $k $v) }}{{ end -}}
+      {{- range $k, $v := $m.rythme | default dict }}{{ if hasPrefix $k "radius-" }}{{ $l = $l | append (printf "  --lowdit-%s: %s;" $k $v) }}{{ end }}{{ end -}}
+    {{- end -}}
+    {{- $l = $l | append "  background-color: var(--lowdit-color-background);" "  color: var(--lowdit-color-text);" "  font-family: var(--lowdit-font-reading);" -}}
+    {{- $css = printf "%s[data-marque=%q] {\n%s\n}\n" $css $id (delimit $l "\n") -}}
+  {{- end -}}
+{{- end }}{{ end -}}
+{{- return $css -}}

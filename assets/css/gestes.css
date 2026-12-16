@@ -1,6 +1,6 @@
 /* Lowdit — gestes (étage d'expression, décision humaine du 2026-12-16)
    Un geste est une composition d'affiche : il pose les blocs ET leur donne du poids (taille, aplat,
-   numéros). Liste fermée : manchette, aplat, suite, plateau (data/lowdit/expression.yaml).
+   numéros). Liste fermée : manchette, aplat, suite, plateau, habits (data/lowdit/expression.yaml).
    Feuille de page : chargée sur les seules pages d'énergie « vive » ou « affiche »
    (front matter `energie`, data/lowdit/modules/lowdit-kit.yaml). Une page calme ne la charge pas.
    Couche : compositions. Rôles et pas de l'échelle seulement. */
@@ -144,4 +144,33 @@
   background: var(--lowdit-color-surface);
   border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-lg);
+}
+
+/* --- Habits : la même pièce sous plusieurs marques ------------------------
+   Chaque enfant porte data-marque="<id>" ; sa zone (feuille générée lowdit/habits-css) reprend les variables
+   de la marque. Le geste ne pose que la grille et le cadre ; couleurs, polices et rayons viennent de la zone. */
+
+.habits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--lowdit-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.habits > [data-marque] {
+  display: grid;
+  gap: var(--lowdit-space-4);
+  align-content: start;
+  padding: var(--lowdit-space-5);
+  border: 1px solid var(--lowdit-color-line);
+  border-radius: var(--lowdit-radius-lg);
+}
+
+.habits > [data-marque] > * { margin: 0; }
+
+.habits > [data-marque] > :where(h2, h3) {
+  font-family: var(--lowdit-font-reading);
+  font-size: var(--lowdit-type-sm);
 }

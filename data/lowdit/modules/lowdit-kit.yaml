@@ -27,3 +27,8 @@ feuilles:
   - feuille: catalogue/accueil
     couche: modeles
     quand: { types: [catalogue], layouts: [accueil] }
+  # Geste « habits » : une zone par marque montrée, générée depuis data/lowdit/marques (page qui la demande).
+  - feuille: habits
+    couche: compositions
+    partial: lowdit/habits-css.html
+    quand: { params: { accueil.habits: true } }

@@ -25,6 +25,9 @@ gestes:
   - nom: Plateau
     classe: plateau
     role: "Une pièce montrée comme un objet : une surface cadrée où l'on pose un spécimen décoratif."
+  - nom: Habits
+    classe: habits
+    role: "La même pièce sous plusieurs marques ; chaque habit reprend palette, rôles, polices et rayons de sa marque (lowdit/habits-css)."
 
 mouvements:
   - nom: monter
