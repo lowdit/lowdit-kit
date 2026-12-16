@@ -2,7 +2,7 @@
        Ses feuilles sont celles d'une page du site (lowdit/css-bundle) : aucune feuille ni style écrit ici. */ -}}
 {{- $c := index (where hugo.Data.lowdit.compositions.compositions "ancre" .Params.composition) 0 -}}
 <!doctype html>
-<html lang="{{ site.Language.Lang | default "fr" }}">
+<html lang="{{ site.Language.Lang | default "fr" }}" data-apercu>
 <head>
   {{ partial "lowdit/head.html" . }}
   <meta name="robots" content="noindex">

@@ -216,3 +216,11 @@ body:is([class^="model-"], [class*=" model-"]) .lowdit-main {
 }
 
 /* Boutons : contrat v2 dans assets/css/components/buttons.css (chargé après lowdit-shell.css). */
+
+/* Document montré dans un cadre d'aperçu (layouts catalogue/apercu*.html, html[data-apercu]) : il porte son propre fond de surface.
+   Sans lui il reprend le fond de la page qui l'encadre et son contenu flotte. Ici et pas dans components/apercu.css : le document
+   ne charge que la feuille de page. Barre de défilement fine : le cadre est plus court que le document. */
+html[data-apercu] {
+  background: var(--lowdit-color-surface);
+  scrollbar-width: thin;
+}

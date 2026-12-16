@@ -69,7 +69,7 @@ cas:
     largeur: 1440
   - id: apercu-cadre-composants
     controle: apercu-cadre
-    page: /composants/apercu/
+    page: /composants/bouton/
     largeur: 1440
   - id: apercu-cadre-compositions
     controle: apercu-cadre
