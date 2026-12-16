@@ -22,41 +22,11 @@
   margin: 0 0 var(--lowdit-space-4);
 }
 
-/* Fond de page : aplats Lowdit ; orbes très discrets (désactivables par vue) */
+/* Fond de page : un aplat de la marque, rien d'autre (règle design.pas-d-effet : ni orbe floue, ni dégradé violet). */
 .lowdit-page-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background: var(--lowdit-color-background);
-}
-
-.lowdit-page-bg--plain::before,
-.lowdit-page-bg--plain::after {
-  display: none;
-}
-
-.lowdit-page-bg::before,
-.lowdit-page-bg::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(64px);
-  opacity: 0.3; /* intensité des orbes : choix de marque (regles.yaml, produit.marque-donnees) */
-}
-
-.lowdit-page-bg::before {
-  width: min(40vw, 20rem);
-  height: min(40vw, 20rem);
-  top: -6%;
-  right: 0;
-  background: color-mix(in srgb, var(--lowdit-color-accent) 35%, transparent);
-}
-
-.lowdit-page-bg::after {
-  width: min(35vw, 16rem);
-  height: min(35vw, 16rem);
-  bottom: 8%;
-  left: -4%;
-  background: color-mix(in srgb, var(--lowdit-color-accent) 30%, transparent);
 }

@@ -126,6 +126,17 @@
 .lowdit-logo {
     min-height: 44px;
   }
+
+  /* Menu replié : l'affichage de la navigation se décide ici, dans la couche du `.lowdit-nav { display: flex }` ci-dessus
+     (une règle d'une couche plus tardive l'emporte quelle que soit sa spécificité). Le bouton, la pose du menu ouvert
+     et le reste vivent dans components/navigation.css. */
+  .lowdit-header.has-nav-toggle .lowdit-nav {
+    display: none;
+  }
+
+  .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav {
+    display: flex;
+  }
 }
 
 .lowdit-logo {

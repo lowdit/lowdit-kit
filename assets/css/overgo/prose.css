@@ -41,7 +41,7 @@ a {
 .lowdit-hero__intro,
 .pub-workspace__note {
   font-family: var(--lowdit-font-reading);
-  line-height: 1.62;
+  line-height: var(--lowdit-line-body, 1.55);
   color: var(--lowdit-color-text);
 }
 
@@ -52,39 +52,39 @@ a {
 /* Titres (spécificité basse : un bloc composant l'emporte) */
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(h2, h3, h4, h5):where(:not([class])) {
   font-family: var(--lowdit-font-display);
-  line-height: 1.18;
+  line-height: var(--lowdit-line-tight, 1.2);
   color: var(--lowdit-color-text);
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(h2:not([class])) {
   font-size: var(--lowdit-type-xl);
-  margin: 2.4rem 0 0.75rem;
+  margin: var(--lowdit-space-5) 0 var(--lowdit-space-2);
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(h3:not([class])) {
   font-size: var(--lowdit-type-lg);
-  margin: 1.8rem 0 0.5rem;
+  margin: var(--lowdit-space-4) 0 var(--lowdit-space-1);
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(h4:not([class])) {
   font-size: var(--lowdit-type-md);
-  margin: 1.4rem 0 0.4rem;
+  margin: var(--lowdit-space-4) 0 var(--lowdit-space-1);
 }
 
 /* Paragraphes et listes : mesure de lecture */
 :is(.lowdit-body, .lowdit-intro, .doc-body) p:where(:not([class])) {
-  margin: 0 0 1.1rem;
+  margin: 0 0 var(--lowdit-space-3);
   max-width: 68ch;
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) :is(ul, ol):where(:not([class])) {
-  margin: 0 0 1.1rem;
-  padding-left: 1.4rem;
+  margin: 0 0 var(--lowdit-space-3);
+  padding-left: var(--lowdit-space-4);
   max-width: 68ch;
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(ul:not([class]), ol:not([class])) > li {
-  margin: 0.3rem 0;
+  margin: var(--lowdit-space-1) 0;
 }
 
 /* Liens */
@@ -116,7 +116,7 @@ a {
 :is(.lowdit-body, .lowdit-intro, .doc-body) hr:where(:not([class])) {
   border: 0;
   border-top: 1px solid var(--lowdit-color-line);
-  margin: 2.5rem 0;
+  margin: var(--lowdit-space-5) 0;
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) :is(img, svg, video):where(:not([class])) {
@@ -126,8 +126,8 @@ a {
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) blockquote:where(:not([class])) {
-  margin: 1.4rem 0;
-  padding: 0.3rem 0 0.3rem 1.1rem;
+  margin: var(--lowdit-space-4) 0;
+  padding: var(--lowdit-space-1) 0 var(--lowdit-space-1) var(--lowdit-space-3);
   border-left: 3px solid var(--lowdit-color-accent);
   color: var(--lowdit-color-text-muted);
   max-width: 66ch;
@@ -141,13 +141,13 @@ a {
 :is(.lowdit-body, .lowdit-intro, .doc-body) table:where(:not([class])) {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.4rem 0;
+  margin: var(--lowdit-space-4) 0;
   font-size: var(--lowdit-type-sm);
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) :where(table:not([class])) :is(th, td) {
   border: 1px solid var(--lowdit-color-line);
-  padding: 0.5rem 0.7rem;
+  padding: var(--lowdit-space-1) var(--lowdit-space-2);
   text-align: left;
   vertical-align: top;
 }
@@ -204,11 +204,11 @@ a {
 /* Bloc de code : `pre` nu, ou `pre` Chroma logé dans le cadre `.highlight`. */
 :is(.lowdit-body, .lowdit-intro, .doc-body) pre:where(:not([class])),
 :is(.lowdit-body, .lowdit-intro, .doc-body) .highlight pre {
-  margin: 1.4rem 0;
-  padding: 1rem 1.25rem;
+  margin: var(--lowdit-space-4) 0;
+  padding: var(--lowdit-space-3) var(--lowdit-space-4);
   font-family: var(--lowdit-font-mono);
   font-size: var(--lowdit-type-sm);
-  line-height: 1.55;
+  line-height: var(--lowdit-line-body, 1.55);
   overflow-x: auto;
   border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-md, 0.5rem);
@@ -216,7 +216,7 @@ a {
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) .highlight {
-  margin: 1.4rem 0;
+  margin: var(--lowdit-space-4) 0;
   border: 1px solid var(--lowdit-color-line-strong);
   border-radius: var(--lowdit-radius-md, 0.5rem);
   overflow: hidden;

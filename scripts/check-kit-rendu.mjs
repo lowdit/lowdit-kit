@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+/* Contrôles de rendu du kit, déterministes, dans Chrome (aucun juge, aucun score global). Les cas sont déclarés dans
+ * scripts/fixtures/rendu/cas.yaml ; l'instrument de construction et de mesure est celui de la matrice (lib/rendu.mjs).
+ *   recouvrement      les boîtes englobantes des liens et boutons visibles de l'en-tête ne se coupent pas
+ *   ecart-intentions  d'une intention à la suivante (sobre-dense < normale < monumental-aeree), la hauteur de la page et
+ *                     l'interligne de la prose augmentent d'au moins les seuils du cas (la densité atteint la page)
+ *   teinte            les zones d'aperçu n'ont ni orbe teintée (pseudo-éléments du fond de page) ni fond hors palette
+ *   node scripts/check-kit-rendu.mjs --site <site> --workspace <go.work> [--cas <fichier>] [--json <sortie>] [--seulement <id>]
+ *   Code 0 vert, 1 rouge, 77 IGNORÉ (Chrome ou Hugo absent), 2 usage. */
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseYaml } from "./lib/yaml-mini.mjs";
+import { construire, mesurerCadres, racine, trouverChrome } from "./lib/rendu.mjs";
+
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : d; };
+const site = arg("--site"), workspace = arg("--workspace"), fichier = arg("--cas", join(racine, "scripts/fixtures/rendu/cas.yaml")), sortie = arg("--json"), seul = arg("--seulement");
+if (!site || !workspace) { console.error("usage : check-kit-rendu.mjs --site <site> --workspace <go.work> [--cas <fichier>] [--json <sortie>] [--seulement <id>]"); process.exit(2); }
+const chrome = trouverChrome();
+if (!chrome) { console.log("check-kit-rendu : IGNORÉ (Chrome ou Hugo absent)"); process.exit(77); }
+
+/* Mesures lues dans le cadre : tout est mesuré, chaque contrôle en tire ce qu'il juge. */
+const script = `async function mesurer(f, W) {
+  const d = f.contentDocument, w = f.contentWindow; await w.document.fonts.ready;
+  const cs = (x, p) => w.getComputedStyle(x, p);
+  const nom = (x) => x.tagName.toLowerCase() + (x.className && typeof x.className === "string" ? "." + x.className.split(" ")[0] : "") + ":" + (x.textContent.trim().slice(0, 24) || x.getAttribute("aria-label") || "");
+  const boites = [...d.querySelectorAll(".lowdit-header a, .lowdit-header button, .lowdit-header input, .lowdit-header select")]
+    .map((x) => ({ nom: nom(x), r: x.getBoundingClientRect(), v: cs(x).visibility })).filter((b) => b.r.width > 0 && b.r.height > 0 && b.v !== "hidden")
+    .map((b) => ({ nom: b.nom, x: Math.round(b.r.left * 10) / 10, y: Math.round(b.r.top * 10) / 10, w: Math.round(b.r.width * 10) / 10, h: Math.round(b.r.height * 10) / 10 }));
+  const p = d.querySelector(".lowdit-body p, main p");
+  const interligne = p ? parseFloat(cs(p).lineHeight) / parseFloat(cs(p).fontSize) : null;
+  const noms = new Set();
+  for (const s of d.styleSheets) { try { for (const r of s.cssRules) for (const m of r.cssText.matchAll(/--lowdit-color-[a-z0-9-]+/g)) noms.add(m[0]); } catch (e) {} }
+  const sonde = d.createElement("i"); d.body.appendChild(sonde);
+  const palette = new Set(); for (const n of noms) { sonde.style.background = "var(" + n + ")"; palette.add(cs(sonde).backgroundColor); } sonde.remove();
+  const cadres = [...d.querySelectorAll(".lowdit-apercu iframe")];
+  await Promise.all(cadres.map((fr) => new Promise((ok) => { fr.loading = "eager"; const pret = () => fr.contentWindow && fr.contentWindow.location.href !== "about:blank" && fr.contentDocument.readyState === "complete"; if (pret()) return ok(); fr.addEventListener("load", ok, { once: true }); setTimeout(ok, 4000); })));
+  const fondDe = (dd, ww) => { const bg = dd.querySelector(".lowdit-page-bg"); if (!bg) return null;
+    const orbes = ["::before", "::after"].map((q) => { const s = ww.getComputedStyle(bg, q); return { q, rendu: s.content !== "none" && s.display !== "none", fond: s.backgroundColor, flou: s.filter }; }).filter((o) => o.rendu && o.fond !== "rgba(0, 0, 0, 0)");
+    return { fond: ww.getComputedStyle(bg).backgroundColor, orbes }; };
+  const zones = cadres.map((fr) => {
+    const dd = fr.contentDocument; if (!dd || fr.contentWindow.location.href === "about:blank") return { titre: fr.title, erreur: "cadre non chargé" };
+    return { titre: fr.title, ...(fondDe(dd, fr.contentWindow) ?? { fond: null, orbes: [] }) };
+  });
+  const hote = fondDe(d, w);
+  return { W, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote };
+}`;
+
+const coupe = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1;
+const batis = new Map();
+async function mesure(intention, page, largeur) {
+  const cle = intention ?? "defaut";
+  if (!batis.has(cle)) batis.set(cle, await construire({ site, workspace, intention }));
+  const b = batis.get(cle);
+  const { resultats } = await mesurerCadres({ chrome, base: b.base, out: b.out, page, largeurs: [largeur], script, etiquette: cle });
+  return resultats[0];
+}
+
+const controles = {
+  async recouvrement(c) {
+    const m = await mesure(c.intention, c.page, c.largeur), e = [];
+    for (let i = 0; i < m.boites.length; i++) for (let j = i + 1; j < m.boites.length; j++) if (coupe(m.boites[i], m.boites[j])) e.push(`« ${m.boites[i].nom} » (${m.boites[i].x},${m.boites[i].y} ${m.boites[i].w}×${m.boites[i].h}) recouvre « ${m.boites[j].nom} » (${m.boites[j].x},${m.boites[j].y} ${m.boites[j].w}×${m.boites[j].h})`);
+    if (m.boites.length < 2) e.push(`${m.boites.length} élément(s) visible(s) dans l'en-tête : rien à contrôler, le cas est mal posé`);
+    return { mesures: { elements: m.boites.length }, e };
+  },
+  async "ecart-intentions"(c) {
+    const lignes = [];
+    for (const nom of c.intentions) { const m = await mesure(nom, c.page, c.largeur); lignes.push({ nom, hauteur: m.hauteur, interligne: m.interligne }); }
+    const e = [];
+    for (let i = 1; i < lignes.length; i++) {
+      const a = lignes[i - 1], b = lignes[i], pct = (100 * (b.hauteur - a.hauteur)) / a.hauteur, di = b.interligne - a.interligne;
+      if (!(pct >= c["ecart-hauteur-min-pct"])) e.push(`hauteur ${a.nom} ${a.hauteur} px → ${b.nom} ${b.hauteur} px : ${pct.toFixed(1)} % (minimum ${c["ecart-hauteur-min-pct"]} %)`);
+      if (!(di >= c["ecart-interligne-min"] - 1e-6)) e.push(`interligne ${a.nom} ${a.interligne?.toFixed(2)} → ${b.nom} ${b.interligne?.toFixed(2)} : ${Number.isFinite(di) ? di.toFixed(2) : "illisible"} (minimum ${c["ecart-interligne-min"]})`);
+    }
+    return { mesures: lignes, e };
+  },
+  async teinte(c) {
+    const m = await mesure(c.intention, c.page, c.largeur), e = [];
+    if (!m.zones.length) e.push("aucune zone d'aperçu (.lowdit-apercu iframe) dans la page : le cas est mal posé");
+    const juger = (qui, z) => {
+      if (z.erreur) return e.push(`${qui} : ${z.erreur}`);
+      if (z.fond === null) return; // pas de couche de fond de page : rien ne teinte
+      for (const o of z.orbes) e.push(`${qui} : orbe ${o.q} teintée ${o.fond}${o.flou !== "none" ? ` (filtre ${o.flou})` : ""}`);
+      if (!m.palette.includes(z.fond)) e.push(`${qui} : fond ${z.fond} hors de la palette (${m.palette.length} rôles de couleur)`);
+    };
+    if (!m.hote && !m.zones.some((z) => z.fond)) e.push("aucun fond de page (.lowdit-page-bg) mesuré : le cas est mal posé");
+    if (m.hote) juger("page", m.hote);
+    for (const z of m.zones) juger(`aperçu « ${z.titre} »`, z);
+    return { mesures: { zones: m.zones.length, palette: m.palette.length }, e };
+  },
+};
+
+const { cas } = parseYaml(readFileSync(fichier, "utf8"));
+const sortieJson = []; let rouge = 0;
+try {
+  for (const c of cas) {
+    if (seul && c.id !== seul) continue;
+    const f = controles[c.controle]; if (!f) { console.error(`cas ${c.id} : contrôle « ${c.controle} » inconnu`); process.exit(2); }
+    const r = await f(c), ok = r.e.length === 0; if (!ok) rouge++;
+    console.log(`${ok ? "OK   " : "ROUGE"} ${c.id} (${c.controle}, ${c.largeur} px)${ok ? "" : "\n       " + r.e.join("\n       ")}`);
+    sortieJson.push({ id: c.id, controle: c.controle, ok, mesures: r.mesures, erreurs: r.e });
+  }
+} finally { for (const b of batis.values()) b.fermer(); }
+if (sortie) writeFileSync(sortie, JSON.stringify(sortieJson, null, 2) + "\n");
+console.log(rouge ? `check-kit-rendu : ${rouge} cas rouge(s) sur ${sortieJson.length}` : `check-kit-rendu : OK (${sortieJson.length} cas, ${chrome})`);
+process.exit(rouge ? 1 : 0);

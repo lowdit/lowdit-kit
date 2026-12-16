@@ -31,7 +31,8 @@
   text-underline-offset: 0.25em;
 }
 
-/* Menu replié sur petit écran (≤ 48rem). Le bouton est posé par le gabarit de
+/* Menu replié sur petit écran (≤ 48rem). L'affichage ou le masquage de la navigation est dans lowdit-shell.css
+   (même couche que `.lowdit-nav { display: flex }`). Le bouton est posé par le gabarit de
    base avec `hidden` ; js/nav-toggle.js l'affiche et ajoute `.has-nav-toggle`
    à l'en-tête. Sans JS : rien n'est replié, la navigation reste visible. */
 .nav-toggle[hidden] {
@@ -73,11 +74,7 @@
     outline: 2px solid var(--lowdit-color-focus);
     outline-offset: 2px;
   }
-  .lowdit-header.has-nav-toggle .lowdit-nav {
-    display: none;
-  }
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav {
-    display: flex;
     flex-direction: column;
     position: absolute;
     top: 100%;
