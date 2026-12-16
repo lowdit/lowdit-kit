@@ -33,7 +33,7 @@
   margin: 0;
 }
 
-.lowdit-accueil__actions > a:not(.lowdit-btn) {
+.lowdit-accueil__actions > [data-mouvement~="avancer"] {
   font-weight: 700;
 }
 
