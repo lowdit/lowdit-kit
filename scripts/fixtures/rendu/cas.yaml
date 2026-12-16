@@ -88,17 +88,23 @@ cas:
     controle: accueil
     page: /
     largeur: 1440
-    couches-min: 5
-    chiffres: [regles, composants, elements, patterns, compositions]
+    reference: /elements/
+    hero-kit-min: 3
+    entrees: 3
+    mots-interdits: [couche, contrat, overgo, pattern, gabarit]
   - id: accueil-768
     controle: accueil
     page: /
     largeur: 768
-    couches-min: 5
-    chiffres: [regles, composants, elements, patterns, compositions]
+    reference: /elements/
+    hero-kit-min: 3
+    entrees: 3
+    mots-interdits: [couche, contrat, overgo, pattern, gabarit]
   - id: accueil-320
     controle: accueil
     page: /
     largeur: 320
-    couches-min: 5
-    chiffres: [regles, composants, elements, patterns, compositions]
+    reference: /elements/
+    hero-kit-min: 3
+    entrees: 3
+    mots-interdits: [couche, contrat, overgo, pattern, gabarit]
