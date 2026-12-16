@@ -1,0 +1,122 @@
+/* Accueil du modèle catalogue (layouts/catalogue/accueil.html) : feuille de page, sur cette seule page
+   (data/lowdit/modules/lowdit-kit.yaml). Ce qui est propre à cet accueil : largeur, actions, entête des entrées,
+   spécimens posés sur les plateaux. Les gestes (manchette, aplat, suite, plateau) viennent de gestes.css.
+   Promue depuis le candidat de Brand (assets/css/candidats/accueil.css, 2026-12-16). Couche : modeles. */
+
+/* Même largeur que les pages internes du catalogue (largeur « doc »). */
+.lowdit-header__inner,
+.lowdit-main {
+  max-width: var(--lowdit-width-doc);
+}
+
+/* Le pied suit la même colonne que le contenu (sinon il est décalé de sa propre largeur). */
+.lowdit-nav-secondaire {
+  max-inline-size: var(--lowdit-width-doc);
+  padding-inline: var(--lowdit-page-gutter);
+}
+
+/* Le texte de la manchette se cale sous le titre ; le signe, plus haut, fixe la hauteur de la ligne. */
+.manchette > :nth-child(2) { align-self: start; }
+
+.manchette .lowdit-lead {
+  max-width: 34ch;
+  font-size: var(--lowdit-type-lg);
+  color: var(--lowdit-color-text-muted);
+  text-wrap: pretty;
+}
+
+.lowdit-accueil__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lowdit-space-5);
+  margin: 0;
+}
+
+.lowdit-accueil__actions > a:not(.lowdit-btn) {
+  font-weight: 700;
+}
+
+.lowdit-accueil__entrees {
+  padding-block: var(--lowdit-space-section);
+}
+
+.lowdit-accueil__entete {
+  display: grid;
+  gap: var(--lowdit-space-3);
+}
+
+.lowdit-accueil__entete > * { margin: 0; }
+
+.lowdit-accueil__entete h2 {
+  font-size: var(--lowdit-type-2xl);
+  line-height: var(--lowdit-line-tight);
+}
+
+.lowdit-accueil__entete p {
+  max-width: 52ch;
+  font-size: var(--lowdit-type-md);
+  color: var(--lowdit-color-text-muted);
+}
+
+.lowdit-accueil__date {
+  font-size: var(--lowdit-type-sm);
+  color: var(--lowdit-color-text-muted);
+}
+
+/* Spécimens : de vraies pièces, inertes, posées sur un plateau. */
+[data-specimen] { margin: 0; }
+
+[data-specimen="elements"] {
+  display: flex;
+  align-items: center;
+  gap: var(--lowdit-space-4);
+  font-size: var(--lowdit-type-sm);
+  color: var(--lowdit-color-text-muted);
+}
+
+[data-specimen="elements"] > :first-child {
+  flex: none;
+  font-size: var(--lowdit-type-affiche);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--lowdit-tracking-tight);
+  color: var(--lowdit-color-text);
+}
+
+[data-specimen="composants"] {
+  display: grid;
+  gap: var(--lowdit-space-3);
+  justify-items: center;
+}
+
+[data-specimen="compositions"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  inline-size: min(100%, calc(var(--lowdit-space-unit) * 56));
+  gap: var(--lowdit-space-4);
+  align-items: end;
+}
+
+[data-forme] {
+  display: grid;
+  gap: var(--lowdit-space-1);
+}
+
+[data-forme] > i {
+  block-size: calc(var(--lowdit-space-unit) * 3);
+  border-radius: var(--lowdit-radius-sm);
+  background: var(--lowdit-color-text);
+}
+
+[data-forme="colonnes"] { grid-template-columns: repeat(3, 1fr); }
+
+[data-forme="colonnes"] > i {
+  block-size: calc(var(--lowdit-space-unit) * 11);
+  background: var(--lowdit-color-data-2);
+}
+
+[data-forme="bande"] > i {
+  block-size: calc(var(--lowdit-space-unit) * 11);
+  background: var(--lowdit-color-data-3);
+}

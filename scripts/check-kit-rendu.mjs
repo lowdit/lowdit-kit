@@ -10,8 +10,10 @@
  *   apercu-cadre      le document montré dans un cadre d'aperçu a un fond de page distinct du fond de la page qui le porte (il ne « flotte » pas)
  *   menu              menu principal et pied listent exactement les entrées du cas, dans l'ordre (une entrée par couche ou par définition), les entrées
  *                     retirées sont absentes et leurs pages n'existent plus (404)
- *   accueil           l'accueil est simple et dit tout de suite ce que c'est : un seul <h1>, une seule action principale, de vrais composants du kit dans le
- *                     haut de page ([data-hero]), trois entrées ([data-entree]) avec lien, aucun mot du jargon interne, une date de génération,
+ *   accueil           l'accueil dit tout de suite ce que c'est : un seul <h1>, une seule action principale, de vrais composants du kit dans le
+ *                     haut de page (.manchette, ou [data-hero]) — un spécimen inerte ([inert]) n'est pas une action —, trois entrées ([data-entree]) avec lien, aucun mot du jargon interne, une date de génération,
+ *                     la langue du cas (<html lang>) ; page d'affiche (étage d'expression, 2026-12-16) : énergie « affiche », un titre au moins
+ *                     « rapport-titre-min » fois le corps, un signe ou une surface de marque dans le premier écran (900 px),
  *                     et la même largeur d'en-tête et de contenu que les pages internes (page de référence du cas)
  *   teinte            les zones d'aperçu n'ont ni orbe teintée (pseudo-éléments du fond de page) ni fond hors palette
  *   node scripts/check-kit-rendu.mjs --site <site> --workspace <go.work> [--cas <fichier>] [--json <sortie>] [--seulement <id>]
@@ -64,10 +66,13 @@ const script = `async function mesurer(f, W) {
   const liensPied = [...d.querySelectorAll(".lowdit-nav-secondaire a")].map((a) => a.textContent.trim());
   const introuvable = d.body.textContent.trim() === "404";
   const entrees = [...d.querySelectorAll("[data-entree]")].map((x) => ({ nom: x.getAttribute("data-entree"), lien: !!x.querySelector("a[href]") }));
-  const hero = d.querySelector("[data-hero]"), KIT = ".lowdit-btn, .lowdit-accordion, details.lowdit-disclosure, .lowdit-card";
+  const hero = d.querySelector(".manchette, [data-hero]"), KIT = ".lowdit-btn, .lowdit-accordion, details.lowdit-disclosure, .lowdit-card";
   const logo = d.querySelector(".lowdit-logo"), inner = d.querySelector(".lowdit-header__inner"), principal = d.querySelector("main, .lowdit-main");
-  const accueil = { h1: d.querySelectorAll("h1").length, principales: d.querySelectorAll("main .lowdit-btn--primary, .lowdit-main .lowdit-btn--primary").length,
-    heroKit: hero ? hero.querySelectorAll(KIT).length : 0, texte: principal ? principal.innerText.toLowerCase() : "", date: !!d.querySelector("[data-pied] time"),
+  const accueil = { h1: d.querySelectorAll("h1").length, principales: [...d.querySelectorAll("main .lowdit-btn--primary, .lowdit-main .lowdit-btn--primary")].filter((x) => !x.closest("[inert]")).length,
+    heroKit: hero ? hero.querySelectorAll(KIT).length : 0, texte: principal ? principal.innerText.toLowerCase() : "", date: !!d.querySelector("main time[datetime]"),
+    lang: d.documentElement.lang, energie: d.body.dataset.energie ?? null,
+    rapportTitre: (() => { const h = d.querySelector("h1"); return h ? +(parseFloat(cs(h).fontSize) / parseFloat(cs(d.body).fontSize)).toFixed(2) : 0; })(),
+    marqueHaut: [...d.querySelectorAll("[data-signe], [data-surface]")].some((x) => { const r = x.getBoundingClientRect(); return r.height > 0 && r.top < 900; }),
     logoX: logo ? Math.round(logo.getBoundingClientRect().left) : null, enteteL: inner ? Math.round(inner.getBoundingClientRect().width) : null,
     contenuL: principal ? Math.round(principal.getBoundingClientRect().width) : null, defile: d.documentElement.scrollWidth - W };
   return { W, entrees, accueil, liensNav, liensPied, introuvable, cadresApercu, demos, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote, espaces };
@@ -152,7 +157,11 @@ const controles = {
     if (m.entrees.length !== (c.entrees ?? 3)) e.push(`${m.entrees.length} entrée(s) [data-entree] (${c.entrees ?? 3} attendues)`);
     for (const x of m.entrees) if (!x.lien) e.push(`entrée « ${x.nom} » sans lien`);
     for (const mot of c["mots-interdits"] ?? []) if (new RegExp(`(^|[^\\p{L}])${mot}`, "u").test(a.texte)) e.push(`mot du jargon interne « ${mot} » dans la page`);
-    if (!a.date) e.push("pas de date de génération ([data-pied] time)");
+    if (!a.date) e.push("pas de date de génération (main time[datetime])");
+    if (c.lang && a.lang !== c.lang) e.push(`<html lang="${a.lang}"> (« ${c.lang} » attendu)`);
+    if (c.energie && a.energie !== c.energie) e.push(`énergie « ${a.energie} » (« ${c.energie} » attendue)`);
+    if (c["rapport-titre-min"] && a.rapportTitre < c["rapport-titre-min"]) e.push(`titre à ${a.rapportTitre} fois le corps (au moins ${c["rapport-titre-min"]}) : pas de point focal`);
+    if (c["marque-haut"] && !a.marqueHaut) e.push("ni signe ni surface de marque dans le premier écran (900 px)");
     if (a.defile > 0) e.push(`défilement horizontal de ${a.defile} px`);
     if (c.reference) {
       const r = (await mesure(c.intention, c.reference, c.largeur)).accueil;

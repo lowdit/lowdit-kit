@@ -1,46 +1,88 @@
-{{- /* Accueil du site du DS : simple. Un haut de page qui dit ce que c'est et montre le kit en vrai, trois entrées, la date de génération.
-       Aucun chiffre d'inventaire, aucun mot du jargon interne. Compositions du kit seulement (wrapper, stack, columns, feature-grid).
+{{- /* Accueil du site du DS, page d'affiche (étage d'expression, décision humaine du 2026-12-16).
+       Trois boîtes, enfants de <main> : une manchette (surtitre, titre d'affiche, chapô, deux actions, un signe) ; un aplat nuit
+       (la suite des étapes) ; les entrées, chacune avec un spécimen posé sur un plateau.
+       Tout le texte vient du front matter de la page (clé `accueil`) : rien de propre à un site n'est écrit ici.
+       Le site déclare `energie: affiche` : sans elle, gestes et mouvements ne sont pas chargés et la construction
+       s'arrête. Feuille de page : css/catalogue/accueil.css (data/lowdit/modules/lowdit-kit.yaml).
        Remplit le bloc « main » de la coque du kit. */ -}}
 {{ define "main" }}
-<div class="lowdit-accueil stack" data-space="3">
-  <div class="columns" data-hero>
-    <div class="stack" data-space="1">
-      <h1>{{ .Params.titre_accueil | default .Title }}</h1>
+{{- $a := .Params.accueil | default dict -}}
+{{- if ne (partial "lowdit/energie.html" .) "affiche" -}}
+  {{- errorf "catalogue/accueil : %s doit déclarer « energie: affiche » (gestes et mouvements de l'accueil)" .RelPermalink -}}
+{{- end -}}
+<header class="manchette">
+    <div>
+      {{- with $a.surtitre }}
+      <p data-surtitre>{{ . }}</p>
+      {{- end }}
+      <h1>{{ $a.titre | default .Title }}</h1>
+    </div>
+    <div>
       {{- with .Description }}
       <p class="lowdit-lead">{{ . }}</p>
       {{- end }}
-      <p>
-        {{ partial "components/button.html" (dict "text" "Voir les composants" "href" "/composants/" "variant" "primary") }}
-        {{ partial "components/button.html" (dict "text" "Lire les règles" "href" "/regles/" "variant" "ghost") }}
+      {{- with $a.actions }}
+      <p class="lowdit-accueil__actions">
+        {{- range $i, $act := . }}
+        {{- if eq $i 0 }}
+        {{ partial "components/button.html" (dict "text" $act.texte "href" $act.lien "variant" "primary") }}
+        {{- else }}
+        <a href="{{ $act.lien }}" data-mouvement="avancer">{{ $act.texte }} <span aria-hidden="true">→</span></a>
+        {{- end }}
+        {{- end }}
       </p>
+      {{- end }}
     </div>
-    <div class="stack" data-space="1" data-specimen aria-label="Quelques composants du kit, en vrai">
-      <p>
-        {{ partial "components/button.html" (dict "text" "Action" "variant" "ghost") }}
-        {{ partial "components/button.html" (dict "text" "Autre action" "variant" "ghost") }}
-        {{ partial "components/button.html" (dict "text" "Indisponible" "variant" "ghost" "disabled" true) }}
-      </p>
-      {{ partial "components/accordion.html" (dict "heading" "h2" "items" (slice
-        (dict "title" "Une seule source" "body" "<p>Le contenu s'écrit une fois ; la marque l'habille.</p>")
-        (dict "title" "Un rythme réglable" "body" "<p>Une seule unité d'espacement règle toute la page.</p>"))) }}
+    {{- with $a.signe }}
+    {{ partial "lowdit/signe.html" (dict "nom" . "mouvement" "monter") }}
+    {{- end }}
+  </header>
+
+  {{- with $a.suite }}
+  <section class="aplat" data-surface="nuit" aria-labelledby="accueil-suite">
+    <h2 id="accueil-suite">{{ .titre }}</h2>
+    {{- with .texte }}
+    <p>{{ . }}</p>
+    {{- end }}
+    <ol class="suite" data-mouvement="tracer">
+      {{- range .etapes }}
+      <li><h3>{{ .titre }}</h3><p>{{ .texte }}</p></li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- with $a.entrees }}
+  <section class="stack lowdit-accueil__entrees" data-space="3" aria-labelledby="accueil-entrees">
+    <div class="lowdit-accueil__entete">
+      <h2 id="accueil-entrees">{{ .titre }}</h2>
+      {{- with .texte }}
+      <p>{{ . }}</p>
+      {{- end }}
     </div>
-  </div>
-
-  <div class="feature-grid">
-    <article data-entree="elements">
-      <h2><a href="/elements/">Éléments</a></h2>
-      <p>Les balises HTML, habillées une fois pour toutes.</p>
-    </article>
-    <article data-entree="composants">
-      <h2><a href="/composants/">Composants</a></h2>
-      <p>Bouton, carte, accordéon, avec leur aperçu vivant.</p>
-    </article>
-    <article data-entree="compositions">
-      <h2><a href="/compositions/">Compositions</a></h2>
-      <p>La manière de poser les blocs : pile, colonnes, bande.</p>
-    </article>
-  </div>
-
-  <p data-pied>Généré le <time datetime="{{ now.Format "2006-01-02T15:04:05Z07:00" }}">{{ now.Format "2006-01-02" }}</time> à partir des données du kit.</p>
-</div>
+    <div class="feature-grid">
+      {{- range .liste }}
+      <article class="lowdit-card" data-entree="{{ .specimen }}">
+        <div class="plateau" data-mouvement="soulever" inert>
+          {{- if eq .specimen "elements" }}
+          <p data-specimen="elements"><span>Aa</span><span>Titres<br>Paragraphes<br>Listes, tableaux</span></p>
+          {{- else if eq .specimen "composants" }}
+          <p data-specimen="composants">
+            {{ partial "components/button.html" (dict "text" "Envoyer") }}
+            {{ partial "components/button.html" (dict "text" "Annuler" "variant" "ghost") }}
+          </p>
+          {{- else if eq .specimen "compositions" }}
+          <p data-specimen="compositions"><span data-forme="pile"><i></i><i></i><i></i></span><span data-forme="colonnes"><i></i><i></i><i></i></span><span data-forme="bande"><i></i></span></p>
+          {{- else }}
+          {{- errorf "catalogue/accueil : spécimen « %s » inconnu (elements, composants, compositions)" .specimen -}}
+          {{- end }}
+        </div>
+        <h3><a href="{{ .lien }}">{{ .titre }}</a></h3>
+        <p class="lowdit-card__body">{{ .texte }}</p>
+      </article>
+      {{- end }}
+    </div>
+    <p class="lowdit-accueil__date">Généré le <time datetime="{{ now.Format "2006-01-02T15:04:05Z07:00" }}">{{ now.Format "2006-01-02" }}</time> à partir des données du kit.</p>
+  </section>
+  {{- end }}
 {{ end }}

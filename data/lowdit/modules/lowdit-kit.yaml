@@ -23,3 +23,7 @@ feuilles:
   - feuille: mouvements
     couche: compositions
     quand: { params: { energie: [vive, affiche] } }
+  # Accueil du modèle catalogue (layout accueil) : largeur, actions, spécimens des entrées.
+  - feuille: catalogue/accueil
+    couche: modeles
+    quand: { types: [catalogue], layouts: [accueil] }
