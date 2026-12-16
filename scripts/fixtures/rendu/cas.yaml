@@ -67,3 +67,11 @@ cas:
     controle: demo-unique
     page: /composants/disclosure/
     largeur: 1440
+  - id: apercu-cadre-composants
+    controle: apercu-cadre
+    page: /composants/apercu/
+    largeur: 1440
+  - id: apercu-cadre-compositions
+    controle: apercu-cadre
+    page: /compositions/
+    largeur: 1440
