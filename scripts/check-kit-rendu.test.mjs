@@ -13,7 +13,7 @@ test("cas de rendu : identifiants uniques, contrôle connu, page et largeur pos�
   const ids = cas.map((c) => c.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const c of cas) {
-    assert.ok(["recouvrement", "ecart-intentions", "teinte", "rythme"].includes(c.controle), `${c.id} : contrôle ${c.controle}`);
+    assert.ok(["recouvrement", "ecart-intentions", "teinte", "rythme", "demo-unique"].includes(c.controle), `${c.id} : contrôle ${c.controle}`);
     assert.ok(String(c.page).startsWith("/"), `${c.id} : page`);
     assert.ok(Number.isFinite(Number(c.largeur)), `${c.id} : largeur`);
   }

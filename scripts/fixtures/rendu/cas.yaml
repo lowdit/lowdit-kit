@@ -51,3 +51,19 @@ cas:
     intentions: [sobre-dense, monumental-aeree]
     largeur: 1440
     exemptions: [code]
+  - id: demo-unique-accordeon
+    controle: demo-unique
+    page: /composants/accordeon/
+    largeur: 1440
+  - id: demo-unique-bouton
+    controle: demo-unique
+    page: /composants/bouton/
+    largeur: 1440
+  - id: demo-unique-carte
+    controle: demo-unique
+    page: /composants/carte/
+    largeur: 1440
+  - id: demo-unique-disclosure
+    controle: demo-unique
+    page: /composants/disclosure/
+    largeur: 1440

@@ -6,6 +6,7 @@
  *                     l'interligne de la prose augmentent d'au moins les seuils du cas (la densité atteint la page)
  *   rythme            marges, remplissages et écarts verticaux/latéraux de la page suivent l'unité d'espacement de l'intention :
  *                     entre sobre-dense et monumental-aeree, une valeur écrite en dur (qui ne bouge pas) est signalée
+ *   demo-unique       chaque démonstration (data-demo) n'apparaît qu'une fois par page
  *   teinte            les zones d'aperçu n'ont ni orbe teintée (pseudo-éléments du fond de page) ni fond hors palette
  *   node scripts/check-kit-rendu.mjs --site <site> --workspace <go.work> [--cas <fichier>] [--json <sortie>] [--seulement <id>]
  *   Code 0 vert, 1 rouge, 77 IGNORÉ (Chrome ou Hugo absent), 2 usage. */
@@ -49,7 +50,8 @@ const script = `async function mesurer(f, W) {
     const st = cs(x), fs = parseFloat(st.fontSize), r = x.getBoundingClientRect();
     return { n: x.tagName.toLowerCase() + (typeof x.className === "string" && x.className ? "." + x.className.trim().split(/\\s+/)[0] : ""), fs, v: r.width > 0 ? PROPS.map((p) => parseFloat(st[p]) || 0) : null };
   });
-  return { W, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote, espaces };
+  const demos = [...d.querySelectorAll("[data-demo]")].map((x) => x.getAttribute("data-demo"));
+  return { W, demos, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote, espaces };
 }`;
 
 const coupe = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1;
@@ -96,6 +98,13 @@ const controles = {
     });
     const e = [...fixes].sort((p, q) => q[1] - p[1]).map(([k, n]) => `${k} identique sous les deux intentions (${n}×)`);
     return { mesures: { elements: a.espaces.length, valeursFixes: fixes.size }, e };
+  },
+  async "demo-unique"(c) {
+    const m = await mesure(c.intention, c.page, c.largeur), n = new Map();
+    for (const x of m.demos) n.set(x, (n.get(x) ?? 0) + 1);
+    const e = [...n].filter(([, k]) => k > 1).map(([x, k]) => `démonstration « ${x} » présente ${k} fois`);
+    if (!m.demos.length) e.push("aucune démonstration ([data-demo]) dans la page : cas mal posé");
+    return { mesures: { demos: m.demos.length }, e };
   },
   async teinte(c) {
     const m = await mesure(c.intention, c.page, c.largeur), e = [];
