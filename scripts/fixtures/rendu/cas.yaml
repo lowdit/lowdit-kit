@@ -84,3 +84,21 @@ cas:
     # Un menu = une couche ou une définition (AGENTS.md : couches 3 Marque, 4 Kit, 5 Module ; pied = ce qui définit et contrôle).
     principal: [Marque, Éléments, Composants, Compositions, Patterns, Modèles]
     pied: [Principes, Intentions, Règles, Contrôles, Pour les IA]
+  - id: accueil-1440
+    controle: accueil
+    page: /
+    largeur: 1440
+    couches-min: 5
+    chiffres: [regles, composants, elements, patterns, compositions]
+  - id: accueil-768
+    controle: accueil
+    page: /
+    largeur: 768
+    couches-min: 5
+    chiffres: [regles, composants, elements, patterns, compositions]
+  - id: accueil-320
+    controle: accueil
+    page: /
+    largeur: 320
+    couches-min: 5
+    chiffres: [regles, composants, elements, patterns, compositions]

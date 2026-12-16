@@ -10,6 +10,8 @@
  *   apercu-cadre      le document montré dans un cadre d'aperçu a un fond de page distinct du fond de la page qui le porte (il ne « flotte » pas)
  *   menu              menu principal et pied listent exactement les entrées du cas, dans l'ordre (une entrée par couche ou par définition), les entrées
  *                     retirées sont absentes et leurs pages n'existent plus (404)
+ *   accueil           l'accueil dit tout de suite ce que c'est : un seul <h1>, une seule action principale, une entrée par couche ([data-couche]),
+ *                     et des chiffres ([data-chiffre]) égaux à ceux des données du kit (aucun chiffre écrit à la main)
  *   teinte            les zones d'aperçu n'ont ni orbe teintée (pseudo-éléments du fond de page) ni fond hors palette
  *   node scripts/check-kit-rendu.mjs --site <site> --workspace <go.work> [--cas <fichier>] [--json <sortie>] [--seulement <id>]
  *   Code 0 vert, 1 rouge, 77 IGNORÉ (Chrome ou Hugo absent), 2 usage. */
@@ -60,7 +62,10 @@ const script = `async function mesurer(f, W) {
   const liensNav = [...d.querySelectorAll(".lowdit-nav a")].map((a) => a.textContent.trim());
   const liensPied = [...d.querySelectorAll(".lowdit-nav-secondaire a")].map((a) => a.textContent.trim());
   const introuvable = d.body.textContent.trim() === "404";
-  return { W, liensNav, liensPied, introuvable, cadresApercu, demos, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote, espaces };
+  const couches = [...d.querySelectorAll("[data-couche]")].map((x) => ({ couche: x.getAttribute("data-couche"), lien: !!x.querySelector("a[href]") }));
+  const chiffres = Object.fromEntries([...d.querySelectorAll("[data-chiffre]")].map((x) => [x.getAttribute("data-chiffre"), x.textContent.trim()]));
+  const accueil = { h1: d.querySelectorAll("h1").length, principales: d.querySelectorAll("main .lowdit-btn--primary, .lowdit-main .lowdit-btn--primary").length, vrais: d.querySelectorAll("main .lowdit-btn, .lowdit-main .lowdit-btn").length, defile: d.documentElement.scrollWidth - W };
+  return { W, couches, chiffres, accueil, liensNav, liensPied, introuvable, cadresApercu, demos, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote, espaces };
 }`;
 
 const coupe = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1;
@@ -133,6 +138,19 @@ const controles = {
     if (c.pied && !meme(m.liensPied, c.pied)) e.push(`pied : ${m.liensPied.join(" · ")} (attendu : ${c.pied.join(" · ")})`);
     if (!m.liensNav.length) e.push("aucun lien dans le menu principal : cas mal posé");
     return { mesures: { liens: m.liensNav }, e };
+  },
+  async accueil(c) {
+    const m = await mesure(c.intention, c.page, c.largeur), e = [], a = m.accueil;
+    const lire = (f) => parseYaml(readFileSync(join(racine, "data/lowdit", f), "utf8"));
+    const attendu = { regles: lire("regles.yaml").regles.length, composants: lire("composants.yaml").composants.length, elements: lire("elements.yaml").elements.length, patterns: lire("patterns.yaml").patterns.length, compositions: lire("compositions.yaml").compositions.length };
+    if (a.h1 !== 1) e.push(`${a.h1} <h1> (un seul attendu)`);
+    if (a.principales !== 1) e.push(`${a.principales} action(s) principale(s) (une seule attendue)`);
+    if (a.vrais < 2) e.push(`${a.vrais} bouton(s) du kit dans la page : l'accueil ne montre pas le kit`);
+    if (m.couches.length < (c["couches-min"] ?? 5)) e.push(`${m.couches.length} entrée(s) de couche [data-couche] (minimum ${c["couches-min"] ?? 5})`);
+    for (const x of m.couches) if (!x.lien) e.push(`couche « ${x.couche} » sans lien`);
+    for (const [nom, n] of Object.entries(attendu)) { const lu = m.chiffres[nom]; if (c.chiffres?.includes(nom) && String(lu) !== String(n)) e.push(`chiffre « ${nom} » : page ${lu ?? "absent"}, données ${n}`); }
+    if (a.defile > 0) e.push(`défilement horizontal de ${a.defile} px`);
+    return { mesures: { ...a, couches: m.couches.length, chiffres: m.chiffres }, e };
   },
   async teinte(c) {
     const m = await mesure(c.intention, c.page, c.largeur), e = [];
