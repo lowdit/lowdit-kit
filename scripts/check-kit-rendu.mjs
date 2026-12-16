@@ -4,6 +4,8 @@
  *   recouvrement      les boîtes englobantes des liens et boutons visibles de l'en-tête ne se coupent pas
  *   ecart-intentions  d'une intention à la suivante (sobre-dense < normale < monumental-aeree), la hauteur de la page et
  *                     l'interligne de la prose augmentent d'au moins les seuils du cas (la densité atteint la page)
+ *   rythme            marges, remplissages et écarts verticaux/latéraux de la page suivent l'unité d'espacement de l'intention :
+ *                     entre sobre-dense et monumental-aeree, une valeur écrite en dur (qui ne bouge pas) est signalée
  *   teinte            les zones d'aperçu n'ont ni orbe teintée (pseudo-éléments du fond de page) ni fond hors palette
  *   node scripts/check-kit-rendu.mjs --site <site> --workspace <go.work> [--cas <fichier>] [--json <sortie>] [--seulement <id>]
  *   Code 0 vert, 1 rouge, 77 IGNORÉ (Chrome ou Hugo absent), 2 usage. */
@@ -42,7 +44,12 @@ const script = `async function mesurer(f, W) {
     return { titre: fr.title, ...(fondDe(dd, fr.contentWindow) ?? { fond: null, orbes: [] }) };
   });
   const hote = fondDe(d, w);
-  return { W, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote };
+  const PROPS = ["marginTop", "marginBottom", "paddingTop", "paddingBottom", "paddingLeft", "paddingRight", "rowGap", "columnGap"];
+  const espaces = [...d.body.querySelectorAll("*")].map((x) => {
+    const st = cs(x), fs = parseFloat(st.fontSize), r = x.getBoundingClientRect();
+    return { n: x.tagName.toLowerCase() + (typeof x.className === "string" && x.className ? "." + x.className.trim().split(/\\s+/)[0] : ""), fs, v: r.width > 0 ? PROPS.map((p) => parseFloat(st[p]) || 0) : null };
+  });
+  return { W, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote, espaces };
 }`;
 
 const coupe = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1;
@@ -72,6 +79,23 @@ const controles = {
       if (!(di >= c["ecart-interligne-min"] - 1e-6)) e.push(`interligne ${a.nom} ${a.interligne?.toFixed(2)} → ${b.nom} ${b.interligne?.toFixed(2)} : ${Number.isFinite(di) ? di.toFixed(2) : "illisible"} (minimum ${c["ecart-interligne-min"]})`);
     }
     return { mesures: lignes, e };
+  },
+  async rythme(c) {
+    const [a, b] = await Promise.all([mesure(c.intentions[0], c.page, c.largeur), mesure(c.intentions[1], c.page, c.largeur)]);
+    const NOMS = ["margin-top", "margin-bottom", "padding-top", "padding-bottom", "padding-left", "padding-right", "row-gap", "column-gap"];
+    const fixes = new Map(), exempt = new Set(c.exemptions ?? []);
+    if (a.espaces.length !== b.espaces.length) return { mesures: {}, e: [`structure différente entre les deux intentions (${a.espaces.length} contre ${b.espaces.length} éléments) : cas mal posé`] };
+    a.espaces.forEach((x, i) => {
+      const y = b.espaces[i]; if (!x.v || !y.v) return;
+      x.v.forEach((v, k) => {
+        const w = y.v[k]; if (v < 1 || w < 1 || Math.abs(v - w) >= 0.5) return;
+        if (Math.abs(v / x.fs - w / y.fs) > 0.01 && Math.abs(x.fs - y.fs) > 0.01) return; // suit la taille du texte (em) : hors échelle d'espacement, pas une valeur en dur
+        if (exempt.has(x.n)) return;
+        const cle = `${x.n} ${NOMS[k]} ${v}px`; fixes.set(cle, (fixes.get(cle) ?? 0) + 1);
+      });
+    });
+    const e = [...fixes].sort((p, q) => q[1] - p[1]).map(([k, n]) => `${k} identique sous les deux intentions (${n}×)`);
+    return { mesures: { elements: a.espaces.length, valeursFixes: fixes.size }, e };
   },
   async teinte(c) {
     const m = await mesure(c.intention, c.page, c.largeur), e = [];

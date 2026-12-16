@@ -1,5 +1,7 @@
 # Cas de rendu du kit (check-kit-rendu.mjs) : un cas = une page, une intention, une largeur, un contrôle déterministe.
 # Pas de juge, pas de score : chaque cas dit OK ou ROUGE avec la mesure. Une intention absente = marque par défaut.
+# rythme : une valeur d'espacement identique sous sobre-dense et monumental-aeree est écrite en dur. « code » est exempté :
+# son remplissage est en em (suit le texte, pas l'unité d'espacement), indiscernable d'une valeur fixe quand le texte ne change pas.
 # Les seuils sont des mesures de la page /elements/ (avant : +4,5 % de hauteur par cran de densité ; après la prose
 # branchée sur les jetons : +30 %). 10 % tient entre les deux.
 schema: lowdit-rendu/1
@@ -37,3 +39,15 @@ cas:
     controle: teinte
     page: /composants/apercu/
     largeur: 1440
+  - id: rythme-elements-1440
+    controle: rythme
+    page: /elements/
+    intentions: [sobre-dense, monumental-aeree]
+    largeur: 1440
+    exemptions: [code]
+  - id: rythme-composant-1440
+    controle: rythme
+    page: /composants/accordeon/
+    intentions: [sobre-dense, monumental-aeree]
+    largeur: 1440
+    exemptions: [code]
