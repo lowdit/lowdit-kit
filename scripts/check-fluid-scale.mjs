@@ -89,6 +89,7 @@ const TYPE_ORDER = [
   "--lowdit-type-xl",
   "--lowdit-type-2xl",
   "--lowdit-type-3xl",
+  "--lowdit-type-affiche",
 ];
 
 function readToken(css, token) {
@@ -104,6 +105,7 @@ const typeSteps = TYPE_ORDER.map((token) => ({
 const SPACE_ORDER = [
   "--lowdit-space-unit",
   ...["1", "2", "3", "4", "5", "6", "7"].map((n) => `--lowdit-space-${n}`),
+  "--lowdit-space-section",
 ];
 
 let failed = 0;
@@ -167,7 +169,7 @@ for (const vp of VIEWPORTS) {
     }
   }
   console.log(
-    `Espace @${vp}px : unit=${sizes[0]?.rem?.toFixed(3)} … space-7=${sizes.at(-1)?.rem?.toFixed(3)}rem`,
+    `Espace @${vp}px : unit=${sizes[0]?.rem?.toFixed(3)} … ${sizes.at(-1)?.token.replace("--lowdit-", "")}=${sizes.at(-1)?.rem?.toFixed(3)}rem`,
   );
 }
 

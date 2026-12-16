@@ -1,0 +1,147 @@
+/* Lowdit — gestes (étage d'expression, décision humaine du 2026-12-16)
+   Un geste est une composition d'affiche : il pose les blocs ET leur donne du poids (taille, aplat,
+   numéros). Liste fermée : manchette, aplat, suite, plateau (data/lowdit/expression.yaml).
+   Feuille de page : chargée sur les seules pages d'énergie « vive » ou « affiche »
+   (front matter `energie`, data/lowdit/modules/lowdit-kit.yaml). Une page calme ne la charge pas.
+   Couche : compositions. Rôles et pas de l'échelle seulement. */
+
+/* --- Manchette : un titre d'affiche, un texte, un signe ------------------
+   Enfants, dans l'ordre : le bloc du titre (surtitre facultatif, h1), le bloc du texte (chapô, actions),
+   le signe (lowdit/signe, facultatif). Sur écran large, le titre prend toute la largeur ; le texte et le
+   signe se partagent la ligne suivante, et le signe déborde sur l'aplat qui suit. */
+
+.manchette {
+  display: grid;
+  gap: var(--lowdit-space-6);
+  align-items: end;
+  padding-block-start: var(--lowdit-space-section);
+}
+
+.manchette > :where(*) { margin: 0; }
+
+.manchette h1 {
+  margin: 0;
+  font-size: var(--lowdit-type-affiche);
+  line-height: 1;
+  letter-spacing: var(--lowdit-tracking-tight);
+  text-wrap: balance;
+}
+
+.manchette [data-surtitre] {
+  display: flex;
+  align-items: center;
+  gap: var(--lowdit-space-3);
+  margin: 0 0 var(--lowdit-space-5);
+  font-size: var(--lowdit-type-sm);
+  font-weight: 700;
+}
+
+.manchette [data-surtitre]::before {
+  content: "";
+  inline-size: calc(var(--lowdit-space-unit) * 8);
+  block-size: 3px;
+  background: var(--lowdit-color-brand);
+}
+
+.manchette > :nth-child(2) {
+  display: grid;
+  gap: var(--lowdit-space-6);
+  justify-items: start;
+  padding-block-end: var(--lowdit-space-section);
+}
+
+.manchette > [data-signe] {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  inline-size: min(62%, 30rem);
+  margin-block: calc(var(--lowdit-space-section) * -0.5) calc(var(--lowdit-space-section) * -0.6);
+}
+
+@media (min-width: 56rem) {
+  .manchette { grid-template-columns: 7fr 5fr; }
+  .manchette > :first-child { grid-column: 1 / -1; }
+  .manchette > [data-signe] { inline-size: min(100%, 30rem); margin-block-start: 0; }
+}
+
+/* --- Aplat : une section peinte d'un bord à l'autre de l'écran -----------
+   Le fond déborde de la colonne par une ombre découpée (pas de 100vw : aucun défilement horizontal) ;
+   le contenu garde la largeur de la page. Avec data-surface="nuit", il prend les rôles de la surface. */
+
+.aplat {
+  display: grid;
+  gap: var(--lowdit-space-4);
+  padding-block: var(--lowdit-space-section);
+  box-shadow: 0 0 0 100vmax var(--lowdit-color-background);
+  clip-path: inset(0 -100vmax);
+}
+
+.aplat > :where(*) { margin: 0; }
+
+.aplat > :where(h2) {
+  max-width: 18ch;
+  font-size: var(--lowdit-type-2xl);
+  line-height: var(--lowdit-line-tight);
+  text-wrap: balance;
+}
+
+.aplat > :where(p) {
+  max-width: 46ch;
+  color: var(--lowdit-color-text-muted);
+  font-size: var(--lowdit-type-md);
+}
+
+/* --- Suite : des étapes numérotées --------------------------------------
+   Une liste ordonnée ; le numéro est dessiné en grand dans l'accent, et caché aux lecteurs d'écran
+   (la liste les annonce déjà). Colonnes selon la place, sans point de rupture. */
+
+.suite {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--lowdit-space-6) var(--lowdit-space-5);
+  margin: var(--lowdit-space-5) 0 0;
+  padding: var(--lowdit-space-6) 0 0;
+  list-style: none;
+  counter-reset: suite;
+  border-block-start: 1px solid var(--lowdit-color-line);
+}
+
+.suite > li {
+  display: grid;
+  gap: var(--lowdit-space-2);
+  align-content: start;
+  counter-increment: suite;
+}
+
+.suite > li > * { margin: 0; }
+
+.suite > li::before {
+  content: counter(suite, decimal-leading-zero) / "";
+  margin-block-end: var(--lowdit-space-3);
+  font-size: var(--lowdit-type-3xl);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--lowdit-color-accent);
+}
+
+.suite > li > :where(h2, h3) { font-size: var(--lowdit-type-md); }
+
+.suite > li > :where(p) {
+  font-size: var(--lowdit-type-sm);
+  color: var(--lowdit-color-text-muted);
+}
+
+/* --- Plateau : une pièce montrée comme un objet --------------------------
+   Une surface claire, cadrée, où l'on pose un spécimen (décoratif : aria-hidden sur le plateau). */
+
+.plateau {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--lowdit-space-5);
+  background: var(--lowdit-color-surface);
+  border: 1px solid var(--lowdit-color-line);
+  border-radius: var(--lowdit-radius-lg);
+}

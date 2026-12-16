@@ -1,0 +1,61 @@
+/* Lowdit — mouvements (étage d'expression, décision humaine du 2026-12-16)
+   Liste fermée, posée par un attribut : data-mouvement="monter|tracer|avancer|soulever".
+   Deux sortes (data/lowdit/expression.yaml) :
+     autonomes  monter (entrée unique au chargement), tracer (un filet qui se trace au défilement) ;
+     réponses   avancer (une flèche qui avance), soulever (un plateau qui monte) : au survol ou au focus.
+   Aucune information n'est portée par un mouvement : sans lui, tout est déjà là (a11y.mouvement).
+   Tout est coupé sous prefers-reduced-motion (rien n'est écrit hors de no-preference ; reset.css coupe le reste).
+   Durées et courbes : pas du rythme seulement. Feuille de page, comme les gestes. */
+
+/* Tracer : le filet existe toujours ; il ne se trace que si le navigateur sait lier une animation au défilement. */
+[data-mouvement~="tracer"] { position: relative; }
+
+[data-mouvement~="tracer"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  block-size: 3px;
+  background: var(--lowdit-color-accent);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Monter : les enfants marqués data-etape montent une fois, l'un après l'autre. */
+  [data-mouvement~="monter"] [data-etape] {
+    animation: lowdit-monter calc(var(--lowdit-duration-ui) * 4) var(--lowdit-ease-out) both;
+  }
+  [data-mouvement~="monter"] [data-etape="2"] { animation-delay: var(--lowdit-duration-micro); }
+  [data-mouvement~="monter"] [data-etape="3"] { animation-delay: calc(var(--lowdit-duration-micro) * 2); }
+
+  @keyframes lowdit-monter {
+    from { opacity: 0; transform: translateY(calc(var(--lowdit-space-unit) * 6)); }
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-mouvement~="tracer"]::before {
+      animation: lowdit-tracer linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    @keyframes lowdit-tracer { from { transform: scaleX(0); } }
+  }
+
+  /* Avancer : la flèche (enfant aria-hidden) avance quand on survole ou qu'on atteint le lien. */
+  [data-mouvement~="avancer"] > [aria-hidden] {
+    display: inline-block;
+    transition: transform var(--lowdit-duration-ui) var(--lowdit-ease-out);
+  }
+  [data-mouvement~="avancer"]:is(:hover, :focus-visible) > [aria-hidden] {
+    transform: translateX(calc(var(--lowdit-space-unit) * 1.5));
+  }
+
+  /* Soulever : l'élément monte quand on survole son parent ou qu'un lien du parent a le focus. */
+  [data-mouvement~="soulever"] {
+    transition: transform var(--lowdit-duration-ui) var(--lowdit-ease-out), border-color var(--lowdit-duration-ui) var(--lowdit-ease-out);
+  }
+  :is(:hover, :focus-within) > [data-mouvement~="soulever"] {
+    transform: translateY(calc(var(--lowdit-space-unit) * -1));
+    border-color: var(--lowdit-color-line-control);
+  }
+}

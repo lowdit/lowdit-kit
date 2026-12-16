@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Règle des boîtes (BR2/regles) : chaque enfant direct de <main> est une boîte, c'est-à-dire une composition
- * du kit (classe racine déclarée dans assets/css/compositions.css) : une page est une pile de boîtes.
- * Aucune boîte nouvelle : la liste est lue dans compositions.css, jamais écrite ici.
+ * du kit (classe racine déclarée dans assets/css/compositions.css ou gestes.css) : une page est une pile de boîtes.
+ * Aucune boîte nouvelle : la liste est lue dans compositions.css et gestes.css, jamais écrite ici.
  *   node scripts/check-boites.mjs                   construit l'exampleSite du kit (Hugo) et le contrôle
  *   node scripts/check-boites.mjs --site <dossier>  contrôle un site déjà construit (public/)
  *   node scripts/check-boites.mjs --maj | --detail
@@ -54,7 +54,8 @@ if (!site) {
   if (r.status !== 0) { console.log("boîtes : IGNORÉ (Hugo absent ou construction impossible)"); console.error(r.stderr?.slice(0, 400)); rmSync(temp, { recursive: true, force: true }); process.exit(77); }
   site = sortie;
 }
-const permises = boites(readFileSync(join(racine, "assets/css/compositions.css"), "utf8"));
+// Boîtes : compositions, et gestes de l'étage d'expression (décision du 2026-12-16 ; une famille fermée, data/lowdit/expression.yaml).
+const permises = boites(["compositions.css", "gestes.css"].map((f) => readFileSync(join(racine, "assets/css", f), "utf8")).join("\n"));
 permises.delete("lowdit-main"); // la coque elle-même, pas une boîte de page
 const fautes = [];
 let pages = 0;

@@ -1,0 +1,11 @@
+{{- /* Énergie de la page (axe d'intention « énergie », étage d'expression, décision du 2026-12-16).
+       Front matter `energie` : calme (défaut), vive ou affiche. Elle dit ce que la page peut employer
+       (data/lowdit/expression.yaml, energies) ; gestes et mouvements ne se chargent que hors de « calme ».
+       Contrôle : scripts/check-energie.mjs sur le site construit. Une valeur inconnue arrête la construction. */ -}}
+{{- $e := .Params.energie | default "calme" -}}
+{{- $connues := slice -}}
+{{- range (hugo.Data.lowdit.expression.energies | default slice) }}{{ $connues = $connues | append .nom }}{{ end -}}
+{{- if not (in $connues $e) -}}
+  {{- errorf "Lowdit : %s : energie « %s » inconnue (connues : %s ; data/lowdit/expression.yaml)" .RelPermalink $e (delimit $connues ", ") -}}
+{{- end -}}
+{{- return $e -}}

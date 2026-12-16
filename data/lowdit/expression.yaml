@@ -1,0 +1,55 @@
+# Étage d'expression du kit (décision humaine du 2026-12-16 ; revue :
+# lowtech-dev-method/plans/drafts/P-graphisme-2026-12-16.md). Entre la marque (des valeurs) et les composants
+# (des pièces neutres) : ce qu'une page peut employer pour dire quelque chose. Quatre familles, chacune fermée.
+# Lu par lowdit/signe, lowdit/energie, scripts/check-energie.mjs et la page Compositions du catalogue.
+schema: lowdit-expression/1
+
+# Surfaces : zones qui redéfinissent des rôles ; leurs valeurs vivent dans la marque (marque.yaml, clé surfaces).
+surfaces: "voir data/lowdit/marque.yaml, clé surfaces (Lowdit : nuit)"
+
+signes:
+  - nom: vagues
+    role: "Les trois vagues du logo Lowdit, en grand ; marquées data-etape pour le mouvement « monter »."
+    fichier: assets/signes/vagues.svg
+
+gestes:
+  - nom: Manchette
+    classe: manchette
+    role: "Un titre d'affiche (pas type-affiche), un texte et un signe ; le signe déborde sur l'aplat qui suit."
+  - nom: Aplat
+    classe: aplat
+    role: "Une section peinte d'un bord à l'autre de l'écran ; avec data-surface, elle change de rôles."
+  - nom: Suite
+    classe: suite
+    role: "Des étapes numérotées en grand, dans l'accent ; colonnes selon la place."
+  - nom: Plateau
+    classe: plateau
+    role: "Une pièce montrée comme un objet : une surface cadrée où l'on pose un spécimen décoratif."
+
+mouvements:
+  - nom: monter
+    sorte: autonome
+    role: "Les tracés marqués data-etape montent une fois au chargement, l'un après l'autre."
+  - nom: tracer
+    sorte: autonome
+    role: "Un filet d'accent se trace quand l'élément entre à l'écran ; sans prise en charge, il est déjà là."
+  - nom: avancer
+    sorte: reponse
+    role: "La flèche d'un lien avance au survol ou au focus."
+  - nom: soulever
+    sorte: reponse
+    role: "Un plateau monte quand on survole son parent ou qu'un lien du parent a le focus."
+
+# Énergie (axe d'intention) : ce qu'une page a le droit d'employer. Plafonds par page, contrôlés sur le site
+# construit (scripts/check-energie.mjs). « mouvements » compte les mouvements autonomes distincts ; les réponses
+# au survol ne comptent pas. Une page calme ne charge ni gestes ni mouvements.
+energies:
+  - nom: calme
+    modele: "rapport, fiche, cours, documentation"
+    plafonds: { surfaces: 0, signes: 0, mouvements: 0, manchettes: 0 }
+  - nom: vive
+    modele: "page de rubrique"
+    plafonds: { surfaces: 1, signes: 1, mouvements: 1, manchettes: 0 }
+  - nom: affiche
+    modele: "accueil, vitrine"
+    plafonds: { surfaces: 2, signes: 2, mouvements: 2, manchettes: 1 }

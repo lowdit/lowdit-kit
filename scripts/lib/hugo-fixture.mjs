@@ -14,8 +14,8 @@ export function lireCss(dir) {
   return s;
 }
 
-/** siteMarque : contenu de data/marque.yaml du site (ou null). */
-export function construire(siteMarque) {
+/** siteMarque : contenu de data/marque.yaml du site (ou null) ; pages : { "chemin.md": "contenu" } en plus de l'accueil. */
+export function construire(siteMarque, pages = {}) {
   const site = mkdtempSync(join(tmpdir(), "charte-fixture-"));
   try {
     mkdirSync(join(site, "data")); mkdirSync(join(site, "content"));
@@ -24,9 +24,15 @@ export function construire(siteMarque) {
     writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ntheme = ["github.com/lowdit/lowdit-kit"]\n');
     writeFileSync(join(site, "content", "_index.md"), "---\ntitle: A\n---\nx\n");
     if (siteMarque) writeFileSync(join(site, "data", "marque.yaml"), siteMarque);
+    for (const [chemin, texte] of Object.entries(pages)) writeFileSync(join(site, "content", chemin), texte);
     const r = spawnSync("hugo", ["--noBuildLock", "-d", join(site, "out")], {
       cwd: site, encoding: "utf8", env: { ...process.env, HUGO_MODULE_WORKSPACE: join(site, "go.work") },
     });
-    return { r, sortie: r.stdout + r.stderr, css: r.status === 0 ? lireCss(join(site, "out")) : "" };
+    // Les fichiers construits sont lus avant que le site jetable ne soit effacé.
+    const fichiers = new Map();
+    if (r.status === 0) for (const e of readdirSync(join(site, "out"), { withFileTypes: true, recursive: true }))
+      if (e.isFile() && /\.(html|css)$/.test(e.name)) { const f = join(e.parentPath ?? e.path, e.name); fichiers.set(f.slice(join(site, "out").length + 1), readFileSync(f, "utf8")); }
+    const lire = (f) => fichiers.get(f) ?? "";
+    return { r, sortie: r.stdout + r.stderr, css: r.status === 0 ? lireCss(join(site, "out")) : "", lire };
   } finally { rmSync(site, { recursive: true, force: true }); }
 }

@@ -15,3 +15,11 @@ feuilles:
   - feuille: components/apercu
     couche: composants
     quand: { sections: [composants, compositions, patterns] }
+  # Étage d'expression (décision du 2026-12-16) : gestes et mouvements, sur les seules pages d'énergie vive ou
+  # affiche (front matter `energie`, lowdit/energie). Une page calme ne charge rien de plus.
+  - feuille: gestes
+    couche: compositions
+    quand: { params: { energie: [vive, affiche] } }
+  - feuille: mouvements
+    couche: compositions
+    quand: { params: { energie: [vive, affiche] } }
