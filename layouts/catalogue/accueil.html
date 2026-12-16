@@ -1,22 +1,71 @@
-{{- /* Accueil du site du DS : ce qu'est le site, ses zones (les sections qui
-       existent), ses instruments. Remplit le bloc « main » de la coque du kit. */ -}}
+{{- /* Accueil du site du DS : dire en un coup d'œil ce que c'est, montrer le kit en vrai, donner une entrée par couche.
+       Les chiffres sont lus dans les données du kit (aucun n'est écrit à la main). Compositions du kit seulement
+       (wrapper, stack, metric-strip, feature-grid), aucune feuille propre. Remplit le bloc « main » de la coque. */ -}}
 {{ define "main" }}
-<header class="lowdit-page-header">
-  <h1>{{ .Title }}</h1>
-  {{- with .Description }}
-  <p class="lowdit-desc">{{ . }}</p>
-  {{- end }}
-</header>
-<div class="lowdit-body">
-  {{ .Content }}
-  <section aria-labelledby="zones">
-    <h2 id="zones">Zones</h2>
-    <ul>
-      {{- range site.Sections.ByWeight }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> : {{ .Description }}</li>
-      {{- end }}
-    </ul>
+{{- $d := hugo.Data.lowdit -}}
+{{- $avecControle := len (where $d.regles.regles "controle" "ne" nil) -}}
+<div class="wrapper" data-width="large">
+<div class="stack" data-space="3">
+  <header class="stack" data-space="1">
+    <p class="lowdit-eyebrow">Système de design · kit Lowdit</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lowdit-lead">{{ . }}</p>
+    {{- end }}
+    <p>
+      {{ partial "components/button.html" (dict "text" "Voir les éléments" "href" "/elements/" "variant" "primary") }}
+      {{ partial "components/button.html" (dict "text" "Lire les règles" "href" "/regles/" "variant" "ghost") }}
+    </p>
+  </header>
+
+  <div class="metric-strip" role="list" aria-label="Le kit en chiffres, lus dans ses données">
+    <p role="listitem"><strong data-chiffre="regles">{{ len $d.regles.regles }}</strong><br>règles</p>
+    <p role="listitem"><strong data-chiffre="elements">{{ len $d.elements.elements }}</strong><br>éléments</p>
+    <p role="listitem"><strong data-chiffre="composants">{{ len $d.composants.composants }}</strong><br>composants</p>
+    <p role="listitem"><strong data-chiffre="compositions">{{ len $d.compositions.compositions }}</strong><br>compositions</p>
+    <p role="listitem"><strong data-chiffre="patterns">{{ len $d.patterns.patterns }}</strong><br>patterns</p>
+  </div>
+  <p>{{ $avecControle }} de ces règles sont gardées par un contrôle ou un exemplaire qui peut échouer.</p>
+
+  <section class="stack" data-space="1" aria-labelledby="couches">
+    <h2 id="couches">De la donnée à la page</h2>
+    <p>Chaque couche dépend de celles du dessous et les surcharge sans les copier.</p>
+    <div class="feature-grid">
+      <article data-couche="marque">
+        <p class="lowdit-eyebrow">Couche 3</p>
+        <h3><a href="/marque/">Marque</a></h3>
+        <p>L'identité et le rythme, écrits en données : couleurs, typographie, espacement.</p>
+      </article>
+      <article data-couche="elements">
+        <p class="lowdit-eyebrow">Couche 4</p>
+        <h3><a href="/elements/">Éléments</a></h3>
+        <p>Les balises HTML habillées une fois pour toutes : titres, listes, tableaux, code.</p>
+      </article>
+      <article data-couche="composants">
+        <p class="lowdit-eyebrow">Couche 4</p>
+        <h3><a href="/composants/">Composants</a></h3>
+        <p>Bouton, carte, accordéon : chacun avec son contrat, ses états et son aperçu vivant.</p>
+      </article>
+      <article data-couche="compositions">
+        <p class="lowdit-eyebrow">Couche 4</p>
+        <h3><a href="/compositions/">Compositions</a></h3>
+        <p>La manière de poser les blocs : pile, colonnes, barre latérale, bande.</p>
+      </article>
+      <article data-couche="patterns">
+        <p class="lowdit-eyebrow">Couche 4</p>
+        <h3><a href="/patterns/">Patterns</a></h3>
+        <p>La coque d'une page et la page de documentation, montrées en situation.</p>
+      </article>
+      <article data-couche="modeles">
+        <p class="lowdit-eyebrow">Couche 5</p>
+        <h3><a href="/modele/">Modèles</a></h3>
+        <p>Comment un module compose ses pages, avec le parcours qui le prouve.</p>
+      </article>
+    </div>
   </section>
+
+  <div class="lowdit-body">{{ .Content }}</div>
   {{ partial "lowdit/catalogue/instruments.html" . }}
+</div>
 </div>
 {{ end }}
