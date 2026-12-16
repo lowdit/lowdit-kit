@@ -1,8 +1,8 @@
 /* ============================================================================
    COMPOSANT — Aperçu (Lowdit)
    ============================================================================
-   Un cadre (<iframe>) à trois largeurs au choix, puis le code. Sans script : les
-   boutons radio natifs posent la largeur par :has(:checked).
+   Un cadre (<iframe>) à trois largeurs au choix (contrôle segmenté), puis le code. Sans
+   script : les boutons radio natifs posent la largeur par :has(:checked).
 
    <div class="lowdit-apercu">
      <fieldset class="lowdit-apercu__largeur"><legend>…</legend><label><input type="radio">…</label>…</fieldset>
@@ -24,10 +24,12 @@
 .lowdit-apercu:has([value="tablette"]:checked) { --lowdit-apercu-largeur: var(--lowdit-apercu-tablette); }
 .lowdit-apercu:has([value="telephone"]:checked) { --lowdit-apercu-largeur: var(--lowdit-apercu-telephone); }
 
+/* Contrôle segmenté : les trois largeurs forment une seule bande aux bords communs. La case ronde est masquée à
+   l'œil, pas au clavier ni au lecteur d'écran : le bouton radio natif reste dans l'ordre de tabulation et annoncé. */
 .lowdit-apercu__largeur {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--lowdit-space-2);
+  align-items: center;
   margin: 0;
   padding: 0;
   border: 0;
@@ -41,33 +43,52 @@
 }
 
 .lowdit-apercu__largeur label {
+  position: relative;
   display: inline-flex;
-  align-items: flex-start;
-  gap: var(--lowdit-space-2);
-  padding: var(--lowdit-space-2) var(--lowdit-space-3);
+  align-items: center;
+  min-block-size: 2rem;
+  padding-inline: var(--lowdit-space-3);
   border: 1px solid var(--lowdit-color-line-control);
-  border-radius: var(--lowdit-radius-md);
+  border-radius: 0;
   background: var(--lowdit-color-surface);
   color: var(--lowdit-color-text);
+  font-size: var(--lowdit-type-sm);
   cursor: pointer;
 }
 
-/* La case se centre sur la première ligne du libellé (1lh), jamais sur le libellé entier (fiche case à cocher, règle A). */
+.lowdit-apercu__largeur label + label {
+  margin-inline-start: -1px;
+}
+
+.lowdit-apercu__largeur label:first-of-type {
+  border-start-start-radius: var(--lowdit-radius-md);
+  border-end-start-radius: var(--lowdit-radius-md);
+}
+
+.lowdit-apercu__largeur label:last-of-type {
+  border-start-end-radius: var(--lowdit-radius-md);
+  border-end-end-radius: var(--lowdit-radius-md);
+}
+
 .lowdit-apercu__largeur input {
-  flex: none;
-  font: inherit; /* 1lh se lit sur la case : même interligne que le libellé */
-  inline-size: 1em;
-  block-size: 1em;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
   margin: 0;
-  margin-block-start: calc((1lh - 1em) / 2);
+  opacity: 0;
+  cursor: pointer;
 }
 
 .lowdit-apercu__largeur label:has(:checked) {
+  z-index: 1;
   background: var(--lowdit-color-action);
+  border-color: var(--lowdit-color-action);
   color: var(--lowdit-color-action-foreground);
 }
 
 .lowdit-apercu__largeur label:has(:focus-visible) {
+  z-index: 2;
   outline: 2px solid var(--lowdit-color-focus);
   outline-offset: 2px;
 }
