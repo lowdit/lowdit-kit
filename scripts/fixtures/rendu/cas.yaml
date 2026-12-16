@@ -75,3 +75,9 @@ cas:
     controle: apercu-cadre
     page: /compositions/
     largeur: 1440
+  - id: menu-sans-pour
+    controle: menu
+    page: /
+    largeur: 1440
+    absents: [Pour]
+    pages-absentes: [/pour/]

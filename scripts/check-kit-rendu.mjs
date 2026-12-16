@@ -8,6 +8,7 @@
  *                     entre sobre-dense et monumental-aeree, une valeur écrite en dur (qui ne bouge pas) est signalée
  *   demo-unique       chaque démonstration (data-demo) n'apparaît qu'une fois par page
  *   apercu-cadre      le document montré dans un cadre d'aperçu a un fond de page distinct du fond de la page qui le porte (il ne « flotte » pas)
+ *   menu              le menu principal ne contient pas les entrées retirées, et les pages retirées n'existent plus (404)
  *   teinte            les zones d'aperçu n'ont ni orbe teintée (pseudo-éléments du fond de page) ni fond hors palette
  *   node scripts/check-kit-rendu.mjs --site <site> --workspace <go.work> [--cas <fichier>] [--json <sortie>] [--seulement <id>]
  *   Code 0 vert, 1 rouge, 77 IGNORÉ (Chrome ou Hugo absent), 2 usage. */
@@ -55,7 +56,9 @@ const script = `async function mesurer(f, W) {
   const fondEffectif = (x) => { for (let e = x; e; e = e.parentElement) { const c = cs(e).backgroundColor; if (c !== "rgba(0, 0, 0, 0)" && c !== "transparent") return c; } return "rgba(0, 0, 0, 0)"; };
   const cadresApercu = cadres.map((fr) => { const dd = fr.contentDocument; const x = fr.closest(".lowdit-apercu__cadre"); const ww = fr.contentWindow;
     return { titre: fr.title, fondHote: fondEffectif(x), fondDocument: dd && ww.location.href !== "about:blank" ? ww.getComputedStyle(dd.documentElement).backgroundColor : null }; });
-  return { W, cadresApercu, demos, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote, espaces };
+  const liensNav = [...d.querySelectorAll(".lowdit-nav a")].map((a) => a.textContent.trim());
+  const introuvable = d.body.textContent.trim() === "404";
+  return { W, liensNav, introuvable, cadresApercu, demos, boites, hauteur: Math.round(d.body.getBoundingClientRect().height), interligne, palette: [...palette], zones, hote, espaces };
 }`;
 
 const coupe = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1;
@@ -118,6 +121,13 @@ const controles = {
       else if (z.fondDocument === z.fondHote || z.fondDocument === "rgba(0, 0, 0, 0)") e.push(`aperçu « ${z.titre} » : fond du document ${z.fondDocument} identique à celui de la page (${z.fondHote}), le contenu flotte`);
     }
     return { mesures: m.cadresApercu, e };
+  },
+  async menu(c) {
+    const m = await mesure(c.intention, c.page, c.largeur), e = [];
+    for (const nom of c.absents ?? []) if (m.liensNav.includes(nom)) e.push(`menu principal : « ${nom} » est encore présent (${m.liensNav.join(" · ")})`);
+    for (const p of c["pages-absentes"] ?? []) { const x = await mesure(c.intention, p, c.largeur); if (!x.introuvable) e.push(`la page ${p} existe encore`); }
+    if (!m.liensNav.length) e.push("aucun lien dans le menu principal : cas mal posé");
+    return { mesures: { liens: m.liensNav }, e };
   },
   async teinte(c) {
     const m = await mesure(c.intention, c.page, c.largeur), e = [];
