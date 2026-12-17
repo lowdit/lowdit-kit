@@ -1,0 +1,139 @@
+/* Liste des composants du modèle catalogue (layouts/catalogue/composants.html) : feuille de page, sur cette seule
+   page (data/lowdit/modules/lowdit-kit.yaml). Ce qui est propre à la page : le compte, le bandeau « un appel, une pièce »
+   (surface nuit), la rangée par composant (carte, composition Barre latérale, plateau). Les gestes (plateau) viennent de
+   gestes.css, la surface de marque.css, la carte de components/card.css. Couche : modeles. */
+
+.lowdit-composants__compte {
+  margin: 0;
+  font-size: var(--lowdit-type-sm);
+  font-weight: 700;
+  color: var(--lowdit-color-text-muted);
+}
+
+/* Bandeau : la surface nuit de la page ; le code de l'appel à droite, au-dessus de la pièce rendue. */
+.lowdit-composants__appel {
+  padding: var(--lowdit-space-6);
+  margin-block-end: var(--lowdit-space-section);
+  border-radius: var(--lowdit-radius-lg);
+  background: var(--lowdit-color-background);
+  color: var(--lowdit-color-text);
+}
+
+.lowdit-composants__texte {
+  display: grid;
+  gap: var(--lowdit-space-3);
+  align-content: start;
+}
+
+.lowdit-composants__texte > * { margin: 0; }
+
+.lowdit-composants__appel h2 { font-size: var(--lowdit-type-lg); }
+
+.lowdit-composants__appel p {
+  max-width: 44ch;
+  color: var(--lowdit-color-text-muted);
+}
+
+.lowdit-composants__appel pre {
+  padding: var(--lowdit-space-4);
+  border-radius: var(--lowdit-radius-md);
+  background: var(--lowdit-color-surface);
+  color: var(--lowdit-color-text);
+  font-size: var(--lowdit-type-xs);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.lowdit-composants__appel pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--lowdit-type-xs);
+}
+
+.lowdit-composants__rendu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lowdit-space-3);
+}
+
+/* Liste : une rangée par composant. L'élément de liste est le conteneur : la rangée répond à la place de la carte. */
+.lowdit-composants__liste {
+  display: grid;
+  gap: var(--lowdit-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lowdit-composants__item {
+  margin: 0;
+  container: composant / inline-size;
+}
+
+/* Rangée : le texte prend la place, le plateau garde sa largeur (la composition Barre latérale, sens inverse). */
+.lowdit-composants__rangee {
+  flex-direction: row;
+  align-items: center;
+}
+
+.lowdit-composants__rangee > :first-child {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+}
+
+.lowdit-composants__rangee > :last-child {
+  flex: 0 1 17rem;
+  min-inline-size: 0;
+}
+
+.lowdit-composants__rangee h2 { font-size: var(--lowdit-type-xl); }
+
+.lowdit-composants__partial {
+  font-family: var(--lowdit-font-mono);
+  font-size: var(--lowdit-type-sm);
+  font-weight: 700;
+  color: var(--lowdit-color-text);
+}
+
+.lowdit-composants__partial > span {
+  font-weight: 400;
+  color: var(--lowdit-color-text-muted);
+}
+
+.lowdit-composants__role { max-width: 52ch; }
+
+/* Plateau : la vraie pièce, réduite à sa place ; masqué quand la carte a moins de 36 rem de place. */
+.lowdit-composants__rangee .plateau {
+  aspect-ratio: auto;
+  min-block-size: 10rem;
+  max-block-size: 16rem;
+  padding: var(--lowdit-space-4);
+  font-size: var(--lowdit-type-sm);
+  background: var(--lowdit-color-background);
+  overflow: hidden;
+}
+
+.lowdit-composants__rangee .plateau > * { inline-size: 100%; }
+
+.lowdit-composants__rangee .plateau h3 { font-size: var(--lowdit-type-sm); }
+
+.lowdit-composants__rangee .plateau .lowdit-card {
+  padding: var(--lowdit-space-4);
+}
+
+.lowdit-composants__rangee .plateau .lowdit-card h3 { font-size: var(--lowdit-type-md); }
+
+.lowdit-composants__rangee .plateau .lowdit-card__body { font-size: var(--lowdit-type-xs); }
+
+@container composant (width < 36rem) {
+  .lowdit-composants__rangee .plateau { display: none; }
+}
+
+.lowdit-composants__note {
+  max-width: 60ch;
+  margin-block: var(--lowdit-space-6) var(--lowdit-space-7);
+  font-size: var(--lowdit-type-sm);
+  color: var(--lowdit-color-text-muted);
+}

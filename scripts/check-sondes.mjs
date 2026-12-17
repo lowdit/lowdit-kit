@@ -10,6 +10,8 @@
  * (Règles, Marque, Modèle, Contrôles) : chaque <table> est dans un [data-defile] focusable, nommé, rôle
  * region, et garde display: table ; et 1 sonde « démonstrations » : chaque partial public components/* et
  * catalog/card de contract/api.json a une démo rendue (classe lowdit-*) dans [data-demo] sur /composants/.
+ * Puis 1 sonde « liste des composants » sur /composants/ : un h1, une rangée par composant avec son partial et un
+ * rôle, plateaux inertes et cachés, rien de focalisable hors des titres, une seule surface [html.titres].
  *
  * L'argument est le dossier produit par `hugo` pour la marque Lowdit ; il est servi par un petit serveur
  * statique local. Chrome : variable CHROME, sinon le premier trouvé (macOS, google-chrome, chromium).
@@ -213,6 +215,26 @@ if (brand) {
     if (!ok) sans.push(p);
   }
   R("brand", "/composants/<ancre>/", "produit.sans-copie", `démonstrations : une démo lowdit-* par composant public (${publics.length})`, sans.length === 0, JSON.stringify({ sans }));
+  // Page /composants/ (BR4/pages) : un seul h1 ; une rangée par composant de composants.yaml, avec son partial et un
+  // texte de rôle ; tous les plateaux (et le rendu du bandeau) inertes et cachés ; rien de focalisable dans la liste
+  // hors des liens de titre ; une seule surface de marque.
+  const partials = Object.keys(ancres);
+  await send("Page.navigate", { url: `http://127.0.0.1:${port}/composants/` }); await wait(600);
+  const cp = JSON.parse(await ev(`JSON.stringify((()=>{
+    const rangees=[...document.querySelectorAll('.lowdit-body ul > li > article.lowdit-card')];
+    const focalisables=[...document.querySelectorAll('.lowdit-body ul a[href], .lowdit-body ul button, .lowdit-body ul input, .lowdit-body ul select, .lowdit-body ul textarea, .lowdit-body ul summary, .lowdit-body ul iframe, .lowdit-body ul [tabindex]')]
+      .filter((e)=>!e.closest('[inert]') && !e.matches('h2 > a')).map((e)=>e.tagName+(e.className?'.'+e.className:''));
+    const plateaux=[...document.querySelectorAll('.plateau')];
+    return {h1:document.querySelectorAll('h1').length,rangees:rangees.length,
+      sansPartial:${JSON.stringify(partials)}.filter((p)=>!rangees.some((r)=>r.textContent.includes(p))),
+      sansRole:rangees.filter((r)=>!(r.querySelector('.lowdit-card__body')?.textContent.trim())).length,
+      plateaux:plateaux.length,plateauxOuverts:plateaux.filter((p)=>!(p.hasAttribute('inert')&&p.getAttribute('aria-hidden')==='true')).length,
+      rendusOuverts:[...document.querySelectorAll('[data-surface] [inert]')].filter((p)=>p.getAttribute('aria-hidden')!=='true').length,
+      focalisables,surfaces:document.querySelectorAll('[data-surface]').length};
+  })())`));
+  const cpOk = cp.h1 === 1 && cp.rangees === partials.length && partials.length > 0 && cp.sansPartial.length === 0 && cp.sansRole === 0
+    && cp.plateaux === cp.rangees && cp.plateauxOuverts === 0 && cp.rendusOuverts === 0 && cp.focalisables.length === 0 && cp.surfaces === 1;
+  R("brand", "/composants/", "html.titres", `liste des composants : un h1, une rangée par composant (${partials.length}) avec partial et rôle, plateaux inertes et cachés, rien de focalisable hors des titres, une surface`, cpOk, JSON.stringify(cp));
   srv.close();
 }
 // Page de documentation (css.doc-large) : sur la page /guide/un/ de l'exampleSite du kit (layout: doc).
