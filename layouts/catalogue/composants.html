@@ -35,7 +35,7 @@
         {{- end }}
       </div>
       <div class="lowdit-composants__texte">
-        <pre tabindex="0"><code>{{ printf "{{ partial %q\n    (dict %s) }}" (printf "%s.html" $c.partial) (delimit $args " ") }}</code></pre>
+        <pre><code>{{ printf "{{ partial %q\n    (dict %s) }}" (printf "%s.html" $c.partial) (delimit $args " ") }}</code></pre>
         <div class="lowdit-composants__rendu" inert aria-hidden="true">{{ partial (printf "%s.html" $c.partial) $demo }}</div>
       </div>
     </div>

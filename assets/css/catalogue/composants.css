@@ -40,8 +40,8 @@
   background: var(--lowdit-color-surface);
   color: var(--lowdit-color-text);
   font-size: var(--lowdit-type-xs);
-  white-space: pre;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .lowdit-composants__appel pre code {
@@ -108,7 +108,6 @@
 .lowdit-composants__rangee .plateau {
   aspect-ratio: auto;
   min-block-size: 10rem;
-  max-block-size: 16rem;
   padding: var(--lowdit-space-4);
   font-size: var(--lowdit-type-sm);
   background: var(--lowdit-color-background);
@@ -117,15 +116,16 @@
 
 .lowdit-composants__rangee .plateau > * { inline-size: 100%; }
 
-.lowdit-composants__rangee .plateau h3 { font-size: var(--lowdit-type-sm); }
+/* L'aperçu charge un document entier : le plateau le rogne à sa hauteur. */
+.lowdit-composants__rangee .plateau:has(.lowdit-apercu) { max-block-size: 16rem; }
 
-.lowdit-composants__rangee .plateau .lowdit-card {
-  padding: var(--lowdit-space-4);
+.lowdit-composants__rangee .plateau summary h3 { font-size: var(--lowdit-type-sm); }
+
+/* La carte posée en spécimen se règle par ses réglages publics (components/card.css), pas par ses classes. */
+.lowdit-composants__rangee .plateau {
+  --lowdit-card-padding: var(--lowdit-space-4);
+  --lowdit-card-title-size: var(--lowdit-type-md);
 }
-
-.lowdit-composants__rangee .plateau .lowdit-card h3 { font-size: var(--lowdit-type-md); }
-
-.lowdit-composants__rangee .plateau .lowdit-card__body { font-size: var(--lowdit-type-xs); }
 
 @container composant (width < 36rem) {
   .lowdit-composants__rangee .plateau { display: none; }
