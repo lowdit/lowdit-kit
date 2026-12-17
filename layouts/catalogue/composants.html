@@ -1,22 +1,68 @@
-{{- /* Modèle catalogue : liste des composants (data/lowdit/composants.yaml). Une carte par
-       composant (partial public catalog/card) mène à sa page. */ -}}
+{{- /* Modèle catalogue : liste des composants (data/lowdit/composants.yaml).
+       Dans l'ordre : le compte et le titre ; un bandeau « un code, une pièce » (surface nuit : le HTML produit par le partial,
+       rendu une fois, affiché échappé puis rendu ; première démo du composant nommé par `appel.composant` dans le front
+       matter) ; une rangée par composant (texte : nom lien, classe racine (lue dans le HTML rendu) et feuille CSS, rôle ; plateau : le vrai partial, première démo,
+       figé : inert et aria-hidden) ; la note du corps ; les instruments.
+       Le texte du bandeau vient du front matter de la page (clé `appel` : titre, texte, composant) ; le reste, des données du kit.
+       Feuille de page : css/catalogue/composants.css (data/lowdit/modules/lowdit-kit.yaml). */ -}}
 {{ define "main" }}
+{{- $composants := hugo.Data.lowdit.composants.composants -}}
+{{- $appel := .Params.appel -}}
+{{- /* Le HTML produit par la première démo de chaque composant, rendu une fois (clé : ancre). « page » se résout en page du site. */ -}}
+{{- $rendus := dict -}}
+{{- range $composants -}}
+  {{- $args := index .demos 0 -}}
+  {{- with $args.page }}{{ with site.GetPage . }}{{ $args = merge $args (dict "page" .) }}{{ else }}{{ errorf "Lowdit : page de démonstration introuvable %q" . }}{{ end }}{{ end -}}
+  {{- $rendus = merge $rendus (dict .ancre (partial (printf "%s.html" .partial) $args | strings.TrimSpace)) -}}
+{{- end -}}
 <div class="lowdit-doc">
   {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
   <article class="lowdit-doc__article">
 <header class="lowdit-page-header">
+  <p class="lowdit-composants__compte">{{ len $composants }} {{ cond (eq (len $composants) 1) "composant" "composants" }} · kit v1</p>
   <h1>{{ .Title }}</h1>
   {{- with .Description }}
   <p class="lowdit-desc">{{ . }}</p>
   {{- end }}
 </header>
 <div class="lowdit-body">
-  {{ .Content }}
-  <ul class="lowdit-cards" data-columns="2">
+  {{- with $appel }}
+  {{- $c := index (where $composants "ancre" .composant) 0 }}
+  {{- $html := index $rendus $c.ancre }}
+  <section class="lowdit-composants__appel" data-surface="nuit" aria-labelledby="composants-appel">
+    <div class="columns">
+      <div class="lowdit-composants__texte">
+        <h2 id="composants-appel">{{ .titre }}</h2>
+        {{- with .texte }}
+        <p>{{ . }}</p>
+        {{- end }}
+      </div>
+      <div class="lowdit-composants__texte">
+        <pre><code>{{ $html }}</code></pre>
+        <div class="lowdit-composants__rendu" inert aria-hidden="true">{{ $html | safeHTML }}</div>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+  <ul class="lowdit-composants__liste">
     {{- range where .RegularPages "Layout" "!=" "apercu" }}
-    <li>{{ partial "catalog/card.html" (dict "page" . "heading" "h2" "meta" (printf "Partial %s" (index (where hugo.Data.lowdit.composants.composants "ancre" .Params.composant) 0).partial)) }}</li>
+    {{- $c := index (where $composants "ancre" .Params.composant) 0 }}
+    {{- $classe := index (findRE `class="(lowdit-[a-z0-9_-]+)` (index $rendus $c.ancre) 1) 0 | strings.TrimPrefix `class="` }}
+    <li class="lowdit-composants__item">
+      <article class="lowdit-card lowdit-composants__rangee with-sidebar">
+        <div class="lowdit-composants__texte">
+          <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+          <p class="lowdit-composants__classe">.{{ $classe }} <span>· {{ strings.TrimPrefix "assets/css/" $c.feuille }}</span></p>
+          <p class="lowdit-card__body lowdit-composants__role">{{ $c.role | markdownify }}</p>
+        </div>
+        <div class="plateau" data-mouvement="soulever" inert aria-hidden="true">
+          {{ partial "lowdit/demonstration.html" (dict "composant" (dict "partial" $c.partial "demos" (first 1 $c.demos)) "heading" "h3") }}
+        </div>
+      </article>
+    </li>
     {{- end }}
   </ul>
+  <div class="lowdit-composants__note">{{ .Content }}</div>
   {{ partial "lowdit/catalogue/instruments.html" . }}
 </div>
   </article>

@@ -27,6 +27,10 @@ feuilles:
   - feuille: catalogue/accueil
     couche: modeles
     quand: { types: [catalogue], layouts: [accueil] }
+  # Liste des composants (layout composants) : compte, bandeau « un appel, une pièce », rangées à plateau.
+  - feuille: catalogue/composants
+    couche: modeles
+    quand: { types: [catalogue], layouts: [composants] }
   # Geste « habits » : une zone par marque montrée, générée depuis data/lowdit/marques (page qui la demande).
   - feuille: habits
     couche: compositions
