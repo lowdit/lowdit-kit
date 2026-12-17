@@ -1,13 +1,20 @@
 {{- /* Modèle catalogue : liste des composants (data/lowdit/composants.yaml).
-       Dans l'ordre : le compte et le titre ; un bandeau « un appel, une pièce » (surface nuit : l'appel du partial, affiché
-       et rendu depuis la MÊME dict, première démo du composant nommé par `appel.composant` dans le front matter) ; une
-       rangée par composant (texte : nom lien, partial et paramètres, rôle ; plateau : le vrai partial, première démo,
+       Dans l'ordre : le compte et le titre ; un bandeau « un code, une pièce » (surface nuit : le HTML produit par le partial,
+       rendu une fois, affiché échappé puis rendu ; première démo du composant nommé par `appel.composant` dans le front
+       matter) ; une rangée par composant (texte : nom lien, classe racine (lue dans le HTML rendu) et feuille CSS, rôle ; plateau : le vrai partial, première démo,
        figé : inert et aria-hidden) ; la note du corps ; les instruments.
        Le texte du bandeau vient du front matter de la page (clé `appel` : titre, texte, composant) ; le reste, des données du kit.
        Feuille de page : css/catalogue/composants.css (data/lowdit/modules/lowdit-kit.yaml). */ -}}
 {{ define "main" }}
 {{- $composants := hugo.Data.lowdit.composants.composants -}}
 {{- $appel := .Params.appel -}}
+{{- /* Le HTML produit par la première démo de chaque composant, rendu une fois (clé : ancre). « page » se résout en page du site. */ -}}
+{{- $rendus := dict -}}
+{{- range $composants -}}
+  {{- $args := index .demos 0 -}}
+  {{- with $args.page }}{{ with site.GetPage . }}{{ $args = merge $args (dict "page" .) }}{{ else }}{{ errorf "Lowdit : page de démonstration introuvable %q" . }}{{ end }}{{ end -}}
+  {{- $rendus = merge $rendus (dict .ancre (partial (printf "%s.html" .partial) $args | strings.TrimSpace)) -}}
+{{- end -}}
 <div class="lowdit-doc">
   {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
   <article class="lowdit-doc__article">
@@ -21,11 +28,7 @@
 <div class="lowdit-body">
   {{- with $appel }}
   {{- $c := index (where $composants "ancre" .composant) 0 }}
-  {{- $demo := index $c.demos 0 }}
-  {{- $args := slice }}
-  {{- range $k, $v := $demo }}
-    {{- $args = $args | append (printf "%q %s" $k (cond (eq (printf "%T" $v) "string") (printf "%q" $v) (jsonify $v))) }}
-  {{- end }}
+  {{- $html := index $rendus $c.ancre }}
   <section class="lowdit-composants__appel" data-surface="nuit" aria-labelledby="composants-appel">
     <div class="columns">
       <div class="lowdit-composants__texte">
@@ -35,8 +38,8 @@
         {{- end }}
       </div>
       <div class="lowdit-composants__texte">
-        <pre><code>{{ printf "{{ partial %q\n    (dict %s) }}" (printf "%s.html" $c.partial) (delimit $args " ") }}</code></pre>
-        <div class="lowdit-composants__rendu" inert aria-hidden="true">{{ partial (printf "%s.html" $c.partial) $demo }}</div>
+        <pre><code>{{ $html }}</code></pre>
+        <div class="lowdit-composants__rendu" inert aria-hidden="true">{{ $html | safeHTML }}</div>
       </div>
     </div>
   </section>
@@ -44,13 +47,12 @@
   <ul class="lowdit-composants__liste">
     {{- range where .RegularPages "Layout" "!=" "apercu" }}
     {{- $c := index (where $composants "ancre" .Params.composant) 0 }}
-    {{- $noms := slice }}
-    {{- range $c.parametres }}{{ if not (strings.Contains .nom "[") }}{{ $noms = $noms | append .nom }}{{ end }}{{ end }}
+    {{- $classe := index (findRE `class="(lowdit-[a-z0-9_-]+)` (index $rendus $c.ancre) 1) 0 | strings.TrimPrefix `class="` }}
     <li class="lowdit-composants__item">
       <article class="lowdit-card lowdit-composants__rangee with-sidebar">
         <div class="lowdit-composants__texte">
           <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-          <p class="lowdit-composants__partial">{{ $c.partial }} <span>· {{ delimit (first 4 $noms) ", " }}{{ if gt (len $noms) 4 }}…{{ end }}</span></p>
+          <p class="lowdit-composants__classe">.{{ $classe }} <span>· {{ strings.TrimPrefix "assets/css/" $c.feuille }}</span></p>
           <p class="lowdit-card__body lowdit-composants__role">{{ $c.role | markdownify }}</p>
         </div>
         <div class="plateau" data-mouvement="soulever" inert aria-hidden="true">

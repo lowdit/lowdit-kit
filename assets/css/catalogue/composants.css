@@ -1,5 +1,5 @@
 /* Liste des composants du modèle catalogue (layouts/catalogue/composants.html) : feuille de page, sur cette seule
-   page (data/lowdit/modules/lowdit-kit.yaml). Ce qui est propre à la page : le compte, le bandeau « un appel, une pièce »
+   page (data/lowdit/modules/lowdit-kit.yaml). Ce qui est propre à la page : le compte, le bandeau « un code, une pièce »
    (surface nuit), la rangée par composant (carte, composition Barre latérale, plateau). Les gestes (plateau) viennent de
    gestes.css, la surface de marque.css, la carte de components/card.css. Couche : modeles. */
 
@@ -10,7 +10,7 @@
   color: var(--lowdit-color-text-muted);
 }
 
-/* Bandeau : la surface nuit de la page ; le code de l'appel à droite, au-dessus de la pièce rendue. */
+/* Bandeau : la surface nuit de la page ; le HTML produit à droite, au-dessus de la pièce rendue. */
 .lowdit-composants__appel {
   padding: var(--lowdit-space-6);
   margin-block-end: var(--lowdit-space-section);
@@ -90,14 +90,14 @@
 
 .lowdit-composants__rangee h2 { font-size: var(--lowdit-type-xl); }
 
-.lowdit-composants__partial {
+.lowdit-composants__classe {
   font-family: var(--lowdit-font-mono);
   font-size: var(--lowdit-type-sm);
   font-weight: 700;
   color: var(--lowdit-color-text);
 }
 
-.lowdit-composants__partial > span {
+.lowdit-composants__classe > span {
   font-weight: 400;
   color: var(--lowdit-color-text-muted);
 }
