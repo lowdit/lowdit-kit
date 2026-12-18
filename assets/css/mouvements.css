@@ -46,16 +46,28 @@
     display: inline-block;
     transition: transform var(--lowdit-duration-ui) var(--lowdit-ease-out);
   }
-  [data-mouvement~="avancer"]:is(:hover, :focus-visible) > [aria-hidden] {
+  /* Le survol seulement sous un pointeur qui survole : au doigt, :hover reste collé après un tap. */
+  [data-mouvement~="avancer"]:focus-visible > [aria-hidden] {
     transform: translateX(calc(var(--lowdit-space-unit) * 1.5));
+  }
+  @media (hover: hover) {
+    [data-mouvement~="avancer"]:hover > [aria-hidden] {
+      transform: translateX(calc(var(--lowdit-space-unit) * 1.5));
+    }
   }
 
   /* Soulever : l'élément monte quand on survole son parent ou qu'un lien du parent a le focus. */
   [data-mouvement~="soulever"] {
     transition: transform var(--lowdit-duration-ui) var(--lowdit-ease-out), border-color var(--lowdit-duration-ui) var(--lowdit-ease-out);
   }
-  :is(:hover, :focus-within) > [data-mouvement~="soulever"] {
+  :focus-within > [data-mouvement~="soulever"] {
     transform: translateY(calc(var(--lowdit-space-unit) * -1));
     border-color: var(--lowdit-color-line-control);
+  }
+  @media (hover: hover) {
+    :hover > [data-mouvement~="soulever"] {
+      transform: translateY(calc(var(--lowdit-space-unit) * -1));
+      border-color: var(--lowdit-color-line-control);
+    }
   }
 }
