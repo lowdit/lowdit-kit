@@ -1,0 +1,6 @@
+schema: lowdit-etats/1
+etats:
+  - nom: x
+    regarde: "Mêle les deux."
+    produit: { capture: { largeurs: [390] }, donnee: "aussi" }
+    regles: []
