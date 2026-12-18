@@ -38,6 +38,14 @@
   clip:auto
 }
 
+/* Menu replié (≤ 48rem, script actif) : la navigation est cachée et le bouton de menu est déjà le
+   deuxième arrêt clavier ; le lien « Aller au menu » n'aurait pas de cible. */
+@media (max-width: 48rem) {
+  body:has(.lowdit-header.has-nav-toggle) .skip-links a[href="#main-nav"] {
+    display: none;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

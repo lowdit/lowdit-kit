@@ -38,6 +38,9 @@
   <div class="lowdit-page-bg" aria-hidden="true"></div>
   <div class=skip-links>
     <a href="#main">{{ i18n "nav-skiplinks-content" }}</a>
+    {{- if site.Menus.main }}
+    <a href="#main-nav">{{ i18n "nav-skiplinks-menu" }}</a>
+    {{- end }}
   </div>
   <header class="lowdit-header">
     <div class="lowdit-header__inner">

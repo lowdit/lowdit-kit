@@ -2,7 +2,7 @@
        Dans l'ordre : le compte et le titre ; un bandeau « un code, une pièce » (surface nuit : le HTML produit par le partial,
        rendu une fois, affiché échappé puis rendu ; première démo du composant nommé par `appel.composant` dans le front
        matter) ; une rangée par composant (texte : nom lien, classe racine (lue dans le HTML rendu) et feuille CSS, rôle ; plateau : le vrai partial, première démo,
-       figé : inert et aria-hidden) ; la note du corps ; les instruments.
+       figé : inert et aria-hidden) ; la note du corps.
        Le texte du bandeau vient du front matter de la page (clé `appel` : titre, texte, composant) ; le reste, des données du kit.
        Feuille de page : css/catalogue/composants.css (data/lowdit/modules/lowdit-kit.yaml). */ -}}
 {{ define "main" }}
@@ -63,7 +63,6 @@
     {{- end }}
   </ul>
   <div class="lowdit-composants__note">{{ .Content }}</div>
-  {{ partial "lowdit/catalogue/instruments.html" . }}
 </div>
   </article>
   {{ partial "lowdit/doc-toc.html" . }}

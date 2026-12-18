@@ -1,9 +1,11 @@
 {{- /* Navigation secondaire, en bas de page : le menu « footer » du site
        ([[menus.footer]]). Rien n'est rendu si le site n'en déclare pas : aucun
-       changement de rendu. Un `<nav>` seul, sans `<footer>` : un module qui pose
-       son propre pied (région « pied ») ne double donc pas le repère contentinfo.
+       changement de rendu. Le `<nav>` est enveloppé dans un `<footer>` : c'est le repère
+       contentinfo de la page (RGAA 12.6). Un module qui pose aussi son propre `<footer>`
+       dans la région « pied » en aurait deux : il met son pied sans balise `<footer>`.
        Appelé par _default/baseof.html, avant le bloc « footer ». */ -}}
 {{- with site.Menus.footer -}}
+<footer>
 <nav class="lowdit-nav-secondaire" aria-label="{{ i18n "nav-footer" | default "Secondaire" }}">
   <ul>
     {{- range . -}}
@@ -13,4 +15,5 @@
     {{- end }}
   </ul>
 </nav>
+</footer>
 {{- end -}}

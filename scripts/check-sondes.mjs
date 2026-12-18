@@ -258,6 +258,9 @@ if (brand) {
     if (!a.dansEcran) pbs.push("hors de l'écran");
     if (a.recouvert) pbs.push(`recouvert en ${a.recouvert} point(s) sur 5`);
     if (a.h !== avant.h || a.m !== avant.m) pbs.push(`décale la page (en-tête ${avant.h}→${a.h}, contenu ${avant.m}→${a.m})`);
+    await key("Tab", "Tab", 9); await wait(150);
+    const b = JSON.parse(await ev(`JSON.stringify((()=>{const el=document.activeElement;const r=el.getBoundingClientRect();const pts=[[.5,.5],[.1,.2],[.9,.8]].map(([x,y])=>document.elementFromPoint(r.left+r.width*x,r.top+r.height*y));return {lien:el.getAttribute('href'),dansEcran:r.top>=0&&r.bottom<=innerHeight&&r.width>1,recouvert:pts.filter((p)=>!(p===el||el.contains(p))).length}})())`));
+    if (b.lien !== "#main-nav" || !b.dansEcran || b.recouvert) pbs.push(`second lien « menu » : ${JSON.stringify(b)}`);
     if (pbs.length) evitement.push(`${pg} : ${pbs.join(", ")}`);
   }
   R("brand", PAGES_NAV.join(" "), "html.coque", "lien d'évitement : premier Tab, entièrement visible, non recouvert, sans décaler la page", evitement.length === 0, JSON.stringify({ evitement }));
@@ -293,6 +296,14 @@ if (brand) {
   if (!(focus.fv && focus.couleur !== repos.couleur && focus.souligne && focus.contour === "solid")) pbMenu.push(`focus : couleur ${repos.couleur}→${focus.couleur}, souligné ${focus.souligne}, contour ${focus.contour}, focus-visible ${focus.fv}`);
   if (signesCourant < 2) pbMenu.push(`page courante : ${signesCourant} signe(s) hors couleur`);
   R("brand", "/composants/", "a11y.focus-visible", "menu principal : survol et focus changent la couleur et soulignent ; page courante en deux signes hors couleur au moins", pbMenu.length === 0, JSON.stringify({ pbMenu, repos, survol, focus, signesCourant }));
+  // Pied [RGAA 12.6] : un seul repère contentinfo (<footer> hors <main>) sur chaque page, qui contient la navigation secondaire.
+  const pieds = [];
+  for (const pg of PAGES_NAV) {
+    await aller(pg);
+    const f = JSON.parse(await ev(`JSON.stringify({n:[...document.querySelectorAll('footer')].filter((e)=>!e.closest('main,article,section,aside,nav')).length,nav:!!document.querySelector('body > footer nav[aria-label=Secondaire]')})`));
+    if (f.n !== 1 || !f.nav) pieds.push(`${pg} : ${JSON.stringify(f)}`);
+  }
+  R("brand", PAGES_NAV.join(" "), "html.coque", "pied : un seul <footer> contentinfo, qui contient la navigation secondaire", pieds.length === 0, JSON.stringify({ pieds }));
   // Menu replié ouvert (390 px) : le focus clavier y change aussi la couleur et souligne.
   await aller("/composants/", 390);
   await ev(`document.querySelector('.nav-toggle')?.click()`); await wait(300);
