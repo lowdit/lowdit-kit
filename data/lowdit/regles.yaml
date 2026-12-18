@@ -586,8 +586,8 @@ regles:
   - id: html.images
     niveau: extension
     nature: invariant
-    regle: "Décris une image informative dans `alt`, mets `alt=\"\"` à une image décorative, donne `width` et `height`."
-    pourquoi: "Le texte remplace l'image et la page ne saute pas au chargement."
+    regle: "Décris une image informative dans `alt` par son sens ou sa fonction, pas par le seul tracé d'un symbole, et place l'image et son `alt` là où le texte s'y réfère ; mets `alt=\"\"` à une image décorative, donne `width` et `height`."
+    pourquoi: "Le texte transmet la même finalité que l'image, le lecteur sait à quel symbole renvoie le texte autour, et la page ne saute pas au chargement."
     reference: act
   - id: html.formulaires
     niveau: extension
