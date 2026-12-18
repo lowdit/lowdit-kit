@@ -2,13 +2,17 @@
        1. Lowdit, la marque par défaut du kit (data/lowdit/marque.yaml) ;
        2. la marque d'exemple choisie par params.lowdit.marque (data/lowdit/marques/<nom>.yaml), facultative ;
        3. data/marque.yaml du site, qui n'écrit que ce qui change.
-       Un nom inconnu arrête la construction. */ -}}
+       Un nom inconnu arrête la construction.
+       Exception : l'expression (signes, plafond d'énergie) n'est pas héritée de Lowdit par une marque d'exemple :
+       c'est l'originalité de chaque marque (décision du 2026-12-18) ; sans clé expression, elle n'a aucun signe. */ -}}
 {{- $m := hugo.Data.lowdit.marque | default dict -}}
 {{- with site.Params.lowdit.marque -}}
   {{- $choix := index (hugo.Data.lowdit.marques | default dict) . -}}
   {{- if not $choix -}}
     {{- errorf "Lowdit : marque « %s » inconnue (data/lowdit/marques/%s.yaml absent)" . . -}}
   {{- end -}}
-  {{- $m = merge $m $choix -}}
+  {{- $base := dict -}}
+  {{- range $k, $v := $m }}{{ if ne $k "expression" }}{{ $base = merge $base (dict $k $v) }}{{ end }}{{ end -}}
+  {{- $m = merge $base $choix -}}
 {{- end -}}
 {{- return merge $m (hugo.Data.marque | default dict) -}}
