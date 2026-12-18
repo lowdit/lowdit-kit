@@ -125,7 +125,9 @@ async function lancerChrome() {
   const port = 9400 + Math.floor(Math.random() * 500);
   const proc = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${port}`, "--no-first-run", "--hide-scrollbars",
     `--user-data-dir=${profil}`, "about:blank"], { stdio: "ignore" });
-  const fin = () => { try { proc.kill(); } catch {} rmSync(profil, { recursive: true, force: true }); };
+  // Chrome écrit encore dans son profil un instant après son arrêt : on attend sa sortie, puis on insiste.
+  const sorti = new Promise((r) => proc.once("exit", r));
+  const fin = async () => { try { proc.kill(); await Promise.race([sorti, sleep(3000)]); } catch {} rmSync(profil, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 }); };
   let ws, version;
   for (let i = 0; i < 60 && !ws; i++) {
     await sleep(250);
@@ -134,7 +136,7 @@ async function lancerChrome() {
       ws = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page")?.webSocketDebuggerUrl;
     } catch {}
   }
-  if (!ws) { fin(); throw new Error("Chrome n'a pas répondu"); }
+  if (!ws) { await fin(); throw new Error("Chrome n'a pas répondu"); }
   const sock = new WebSocket(ws);
   await new Promise((r) => sock.addEventListener("open", r));
   let id = 0; const attente = new Map();
@@ -145,7 +147,7 @@ async function lancerChrome() {
     sock.send(JSON.stringify({ id: i, method, params }));
   });
   const evaluer = async (expression) => (await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result.value;
-  return { send, evaluer, version: version.Browser, fin: () => { sock.close(); fin(); } };
+  return { send, evaluer, version: version.Browser, fin: async () => { sock.close(); await fin(); } };
 }
 
 const PREMIER_INTERACTIF = `(() => { const e = document.querySelector('main a[href], main button:not([disabled]), main summary, main input:not([disabled])');
@@ -217,7 +219,7 @@ async function principal(argv) {
     }
     // Rendre à Chrome un état neutre avant de le fermer.
     await c.send("Emulation.setScriptExecutionDisabled", { value: false }).catch(() => {});
-  } finally { c.fin(); }
+  } finally { await c.fin(); }
   const etats = [];
   for (const e of lireEtats().etats) {
     if (a.etats && !a.etats.includes(e.nom)) continue;
