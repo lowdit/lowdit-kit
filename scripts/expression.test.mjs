@@ -75,3 +75,17 @@ test("un signe absent de la marque active arrête la construction, en nommant la
   assert.notEqual(sans.r.status, 0);
   assert.match(sans.sortie, /marque « Nue » : signe « vagues » inconnu/);
 });
+
+test("une marque d'exemple n'hérite pas l'expression de Lowdit ; « marque » pose le signe de la marque active, ou rien", opts, () => {
+  const catalogue = '\n[params.lowdit.catalogue]\n  chemin = ""\n';
+  const accueil = { "_index.md": "---\ntitle: A\ntype: catalogue\nlayout: accueil\nenergie: affiche\naccueil:\n  signe: marque\n---\nx\n" };
+  const lowdit = construire(null, accueil, catalogue);
+  assert.equal(lowdit.r.status, 0, lowdit.sortie);
+  assert.match(lowdit.lire("index.html"), /data-signe="vagues"/);
+  const terre = construire(null, accueil, catalogue + '\n[params.lowdit]\n  marque = "terre"\n');
+  assert.equal(terre.r.status, 0, terre.sortie);
+  assert.doesNotMatch(terre.lire("index.html"), /data-signe=/);
+  const explicite = construire(null, { "_index.md": accueil["_index.md"].replace("signe: marque", "signe: vagues") }, catalogue + '\n[params.lowdit]\n  marque = "terre"\n');
+  assert.notEqual(explicite.r.status, 0);
+  assert.match(explicite.sortie, /signe « vagues » inconnu/);
+});
