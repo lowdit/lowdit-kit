@@ -294,11 +294,31 @@ if (brand) {
   const focus = JSON.parse(await ev(style(lien)));
   const courant = JSON.parse(await ev(style(`document.querySelector('#main-nav a[aria-current=page]')`)));
   const signesCourant = [courant.souligne && !repos.souligne, courant.poids > repos.poids, courant.fond !== repos.fond].filter(Boolean).length;
+  const courantPied = JSON.parse(await ev(`JSON.stringify((()=>{const a=document.querySelector('body > footer nav[aria-label=Secondaire] a[aria-current=page]');if(!a)return null;const s=getComputedStyle(a);return {souligne:s.textDecorationLine.includes('underline'),poids:+s.fontWeight,fond:s.backgroundColor}})())`));
+  const signesPied = courantPied ? [courantPied.souligne && !repos.souligne, courantPied.poids > repos.poids].filter(Boolean).length : -1;
   const pbMenu = [];
   if (!(survol.couleur !== repos.couleur && survol.souligne)) pbMenu.push(`survol : couleur ${repos.couleur}→${survol.couleur}, souligné ${survol.souligne}`);
   if (!(focus.fv && focus.couleur !== repos.couleur && focus.souligne && focus.contour === "solid")) pbMenu.push(`focus : couleur ${repos.couleur}→${focus.couleur}, souligné ${focus.souligne}, contour ${focus.contour}, focus-visible ${focus.fv}`);
   if (signesCourant < 2) pbMenu.push(`page courante : ${signesCourant} signe(s) hors couleur`);
+  if (courantPied && signesPied < 2) pbMenu.push(`page courante du pied : ${signesPied} signe(s) hors couleur`);
   R("brand", "/composants/", "a11y.focus-visible", "menu principal : survol et focus changent la couleur et soulignent ; page courante en deux signes hors couleur au moins", pbMenu.length === 0, JSON.stringify({ pbMenu, repos, survol, focus, signesCourant }));
+  // Flash police [perf.polices : « chaque fichier de police retarde le texte »] : la police arrive
+  // après le premier rendu (font-display: swap) ; le décalage de mise en page qu'elle provoque se
+  // mesure (API Layout Instability, cache désactivé pour repartir d'un premier chargement).
+  // Le préchargement dans la tête du kit raccourcit la fenêtre ; un contenu monté en retard est rouge ici.
+  await send("Network.enable"); await send("Network.setCacheDisabled", { cacheDisabled: true });
+  const sauts = [];
+  try {
+    for (const pg of ["/", "/composants/", "/regles/"]) {
+      await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+      await send("Page.navigate", { url: `http://127.0.0.1:${port}${pg}` }); await wait(900);
+      const s = JSON.parse((await send("Runtime.evaluate", { expression: `new Promise((res)=>{let v=0;new PerformanceObserver((l)=>{for(const e of l.getEntries())if(!e.hadRecentInput)v+=e.value}).observe({type:'layout-shift',buffered:true});document.fonts.ready.then(()=>setTimeout(()=>res(JSON.stringify({saut:Math.round(v*10000)/10000})),400))})`, returnByValue: true, awaitPromise: true })).result.result.value);
+      if (s.saut > 0.005) sauts.push(`${pg} : décalage ${s.saut}`);
+    }
+  } finally {
+    await send("Network.setCacheDisabled", { cacheDisabled: false });
+  }
+  R("brand", "/ /composants/ /regles/", "perf.polices", "chargement des polices : décalage de mise en page négligeable (swap, cache désactivé)", sauts.length === 0, JSON.stringify({ sauts }));
   // Pied [RGAA 12.6] : un seul repère contentinfo (<footer> hors <main>) sur chaque page, qui contient la navigation secondaire.
   const pieds = [];
   for (const pg of PAGES_NAV) {

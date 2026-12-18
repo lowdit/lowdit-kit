@@ -54,6 +54,13 @@
   color: var(--lowdit-color-text);
   font-size: var(--lowdit-type-sm);
   cursor: pointer;
+  transition: var(--lowdit-transition-control);
+}
+
+/* Survol : un fond léger et la couleur de lien (l'état n'était pas dessiné, maquette menu-etats). */
+.lowdit-apercu__largeur label:hover:not(:has(:checked)) {
+  color: var(--lowdit-color-link-hover);
+  background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
 }
 
 .lowdit-apercu__largeur label + label {
@@ -82,9 +89,10 @@
 
 .lowdit-apercu__largeur label:has(:checked) {
   z-index: 1;
-  background: var(--lowdit-color-action);
-  border-color: var(--lowdit-color-action);
-  color: var(--lowdit-color-action-foreground);
+  background: var(--lowdit-color-text);
+  border-color: var(--lowdit-color-text);
+  color: var(--lowdit-color-background);
+  font-weight: 700;
 }
 
 .lowdit-apercu__largeur label:has(:focus-visible) {

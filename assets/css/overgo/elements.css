@@ -133,6 +133,13 @@ li {
   outline-offset: 2px;
 }
 
+/* Un <summary> se plie et se déplie : il se comporte comme un bouton, il en prend le pointeur.
+   Choix : la règle des éléments (cette feuille, spécificité nulle) — un composant qui pose
+   déjà son pointeur (accordion, aperçu) ne change rien. */
+:where(summary) {
+  cursor: pointer;
+}
+
 /* Un code long (commande, chemin) revient à la ligne dans une cellule de
    données au lieu d'élargir le tableau (css.largeurs). Une cellule d'en-tête
    (`th`, souvent un identifiant) reste entière, sans coupure au trait d'union :

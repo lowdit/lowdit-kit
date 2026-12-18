@@ -19,6 +19,7 @@ paires:
   - [accent, background, texte]      # R3 (2026-12-09) : les modules lisent l'accent en texte (liens, sur-titres)
   - [accent, surface, texte]
   - [surface, accent, texte]         # texte de surface sur un fond d'accent (bouton du drill)
+  - [background, text, texte]        # texte de background sur un fond de text : pilule pleine du menu (états du menu, 2026-12-18)
   - [focus, background, interface]
   - [focus, surface, interface]
   - [line-control, background, interface]

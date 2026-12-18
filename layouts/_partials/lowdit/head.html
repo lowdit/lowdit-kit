@@ -12,6 +12,12 @@
 <meta name="description" content="{{ . }}">
 {{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- /* Polices du texte de la coque, préchargées (perf.polices) : sans elles, le texte s'affiche
+       d'abord en police de secours puis saute quand la police arrive (font-display: swap).
+       Elles vivent dans static/assets/fonts, copiées chez chaque site qui les utilise. */ -}}
+{{- range slice "Atkinson-Regular.woff2" "Atkinson-Bold.woff2" "OpticianSans-Regular.woff2" }}
+<link rel="preload" href="/assets/fonts/{{ . }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
 {{ partial "lowdit/social-meta.html" . }}
 {{ partial "lowdit/favicon.html" . }}
 {{ partial "lowdit/css-bundle.html" (dict "which" "base" "page" .) }}
