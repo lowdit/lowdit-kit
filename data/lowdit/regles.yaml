@@ -426,8 +426,8 @@ regles:
     reference: act
     bon: "`.lowdit-btn:focus-visible { outline: 2px solid var(--lowdit-color-focus); }`"
     mauvais: "`button:focus { outline: none; }`"
-    controle: "scripts/check-component-contract.mjs"
-    ecart: "Le contrôle ne vérifie que boutons et navigation ; à étendre à tout composant avant de promouvoir au cœur."
+    controle: "scripts/check-sondes.mjs"
+    ecart: "La sonde lit le contour de chaque lien, bouton, résumé, champ et élément tabindex de 3 pages de Brand ; à étendre aux modules avant de promouvoir au cœur."
   - id: a11y.tableau-defilant
     niveau: extension
     nature: invariant
@@ -525,6 +525,15 @@ regles:
     reference: cube-css
     bon: "`[aria-expanded=\"true\"]`"
     mauvais: "`.is-open` posé par script."
+  - id: css.etat-dans-le-composant
+    niveau: extension
+    nature: invariant
+    regle: "Écris couleur, soulignement, graisse et états d'un composant dans sa seule feuille ; la coque (couche plus tardive) ne les pose pas."
+    pourquoi: "Une couche plus tardive l'emporte quelle que soit la spécificité : la coque annulait les états du menu."
+    reference: couches-cascade
+    bon: "`.lowdit-nav a:hover` dans components/navigation.css seulement."
+    mauvais: "`.lowdit-nav a { text-decoration: none; }` dans lowdit-shell.css."
+    ecart: "Aucun contrôle : à écrire (même sélecteur déclaré dans deux couches, dans check-css-layers.mjs)."
   - id: css.mesure-prose
     niveau: extension
     nature: défaut
@@ -586,7 +595,7 @@ regles:
   - id: html.images
     niveau: extension
     nature: invariant
-    regle: "Décris une image informative dans `alt` par son sens ou sa fonction, pas par le seul tracé d'un symbole, et place l'image et son `alt` là où le texte s'y réfère ; mets `alt=\"\"` à une image décorative, donne `width` et `height`."
+    regle: "Décris une image informative dans `alt` par son sens ou sa fonction, pas par le seul tracé d'un symbole, et place l'image et son `alt` là où le texte s'y réfère ; mets `alt=\"\"` à une image décorative et `inert` avec `aria-hidden=\"true\"` à un plateau ou rendu figé décoratif, donne `width` et `height`."
     pourquoi: "Le texte transmet la même finalité que l'image, le lecteur sait à quel symbole renvoie le texte autour, et la page ne saute pas au chargement."
     reference: act
   - id: html.formulaires
@@ -663,6 +672,42 @@ regles:
     pourquoi: "La couleur seule échappe à une partie des lecteurs."
     reference: act
     bon: "`text-decoration: underline`"
+  - id: a11y.etats-menu
+    niveau: extension
+    nature: invariant
+    regle: "Un lien de menu change de couleur et se souligne au survol et au focus clavier ; la page courante se distingue par au moins deux signes hors couleur (soulignement, graisse, fond)."
+    pourquoi: "La couleur seule échappe à une partie des lecteurs, et le lien peut avoir la couleur du texte."
+    reference: act
+    bon: "`:hover, :focus-visible { color: var(--lowdit-color-link-hover); text-decoration: underline; }`"
+    mauvais: "Un survol qui ne change que la couleur, ou une page courante en couleur seule."
+    controle: "scripts/check-sondes.mjs"
+  - id: a11y.evitement
+    niveau: extension
+    nature: invariant
+    regle: "Le lien d'évitement est le premier arrêt clavier, entièrement visible, jamais recouvert par l'en-tête collant, et ne décale pas la page ; un lien « Aller au menu » le suit quand le menu n'est pas replié."
+    pourquoi: "Un lien d'évitement invisible ou qui fait sauter la page rend le contenu inaccessible au clavier."
+    reference: act
+    bon: "`.skip-links { position: absolute; z-index: 100; }`"
+    mauvais: "Un lien d'évitement sous l'en-tête collant."
+    controle: "scripts/check-sondes.mjs"
+  - id: a11y.reperes-nommes
+    niveau: extension
+    nature: invariant
+    regle: "Nomme chaque nav et région sans répéter son rôle ; ne donne jamais le même nom à deux repères d'une page ; un seul `<footer>` de page (contentinfo)."
+    pourquoi: "La liste des repères du lecteur d'écran doit être sans ambiguïté."
+    reference: act
+    bon: "`<nav aria-label=\"Principale\">`"
+    mauvais: "`<nav aria-label=\"Navigation principale\">`, ou une `section` et une région de même nom."
+    controle: "scripts/check-sondes.mjs"
+  - id: ia.prompt-sans-hugo
+    niveau: extension
+    nature: invariant
+    regle: "Un texte destiné à une IA ne contient aucune syntaxe Hugo : il donne la classe racine et un exemple de HTML valide."
+    pourquoi: "Une IA qui lit un appel de partial le recopie au lieu de produire le HTML."
+    reference: interne
+    bon: "« classe racine .lowdit-btn » suivie du HTML d'exemple."
+    mauvais: "Un appel de partial dans un prompt."
+    controle: "scripts/check-sondes.mjs"
   - id: contenu.modele-pas-couleur
     niveau: extension
     nature: défaut
