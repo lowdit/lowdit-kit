@@ -88,7 +88,8 @@
       <div data-defile tabindex="0" role="region" aria-label="Texte à donner à l'IA">
 <pre><code>Tâche : poser le composant « {{ $c.nom }} » dans une page d'un site Lowdit.
 Lis d'abord : AGENTS.md (racine), lowdit-kit/data/lowdit/regles.yaml, lowdit-kit/data/lowdit/composants.yaml (entrée « {{ $c.ancre }} »).
-Écris le HTML du composant : classe racine « .{{ $classe }} », exemple rendu dans « Voir » plus haut. Ses classes sont celles du kit, ne les invente pas.
+Écris le HTML du composant : classe racine « .{{ $classe }} ». Ses classes sont celles du kit, ne les invente pas. Exemple de HTML valide :
+{{ strings.TrimSpace $html | htmlEscape | safeHTML }}
 Paramètres et états : le contrat de l'entrée « {{ $c.ancre }} ».
 N'écris aucune CSS pour ce composant : sa feuille est {{ $c.feuille }}, dans le kit.
 Règles à respecter : {{ delimit $c.regles ", " }}.
