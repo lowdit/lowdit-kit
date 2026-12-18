@@ -56,7 +56,7 @@
           <p class="lowdit-card__body lowdit-composants__role">{{ $c.role | markdownify }}</p>
         </div>
         <div class="plateau" data-mouvement="soulever" inert aria-hidden="true">
-          {{ partial "lowdit/demonstration.html" (dict "composant" (dict "partial" $c.partial "demos" (first 1 $c.demos)) "heading" "h3") }}
+          {{ partial "lowdit/demonstration.html" (dict "composant" (dict "demos" (first 1 $c.demos) "partial" $c.partial) "heading" "h3") }}
         </div>
       </article>
     </li>

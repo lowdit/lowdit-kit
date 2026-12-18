@@ -1,0 +1,87 @@
+# États d'une page (décision humaine du 2026-12-18 ; revue :
+# lowtech-dev-method/plans/drafts/P-definitions-design-2026-12-17.md § 3). Une page ne se juge pas seulement au repos :
+# ce fichier dit les états qu'une fiche peut déclarer (front matter fiche.etats), ce que le regard y cherche, et comment
+# on les produit. Liste fermée. Lu par scripts/capture-etats.mjs (captures) et scripts/check-fiches.mjs (noms connus).
+#
+# Champs d'un état :
+#   nom      identifiant, tel qu'une fiche le nomme
+#   regarde  ce qu'on y cherche, en une phrase
+#   produit  soit  { capture: … }  : l'outil sait le produire
+#                    largeurs   largeurs de fenêtre en pixels, une capture pleine page chacune
+#                    emulation  { media: ["prefers-reduced-motion: reduce"] } : requêtes média émulées
+#                    action     survol | tab | ouvrir : geste fait avant la capture
+#                    script     false : JavaScript coupé
+#                    zoom       facteur de zoom du texte (2 = 200 %) : voir scripts/capture-etats.mjs
+#                    marques    liste de marques : une capture sous chacune (l'outil reçoit leurs adresses)
+#            soit  donnee  : ce que la planche doit montrer à la main ; l'outil le liste « non capturé »
+#   regles   ids de regles.yaml que l'état met à l'épreuve (liste vide s'il n'y en a pas)
+schema: lowdit-etats/1
+
+etats:
+  - nom: repos
+    regarde: "La page telle quelle, sans geste : mise en page, hiérarchie, rythme."
+    produit: { capture: { largeurs: [390, 768, 1440] } }
+    regles: [css.largeurs]
+
+  - nom: contenu-long
+    regarde: "Le texte réel le plus long de la donnée, un titre sur trois lignes : rien n'est rogné ni ne déborde."
+    produit:
+      donnee: "Remplacer un titre et un texte par les plus longs de la donnée (sinon un texte d'essai déclaré dans la fiche), puis montrer la pièce sur la planche."
+    regles: [css.mesure-prose]
+
+  - nom: vide
+    regarde: "Une liste sans élément : la page dit qu'elle est vide, elle ne casse pas."
+    produit:
+      donnee: "Montrer sur la planche la page avec la donnée vidée (copie de la donnée, jamais l'originale)."
+    regles: []
+
+  - nom: etroit
+    regarde: "Chaque conteneur sous son seuil : pas de défilement horizontal, rien de rogné."
+    produit: { capture: { largeurs: [320, 390] } }
+    regles: [css.largeurs, a11y.tableau-defilant]
+
+  - nom: survol
+    regarde: "Le premier élément interactif du contenu, souris dessus : le changement se voit sans masquer le texte."
+    produit: { capture: { largeurs: [1440], action: survol } }
+    regles: [css.etats]
+
+  - nom: focus
+    regarde: "Un contour de focus visible sur le premier élément interactif du contenu, atteint au clavier."
+    produit: { capture: { largeurs: [390, 1440], action: tab } }
+    regles: [a11y.focus-visible, a11y.tabindex]
+
+  - nom: ouvert
+    regarde: "Les éléments repliables (details, menu) ouverts : le contenu déplié tient dans la page."
+    produit: { capture: { largeurs: [390, 1440], action: ouvrir } }
+    regles: [html.natif]
+
+  - nom: desactive
+    regarde: "Un bouton désactivé, un lien sans adresse : l'état se lit sans la couleur seule."
+    produit:
+      donnee: "Montrer sur la planche les contrôles désactivés de la donnée de démonstration."
+    regles: [css.etats]
+
+  - nom: sans-script
+    regarde: "JavaScript coupé : le parcours principal reste faisable, la page n'est pas vide."
+    produit: { capture: { largeurs: [390, 1440], script: false } }
+    regles: [html.sans-js]
+
+  - nom: mouvement-reduit
+    regarde: "prefers-reduced-motion: reduce : aucun mouvement autonome, tout le contenu est là."
+    produit: { capture: { largeurs: [1440], emulation: { media: ["prefers-reduced-motion: reduce"] } } }
+    regles: [a11y.mouvement, design.pas-d-effet]
+
+  - nom: couleurs-forcees
+    regarde: "forced-colors: active : les contours restent visibles sans ombre ni fond."
+    produit: { capture: { largeurs: [390, 1440], emulation: { media: ["forced-colors: active"] } } }
+    regles: []
+
+  - nom: zoom
+    regarde: "Texte à 200 % et reflow à 320 px de large : tout se lit, sans défilement horizontal."
+    produit: { capture: { largeurs: [1280, 640], zoom: 2 } }
+    regles: [css.largeurs]
+
+  - nom: marques
+    regarde: "La même page sous chaque marque du kit : la structure tient, seuls signe, couleurs et polices changent."
+    produit: { capture: { largeurs: [390, 1440], marques: [Lowdit, Terre, Ardoise] } }
+    regles: [produit.marque-donnees]

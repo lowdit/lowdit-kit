@@ -211,7 +211,7 @@ const rel = (f) => relative(repo, f)
     const src = stripTpl(read(f))
     const optional = new Set([...src.matchAll(/templates\.Exists\s+"([^"]+)"/g)].map((m) => m[1].replace(/^(_?partials)\//, '')))
     const calls = [
-      ...[...src.matchAll(/partial(?:Cached)?\s+"([^"{}%]+?)"/g)].map((m) => ['partial', m[1]]),
+      ...[...src.matchAll(/(?<![."\w])partial(?:Cached)?\s+"([^"{}%]+?)"/g)].map((m) => ['partial', m[1]]),
       ...[...src.matchAll(/(with\s+|if\s+)?resources\.Get\s+"\/?([^"{}%]+?)"/g)].filter((m) => !m[1]).map((m) => ['ressource', m[2]]),
     ]
     for (const [kind, name] of calls) {
