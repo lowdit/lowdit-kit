@@ -4,6 +4,7 @@
 # Niveaux : coeur (bloque ; change par l'humain, au jalon ; a toujours un contrôle ou un
 # exemplaire qui existe) et extension (« à préciser » ; l'IA la change avec `Choix : …`).
 # Plafonds : 40 règles coeur, 50 règles extension (relevé de 40 à 45 le 2026-12-11, décision humaine, pour audit.mesure-datee ; relevé de 45 à 50 le 2026-12-18, décision humaine, pour l'essai IA gratuite).
+# Natures (décision humaine du 2026-12-16, Inbox) : invariant (jamais dérogé) / défaut (dérogable, déclarée dans l'intention) / libre (réglée par l'intention) — classement validé 53/23/7, plans/drafts/P-classement-regles-2026-12-14.md.
 #
 # Champs d'une règle : id (domaine.mot), niveau, regle (impératif), pourquoi, reference (une seule),
 # bon et mauvais (quand la règle touche du code), controle (script qui existe, ou
@@ -49,6 +50,7 @@ regles:
   # --- produit : couches et frontières --------------------------------------------------------
   - id: produit.couches
     niveau: coeur
+    nature: invariant
     regle: "Range chaque fichier dans une des six couches (données, contenu, marque, kit, module, site) et ne fais dépendre une couche que des couches inférieures."
     pourquoi: "Une erreur se corrige à un seul endroit quand chaque couche ignore celles du dessus."
     reference: interne
@@ -57,6 +59,7 @@ regles:
     controle: "univers/bin/check-hierarchy.mjs"
   - id: produit.pas-vers-le-haut
     niveau: coeur
+    nature: invariant
     regle: "N'écris dans le code du kit ou d'un module aucun nom de dépôt qui n'est ni lui-même ni une dépendance déclarée."
     pourquoi: "Un module doit pouvoir être repris seul, sans connaître ceux qui l'utilisent."
     reference: interne
@@ -65,6 +68,7 @@ regles:
     controle: "scripts/check-frontieres.mjs"
   - id: produit.sans-copie
     niveau: coeur
+    nature: invariant
     regle: "Ne recopie jamais un gabarit, un partial ou une feuille d'un dépôt dans un autre ; étends par accroche, bloc, réglage de modèle ou données, et déclare tout remplacement dans `masque:`."
     pourquoi: "Une copie diverge en silence et double chaque correction."
     reference: interne
@@ -73,6 +77,7 @@ regles:
     controle: "scripts/check-frontieres.mjs"
   - id: produit.dependances-declarees
     niveau: coeur
+    nature: invariant
     regle: "Fais exister dans le dépôt ou sa cascade tout partial, toute ressource et toute variable CSS que tu lis."
     pourquoi: "Une lecture sans définition casse en silence quand la cascade change."
     reference: interne
@@ -81,6 +86,7 @@ regles:
     controle: "scripts/check-frontieres.mjs"
   - id: produit.marque-donnees
     niveau: coeur
+    nature: invariant
     regle: "Écris une marque en données seulement : `data/lowdit/marque.yaml` dans le kit, `data/marque.yaml` dans un site, avec seulement ce qui change ; jamais une feuille."
     pourquoi: "Changer de marque ne doit toucher aucun gabarit ni aucune feuille de composant."
     reference: interne
@@ -89,6 +95,7 @@ regles:
     controle: "univers/bin/check-color-roles.mjs"
   - id: produit.mots-interdits
     niveau: extension
+    nature: libre
     regle: "N'utilise dans aucune classe ni aucun sélecteur les mots premium, fondations, porte, recette, preuve, slot, coque, cibles, univers, planche."
     pourquoi: "Un mot désigne une seule chose ; ces mots ont désigné plusieurs choses et brouillent le vocabulaire."
     reference: interne
@@ -100,6 +107,7 @@ regles:
   # --- css ------------------------------------------------------------------------------------
   - id: css.couches-ordre
     niveau: coeur
+    nature: invariant
     regle: "Range les feuilles dans les couches reset, marque, base, compositions, elements, patterns, modeles, site, dans l'ordre de `contract/api.json`."
     pourquoi: "Une couche plus haute gagne quelle que soit la spécificité : l'ordre remplace les astuces de sélecteur."
     reference: couches-cascade
@@ -108,6 +116,7 @@ regles:
     controle: "scripts/check-cascade-baseof.mjs"
   - id: css.pas-de-layer-source
     niveau: extension
+    nature: invariant
     regle: "N'écris jamais `@layer` dans une feuille source : déclare la feuille, le kit la range dans sa couche à l'assemblage."
     pourquoi: "Une seule table décide des couches ; une feuille qui choisit la sienne la contredit."
     reference: couches-cascade
@@ -117,6 +126,7 @@ regles:
     ecart: "Aucun contrôle dédié : à ajouter au contrôle des couches."
   - id: css.important
     niveau: coeur
+    nature: invariant
     regle: "N'écris pas `!important`, sauf dans le bloc `prefers-reduced-motion` du reset."
     pourquoi: "Les couches règlent les conflits ; `!important` les inverse et cache le vrai problème."
     reference: couches-cascade
@@ -125,6 +135,7 @@ regles:
     controle: "scripts/check-css-layers.mjs"
   - id: css.base-sans-classe
     niveau: coeur
+    nature: invariant
     regle: "Dans la couche de base (reset, éléments, prose), ne nomme aucune classe et ne pose aucun rythme global comme `li + li`."
     pourquoi: "La base habille le HTML nu ; une classe y crée un second contrat caché."
     reference: cube-css
@@ -133,6 +144,7 @@ regles:
     controle: "scripts/check-css-layers.mjs"
   - id: css.quatre-sortes
     niveau: coeur
+    nature: invariant
     regle: "Avant de créer une classe, choisis sa sorte : composition (mise en page), utilitaire (rare), composant (contrat) ou exception (propre à un module) ; sinon, pas de classe."
     pourquoi: "Chaque règle a une intention lisible et un seul endroit où vivre."
     reference: cube-css
@@ -141,6 +153,7 @@ regles:
     controle: "exemplaire: assets/css/compositions.css"
   - id: css.un-composant-un-fichier
     niveau: coeur
+    nature: invariant
     regle: "Écris les règles d'un composant dans son seul fichier `assets/css/components/<nom>.css`, sous une seule classe racine."
     pourquoi: "Un composant stylé à deux endroits a deux contrats."
     reference: cube-css
@@ -149,6 +162,7 @@ regles:
     controle: "scripts/check-un-composant.mjs"
   - id: css.prefixes
     niveau: coeur
+    nature: invariant
     regle: "Préfixe en `lowdit-` le contrat public (composants, jetons) et en `model-` la classe de page d'un modèle ; mets les réglages en `data-*`."
     pourquoi: "Deux familles se lisent et s'autocomplètent sans collision avec du CSS tiers."
     reference: govuk
@@ -157,6 +171,7 @@ regles:
     controle: "exemplaire: layouts/_partials/components/accordion.html"
   - id: css.largeurs
     niveau: coeur
+    nature: défaut
     regle: "Donne à une page une des quatre largeurs `lecture`, `standard`, `large`, `doc` (la page de documentation), lue dans les jetons `--lowdit-width-lecture`, `--lowdit-width-standard`, `--lowdit-width-large`, `--lowdit-width-doc` ; n'écris aucune largeur en rem dans un composant."
     pourquoi: "Quatre largeurs nommées suffisent à toute page (la 4e, `doc`, ajoutée par décision humaine le 2026-12-13 : trois colonnes ne tiennent pas dans `large`) et se changent en un seul endroit."
     reference: every-layout
@@ -165,6 +180,7 @@ regles:
     controle: "scripts/check-layout-templates.mjs"
   - id: css.doc-large
     niveau: extension
+    nature: défaut
     regle: "Une page de documentation (`layout: doc`) a la largeur `doc`, la navigation de sa section à gauche et son sommaire à droite dès 80rem ; en dessous, une seule colonne dans l'ordre navigation, contenu, sommaire, sans défilement horizontal."
     pourquoi: "Une page de doc lue à 64rem sans repère latéral oblige à scroller pour s'orienter ; trois colonnes nommées règlent la lecture, sans script."
     reference: every-layout
@@ -173,6 +189,7 @@ regles:
     controle: "scripts/check-sondes.mjs --doc <build du exampleSite du kit> (3 sondes : largeur doc et article d'au moins 576 px, ordre des colonnes à 1280, une colonne à 390)"
   - id: css.bordure-arrondie
     niveau: extension
+    nature: défaut
     regle: "Une boîte à coins arrondis n'a ni bordure d'un seul côté ni bordure d'une couleur de rôle (`accent`, `action`) : sa bordure entière prend `--lowdit-color-line`, `--lowdit-color-line-control`, `transparent` ou `currentColor`."
     pourquoi: "Une barre de couleur sur un coin arrondi se courbe mal et se lit comme un défaut ; la couleur se porte par le fond ou un marqueur interne."
     reference: interne
@@ -205,6 +222,7 @@ regles:
 
   - id: css.gouttiere
     niveau: coeur
+    nature: invariant
     regle: "Pose la gouttière de page une seule fois, avec le jeton `--lowdit-page-gutter` : la coque la met sur `main`, un `wrapper` placé dans la coque n'en ajoute pas."
     pourquoi: "Logo, navigation et contenu partagent les mêmes bords ; une seconde gouttière décale le contenu sur mobile."
     reference: every-layout
@@ -213,6 +231,7 @@ regles:
     controle: "exemplaire: assets/css/compositions.css"
   - id: css.ancres
     niveau: coeur
+    nature: invariant
     regle: "Décale toute cible d'ancre de la hauteur de l'en-tête collant par le jeton `--lowdit-anchor-offset` (`:where([id])`) ; une vue peut le dépasser si son en-tête est plus haut, jamais descendre dessous."
     pourquoi: "Un titre atteint par `#ancre` ne doit pas passer sous l'en-tête collant."
     reference: interne
@@ -221,6 +240,7 @@ regles:
     controle: "exemplaire: assets/css/overgo/elements.css"
   - id: css.valeurs-en-jetons
     niveau: coeur
+    nature: invariant
     regle: "Écris tailles de texte et rayons avec un jeton `var(--lowdit-…)`, jamais une valeur en dur (les largeurs : css.largeurs ; les espaces : css.echelle-fluide)."
     pourquoi: "La marque change une valeur à un seul endroit."
     reference: utopia
@@ -229,6 +249,7 @@ regles:
     controle: "scripts/check-litteraux.mjs"
   - id: css.echelle-fluide
     niveau: coeur
+    nature: défaut
     regle: "Écris l'échelle typographique et les espacements en `clamp()` monotone, dans la clé `rythme` de la marque."
     pourquoi: "Une échelle fluide évite les paliers de points de rupture et reste ordonnée à toute largeur."
     reference: utopia
@@ -237,6 +258,7 @@ regles:
     controle: "scripts/check-fluid-scale.mjs"
   - id: css.echelle-fermee
     niveau: coeur
+    nature: invariant
     regle: "Lis chaque taille de texte, espace, rayon, durée ou courbe dans un pas nommé de la clé `rythme` ; une marque de site règle la valeur d'un pas, elle n'en ajoute pas."
     pourquoi: "Une échelle courte et fermée garde un rendu cohérent, et une marque se décline sans créer de valeur orpheline."
     reference: utopia
@@ -245,6 +267,7 @@ regles:
     controle: "scripts/check-fluid-scale.mjs"
   - id: css.roles-pas-palette
     niveau: coeur
+    nature: invariant
     regle: "Lis dans une feuille des rôles (`--lowdit-color-*`), jamais une couleur de palette ni une valeur hexadécimale."
     pourquoi: "Une autre marque remplit les rôles sans toucher les feuilles."
     reference: interne
@@ -253,6 +276,7 @@ regles:
     controle: "scripts/check-palette-use.mjs"
   - id: css.role-une-fois
     niveau: coeur
+    nature: invariant
     regle: "Déclare chaque rôle de couleur une seule fois, dans la marque ; une feuille de modèle ou de site ne le redéclare jamais."
     pourquoi: "Un rôle redéclaré échappe au contrôle de contraste."
     reference: interne
@@ -261,6 +285,7 @@ regles:
     controle: "univers/bin/check-color-roles.mjs"
   - id: css.accent-unique
     niveau: coeur
+    nature: invariant
     regle: "Utilise un seul rôle d'accent, `accent` ; pas d'accent par module."
     pourquoi: "Un écran garde un point focal ; plusieurs accents multiplient les paires de contraste."
     reference: interne
@@ -269,6 +294,7 @@ regles:
     controle: "univers/bin/check-color-roles.mjs"
   - id: css.contraste
     niveau: coeur
+    nature: invariant
     regle: "Inscris chaque paire de rôles dans `data/lowdit/contraste.yaml` : la construction échoue sous 4,5:1 pour le texte et 3:1 pour l'interface."
     pourquoi: "Le contraste se vérifie sur la marque réelle, à chaque construction, sans outil externe."
     reference: act
@@ -277,6 +303,7 @@ regles:
     controle: "exemplaire: data/lowdit/contraste.yaml"
   - id: css.feuille-declaree
     niveau: coeur
+    nature: invariant
     regle: "Déclare une feuille dans `data/lowdit/modules/<nom>.yaml` ; n'écris jamais `<link rel=stylesheet>` ni `<style>` dans un gabarit hors du kit."
     pourquoi: "Le kit seul assemble et range les feuilles : l'ordre de la cascade reste sûr."
     reference: interne
@@ -287,6 +314,7 @@ regles:
   # --- html -----------------------------------------------------------------------------------
   - id: html.coque
     niveau: coeur
+    nature: invariant
     regle: "Donne à chaque page de la coque un `lang` sur `<html>`, un `<title>` non vide, un premier lien d'évitement vers un id existant et un seul `<main>`."
     pourquoi: "Ce sont les quatre repères sans lesquels une page n'est pas utilisable au clavier ni au lecteur d'écran."
     reference: act
@@ -295,6 +323,7 @@ regles:
     controle: "scripts/check-coque.mjs"
   - id: html.titres
     niveau: coeur
+    nature: invariant
     regle: "Mets un seul `<h1>` par page et ne saute aucun niveau en descendant."
     pourquoi: "Le plan des titres est la table des matières du lecteur d'écran."
     reference: act
@@ -303,6 +332,7 @@ regles:
     controle: "scripts/check-titres.mjs"
   - id: html.natif
     niveau: coeur
+    nature: invariant
     regle: "Utilise l'élément natif avant ARIA : `<button>` pour une action, `<a href>` pour aller à une adresse, `<details>` pour replier, `<label for>` pour un champ, `<table>` pour des données."
     pourquoi: "Le natif apporte clavier, focus et annonce sans code à maintenir."
     reference: govuk
@@ -311,6 +341,7 @@ regles:
     controle: "exemplaire: layouts/_partials/components/accordion.html"
   - id: html.sans-js
     niveau: coeur
+    nature: invariant
     regle: "Rends le contenu lisible et l'action principale faisable sans JavaScript ; le script n'ajoute que du confort."
     pourquoi: "Un script qui ne charge pas ne doit jamais laisser une page vide."
     reference: govuk
@@ -319,6 +350,7 @@ regles:
     controle: "exemplaire: layouts/_partials/components/accordion.html"
   - id: html.regions
     niveau: coeur
+    nature: invariant
     regle: "Ne pose que les régions `en-tete`, `ouverture`, `corps`, `marge`, `liste`, `pied`, dans la liste de `contract/api.json`."
     pourquoi: "Une liste unique de régions permet à tout modèle de recevoir tout contenu ; un nom inconnu arrête la construction."
     reference: interne
@@ -329,6 +361,7 @@ regles:
   # --- hugo -----------------------------------------------------------------------------------
   - id: hugo.api-publique
     niveau: coeur
+    nature: invariant
     regle: "Ne retire rien de `contract/api.json` sans l'avoir déprécié (avertissement) puis retiré, chaque étape écrite au CHANGELOG."
     pourquoi: "Les sites qui suivent le kit ne cassent jamais sans prévenir."
     reference: interne
@@ -337,6 +370,7 @@ regles:
     controle: "scripts/check-public-api.mjs"
   - id: hugo.module-seul
     niveau: coeur
+    nature: invariant
     regle: "Fais construire l'exampleSite d'un module avec un seul `theme`, le module important lui-même ses dépendances."
     pourquoi: "Un module qui marche seul se reprend et se teste seul."
     reference: interne
@@ -345,6 +379,7 @@ regles:
     controle: "scripts/check-frontieres.mjs"
   - id: hugo.version-suivie
     niveau: coeur
+    nature: invariant
     regle: "Ne fige aucune version d'un module `github.com/lowdit/*` dans un dépôt de l'univers ; seul un site client fige les siennes."
     pourquoi: "Nos dépôts suivent la dernière version : une correction arrive partout."
     reference: interne
@@ -353,12 +388,14 @@ regles:
     controle: "scripts/check-frontieres.mjs"
   - id: hugo.une-version
     niveau: coeur
+    nature: invariant
     regle: "Utilise la même version de Hugo sur le poste, dans la CI du kit et sur l'hébergement."
     pourquoi: "Une seule version évite les écarts de rendu impossibles à reproduire."
     reference: interne
     controle: "univers/bin/check-hugo-version.mjs"
   - id: hugo.modele-un-mot
     niveau: coeur
+    nature: invariant
     regle: "Fais choisir un modèle par un mot de configuration, `[params.lowdit] model = \"<mot>\"`, appartenant au module qui le sert ; n'utilise jamais un libellé comme identifiant."
     pourquoi: "Un site change de modèle en changeant un mot, sans toucher un gabarit."
     reference: interne
@@ -369,18 +406,21 @@ regles:
   # --- test, perf, a11y -----------------------------------------------------------------------
   - id: test.parcours-demonstration
     niveau: coeur
+    nature: invariant
     regle: "Prouve un modèle par son parcours de démonstration : 5 pages réelles de l'exampleSite, construites sous au moins une marque."
     pourquoi: "Un modèle n'est vrai que s'il tient sur de vraies pages, sur des données réelles, pas sur une maquette."
     reference: interne
     controle: "scripts/check-demonstration.mjs"
   - id: perf.css-budget
     niveau: coeur
+    nature: défaut
     regle: "Tiens le CSS d'une page sous 60 Ko non compressés, en 3 feuilles au plus ; un dépassement s'écrit dans `scripts/css-budget.json` et ne peut que baisser."
     pourquoi: "Une page sobre se charge vite partout et coûte peu à servir."
     reference: wsg
     controle: "scripts/check-css-budget.mjs"
   - id: a11y.focus-visible
     niveau: extension
+    nature: invariant
     regle: "Donne à tout élément interactif un contour `:focus-visible` lu dans `--lowdit-color-focus` ; n'écris jamais `outline: none` sans substitut."
     pourquoi: "Sans focus visible, la navigation au clavier est impossible."
     reference: act
@@ -390,6 +430,7 @@ regles:
     ecart: "Le contrôle ne vérifie que boutons et navigation ; à étendre à tout composant avant de promouvoir au cœur."
   - id: a11y.tableau-defilant
     niveau: extension
+    nature: invariant
     regle: "Enveloppe un tableau trop large dans `<div data-defile tabindex=\"0\" role=\"region\">` nommé ; le `<table>` garde `display: table`."
     pourquoi: "Un `display: block` sur un tableau peut lui retirer son rôle pour les lecteurs d'écran ; la région focusable laisse défiler au clavier."
     reference: act
@@ -398,6 +439,7 @@ regles:
     controle: "scripts/check-sondes.mjs"
   - id: a11y.mouvement
     niveau: coeur
+    nature: invariant
     regle: "Ne fais dépendre aucune information d'une animation, et coupe les animations sous `prefers-reduced-motion: reduce`."
     pourquoi: "Le mouvement gêne certains lecteurs ; le contenu doit rester entier sans lui."
     reference: act
@@ -406,6 +448,7 @@ regles:
   # --- contenu, données, doc ------------------------------------------------------------------
   - id: contenu.markdown-pur
     niveau: coeur
+    nature: invariant
     regle: "Écris le contenu en Markdown sans HTML ni shortcode qui enveloppe du texte ; un shortcode ne sert qu'à insérer une donnée dynamique à un endroit précis."
     pourquoi: "Le contenu doit survivre à un changement de thème ou de générateur."
     reference: interne
@@ -414,12 +457,14 @@ regles:
     controle: "univers/bin/contenu-portable"
   - id: donnees.schema
     niveau: coeur
+    nature: invariant
     regle: "Valide une donnée échangée entre outils par son schéma versionné ; une rupture du schéma est une version majeure, un ajout facultatif une version mineure."
     pourquoi: "Les outils qui écrivent et ceux qui lisent évoluent séparément sans se casser."
     reference: interne
     controle: "exemplaire: univers/lowdit-audit-kit/templates/mission/findings.schema.json"
   - id: doc.fiche
     niveau: coeur
+    nature: invariant
     regle: "Donne à chaque dépôt une fiche `FICHE.md` d'un écran : à quoi il sert, lancer, vérifier, ne pas faire, où reprendre ; elle fait foi pour présenter le dépôt."
     pourquoi: "Une personne ou un agent comprend un dépôt sans lire son code."
     reference: interne
@@ -428,16 +473,19 @@ regles:
   # === extension : à préciser ; l'IA les change avec « Choix : … » dans le commit =============
   - id: produit.choix-boite
     niveau: extension
+    nature: défaut
     regle: "Place un besoin dans la boîte existante qui convient : toute page → kit ; un seul usage → son module ; identité ou rythme → marque ; une nouvelle boîte se demande à l'humain."
     pourquoi: "Choisir parmi les boîtes est une décision technique ; en créer une change l'architecture."
     reference: interne
   - id: produit.donnees-pas-design
     niveau: extension
+    nature: invariant
     regle: "Génère des données (jetons, squelette de site), jamais du design (gabarits, CSS)."
     pourquoi: "Du design généré se recopie ; des données se fusionnent."
     reference: interne
   - id: produit.candidat-promotion
     niveau: extension
+    nature: défaut
     regle: "Mets un CSS qui manque de vocabulaire dans `assets/css/candidats/<nom>.css` du site, avec une entête `candidat — pourquoi : … · promouvoir vers : …` ; promeus-le vers le kit seulement s'il sert dans au moins deux contextes distincts, avec un seul HTML par rôle."
     pourquoi: "Le manque se signale au lieu de se contourner, se revoit au jalon, et le kit ne grossit que de ce qui a prouvé son usage."
     reference: interne
@@ -445,21 +493,25 @@ regles:
 
   - id: produit.un-mot
     niveau: extension
+    nature: libre
     regle: "Emploie le même mot dans le code, la doc et le menu : marque, rôle, composant, pattern, région, modèle, largeur, déclinaison, contrôle."
     pourquoi: "Un mot qui désigne une seule chose se cherche et se comprend sans contexte."
     reference: interne
   - id: produit.surfaces-generees
     niveau: extension
+    nature: invariant
     regle: "Fais dériver de la marque tout HTML produit par un outil (rapport, export, PDF, deck) : mêmes jetons, pas de palette propre."
     pourquoi: "Une sortie d'outil est une page de l'univers comme les autres."
     reference: interne
   - id: produit.pattern-composant
     niveau: extension
+    nature: invariant
     regle: "Ne redéfinis pas un composant dans un pattern ; un composant ignore le pattern qui l'utilise."
     pourquoi: "Le composant garde un seul contrat, quel que soit l'assemblage."
     reference: cube-css
   - id: css.structure-avant-classe
     niveau: extension
+    nature: invariant
     regle: "Cible les enfants d'un composant par la structure avant d'ajouter une classe."
     pourquoi: "Moins de classes, moins de HTML à tenir synchronisé."
     reference: cube-css
@@ -467,6 +519,7 @@ regles:
     mauvais: "`<label class=\"lowdit-field__label\">` partout."
   - id: css.etats
     niveau: extension
+    nature: défaut
     regle: "Exprime un état par pseudo-classe, puis attribut ARIA ou HTML, puis variable ; traite `:has()`, container queries et `@scope` en amélioration progressive."
     pourquoi: "L'état lu sur le HTML reste juste pour les technologies d'assistance."
     reference: cube-css
@@ -474,6 +527,7 @@ regles:
     mauvais: "`.is-open` posé par script."
   - id: css.mesure-prose
     niveau: extension
+    nature: défaut
     regle: "Applique la mesure de lecture à la prose seulement, stylée avec `:where()` pour garder une spécificité basse ; un bloc d'interface prend la largeur de son conteneur."
     pourquoi: "Une grille limitée à 68ch se casse sans gain de lecture, et un composant posé dans la prose l'emporte sans astuce de nommage."
     absorbe: [css.prose-where]
@@ -481,6 +535,7 @@ regles:
     reference: every-layout
   - id: css.rayons-concentriques
     niveau: extension
+    nature: défaut
     regle: "Dérive le rayon d'un élément posé dans un panneau : rayon intérieur = rayon du panneau − gouttière qui les sépare ; une ligne de menu dans un panneau suit la même formule."
     pourquoi: "Un rayon intérieur égal à l'extérieur déborde à l'œil ; une ligne en pilule dans un panneau casse la courbe et le rythme vertical."
     reference: interne
@@ -489,6 +544,7 @@ regles:
     controle: "à préciser : calcul sur un composant et capture ; aucun composant du kit v1 n'emboîte encore deux rayons."
   - id: css.icone-optique
     niveau: extension
+    nature: libre
     regle: "Centre une icône dans un contrôle pilule à l'œil, pas à la géométrie : `padding-inline` asymétrique, vérifié par capture à 3 tailles."
     pourquoi: "Avec un padding symétrique, une icône à forme pleine d'un côté (flèche, triangle) paraît décentrée."
     reference: interne
@@ -497,131 +553,156 @@ regles:
     controle: "à préciser : capture à 3 tailles ; le kit v1 n'a pas encore de bouton à icône seule."
   - id: css.selecteurs-globaux
     niveau: extension
+    nature: invariant
     regle: "N'écris pas de sélecteur global nu comme `main a` ou `table th` hors de la base."
     pourquoi: "Il écrase un autre module sur une page composée."
     reference: cube-css
   - id: css.nouveau-jeton
     niveau: extension
+    nature: défaut
     regle: "Crée un jeton seulement après une répétition prouvée, jamais pour une valeur isolée."
     pourquoi: "Un jeton par valeur est une palette déguisée."
     reference: utopia
   - id: css.repli-d-abord
     niveau: extension
+    nature: défaut
     regle: "Écris une valeur simple, puis l'amélioration (`color-mix`, `clamp`) dans la même règle ; pas de polyfill ni de `@supports` sans cas déclaré."
     pourquoi: "Un navigateur ancien garde un rendu lisible."
     reference: every-layout
     bon: "`color: var(--lowdit-color-text); color: color-mix(in oklab, var(--lowdit-color-text) 80%, white);`"
   - id: css.nom-sans-campagne
     niveau: extension
+    nature: libre
     regle: "Nomme les classes en kebab-case, sans couleur ni campagne dans le nom."
     pourquoi: "Un nom de campagne fait d'une exception un pseudo-modèle."
     reference: cube-css
     mauvais: "`.noel-2026-banner`"
   - id: html.libelle-visible
     niveau: extension
+    nature: invariant
     regle: "Laisse les métadonnées utiles (PDF, poids, lien externe) dans le libellé visible ; `visually-hidden` sert à une icône seule."
     pourquoi: "Tout le monde lit la même information."
     reference: govuk
   - id: html.images
     niveau: extension
+    nature: invariant
     regle: "Décris une image informative dans `alt`, mets `alt=\"\"` à une image décorative, donne `width` et `height`."
     pourquoi: "Le texte remplace l'image et la page ne saute pas au chargement."
     reference: act
   - id: html.formulaires
     niveau: extension
+    nature: invariant
     regle: "Lie chaque champ à son `<label>` ; affiche l'erreur en texte, reliée par `aria-describedby`."
     pourquoi: "L'erreur est perçue sans dépendre de la couleur ni du script."
     reference: govuk
   - id: html.entete-seo
     niveau: extension
+    nature: défaut
     regle: "Suis `univers/lowtech-dev-method/docs/SEO-HEAD-CONTRACT.yaml` pour l'en-tête : titre unique, description, URL canonique."
     pourquoi: "L'en-tête est déjà un contrat en données."
     reference: interne
   - id: hugo.inscription-module
     niveau: extension
+    nature: invariant
     regle: "Inscris un module dans `data/lowdit/modules/<nom>.yaml` de son propre dépôt ; ne recopie rien dans le kit."
     pourquoi: "Hugo fusionne les données des modules importés."
     reference: interne
   - id: hugo.polices-servies
     niveau: extension
+    nature: défaut
     regle: "Sers les polices et logos depuis le site qui les choisit."
     pourquoi: "Une autre marque ajoute ses fichiers sans toucher le kit."
     reference: interne
   - id: hugo.client-fige
     niveau: extension
+    nature: défaut
     regle: "Fige les versions d'un site client dans `go.mod` et `go.sum`."
     pourquoi: "Un client choisit quand il prend une mise à jour."
     reference: interne
   - id: perf.js
     niveau: extension
+    nature: défaut
     regle: "Ne charge aucun JavaScript par défaut ; une amélioration se charge seulement sur la page qui l'utilise, sans gestionnaire `unload`."
     pourquoi: "Moins de code envoyé, cache de navigation préservé."
     reference: wsg
   - id: perf.polices
     niveau: extension
+    nature: défaut
     regle: "Utilise deux familles de polices au plus, en woff2, libres, servies par le site."
     pourquoi: "Chaque fichier de police retarde le texte."
     reference: wsg
   - id: perf.images
     niveau: extension
+    nature: défaut
     regle: "Charge en différé les images sous la ligne de flottaison, jamais l'image principale."
     pourquoi: "L'image principale s'affiche vite, les autres ne coûtent que si on les voit."
     reference: wsg
     bon: "`<img loading=\"lazy\" decoding=\"async\" width=\"…\" height=\"…\">`"
   - id: perf.hugo-seul
     niveau: extension
+    nature: défaut
     regle: "Construis avec Hugo seul, sans npm."
     pourquoi: "Une seule dépendance de construction se maintient pendant des années."
     reference: wsg
   - id: perf.page
     niveau: extension
+    nature: défaut
     regle: "Vise une page HTML légère et peu de requêtes ; un dépassement s'écrit au CHANGELOG ou dans la fiche du modèle."
     pourquoi: "La mesure se fait sur le HTML rendu, pas sur un score isolé."
     reference: wsg
   - id: a11y.tabindex
     niveau: extension
+    nature: invariant
     regle: "Garde l'ordre de tabulation égal à l'ordre visuel ; pas de `tabindex` positif."
     pourquoi: "Le clavier suit ce que l'œil voit."
     reference: act
   - id: a11y.liens
     niveau: extension
+    nature: invariant
     regle: "Rends les liens de la prose discernables sans la couleur seule."
     pourquoi: "La couleur seule échappe à une partie des lecteurs."
     reference: act
     bon: "`text-decoration: underline`"
   - id: contenu.modele-pas-couleur
     niveau: extension
+    nature: défaut
     regle: "Ne crée pas de modèle pour une couleur, une taille de titre ou une marge : une autre identité est un autre `data/marque.yaml`."
     pourquoi: "Sinon chaque campagne devient un pseudo-thème."
     reference: interne
   - id: contenu.redacteur
     niveau: extension
+    nature: défaut
     regle: "Fais choisir au rédacteur un modèle, une largeur et des régions, jamais une feuille CSS."
     pourquoi: "Le contenu reste séparé de la mise en forme."
     reference: interne
   - id: design.ton
     niveau: extension
+    nature: libre
     regle: "Garde un ton vif, éditorial et précis : aplats nets, blanc généreux, pas de décor gratuit ; montre de vrais contenus et un point focal, pas quatre cartes identiques."
     pourquoi: "Le contenu porte la page, pas l'effet ; une maquette vide cache les vrais problèmes de mise en page."
     absorbe: [design.vrais-contenus]
     reference: interne
   - id: design.pas-d-effet
     niveau: extension
+    nature: défaut
     regle: "N'ajoute ni dégradé violet, ni orbe floue, ni texte sur fond non mesurable ; au plus deux effets de mouvement par écran."
     pourquoi: "L'effet remplace le contenu et casse le contraste."
     reference: interne
   - id: design.police-logo
     niveau: extension
+    nature: libre
     regle: "Réserve la police du logo au logo et aux visuels, jamais au texte ni à un titre."
     pourquoi: "Elle n'a pas d'accents."
     reference: interne
   - id: doc.principe
     niveau: extension
+    nature: libre
     regle: "D'un exemple externe, prends le principe, pas la structure."
     pourquoi: "On copie une idée qui sert, pas une organisation faite pour d'autres."
     reference: interne
   - id: test.au-rendu
     niveau: extension
+    nature: invariant
     regle: "Contrôle le HTML servi et l'ordre réel des feuilles, pas seulement les gabarits."
     pourquoi: "Le rendu est ce que voit le lecteur."
     reference: interne
@@ -629,6 +710,7 @@ regles:
   # --- audit -----------------------------------------------------------------------------------
   - id: audit.mesure-datee
     niveau: extension
+    nature: invariant
     regle: "Nomme l'instrument (outil et version), l'environnement et la date de toute mesure publiée (contrôle, sonde, rapport), dis ce qu'elle ne couvre pas, et renvoie la correction au modèle qui a produit le défaut (gabarit, composant, méthode), pas seulement au ticket ; ne présente jamais un signal comme un constat confirmé."
     pourquoi: "Une mesure sans instrument ni date ne se reproduit pas et ne se compare pas : c'est une opinion chiffrée. Et corriger page par page laisse le défaut dans le gabarit qui le reproduira."
     reference: interne
