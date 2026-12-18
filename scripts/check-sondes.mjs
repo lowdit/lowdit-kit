@@ -339,6 +339,7 @@ if (brand) {
       await key("Tab", "Tab", 9); await wait(20);
       const o = JSON.parse(await ev(`JSON.stringify((()=>{const a=document.activeElement;if(a===document.body)return {fin:true};const s=getComputedStyle(a);return {tag:a.tagName,interactif:/^(A|BUTTON|SUMMARY|INPUT|SELECT|TEXTAREA)$/.test(a.tagName)||a.hasAttribute('tabindex'),style:s.outlineStyle,largeur:parseFloat(s.outlineWidth),couleur:s.outlineColor,txt:(a.textContent||'').trim().slice(0,24)}})())`));
       if (o.fin) break;
+      if (o.tag === "PRE") horsKit.push(`${pg} PRE « ${o.txt} » : un bloc de code ne doit pas être un second arrêt clavier dans son enveloppe [data-defile]`);
       if (o.interactif && !(o.style === "solid" && o.largeur >= 2 && o.couleur === jeton)) horsKit.push(`${pg} ${o.tag} « ${o.txt} » ${o.style} ${o.largeur}px ${o.couleur}`);
     }
   }

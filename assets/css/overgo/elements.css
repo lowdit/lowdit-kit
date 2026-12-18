@@ -114,6 +114,12 @@ li {
   overflow-x: auto;
 }
 
+/* Un bloc de code dans une enveloppe défilante : l'enveloppe défile, pas le bloc. Sinon le navigateur
+   rend aussi le <pre> focalisable (deux arrêts clavier pour un seul contenu, le second sans contour du kit). */
+[data-defile][data-defile] > pre {
+  overflow: visible;
+}
+
 :where([data-defile]):focus-visible {
   outline: 2px solid var(--lowdit-color-focus);
   outline-offset: 2px;
