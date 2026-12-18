@@ -688,6 +688,7 @@ regles:
     regle: "N'ajoute ni dégradé violet, ni orbe floue, ni texte sur fond non mesurable ; au plus deux effets de mouvement par écran."
     pourquoi: "L'effet remplace le contenu et casse le contraste."
     reference: interne
+    controle: "scripts/check-energie.mjs"
   - id: design.police-logo
     niveau: extension
     nature: libre
