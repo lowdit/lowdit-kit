@@ -10,25 +10,31 @@
   );
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .lowdit-nav a:hover:not([aria-current="page"]):not([aria-current="location"]) {
-    text-decoration: underline;
-    text-decoration-thickness: 0.12em;
-    text-underline-offset: 0.2em;
-    text-decoration-color: currentColor;
-  }
+/* Survol et focus : changement de couleur ET soulignement (la couleur seule ne suffit pas). */
+.lowdit-nav a:hover:not([aria-current="page"]):not([aria-current="location"]),
+.lowdit-nav a:focus-visible:not([aria-current="page"]):not([aria-current="location"]) {
+  color: var(--lowdit-color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.2em;
 }
 
 .lowdit-nav a:focus-visible {
   transition: none;
+  outline: 2px solid var(--lowdit-color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
+/* Page courante : graisse, soulignement épais et fond teinté (trois signes, pas seulement la couleur). */
 .lowdit-nav a[aria-current="page"] {
   color: var(--lowdit-color-link);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
+  background: color-mix(in srgb, var(--lowdit-color-link) 12%, transparent);
+  border-radius: 2px;
 }
 
 /* Menu replié sur petit écran (≤ 48rem). L'affichage ou le masquage de la navigation est dans lowdit-shell.css

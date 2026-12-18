@@ -88,7 +88,7 @@ composants:
     demos:
       - id: demo-disclosure
         title: "Voir comment la page est construite"
-        body: "<p>Hugo appelle le partial public <code>components/disclosure</code> avec un résumé et ce texte. Rien n'est recopié dans la page.</p>"
+        body: "<p>Le composant <code>components/disclosure</code> reçoit un résumé et ce texte. Rien n'est recopié dans la page.</p>"
     contrat:
       - "HTML : `<details class=\"lowdit-disclosure\">`, un `<summary>` (le résumé), un `<div id>` (le panneau)."
       - "Paramètres : `id` (unique dans la page), `title` (résumé), `body` (HTML du panneau)."
