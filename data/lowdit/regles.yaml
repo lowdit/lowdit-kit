@@ -3,7 +3,7 @@
 #
 # Niveaux : coeur (bloque ; change par l'humain, au jalon ; a toujours un contrôle ou un
 # exemplaire qui existe) et extension (« à préciser » ; l'IA la change avec `Choix : …`).
-# Plafonds : 40 règles coeur, 45 règles extension (relevé de 40 à 45 le 2026-12-11, décision humaine, pour audit.mesure-datee).
+# Plafonds : 40 règles coeur, 50 règles extension (relevé de 40 à 45 le 2026-12-11, décision humaine, pour audit.mesure-datee ; relevé de 45 à 50 le 2026-12-18, décision humaine, pour l'essai IA gratuite).
 #
 # Champs d'une règle : id (domaine.mot), niveau, regle (impératif), pourquoi, reference (une seule),
 # bon et mauvais (quand la règle touche du code), controle (script qui existe, ou
