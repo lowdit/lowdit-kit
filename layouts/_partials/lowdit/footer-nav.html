@@ -4,7 +4,7 @@
        son propre pied (région « pied ») ne double donc pas le repère contentinfo.
        Appelé par _default/baseof.html, avant le bloc « footer ». */ -}}
 {{- with site.Menus.footer -}}
-<nav class="lowdit-nav-secondaire" aria-label="{{ i18n "nav-footer" | default "Navigation secondaire" }}">
+<nav class="lowdit-nav-secondaire" aria-label="{{ i18n "nav-footer" | default "Secondaire" }}">
   <ul>
     {{- range . -}}
     {{- $url := .URL | relLangURL -}}

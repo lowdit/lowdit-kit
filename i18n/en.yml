@@ -7,6 +7,8 @@ export-resume: CV (PDF)
 404-text: This address does not match any page on this site.
 404-home: Back to the home page
 nav-menu: Menu
+nav-main: Main
+nav-footer: Secondary
 table-label: Table
 doc-nav: In this section
 doc-toc: On this page

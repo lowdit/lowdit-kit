@@ -1,5 +1,5 @@
 {{- with site.Menus.main -}}
-<nav id="main-nav" class="lowdit-nav" aria-label="{{ i18n "nav-main" | default "Navigation principale" }}">
+<nav id="main-nav" class="lowdit-nav" aria-label="{{ i18n "nav-main" | default "Principale" }}">
   <ul class="lowdit-nav__list">
     {{- range . -}}
       {{- $install := or (eq .Identifier "installation") (strings.Contains .URL "installation") -}}
