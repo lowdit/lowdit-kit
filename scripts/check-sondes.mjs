@@ -12,6 +12,10 @@
  * catalog/card de contract/api.json a une démo rendue (classe lowdit-*) dans [data-demo] sur /composants/.
  * Puis 1 sonde « liste des composants » sur /composants/ : un h1, une rangée par composant avec sa classe racine
  * .lowdit-* et sa feuille CSS, un rôle, aucun « {{ » dans la page, plateaux inertes et cachés, rien de focalisable hors des titres, une seule surface [html.titres].
+ * Puis 7 sondes de revue d'accessibilité (RGAA) : lien d'évitement (premier Tab, visible, non recouvert, sans décalage),
+ * plateaux décoratifs cachés (inert + aria-hidden), menu (survol et focus : couleur + soulignement ; page courante : deux signes
+ * hors couleur), menu replié ouvert à 390 px, repères nommés sans doublon ni « navigation », prompts « Donner à l'IA » sans syntaxe
+ * Hugo, contour de focus du kit sur chaque élément interactif.
  *
  * L'argument est le dossier produit par `hugo` pour la marque Lowdit ; il est servi par un petit serveur
  * statique local. Chrome : variable CHROME, sinon le premier trouvé (macOS, google-chrome, chromium).
@@ -238,6 +242,96 @@ if (brand) {
   const cpOk = cp.h1 === 1 && cp.rangees === partials.length && partials.length > 0 && cp.sansClasse === 0 && cp.sansFeuille.length === 0 && !cp.accolades && feuilles.length === partials.length && cp.sansRole === 0
     && cp.plateaux === cp.rangees && cp.plateauxOuverts === 0 && cp.rendusOuverts === 0 && cp.focalisables.length === 0 && cp.surfaces === 1;
   R("brand", "/composants/", "html.titres", `liste des composants : un h1, une rangée par composant (${partials.length}) avec classe racine et feuille CSS, aucun « {{ », rôle, plateaux inertes et cachés, rien de focalisable hors des titres, une surface`, cpOk, JSON.stringify(cp));
+  // --- Revue d'accessibilité de la navigation (fil a11y-brand-nav) : chaque sonde échoue sur un défaut réel. ---
+  const aller = async (pg, w = 1280) => { await send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: false }); await send("Page.navigate", { url: `http://127.0.0.1:${port}${pg}` }); await wait(700); };
+  const PAGES_NAV = ["/", "/composants/", "/composants/bouton/", "/regles/"];
+  // Lien d'évitement [RGAA 12.7, 10.7] : au premier Tab, c'est lui, il est entièrement visible, rien ne le recouvre
+  // (l'en-tête collant le cachait) et il ne décale ni l'en-tête ni le contenu (une règle perdue le laissait dans le flux).
+  const evitement = [];
+  for (const pg of PAGES_NAV) {
+    await aller(pg);
+    const avant = JSON.parse(await ev(`JSON.stringify({h:document.querySelector('.lowdit-header').getBoundingClientRect().top,m:document.getElementById('main').getBoundingClientRect().top})`));
+    await key("Tab", "Tab", 9); await wait(150);
+    const a = JSON.parse(await ev(`JSON.stringify((()=>{const el=document.activeElement;const r=el.getBoundingClientRect();const pts=[[.5,.5],[.1,.2],[.9,.2],[.1,.8],[.9,.8]].map(([x,y])=>document.elementFromPoint(r.left+r.width*x,r.top+r.height*y));return {lien:el.getAttribute('href'),dansEcran:r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.width>1,recouvert:pts.filter((p)=>!(p===el||el.contains(p))).length,h:document.querySelector('.lowdit-header').getBoundingClientRect().top,m:document.getElementById('main').getBoundingClientRect().top}})())`));
+    const pbs = [];
+    if (a.lien !== "#main") pbs.push(`premier Tab : ${a.lien}`);
+    if (!a.dansEcran) pbs.push("hors de l'écran");
+    if (a.recouvert) pbs.push(`recouvert en ${a.recouvert} point(s) sur 5`);
+    if (a.h !== avant.h || a.m !== avant.m) pbs.push(`décale la page (en-tête ${avant.h}→${a.h}, contenu ${avant.m}→${a.m})`);
+    if (pbs.length) evitement.push(`${pg} : ${pbs.join(", ")}`);
+  }
+  R("brand", PAGES_NAV.join(" "), "html.coque", "lien d'évitement : premier Tab, entièrement visible, non recouvert, sans décaler la page", evitement.length === 0, JSON.stringify({ evitement }));
+  // Plateaux décoratifs [RGAA 1.2 par analogie ; règle proposée a11y.decor-cache] : cachés des aides techniques (inert ET aria-hidden)
+  // sur toutes les pages qui en ont ; l'accueil et /composants/ en ont, la sonde n'est jamais vide.
+  const pagesPlateaux = ["/", "/composants/", "/marque/", "/elements/", "/compositions/", "/patterns/", ...BRAND_PAGES];
+  let nPlateaux = 0; const ouverts = [];
+  for (const pg of pagesPlateaux) {
+    await aller(pg);
+    const p = JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('.plateau')].map((e)=>({inert:e.inert,ah:e.getAttribute('aria-hidden')==='true'})))`));
+    nPlateaux += p.length;
+    const n = p.filter((x) => !(x.inert && x.ah)).length;
+    if (n) ouverts.push(`${pg} : ${n}/${p.length} plateau(x) non caché(s)`);
+  }
+  R("brand", "/ /composants/ …", "html.images", "plateaux décoratifs : inert et aria-hidden sur chaque page, au moins un plateau vérifié", nPlateaux > 0 && ouverts.length === 0, JSON.stringify({ plateaux: nPlateaux, ouverts }));
+  // Menu principal [RGAA 10.7, 3.1] : survol réel et focus clavier changent la couleur ET soulignent ; la page courante se
+  // distingue par au moins deux signes qui ne sont pas la couleur (soulignement, graisse, fond). Mesuré au rendu :
+  // une règle de coque dans une couche plus tardive annulait les états du composant.
+  const style = (sel) => `JSON.stringify((()=>{const a=${sel};const s=getComputedStyle(a);return {t:a.textContent.trim(),couleur:s.color,souligne:s.textDecorationLine.includes('underline'),poids:+s.fontWeight,fond:s.backgroundColor,contour:s.outlineStyle,fv:a.matches(':focus-visible')}})())`;
+  await aller("/composants/");
+  const lien = `[...document.querySelectorAll('#main-nav a')].find((x)=>!x.hasAttribute('aria-current'))`;
+  const repos = JSON.parse(await ev(style(lien)));
+  const pos = JSON.parse(await ev(`JSON.stringify((()=>{const r=(${lien}).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})())`));
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: pos.x, y: pos.y }); await wait(400);
+  const survol = JSON.parse(await ev(style(lien)));
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 600 }); await wait(200);
+  await key("Tab", "Tab", 9); await ev(`(${lien}).focus()`); await wait(400);
+  const focus = JSON.parse(await ev(style(lien)));
+  const courant = JSON.parse(await ev(style(`document.querySelector('#main-nav a[aria-current=page]')`)));
+  const signesCourant = [courant.souligne && !repos.souligne, courant.poids > repos.poids, courant.fond !== repos.fond].filter(Boolean).length;
+  const pbMenu = [];
+  if (!(survol.couleur !== repos.couleur && survol.souligne)) pbMenu.push(`survol : couleur ${repos.couleur}→${survol.couleur}, souligné ${survol.souligne}`);
+  if (!(focus.fv && focus.couleur !== repos.couleur && focus.souligne && focus.contour === "solid")) pbMenu.push(`focus : couleur ${repos.couleur}→${focus.couleur}, souligné ${focus.souligne}, contour ${focus.contour}, focus-visible ${focus.fv}`);
+  if (signesCourant < 2) pbMenu.push(`page courante : ${signesCourant} signe(s) hors couleur`);
+  R("brand", "/composants/", "a11y.focus-visible", "menu principal : survol et focus changent la couleur et soulignent ; page courante en deux signes hors couleur au moins", pbMenu.length === 0, JSON.stringify({ pbMenu, repos, survol, focus, signesCourant }));
+  // Menu replié ouvert (390 px) : le focus clavier y change aussi la couleur et souligne.
+  await aller("/composants/", 390);
+  await ev(`document.querySelector('.nav-toggle')?.click()`); await wait(300);
+  const reposM = JSON.parse(await ev(style(lien)));
+  await key("Tab", "Tab", 9); await ev(`(${lien}).focus()`); await wait(400);
+  const focusM = JSON.parse(await ev(style(lien)));
+  R("brand", "/composants/ (390 px)", "a11y.focus-visible", "menu replié ouvert : le focus change la couleur et souligne", focusM.fv && focusM.couleur !== reposM.couleur && focusM.souligne, JSON.stringify({ reposM, focusM }));
+  await aller("/composants/");
+  // Repères [RGAA 12.6] : chaque nav et région a un nom, qui ne répète pas son rôle, et aucun nom n'est porté par deux repères.
+  const reperes = [];
+  for (const pg of [...new Set([...PAGES_NAV, "/composants/carte/", ...BRAND_PAGES])]) {
+    await aller(pg);
+    const r = JSON.parse(await ev(`JSON.stringify((()=>{const nom=(e)=>(e.getAttribute('aria-label')||(e.getAttribute('aria-labelledby')&&document.getElementById(e.getAttribute('aria-labelledby'))?.textContent.trim())||'').replace(/\s+/g,' ').trim();const liste=[...document.querySelectorAll('nav,[role=region],section[aria-label],section[aria-labelledby],aside,form')].map((e)=>({r:e.tagName.toLowerCase()+(e.getAttribute('role')?'[region]':''),n:nom(e)}));const vus={};const doubles=[];for(const x of liste){if(x.n&&vus[x.n]&&!doubles.includes(x.n))doubles.push(x.n);vus[x.n]=1}return {sansNom:liste.filter((x)=>!x.n&&x.r.startsWith('nav')||!x.n&&x.r.includes('[region]')).length,repeteRole:liste.filter((x)=>x.r==='nav'&&/navigation/i.test(x.n)).map((x)=>x.n),doubles,total:liste.length}})())`));
+    if (r.sansNom || r.repeteRole.length || r.doubles.length) reperes.push(`${pg} : ${JSON.stringify(r)}`);
+  }
+  R("brand", "/ /composants/ …", "html.regions", "repères : chaque nav et région est nommée, sans répéter « navigation », sans nom en double", reperes.length === 0, JSON.stringify({ reperes }));
+  // Prompts « Donner à l'IA » : aucune syntaxe Hugo, la classe racine du composant y est.
+  const promptsAvecHugo = [];
+  for (const anc of nomsAncres) {
+    await aller(`/composants/${anc}/`);
+    const texte = await ev(`document.querySelector('#ia ~ [data-defile] pre')?.textContent ?? null`);
+    const x = { trouve: texte !== null, hugo: /\{\{|\}\}|\bpartial\b|\bdict\b|\.Params|\.Site\b|\bprintf\b/.test(texte ?? ""), classe: /\.lowdit-[a-z0-9_-]+/.test(texte ?? "") };
+    if (!x.trouve || x.hugo || !x.classe) promptsAvecHugo.push(`${anc} : ${JSON.stringify(x)}`);
+  }
+  R("brand", "/composants/<ancre>/", "produit.sans-copie", `prompts « Donner à l'IA » : sans syntaxe Hugo, avec la classe racine (${nomsAncres.length} composants)`, nomsAncres.length > 0 && promptsAvecHugo.length === 0, JSON.stringify({ promptsAvecHugo }));
+  // Contour de focus du kit [RGAA 10.7] : chaque lien, bouton, résumé, champ ou élément tabindex atteint au clavier porte un contour plein
+  // de la couleur --lowdit-color-focus (pas le contour par défaut du navigateur).
+  const horsKit = [];
+  for (const pg of ["/", "/composants/bouton/", "/regles/"]) {
+    await aller(pg);
+    const jeton = await ev(`(()=>{const d=document.createElement('i');d.style.color='var(--lowdit-color-focus)';document.body.append(d);const c=getComputedStyle(d).color;d.remove();return c})()`);
+    for (let i = 0; i < 90; i++) {
+      await key("Tab", "Tab", 9); await wait(20);
+      const o = JSON.parse(await ev(`JSON.stringify((()=>{const a=document.activeElement;if(a===document.body)return {fin:true};const s=getComputedStyle(a);return {tag:a.tagName,interactif:/^(A|BUTTON|SUMMARY|INPUT|SELECT|TEXTAREA)$/.test(a.tagName)||a.hasAttribute('tabindex'),style:s.outlineStyle,largeur:parseFloat(s.outlineWidth),couleur:s.outlineColor,txt:(a.textContent||'').trim().slice(0,24)}})())`));
+      if (o.fin) break;
+      if (o.interactif && !(o.style === "solid" && o.largeur >= 2 && o.couleur === jeton)) horsKit.push(`${pg} ${o.tag} « ${o.txt} » ${o.style} ${o.largeur}px ${o.couleur}`);
+    }
+  }
+  R("brand", "/ /composants/bouton/ /regles/", "a11y.focus-visible", "contour de focus du kit (2 px, --lowdit-color-focus) sur chaque élément interactif atteint au clavier", horsKit.length === 0, JSON.stringify({ n: horsKit.length, exemples: horsKit.slice(0, 3) }));
   srv.close();
 }
 // Page de documentation (css.doc-large) : sur la page /guide/un/ de l'exampleSite du kit (layout: doc).
