@@ -13,10 +13,10 @@ cités par leur sonde ou script réel ; un contrôle qui ne peut pas échouer ne
 | # | Étape | Fichiers produits | Contrôle qui échoue si l'étape est sautée |
 | --- | --- | --- | --- |
 | 1 | La fiche | `data/lowdit/composants.yaml` (bloc du composant) | `check-sondes.mjs`, « page composant complète » : sans fiche, la page de Brand perd un bloc (quand, accessibilité, limites, paramètres) |
-| 2 | Le gabarit | `layouts/components/<nom>.html` | `check-public-api.mjs` : un partial public absent de `contract/api.json` est un écart |
-| 3 | La feuille | `assets/css/components/<nom>.css` | `check-titres`/`check-demonstration.mjs --classes-kit` : une classe `lowdit-*` sans feuille déclarée est un écart |
+| 2 | Le gabarit | `layouts/_partials/components/<nom>.html` | `check-public-api.mjs` : un partial public absent de `contract/api.json` est un écart |
+| 3 | La feuille | `assets/css/components/<nom>.css` | `check-demonstration.mjs --classes-kit <build>` : une classe `lowdit-*` du HTML absente des feuilles du kit est un écart |
 | 4 | Les états | la feuille (bloques `:hover`, `:focus-visible`, `[aria-current]`) | `check-sondes.mjs`, sondes a11y (états, focus, clavier sans script) : un état non dessiné est rouge |
-| 5 | La démonstration | `demos:` dans la fiche | `check-kit-rendu` (`demo-unique`) : un composant public sans démo rendue est un écart |
+| 5 | La démonstration | `demos:` dans la fiche | `check-kit-rendu` (`demo-unique`) : une démonstration `[data-demo]` présente deux fois sur une page est un écart (l'absence de démo n'est pas contrôlée) |
 | 6 | La validation | `CHANGELOG.md` « Non publié » + relecture humaine | `test-all.sh` : tout rouge bloque la fusion |
 
 ## Étape 1 — La fiche (composants.yaml)
@@ -32,7 +32,7 @@ Un bloc par composant, les champs du contrat de Brand (B3) :
 
 ## Étape 2 — Le gabarit
 
-Un partial public `layouts/components/<nom>.html`, arguments = ceux du `contrat`.
+Un partial public `layouts/_partials/components/<nom>.html`, arguments = ceux du `contrat`.
 Il lit les données, ne recopie rien (`produit.sans-copie`), ne contient aucun
 texte d'IA ni syntaxe Hugo dans un prompt (`ia.prompt-sans-hugo`).
 Il est ajouté à `contract/api.json` (publics) : ce qui y entre ne disparaît
@@ -61,8 +61,8 @@ Les sondes du kit échouent sur un état manquant : elles ont échoué sur les
 
 `demos:` dans la fiche alimente la page du composant dans l'exampleSite du kit
 et dans Brand : la démonstration est le composant en situation, dans un cadre
-Aperçu à trois largeurs. `check-kit-rendu` (`demo-unique`) échoue si un
-composant public n'a pas sa démo. Les prompts « Donner à l'IA » de la page
+Aperçu à trois largeurs. `check-kit-rendu` (`demo-unique`) échoue si une
+démonstration est dupliquée dans la page. Les prompts « Donner à l'IA » de la page
 restent sans syntaxe Hugo (`ia.prompt-sans-hugo`).
 
 ## Étape 6 — La validation
@@ -75,6 +75,7 @@ l'étape 1 relue en profondeur, pas un document à part.
 
 ## Ce qui n'est pas couvert
 
+- Un composant public sans `demos:` : aucun contrôle ne l'attrape aujourd'hui (seule la duplication d'une démo est vue). À brancher ; d'ici là l'étape 5 repose sur la relecture.
 - Les lecteurs d'écran et Firefox/Safari : les sondes sont Chrome, le contraste
   est mesuré sur les rôles, pas au rendu réel.
 - Une nouvelle boîte de composition ou une nouvelle règle cœur : décision humaine
