@@ -284,7 +284,10 @@ if (brand) {
   const lien = `[...document.querySelectorAll('#main-nav a')].find((x)=>!x.hasAttribute('aria-current'))`;
   const repos = JSON.parse(await ev(style(lien)));
   const pos = JSON.parse(await ev(`JSON.stringify((()=>{const r=(${lien}).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})())`));
-  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: pos.x, y: pos.y }); await wait(400);
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: pos.x, y: pos.y });
+  // Force le recalcul de style avant la pause : sans cela, sous charge, la transition ne démarre qu'au
+  // premier getComputedStyle (la mesure lisait alors la couleur de départ, le soulignement déjà posé).
+  await ev(style(lien)); await wait(400);
   const survol = JSON.parse(await ev(style(lien)));
   await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 600 }); await wait(200);
   await key("Tab", "Tab", 9); await ev(`(${lien}).focus()`); await wait(400);
