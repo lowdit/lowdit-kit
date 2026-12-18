@@ -11,8 +11,8 @@
 
 /* Skip-links : zone de liens invisibles au repos, révélés au focus clavier.
    Markup attendu (baseof.html) :
-     <div class="skip-links"><a href="#main">…</a></div> */
-   Le lien passe devant l'en-tête collant (z-index) : sans cela, le focus le cache.
+     <div class="skip-links"><a href="#main">…</a></div>
+   Le lien passe devant l'en-tête collant (z-index) : sans cela, le focus le cache. */
 .skip-links {
   position: absolute;
   top: 0;

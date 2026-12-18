@@ -119,6 +119,14 @@ li {
   outline-offset: 2px;
 }
 
+/* Contour de focus par défaut des éléments interactifs natifs (a11y.focus-visible) : le contour
+   du navigateur (1 px sombre) n'est pas celui du kit. Spécificité nulle : un composant qui
+   définit son propre contour, dans sa feuille, l'emporte. */
+:where(a[href], summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--lowdit-color-focus);
+  outline-offset: 2px;
+}
+
 /* Un code long (commande, chemin) revient à la ligne dans une cellule de
    données au lieu d'élargir le tableau (css.largeurs). Une cellule d'en-tête
    (`th`, souvent un identifiant) reste entière, sans coupure au trait d'union :

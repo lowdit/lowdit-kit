@@ -18,7 +18,7 @@
   {{- range $module, $m := hugo.Data.lowdit.modules }}
   {{- with $m.demonstration }}
   {{- $d := . }}
-  <section aria-labelledby="{{ $d.modele }}-{{ .role }}">
+  <section>
     <h2 id="modele-{{ .modele }}">Modèle <code>{{ .modele }}</code></h2>
     <p><strong>Intention :</strong> {{ .intention }}</p>
     <ul>

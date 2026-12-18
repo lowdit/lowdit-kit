@@ -1,6 +1,9 @@
 /* Navigation — aria-current non porté par la couleur seule (Core v2-04). */
 
 .lowdit-nav a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 400;
   transition: var(
     --lowdit-transition-control,
     color 120ms ease-out,
@@ -13,7 +16,7 @@
 /* Survol et focus : changement de couleur ET soulignement (la couleur seule ne suffit pas). */
 .lowdit-nav a:hover:not([aria-current="page"]):not([aria-current="location"]),
 .lowdit-nav a:focus-visible:not([aria-current="page"]):not([aria-current="location"]) {
-  color: var(--lowdit-color-link);
+  color: var(--lowdit-color-link-hover);
   text-decoration: underline;
   text-decoration-thickness: 0.12em;
   text-underline-offset: 0.2em;
@@ -98,7 +101,6 @@
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav a {
     display: block;
     padding: var(--lowdit-space-2) var(--lowdit-space-1);
-    color: var(--lowdit-color-text);
   }
 }
 

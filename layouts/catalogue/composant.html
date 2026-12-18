@@ -85,7 +85,7 @@
       <h2 id="ia">Donner à l'IA</h2>
       <p>Pour une IA : le texte à lui donner tel quel. Il dit quoi lire, quoi copier et quel contrôle dit oui ou non.</p>
       {{- $classe := index (findRE `class="(lowdit-[a-z0-9_-]+)` (partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h3")) 1) 0 | strings.TrimPrefix `class="` }}
-      <div data-defile tabindex="0" role="region" aria-labelledby="ia">
+      <div data-defile tabindex="0" role="region" aria-label="Texte à donner à l'IA">
 <pre><code>Tâche : poser le composant « {{ $c.nom }} » dans une page d'un site Lowdit.
 Lis d'abord : AGENTS.md (racine), lowdit-kit/data/lowdit/regles.yaml, lowdit-kit/data/lowdit/composants.yaml (entrée « {{ $c.ancre }} »).
 Écris le HTML du composant : classe racine « .{{ $classe }} », exemple rendu dans « Voir » plus haut. Ses classes sont celles du kit, ne les invente pas.

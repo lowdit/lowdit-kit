@@ -1,6 +1,6 @@
 {{- /* Contrastes mesurés de la marque active. Contexte : lowdit/marque-mesures. */ -}}
 {{- $m := . -}}
-<section aria-labelledby="contraste">
+<section>
   <h2 id="contraste">Contraste mesuré</h2>
   <p>Chaque paire de <code>data/lowdit/contraste.yaml</code> est mesurée au build, par la formule de luminance relative du WCAG 2.2. Seuils : texte {{ hugo.Data.lowdit.contraste.texte }}:1 (critère 1.4.3), interface {{ hugo.Data.lowdit.contraste.interface }}:1 (critère 1.4.11). Une paire sous son seuil fait échouer le build. La mesure porte sur les rôles déclarés, pas sur le fond réellement peint ni sur les états (survol, focus).</p>
   <div data-defile tabindex="0" role="region" aria-labelledby="contraste">
