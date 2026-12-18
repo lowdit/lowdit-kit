@@ -1,12 +1,12 @@
 {{- /* Signe de la marque (étage d'expression, décision du 2026-12-16) : une forme SVG de assets/signes/<nom>.svg,
-       posée en ligne, décorative (aria-hidden), sans texte. Un site remplace un signe en fournissant le même chemin.
-       Liste fermée des noms : data/lowdit/expression.yaml (signes). Un nom inconnu arrête la construction.
+       posée en ligne, décorative (aria-hidden), sans texte.        Les noms sont ceux de la marque active (lowdit/marque, clé expression.signes) ; un nom inconnu arrête la
+       construction, en disant la marque. Un site qui fournit assets/signes/<nom>.svg remplace le dessin du kit.
        dict "nom" "vagues" ["mouvement" "monter"] → <div data-signe="vagues" aria-hidden="true">…</div>
        Les tracés marqués data-etape suivent le mouvement « monter » (lowdit/mouvements). */ -}}
-{{- $connus := slice -}}
-{{- range (hugo.Data.lowdit.expression.signes | default slice) }}{{ $connus = $connus | append .nom }}{{ end -}}
+{{- $marque := partialCached "lowdit/marque.html" "marque" -}}
+{{- $connus := (index $marque "expression" | default dict).signes | default slice -}}
 {{- if not (in $connus .nom) -}}
-  {{- errorf "Lowdit : signe « %s » inconnu (connus : %s ; data/lowdit/expression.yaml)" .nom (delimit $connus ", ") -}}
+  {{- errorf "Lowdit : marque « %s » : signe « %s » inconnu (connus : %s ; data/lowdit/marque.yaml, expression.signes)" $marque.nom .nom (delimit $connus ", " | default "aucun") -}}
 {{- end -}}
 {{- with resources.Get (printf "signes/%s.svg" .nom) -}}
 <div data-signe="{{ $.nom }}" aria-hidden="true"{{ with $.mouvement }} data-mouvement="{{ . }}"{{ end }}>{{ .Content | safeHTML }}</div>

@@ -12,6 +12,13 @@ schema: lowdit-marque/1
 nom: Lowdit
 color-scheme: light
 
+# Expression de la marque (décision du 2026-12-18) : les signes qu'elle porte (assets/signes/<nom>.svg) et le plafond
+# d'énergie qu'une page ne peut dépasser (calme < vive < affiche ; défaut : affiche). Une marque d'exemple fusionnée
+# sur Lowdit hérite de cette clé tant qu'elle n'écrit pas la sienne ; `expression: { signes: [] }` retire les signes.
+expression:
+  signes: [vagues]
+  energie: affiche
+
 # Teintes nommées (nuancier). Lues seulement par les rôles ci-dessous.
 palette:
   night: "#0B2545"

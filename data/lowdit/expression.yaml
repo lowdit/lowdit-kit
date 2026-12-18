@@ -1,16 +1,15 @@
 # Étage d'expression du kit (décision humaine du 2026-12-16 ; revue :
 # lowtech-dev-method/plans/drafts/P-graphisme-2026-12-16.md). Entre la marque (des valeurs) et les composants
 # (des pièces neutres) : ce qu'une page peut employer pour dire quelque chose. Quatre familles, chacune fermée.
-# Lu par lowdit/signe, lowdit/energie, scripts/check-energie.mjs et la page Compositions du catalogue.
+# Lu par lowdit/signe, lowdit/energie (plafond de la marque : marque.yaml, expression.energie), scripts/check-energie.mjs et la page Compositions du catalogue.
 schema: lowdit-expression/1
 
 # Surfaces : zones qui redéfinissent des rôles ; leurs valeurs vivent dans la marque (marque.yaml, clé surfaces).
 surfaces: "voir data/lowdit/marque.yaml, clé surfaces (Lowdit : nuit)"
 
-signes:
-  - nom: vagues
-    role: "Les trois vagues du logo Lowdit, en grand ; marquées data-etape pour le mouvement « monter »."
-    fichier: assets/signes/vagues.svg
+# Signes : formes SVG de la marque. Les noms vivent dans la marque (marque.yaml, clé expression.signes ; Lowdit : vagues),
+# le dessin dans assets/signes/<nom>.svg (un site fournit le sien au même chemin). Lu par lowdit/signe.
+signes: "voir data/lowdit/marque.yaml, clé expression.signes (Lowdit : vagues)"
 
 gestes:
   - nom: Manchette

@@ -14,14 +14,14 @@ export function lireCss(dir) {
   return s;
 }
 
-/** siteMarque : contenu de data/marque.yaml du site (ou null) ; pages : { "chemin.md": "contenu" } en plus de l'accueil. */
-export function construire(siteMarque, pages = {}) {
+/** siteMarque : contenu de data/marque.yaml du site (ou null) ; pages : { "chemin.md": "contenu" } en plus de l'accueil (un « _index.md » le remplace) ; tomlEnPlus : lignes ajoutées à hugo.toml. */
+export function construire(siteMarque, pages = {}, tomlEnPlus = "") {
   const site = mkdtempSync(join(tmpdir(), "charte-fixture-"));
   try {
     mkdirSync(join(site, "data")); mkdirSync(join(site, "content"));
     writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.20\n");
     writeFileSync(join(site, "go.work"), `go 1.20\n\nuse ${KIT}\n`);
-    writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ntheme = ["github.com/lowdit/lowdit-kit"]\n');
+    writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ntheme = ["github.com/lowdit/lowdit-kit"]\n' + tomlEnPlus);
     writeFileSync(join(site, "content", "_index.md"), "---\ntitle: A\n---\nx\n");
     if (siteMarque) writeFileSync(join(site, "data", "marque.yaml"), siteMarque);
     for (const [chemin, texte] of Object.entries(pages)) writeFileSync(join(site, "content", chemin), texte);

@@ -1,11 +1,27 @@
 {{- /* Énergie de la page (axe d'intention « énergie », étage d'expression, décision du 2026-12-16).
        Front matter `energie` : calme (défaut), vive ou affiche. Elle dit ce que la page peut employer
        (data/lowdit/expression.yaml, energies) ; gestes et mouvements ne se chargent que hors de « calme ».
-       Contrôle : scripts/check-energie.mjs sur le site construit. Une valeur inconnue arrête la construction. */ -}}
+       Contrôle : scripts/check-energie.mjs sur le site construit. Une valeur inconnue, ou plus haute que le plafond
+       de la marque, arrête la construction. */ -}}
 {{- $e := .Params.energie | default "calme" -}}
 {{- $connues := slice -}}
 {{- range (hugo.Data.lowdit.expression.energies | default slice) }}{{ $connues = $connues | append .nom }}{{ end -}}
 {{- if not (in $connues $e) -}}
   {{- errorf "Lowdit : %s : energie « %s » inconnue (connues : %s ; data/lowdit/expression.yaml)" .RelPermalink $e (delimit $connues ", ") -}}
+{{- end -}}
+{{- /* Plafond de la marque active (lowdit/marque, expression.energie ; défaut affiche, décision du 2026-12-18) :
+       l'ordre des énergies est celui de la liste (calme < vive < affiche) ; une page plus haute arrête la construction. */ -}}
+{{- $marque := partialCached "lowdit/marque.html" "marque" -}}
+{{- $plafond := (index $marque "expression" | default dict).energie | default "affiche" -}}
+{{- if not (in $connues $plafond) -}}
+  {{- errorf "Lowdit : marque « %s » : plafond d'énergie « %s » inconnu (connus : %s ; data/lowdit/marque.yaml, expression.energie)" $marque.nom $plafond (delimit $connues ", ") -}}
+{{- end -}}
+{{- $rang := dict "e" 0 "p" 0 -}}
+{{- range $i, $n := $connues -}}
+  {{- if eq $n $e }}{{ $rang = merge $rang (dict "e" $i) }}{{ end -}}
+  {{- if eq $n $plafond }}{{ $rang = merge $rang (dict "p" $i) }}{{ end -}}
+{{- end -}}
+{{- if gt $rang.e $rang.p -}}
+  {{- errorf "Lowdit : %s : énergie « %s » au-dessus du plafond « %s » de la marque « %s »" .RelPermalink $e $plafond $marque.nom -}}
 {{- end -}}
 {{- return $e -}}
