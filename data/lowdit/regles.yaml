@@ -699,6 +699,16 @@ regles:
     bon: "`<nav aria-label=\"Principale\">`"
     mauvais: "`<nav aria-label=\"Navigation principale\">`, ou une `section` et une région de même nom."
     controle: "scripts/check-sondes.mjs"
+  - id: doc.renvois
+    niveau: extension
+    nature: defaut
+    regle: "À préciser : un fichier déplacé, renommé ou supprimé ne laisse aucun renvoi mort dans la documentation ni dans les gabarits."
+    pourquoi: "Méthode Repentir (RP1, 2026-12-19) : motif « lien-casse » corrigé 3 fois en un mois (kit 75ea9df, 1e8cd43 ; brand 1b0c571), sans règle qui le couvre."
+    reference: interne
+    bon: "Le commit qui déplace un fichier met à jour tous ses renvois."
+    mauvais: "« renvois cassés » réparés dans un commit ultérieur."
+    controle: "à écrire : vérification des liens relatifs des .md et des partials appelés"
+
   - id: ia.prompt-sans-hugo
     niveau: extension
     nature: invariant

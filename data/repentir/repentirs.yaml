@@ -1,0 +1,32 @@
+# Carnet des repentirs (méthode Repentir, étape RP1, rattachée à J6 ; plan lowtech-dev-method/plans/drafts/P-repentir.md).
+# Un repentir = un raté corrigé. Reconstruit le 2026-12-19 depuis git (lowdit-kit, lowdit-brand), du 2026-11-20 au 2026-12-18,
+# sur les commits dont le message dit une correction. Lecture seule de l'historique : aucun code changé.
+# Champs : date, depot, corrige (SHA du commit correctif), composant, motif (mot-clé stable, sert au décompte), regle (id de
+# regles.yaml qui couvre déjà le motif, ou null). Une ligne par repentir, en mapping sur une ligne (lu par scripts/repentir-compte.mjs).
+# Limite : le classement en motif est fait à la lecture du message, par l'IA ; il se corrige ici, à la main.
+schema: lowdit-repentirs/1
+
+repentirs:
+  - { date: 2026-12-18, depot: lowdit-kit, corrige: 0614f55, composant: navigation, motif: focus-visible, regle: a11y.focus-visible }
+  - { date: 2026-12-18, depot: lowdit-kit, corrige: b6e19ae, composant: coque, motif: focus-visible, regle: a11y.focus-visible }
+  - { date: 2026-12-18, depot: lowdit-kit, corrige: f5c6844, composant: navigation, motif: etat-interactif, regle: css.etats }
+  - { date: 2026-12-17, depot: lowdit-kit, corrige: 3a8ae19, composant: mouvements, motif: etat-interactif, regle: css.etats }
+  - { date: 2026-12-09, depot: lowdit-kit, corrige: 9137732, composant: bouton, motif: etat-interactif, regle: css.etats }
+  - { date: 2026-12-09, depot: lowdit-kit, corrige: 651a1dc, composant: carte, motif: focus-visible, regle: a11y.focus-visible }
+  - { date: 2026-12-09, depot: lowdit-kit, corrige: 9f42e64, composant: accordeon, motif: valeur-en-dur, regle: css.valeurs-en-jetons }
+  - { date: 2026-12-12, depot: lowdit-kit, corrige: 6960b93, composant: marque, motif: contraste, regle: css.contraste }
+  - { date: 2026-12-09, depot: lowdit-kit, corrige: 040cd9b, composant: marque, motif: contraste, regle: css.contraste }
+  - { date: 2026-12-09, depot: lowdit-brand, corrige: 4284faf, composant: bouton, motif: contraste, regle: css.contraste }
+  - { date: 2026-11-24, depot: lowdit-brand, corrige: c318486, composant: marque, motif: valeur-en-dur, regle: css.valeurs-en-jetons }
+  - { date: 2026-11-26, depot: lowdit-kit, corrige: 862be1c, composant: rythme, motif: valeur-en-dur, regle: css.echelle-fermee }
+  - { date: 2026-12-08, depot: lowdit-brand, corrige: a52ba49, composant: navigation, motif: valeur-en-dur, regle: css.important }
+  - { date: 2026-12-10, depot: lowdit-kit, corrige: 2ee7442, composant: coque, motif: gouttiere, regle: css.gouttiere }
+  - { date: 2026-12-09, depot: lowdit-kit, corrige: aa820d0, composant: coque, motif: gouttiere, regle: css.gouttiere }
+  - { date: 2026-12-11, depot: lowdit-kit, corrige: 6428c54, composant: coque, motif: gouttiere, regle: css.gouttiere }
+  - { date: 2026-12-10, depot: lowdit-kit, corrige: 10b7bcd, composant: coque, motif: place-vide, regle: null }
+  - { date: 2026-12-11, depot: lowdit-kit, corrige: 75ea9df, composant: doc, motif: lien-casse, regle: null }
+  - { date: 2026-11-25, depot: lowdit-kit, corrige: 1e8cd43, composant: vues, motif: lien-casse, regle: null }
+  - { date: 2026-11-24, depot: lowdit-brand, corrige: 1b0c571, composant: doc, motif: lien-casse, regle: null }
+  - { date: 2026-12-16, depot: lowdit-brand, corrige: 5986389, composant: navigation, motif: oubli-de-commit, regle: null }
+  - { date: 2026-11-26, depot: lowdit-kit, corrige: ca4a0f5, composant: coque, motif: langue, regle: null }
+  - { date: 2026-11-26, depot: lowdit-brand, corrige: e45fc7b, composant: build, motif: minification, regle: null }
