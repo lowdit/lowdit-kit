@@ -17,3 +17,9 @@ test("une règle citée qui n'existe pas est signalée", () => {
   const r = compter(lire(y), new Set());
   assert.deepEqual(r.find((m) => m.motif === "focus").inconnues, ["a11y.focus-visible"]);
 });
+
+test("un garde-fou existant hors regles.yaml retire le motif des candidats", () => {
+  const z = `  - { famille: methode, corrige: x, motif: plans, regle: null, garde: "cap §8 : une étape" }\n`.repeat(3);
+  const r = compter(lire(z), new Set());
+  assert.equal(r[0].n, 3); assert.equal(r[0].candidat, false); assert.equal([...r[0].gardes][0], "cap §8 : une étape");
+});
