@@ -1,0 +1,50 @@
+# Carnet des repentirs (méthode Repentir, étape RP1, rattachée à J6 ; plan lowtech-dev-method/plans/drafts/P-repentir.md).
+# Un repentir = un raté corrigé. Reconstruit le 2026-12-19 depuis git (lowdit-kit, lowdit-brand), du 2026-11-20 au 2026-12-18,
+# sur les commits dont le message dit une correction. Lecture seule de l'historique : aucun code changé.
+# Champs : date, famille (technique | regard | methode), depot, corrige (SHA du commit correctif), composant, motif (mot-clé stable, sert au décompte), regle (id de
+# regles.yaml qui couvre déjà le motif, ou null), garde (autre garde-fou existant hors regles.yaml : cap, état de page, mémoire ; facultatif).
+# Familles : technique = commits correctifs ; regard = corrections de l'humain sur le rendu (Inbox, planches) ; methode = façon de travailler
+# (plans abandonnés, outils retirés, fils mal cadrés). Un motif regard répété ne devient jamais règle seul : il remonte à l'humain au jalon. Une ligne par repentir, en mapping sur une ligne (lu par scripts/repentir-compte.mjs).
+# Limite : le classement en motif est fait à la lecture du message, par l'IA ; il se corrige ici, à la main.
+schema: lowdit-repentirs/1
+
+repentirs:
+  - { date: 2026-12-18, famille: technique, depot: lowdit-kit, corrige: 0614f55, composant: navigation, motif: focus-visible, regle: a11y.focus-visible }
+  - { date: 2026-12-18, famille: technique, depot: lowdit-kit, corrige: b6e19ae, composant: coque, motif: focus-visible, regle: a11y.focus-visible }
+  - { date: 2026-12-18, famille: technique, depot: lowdit-kit, corrige: f5c6844, composant: navigation, motif: etat-interactif, regle: css.etats }
+  - { date: 2026-12-17, famille: technique, depot: lowdit-kit, corrige: 3a8ae19, composant: mouvements, motif: etat-interactif, regle: css.etats }
+  - { date: 2026-12-09, famille: technique, depot: lowdit-kit, corrige: 9137732, composant: bouton, motif: etat-interactif, regle: css.etats }
+  - { date: 2026-12-09, famille: technique, depot: lowdit-kit, corrige: 651a1dc, composant: carte, motif: focus-visible, regle: a11y.focus-visible }
+  - { date: 2026-12-09, famille: technique, depot: lowdit-kit, corrige: 9f42e64, composant: accordeon, motif: valeur-en-dur, regle: css.valeurs-en-jetons }
+  - { date: 2026-12-12, famille: technique, depot: lowdit-kit, corrige: 6960b93, composant: marque, motif: contraste, regle: css.contraste }
+  - { date: 2026-12-09, famille: technique, depot: lowdit-kit, corrige: 040cd9b, composant: marque, motif: contraste, regle: css.contraste }
+  - { date: 2026-12-09, famille: technique, depot: lowdit-brand, corrige: 4284faf, composant: bouton, motif: contraste, regle: css.contraste }
+  - { date: 2026-11-24, famille: technique, depot: lowdit-brand, corrige: c318486, composant: marque, motif: valeur-en-dur, regle: css.valeurs-en-jetons }
+  - { date: 2026-11-26, famille: technique, depot: lowdit-kit, corrige: 862be1c, composant: rythme, motif: valeur-en-dur, regle: css.echelle-fermee }
+  - { date: 2026-12-08, famille: technique, depot: lowdit-brand, corrige: a52ba49, composant: navigation, motif: valeur-en-dur, regle: css.important }
+  - { date: 2026-12-10, famille: technique, depot: lowdit-kit, corrige: 2ee7442, composant: coque, motif: gouttiere, regle: css.gouttiere }
+  - { date: 2026-12-09, famille: technique, depot: lowdit-kit, corrige: aa820d0, composant: coque, motif: gouttiere, regle: css.gouttiere }
+  - { date: 2026-12-11, famille: technique, depot: lowdit-kit, corrige: 6428c54, composant: coque, motif: gouttiere, regle: css.gouttiere }
+  - { date: 2026-12-10, famille: technique, depot: lowdit-kit, corrige: 10b7bcd, composant: coque, motif: place-vide, regle: null }
+  - { date: 2026-12-11, famille: technique, depot: lowdit-kit, corrige: 75ea9df, composant: doc, motif: lien-casse, regle: doc.renvois }
+  - { date: 2026-11-25, famille: technique, depot: lowdit-kit, corrige: 1e8cd43, composant: vues, motif: lien-casse, regle: doc.renvois }
+  - { date: 2026-11-24, famille: technique, depot: lowdit-brand, corrige: 1b0c571, composant: doc, motif: lien-casse, regle: doc.renvois }
+  - { date: 2026-12-16, famille: technique, depot: lowdit-brand, corrige: 5986389, composant: navigation, motif: oubli-de-commit, regle: null }
+  - { date: 2026-11-26, famille: technique, depot: lowdit-kit, corrige: ca4a0f5, composant: coque, motif: langue, regle: null }
+  - { date: 2026-11-26, famille: technique, depot: lowdit-brand, corrige: e45fc7b, composant: build, motif: minification, regle: null }
+
+  # Famille regard (rejouée le 2026-12-19 depuis l'Inbox Plannotator ; depot = où vit la trace)
+  - { date: 2026-12-15, famille: regard, depot: inbox, corrige: q-9c1bd9fb, composant: typographie, motif: typo-trop-variee, regle: css.graisses }
+  - { date: 2026-12-15, famille: regard, depot: inbox, corrige: q-9c1bd9fb, composant: boites, motif: boite-dans-boite, regle: css.bordure-arrondie }
+  - { date: 2026-12-16, famille: regard, depot: inbox, corrige: msg_01M9ZRG5NR5ADHR012VQWX0K2P, composant: carte, motif: densite, regle: null }
+  - { date: 2026-12-17, famille: regard, depot: inbox, corrige: msg_01MA2P8GQQF794553XK0S4GPR2, composant: carte, motif: rognage-etroit, regle: null, garde: "etats.yaml etroit, contenu-long (2026-12-18)" }
+  - { date: 2026-12-10, famille: regard, depot: inbox, corrige: msg_01M9G1QJ6SD9EG3H9KQXGZVW1B, composant: sligo, motif: rognage-etroit, regle: null, garde: "etats.yaml etroit, contenu-long (2026-12-18)" }
+
+  # Famille methode (rejouée le 2026-12-19 depuis lowtech-dev-method, l'Inbox et la mémoire de l'agent)
+  - { date: 2026-11-26, famille: methode, depot: lowtech-dev-method, corrige: plans/discarded/P-brand-*-2026-11-26, composant: brand, motif: plans-paralleles, regle: null, garde: "cap §8 : une étape en cours (bin/etat check)" }
+  - { date: 2026-12-01, famille: methode, depot: lowtech-dev-method, corrige: plans/discarded/P-brand-quatre-vues-fil-01, composant: brand, motif: plans-paralleles, regle: null, garde: "cap §8 : une étape en cours (bin/etat check)" }
+  - { date: 2026-12-12, famille: methode, depot: lowtech-dev-method, corrige: 66e94fb, composant: suivi, motif: plans-paralleles, regle: null, garde: "cap §8 : une étape en cours (bin/etat check)" }
+  - { date: 2026-12-18, famille: methode, depot: inbox, corrige: msg_01MA4CJFQKZ0QTJ80816GKAKHM, composant: suivi, motif: plans-paralleles, regle: null, garde: "cap §8 : une étape en cours (bin/etat check)" }
+  - { date: 2026-12-07, famille: methode, depot: memoire, corrige: feedback-outils-qui-imposent-methode, composant: outils, motif: outil-retire, regle: null }
+  - { date: 2026-12-17, famille: methode, depot: inbox, corrige: msg_01MA1J0F0D4E2Y7KAWYH0P7B7A, composant: brand, motif: fil-mal-cadre, regle: null, garde: "cycle design : fil neuf (2026-12-17)" }
+  - { date: 2026-12-10, famille: methode, depot: inbox, corrige: msg_01M9GHXWJNP33NFZVZHEKQGGBX, composant: prefixes, motif: sur-prudence, regle: null }
