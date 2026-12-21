@@ -38,3 +38,24 @@ test("partialCached reste lu comme un appel", () => {
   const f1 = violationsF1('{{ partialCached "lowdit/b.html" . }}');
   assert.ok(f1.some((d) => d.includes("lowdit/b.html")), f1.join("\n"));
 });
+
+function violationsF3(fichier, contenu) {
+  const d = mkdtempSync(join(tmpdir(), "frontieres-"));
+  try {
+    mkdirSync(join(d, "layouts"), { recursive: true });
+    mkdirSync(join(d, fichier.split("/").slice(0, -1).join("/")), { recursive: true });
+    writeFileSync(join(d, "hugo.toml"), 'baseURL = "/"\n');
+    writeFileSync(join(d, fichier), contenu);
+    const sortie = join(d, "out.json");
+    spawnSync("node", [SCRIPT, d, "--role", "kit", "--connus", "lowdit-kit,lowdit-brand", "--json", sortie], { encoding: "utf8" });
+    return JSON.parse(require_(sortie)).violations.filter((v) => v.regle === "F3");
+  } finally { rmSync(d, { recursive: true, force: true }); }
+}
+
+test("le carnet des repentirs peut nommer un dépôt sans violer F3", () => {
+  assert.equal(violationsF3("data/repentir/repentirs.yaml", "- { depot: lowdit-brand }\n").length, 0);
+});
+
+test("un autre fichier de données qui nomme un dépôt non dépendant reste signalé par F3", () => {
+  assert.equal(violationsF3("data/autre.yaml", "- { depot: lowdit-brand }\n").length, 1);
+});

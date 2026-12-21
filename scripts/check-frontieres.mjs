@@ -313,7 +313,8 @@ if (role !== 'site' && connus) {
     ]
     for (const [f, strip] of code) {
       // regles.yaml documente les règles et cite leurs exemplaires (repogo, Brand…) : de la documentation, pas un appel (choix : exempté de F3).
-      if (rel(f) === 'data/lowdit/regles.yaml') continue
+      // Même choix pour le carnet des repentirs : son champ `depot:` nomme des dépôts pour retrouver les SHA, il n'en appelle aucun (décision humaine 2026-12-21).
+      if (rel(f) === 'data/lowdit/regles.yaml' || rel(f) === 'data/repentir/repentirs.yaml') continue
       const src = strip(read(f))
       const found = new Map()
       for (const x of src.matchAll(re)) {
