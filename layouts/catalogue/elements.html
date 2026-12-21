@@ -1,5 +1,6 @@
-{{- /* Modèle catalogue : page Éléments (data/lowdit/elements.yaml). Chaque élément est rendu en vraies
-       balises, à partir d'un exemple Markdown ; la doc (balises, feuille) est repliée. */ -}}
+{{- /* Modèle catalogue : page Éléments (data/lowdit/elements.yaml), puis les pages Éléments écrites par le
+       site. Chaque élément est rendu en vraies balises, à partir d'un exemple Markdown ; la doc (balises,
+       feuille) est repliée. */ -}}
 {{ define "main" }}
 <div class="lowdit-doc">
   {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
@@ -22,6 +23,17 @@
       <p>Balises : {{ range $i, $b := .balises }}{{ if $i }}, {{ end }}<code>{{ $b }}</code>{{ end }}.</p>
       <p>Feuille : <code>{{ .feuille }}</code>.</p>
     </details>
+  </section>
+  {{- end }}
+  {{- with .Pages.ByWeight }}
+  {{- /* Pages Éléments du site (content/elements/*.md) : listées ici, jamais orphelines (BR4, humain 2026-12-21). */}}
+  <section aria-labelledby="element-pages">
+    <h2 id="element-pages">Autres éléments</h2>
+    <ul>
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }} : {{ . }}{{ end }}</li>
+      {{- end }}
+    </ul>
   </section>
   {{- end }}
 </div>
