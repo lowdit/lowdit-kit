@@ -14,8 +14,8 @@ test("une marque sous le seuil de contraste fait échouer la construction", { sk
   const site = mkdtempSync(join(tmpdir(), "contraste-fixture-"));
   try {
     mkdirSync(join(site, "data")); mkdirSync(join(site, "content"));
-    writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.20\n");
-    writeFileSync(join(site, "go.work"), `go 1.20\n\nuse ${KIT}\n`);
+    writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.27\n");
+    writeFileSync(join(site, "go.work"), `go 1.27\n\nuse ${KIT}\n`);
     writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ntheme = ["github.com/lowdit/lowdit-kit"]\n');
     writeFileSync(join(site, "content", "_index.md"), "---\ntitle: A\n---\nx\n");
     writeFileSync(join(site, "data", "marque.yaml"), 'roles:\n  text-subtle: "#cccccc"\n'); // gris clair : ~1,5:1 sur fond clair
@@ -32,8 +32,8 @@ test("lowdit/marque-mesures rend les rôles et le ratio de chaque paire", { skip
   const site = mkdtempSync(join(tmpdir(), "mesures-fixture-"));
   try {
     mkdirSync(join(site, "content")); mkdirSync(join(site, "layouts"));
-    writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.20\n");
-    writeFileSync(join(site, "go.work"), `go 1.20\n\nuse ${KIT}\n`);
+    writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.27\n");
+    writeFileSync(join(site, "go.work"), `go 1.27\n\nuse ${KIT}\n`);
     writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ndisableKinds = ["taxonomy", "term", "rss", "sitemap", "404"]\ntheme = ["github.com/lowdit/lowdit-kit"]\n');
     writeFileSync(join(site, "content", "_index.md"), "---\ntitle: A\n---\n");
     writeFileSync(join(site, "layouts", "index.html"),
@@ -59,8 +59,8 @@ function mesures(siteMarque) {
   const site = mkdtempSync(join(tmpdir(), "mesures-sombre-"));
   try {
     mkdirSync(join(site, "content")); mkdirSync(join(site, "layouts")); mkdirSync(join(site, "data"));
-    writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.20\n");
-    writeFileSync(join(site, "go.work"), `go 1.20\n\nuse ${KIT}\n`);
+    writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.27\n");
+    writeFileSync(join(site, "go.work"), `go 1.27\n\nuse ${KIT}\n`);
     writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ndisableKinds = ["taxonomy", "term", "rss", "sitemap", "404"]\ntheme = ["github.com/lowdit/lowdit-kit"]\n');
     writeFileSync(join(site, "content", "_index.md"), "---\ntitle: A\n---\n");
     if (siteMarque) writeFileSync(join(site, "data", "marque.yaml"), siteMarque);

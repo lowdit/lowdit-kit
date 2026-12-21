@@ -13,8 +13,8 @@ const hugo = spawnSync("hugo", ["version"], { encoding: "utf8" });
 function construire(marque, siteMarque) {
   const site = mkdtempSync(join(tmpdir(), "marques-fixture-"));
   mkdirSync(join(site, "data")); mkdirSync(join(site, "content"));
-  writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.20\n");
-  writeFileSync(join(site, "go.work"), `go 1.20\n\nuse ${KIT}\n`);
+  writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.27\n");
+  writeFileSync(join(site, "go.work"), `go 1.27\n\nuse ${KIT}\n`);
   writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ntheme = ["github.com/lowdit/lowdit-kit"]\n');
   writeFileSync(join(site, "content", "_index.md"), "---\ntitle: A\n---\nx\n");
   if (siteMarque) writeFileSync(join(site, "data", "marque.yaml"), siteMarque);

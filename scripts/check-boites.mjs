@@ -48,8 +48,8 @@ if (!site) {
   temp = mkdtempSync(join(tmpdir(), "boites-"));
   const src = join(temp, "src"), sortie = join(temp, "out");
   cpSync(join(racine, "exampleSite"), src, { recursive: true, filter: (f) => !/[\\/]go\.(mod|sum)$/.test(f) });
-  writeFileSync(join(src, "go.mod"), "module example.org/boites\n\ngo 1.20\n");
-  writeFileSync(join(src, "go.work"), `go 1.20\n\nuse ${racine}\n`);
+  writeFileSync(join(src, "go.mod"), "module example.org/boites\n\ngo 1.27\n");
+  writeFileSync(join(src, "go.work"), `go 1.27\n\nuse ${racine}\n`);
   const r = spawnSync("hugo", ["--noBuildLock", "-d", sortie], { cwd: src, encoding: "utf8", env: { ...process.env, HUGO_MODULE_WORKSPACE: join(src, "go.work") } });
   if (r.status !== 0) { console.log("boîtes : IGNORÉ (Hugo absent ou construction impossible)"); console.error(r.stderr?.slice(0, 400)); rmSync(temp, { recursive: true, force: true }); process.exit(77); }
   site = sortie;

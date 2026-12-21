@@ -19,8 +19,8 @@ export function construire(siteMarque, pages = {}, tomlEnPlus = "") {
   const site = mkdtempSync(join(tmpdir(), "charte-fixture-"));
   try {
     mkdirSync(join(site, "data")); mkdirSync(join(site, "content"));
-    writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.20\n");
-    writeFileSync(join(site, "go.work"), `go 1.20\n\nuse ${KIT}\n`);
+    writeFileSync(join(site, "go.mod"), "module example.org/fixture\n\ngo 1.27\n");
+    writeFileSync(join(site, "go.work"), `go 1.27\n\nuse ${KIT}\n`);
     writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ntheme = ["github.com/lowdit/lowdit-kit"]\n' + tomlEnPlus);
     writeFileSync(join(site, "content", "_index.md"), "---\ntitle: A\n---\nx\n");
     if (siteMarque) writeFileSync(join(site, "data", "marque.yaml"), siteMarque);
