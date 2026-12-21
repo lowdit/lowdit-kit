@@ -59,7 +59,11 @@ composants:
     quand:
       oui:
         - "Une action (`button`) ou une navigation (`a href`) à mettre en avant"
+        - "L'action principale de l'écran : variante pleine (`primary`), une seule par écran"
+        - "Une action de second rang, à côté de la principale : variante discrète (`ghost`)"
+        - "Le libellé dit un verbe et un objet : « Lire les règles », jamais « Cliquez ici »"
       non:
+        - "Deux boutons pleins côte à côte : l'un des deux passe en `ghost`"
         - "Un lien dans un texte courant : un lien simple suffit"
         - "La navigation principale du site : `lowdit/main-nav`"
         - "La navigation secondaire en bas de page : `lowdit/footer-nav` (menu `footer` du site)"
