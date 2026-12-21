@@ -36,3 +36,8 @@ feuilles:
     couche: compositions
     partial: lowdit/habits-css.html
     quand: { params: { accueil.habits: true } }
+  # Grille de debug du rythme (choix de l'humain, 2026-12-18) : le site la demande ([params.lowdit]
+  # debug = "grille") et le corps la porte (data-debug="grille") ; sans les deux, aucune page ne la charge.
+  - feuille: debug
+    couche: site
+    quand: { site: { lowdit: { debug: "grille" } } }

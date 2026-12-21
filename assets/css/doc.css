@@ -54,6 +54,55 @@
   text-underline-offset: 0.25em;
 }
 
+/* Précédent / suivant (pages de composant) : deux liens en pilules, le suivant à droite et mis en
+   avant (choix de l'humain, 2026-12-18). Mêmes états que les menus ; la pilule pleine se pose sur le suivant. */
+.lowdit-voisins {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--lowdit-space-3);
+  margin-block-start: var(--lowdit-space-5);
+}
+
+.lowdit-voisins a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-block-size: 2.75rem;
+  padding-inline: var(--lowdit-space-3);
+  color: var(--lowdit-color-text);
+  text-decoration: none;
+  border: 1px solid var(--lowdit-color-line-control);
+  border-radius: var(--lowdit-radius-md, 8px);
+  transition: var(--lowdit-transition-control);
+}
+
+.lowdit-voisins a:hover,
+.lowdit-voisins a:focus-visible {
+  color: var(--lowdit-color-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+}
+
+.lowdit-voisins a:focus-visible {
+  outline: 2px solid var(--lowdit-color-focus);
+  outline-offset: 3px;
+}
+
+.lowdit-voisins a[rel="next"] {
+  margin-inline-start: auto;
+  color: var(--lowdit-color-background);
+  background: var(--lowdit-color-text);
+  border-color: var(--lowdit-color-text);
+  font-weight: 700;
+}
+
+.lowdit-voisins a[rel="next"]:hover,
+.lowdit-voisins a[rel="next"]:focus-visible {
+  color: var(--lowdit-color-background);
+}
+
 @media (min-width: 80rem) {
   .lowdit-doc {
     grid-template-columns: var(--lowdit-doc-nav) minmax(0, 1fr) var(--lowdit-doc-toc);

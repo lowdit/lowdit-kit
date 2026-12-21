@@ -3,12 +3,15 @@
        page), pages (défaut : les pages de sa section, par poids). Rendue dans `.lowdit-doc` par
        _default/doc.html ; un site ou un module qui compose sa propre page de doc l'appelle de même.
        Sans section propre (page du premier niveau), la navigation n'est pas posée — sauf si l'appelant
-       passe `pages` (contrat public, contract/api.json) ; doc.css replace alors les colonnes. */ -}}
+       passe `pages` (contrat public, contract/api.json) ; doc.css replace alors les colonnes.
+       Une liste vide ne pose rien non plus : un menu sans entrée n'est pas un menu. */ -}}
 {{- $page := .page -}}
 {{- $section := $page.CurrentSection -}}
 {{- $titre := .titre | default $section.Title -}}
-{{- $pages := .pages | default $section.Pages.ByWeight -}}
-{{- if or .pages (not $section.IsHome) }}
+{{- /* Une liste passée vide reste vide (pas de repli sur la section) : un appelant qui choisit ses pages les choisit. */ -}}
+{{- $pages := $section.Pages.ByWeight -}}
+{{- with .pages }}{{ $pages = . }}{{ end -}}
+{{- if and (or (isset . "pages") (not $section.IsHome)) $pages }}
 <nav class="lowdit-doc__nav" aria-label="{{ i18n "doc-nav" }}">
   <p class="lowdit-doc__label">{{ $titre }}</p>
   <ul>

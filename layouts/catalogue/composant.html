@@ -100,12 +100,14 @@ Contrôle : node lowdit-kit/scripts/check-demonstration.mjs --classes-kit &lt;bu
   {{- $liste := (where .CurrentSection.Pages "Layout" "!=" "apercu").ByWeight }}
   {{- $prev := "" }}{{ $next := "" }}
   {{- range $i, $p := $liste }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ if gt $i 0 }}{{ $prev = index $liste (sub $i 1) }}{{ end }}{{ if lt (add $i 1) (len $liste) }}{{ $next = index $liste (add $i 1) }}{{ end }}{{ end }}{{ end }}
-  <nav aria-label="Composants voisins">
-    <ul>
-      {{- with $prev }}<li><a rel="prev" href="{{ .RelPermalink }}">Précédent : {{ .Title }}</a></li>{{ end }}
-      {{- with $next }}<li><a rel="next" href="{{ .RelPermalink }}">Suivant : {{ .Title }}</a></li>{{ end }}
-    </ul>
+  {{- with or $prev $next }}
+  {{- /* Précédent / suivant (choix de l'humain, 2026-12-18) : une rangée de deux liens en pilules,
+         le suivant à droite et mis en avant ; habillage dans doc.css. */ -}}
+  <nav class="lowdit-voisins" aria-label="Composants voisins">
+    {{- with $prev }}<a class="lowdit-voisins__prev" rel="prev" href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> Précédent : {{ .Title }}</a>{{ end }}
+    {{- with $next }}<a class="lowdit-voisins__next" rel="next" href="{{ .RelPermalink }}">Suivant : {{ .Title }} <span aria-hidden="true">→</span></a>{{ end }}
   </nav>
+  {{- end }}
 </article>
   {{ partial "lowdit/doc-toc.html" . }}
 </div>

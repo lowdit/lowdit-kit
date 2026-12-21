@@ -3,7 +3,8 @@
 {{ define "main" }}
 {{- $m := partial "lowdit/marque-mesures.html" . -}}
 <div class="lowdit-doc">
-  {{ partial "lowdit/doc-nav.html" (dict "page" . "titre" (site.Params.lowdit.catalogue.titre | default site.Title) "pages" site.Sections.ByWeight) }}
+  {{- /* Navigation de gauche : les pages de la section courante (choix de l'humain, 2026-12-18) ; le titre est celui de la section. */ -}}
+  {{ partial "lowdit/doc-nav.html" (dict "page" . "pages" .CurrentSection.Pages.ByWeight) }}
   <article class="lowdit-doc__article">
 <header class="lowdit-page-header">
   <h1>{{ .Title }}</h1>

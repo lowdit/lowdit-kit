@@ -1,0 +1,28 @@
+/* Grille de debug du rythme (choix de l'humain, 2026-12-18) : posée au-dessus de la page quand le
+   site la demande ([params.lowdit] debug = "grille") ET que le corps la porte (<body data-debug="grille">,
+   en dur dans le gabarit du site de dev). Rien en construction normale : sans les deux clés, la feuille
+   n'est pas déclarée et l'attribut n'est pas posé. Deux tracés :
+   - les lignes d'interlignage : une ligne du texte chaque « type-base × line-body » du rythme ;
+   - la colonne de mesure : la bande « measure » du rythme, centrée, en teinte distincte.
+   L'attribut "tout" est réservé aux contours des boîtes, plus tard si la grille se révèle utile. */
+
+body[data-debug="grille"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--lowdit-color-error) 18%, transparent) 0 1px,
+      transparent 1px calc(var(--lowdit-type-base) * var(--lowdit-line-body))
+    ),
+    linear-gradient(
+      to right,
+      transparent calc(50% - var(--lowdit-measure) / 2),
+      color-mix(in srgb, var(--lowdit-color-info) 10%, transparent) calc(50% - var(--lowdit-measure) / 2),
+      color-mix(in srgb, var(--lowdit-color-info) 10%, transparent) calc(50% + var(--lowdit-measure) / 2),
+      transparent calc(50% + var(--lowdit-measure) / 2)
+    );
+}
