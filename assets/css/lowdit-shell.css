@@ -199,7 +199,7 @@
 }
 
 /* Largeur par vue : voir css/views/*.css (priorité sur cette coque) */
-body:is([class^="model-"], [class*=" model-"]) .lowdit-main {
+:where(body:is([class^="model-"], [class*=" model-"])) .lowdit-main {
   max-width: var(--lowdit-main-max, var(--lowdit-width-large));
 }
 

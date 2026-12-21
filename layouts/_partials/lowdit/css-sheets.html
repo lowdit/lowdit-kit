@@ -9,15 +9,18 @@
   depuis la marque du site (lowdit/marque-css) ; les autres sont lues par
   resources.Get (un module ou un site remplace une feuille au même chemin).
 
-  Couches (regles.yaml, css.couches-ordre) : l'ordre est déclaré une fois, en tête de la
-  feuille assemblée « base » (argument "order" true, lowdit/css-bundle) :
-    @layer reset, marque, base, compositions, composants, patterns, modeles, site;
+  Couches (regles.yaml, css.couches-ordre) : l'ordre est déclaré une fois, ici :
+    reset, marque, base, compositions, composants, patterns, modeles, site
   Le kit range chaque feuille dans sa couche ici, à l'assemblage : les
-  feuilles sources n'écrivent jamais @layer. Une règle d'une couche plus
-  haute gagne quelle que soit sa spécificité. Table cible ($layers) : la
+  feuilles sources n'écrivent jamais @layer. Table cible ($layers) : la
   feuille d'un modèle va dans `modeles`, les feuilles du site
   ([params.lowdit] styles) dans `site`.
 
+  Aplatissement (D2, 2026-12-21) : la feuille assemblée ne contient aucun
+  @layer. Une couche n'est plus qu'un rang : les feuilles sont posées dans
+  l'ordre des couches (puis de déclaration, ordre stable), et c'est cet ordre
+  qui fait la cascade à spécificité égale. Pas d'outil Node ; la preuve est
+  le banc de rendu (styles calculés avant/après).
   Mode de la cascade (D18, bascule du 2026-12-08) :
   - par défaut (`cascade` absent ou "couches"), toute la table est
     appliquée : chaque feuille dans sa couche ;
@@ -28,9 +31,9 @@
     module, <style> en ligne) passe après toute couche : le <style> du
     partial catalog/styles se range lui-même en couche `modeles`.
 
-  Enveloppe seulement dans la feuille assemblée (argument "bundle" true,
-  lowdit/css-bundle) : les liens séparés (view-tokens, overgo, view-styles,
-  appelés par lowtus) gardent leurs adresses et restent hors couche.
+  Rangement par couche seulement dans la feuille assemblée (argument "bundle"
+  true, lowdit/css-bundle) : les liens séparés (view-tokens, overgo,
+  view-styles, appelés par lowtus) gardent leurs adresses et leur ordre.
 
   Inscription d'un module : data/lowdit/modules/<nom>.yaml, lu par
   lowdit/modules (format et contrôles : lowdit/modules). Ici : `feuilles`
@@ -45,7 +48,7 @@
   (feuille générée) n'est pas dans « shell » : argument "feuilles" (avec
   "page"), une feuille assemblée de plus, posée après la feuille « page » et
   seulement sur les pages qui la demandent. Même couche, même règle
-  d'enveloppe. `partial` reçoit la page et rend une ressource ou du CSS.
+  de rang. `partial` reçoit la page et rend une ressource ou du CSS.
   Sont aussi des feuilles de page : une entrée avec `media`, `pagedjs` (lien
   à part) ou `apres-build` (feuille produite après le build Hugo : un lien
   vers ce chemin, jamais assemblée ni mise en couche).
@@ -88,6 +91,10 @@
 {{- $full := ne (site.Params.lowdit.cascade | default "couches") "marque" -}}
 {{- /* Feuilles déclarées par les modules (lowdit/modules). */ -}}
 {{- $layerNames := split $order ", " -}}
+{{- /* Rang d'une couche (1 = reset ; pas 0, que `default` prend pour vide) ; len+1 = hors couche, après toutes les autres. */ -}}
+{{- $rankOf := dict -}}
+{{- range $i, $n := $layerNames }}{{ $rankOf = merge $rankOf (dict $n (add $i 1)) }}{{ end -}}
+{{- $rangs := add (len $layerNames) 1 -}}
 {{- $declared := slice -}}
 {{- $pageSheets := slice -}}
 {{- $docSheets := slice -}}
@@ -174,6 +181,7 @@
       {{- $n := $f.feuille -}}
       {{- $r := false -}}
       {{- $url := "" -}}
+      {{- $rang := $rangs -}}
       {{- with index $f "apres-build" -}}
         {{- if $f.partial }}{{ errorf "Lowdit : feuille %q (module %s) : « apres-build » et « partial » s'excluent" $n $f.module }}{{ end -}}
         {{- $url = relURL (strings.TrimPrefix "/" .) -}}
@@ -189,15 +197,12 @@
         {{- if and (not $r) (not $f.optionnelle) -}}
           {{- errorf "Lowdit : feuille de page %q (module %s) : ressource css/%s.css introuvable%s" $n $f.module $n (cond (isset $f "partial") (printf " (partial %s n'a rien rendu)" $f.partial) "") -}}
         {{- end -}}
-        {{- $c := index $layers $n -}}
-        {{- if and $r $.bundle (eq $.which "feuilles") (or $full (eq $c "marque")) -}}
-          {{- $r = resources.FromString (printf "css/lowdit-layer/%s/%s.css" $c $n) (printf "@layer %s {\n%s\n}\n" $c $r.Content) -}}
-        {{- end -}}
+        {{- with index $layers $n }}{{ $rang = index $rankOf . | default $rangs }}{{ end -}}
       {{- end -}}
       {{- if or $r $url -}}
         {{- $pj := true -}}
         {{- if isset $f "pagedjs" }}{{ $pj = $f.pagedjs }}{{ end -}}
-        {{- $entries = $entries | append (dict "feuille" $n "module" $f.module "ressource" $r "url" $url "media" ($f.media | default "") "pagedjs" $pj) -}}
+        {{- $entries = $entries | append (dict "feuille" $n "module" $f.module "ressource" $r "url" $url "media" ($f.media | default "") "pagedjs" $pj "rang" $rang) -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
@@ -213,19 +218,29 @@
       {{- $r = resources.Get (printf "css/%s.css" $n) -}}
     {{- end -}}
     {{- with $r -}}
-      {{- with index $layers $n -}}
-        {{- if and $.bundle (or $full (eq . "marque")) -}}
-        {{- $r = resources.FromString (printf "css/lowdit-layer/%s/%s.css" . $n) (printf "@layer %s {\n%s\n}\n" . $r.Content) -}}
-        {{- end -}}
-      {{- end -}}
-      {{- $out = $out | append $r -}}
+      {{- $rang := $rangs -}}
+      {{- with index $layers $n }}{{ $rang = index $rankOf . | default $rangs }}{{ end -}}
+      {{- $out = $out | append (dict "rang" $rang "r" .) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- /* L'ordre des couches, en tête de la feuille assemblée « base »
-       (la première de la page, lowdit/head) ; jamais en lien séparé. */ -}}
-{{- if and .order $out -}}
-  {{- $out = slice (resources.FromString "css/lowdit-layer/order.css" (printf "@layer %s;\n" $order)) | append $out -}}
+{{- /* Aplatissement : plus d'@layer. Dans la feuille assemblée, les feuilles
+       sont posées par rang de couche (ordre stable : à rang égal, l'ordre de
+       déclaration). Mode « marque » (déprécié) et liens séparés : l'ordre
+       d'origine, inchangé. */ -}}
+{{- $trier := and .bundle $full -}}
+{{- $ressources := slice -}}
+{{- range $out }}{{ $ressources = $ressources | append .r }}{{ end -}}
+{{- if $trier -}}
+  {{- $ressources = slice -}}
+  {{- range $i := seq 1 $rangs }}{{ range $out }}{{ if eq .rang $i }}{{ $ressources = $ressources | append .r }}{{ end }}{{ end }}{{ end -}}
 {{- end -}}
-{{- if in (slice "feuilles" "document") .which }}{{ $out = $entries }}{{ end -}}
+{{- $out = $ressources -}}
+{{- if in (slice "feuilles" "document") .which -}}
+  {{- $out = $entries -}}
+  {{- if $trier -}}
+    {{- $out = slice -}}
+    {{- range $i := seq 1 $rangs }}{{ range $entries }}{{ if eq .rang $i }}{{ $out = $out | append . }}{{ end }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
 {{- return $out -}}

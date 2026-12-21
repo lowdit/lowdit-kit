@@ -308,7 +308,7 @@
     }
   ],
   "layers": {
-    "$comment": "K5. Ordre déclaré en tête de la feuille assemblée « base » ; le kit range chaque feuille à l'assemblage (lowdit/css-sheets, table $layers). Défaut (D18, 2026-12-08) : toute la table appliquée ; [params.lowdit] cascade = \"marque\" garde l'ancien mode (seule « marque » en couche), déprécié. Doc : regles.yaml, css.couches-ordre.",
+    "$comment": "K5. Ordre des couches déclaré ici et dans lowdit/css-sheets ; le kit range chaque feuille à son rang à l'assemblage (table $layers) et aplatit : aucune feuille servie ne contient @layer (D2, 2026-12-21). À spécificité égale l'ordre des couches décide ; une couche haute ne bat plus un sélecteur plus lourd d'une couche basse. Défaut (D18, 2026-12-08) : toute la table appliquée ; [params.lowdit] cascade = \"marque\" garde l'ancien ordre de feuilles, déprécié. Doc : regles.yaml, css.couches-ordre.",
     "order": [
       "reset",
       "marque",

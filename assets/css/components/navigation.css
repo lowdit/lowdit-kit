@@ -37,11 +37,16 @@
 .lowdit-nav a[aria-current="page"] {
   color: var(--lowdit-color-background);
   background: var(--lowdit-color-text);
-  font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
   border-radius: var(--lowdit-radius-sm, 4px);
+}
+
+/* La graisse de la page courante pèse comme `.lowdit-nav a` (:where) : la feuille d'un site qui règle
+   la graisse des liens du menu l'emporte, comme avant l'aplatissement des couches (D2). */
+.lowdit-nav a:where([aria-current="page"]) {
+  font-weight: 700;
 }
 
 /* Menu replié sur petit écran (≤ 48rem). L'affichage ou le masquage de la navigation est dans lowdit-shell.css
@@ -57,9 +62,6 @@
   }
 }
 @media (max-width: 48rem) {
-  .lowdit-header.has-nav-toggle {
-    position: relative;
-  }
   .lowdit-header.has-nav-toggle .nav-toggle {
     display: inline-flex;
     align-items: center;
