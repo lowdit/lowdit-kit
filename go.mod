@@ -1,3 +1,3 @@
 module github.com/lowdit/lowdit-kit
 
-go 1.20
+go 1.27
