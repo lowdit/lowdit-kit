@@ -1,0 +1,36 @@
+# Navigateurs visés et techniques qu'au moins l'un d'eux ne comprend pas (règle css.repli-cinq-niveaux).
+# Décision humaine du 2026-12-22 (D3), sur la cible « 5 ans » du 2026-12-21 (D1) : lowdit-brand/DECISIONS.md.
+# Relu une fois par an, en décembre : nouvelles `versions`, puis retrait des entrées que toute la cible comprend
+# (scripts/check-repli.test.mjs le signale).
+#
+# Champs : id (identifiant web-features), genre, depuis (première version qui comprend ; « aucun » : jamais),
+# motif (expression régulière). Qui ne comprend pas se déduit de `depuis` et de `versions` : ce n'est pas répété.
+# Genres contrôlés par scripts/check-repli.mjs :
+#   valeur    : `motif` testé sur « propriété: valeur » ; il faut une valeur simple avant, dans le même bloc ;
+#   selecteur : `motif` testé sur le sélecteur ; il ne se mélange pas à un sélecteur compris dans une même liste.
+# Genres listés, sans contrôle ici : propriete, regle-at, element (ignorés sans dégât, ou niveaux bloc et feuille).
+evaluation: 2026-12
+source: "web-features 3.51.0 (npm, 2026-12-17)"
+versions: { chrome: 96, firefox: 95, safari: "15.2" }
+absentes:
+  - { id: color-mix, genre: valeur, motif: "color-mix\\(", depuis: { chrome: 111, firefox: 113, safari: "16.2" } }
+  - { id: oklab, genre: valeur, motif: "\\bokl(ab|ch)\\(", depuis: { chrome: 111, firefox: 113, safari: "15.4" } }
+  - { id: light-dark, genre: valeur, motif: "light-dark\\(", depuis: { chrome: 123, firefox: 120, safari: "17.5" } }
+  - { id: lh, genre: valeur, motif: "\\d(lh|rlh)\\b", depuis: { chrome: 109, firefox: 120, safari: "16.4" } }
+  - { id: overflow-clip, genre: valeur, motif: "^overflow(-[a-z]+)?:.*\\bclip\\b", depuis: { chrome: 90, firefox: 81, safari: "16" } }
+  - { id: alt-text-generated-content, genre: valeur, motif: "^content:.*/\\s*(\"|'|attr|counter)", depuis: { chrome: 77, firefox: 128, safari: "17.4" } }
+  - { id: has, genre: selecteur, motif: ":has\\(", depuis: { chrome: 105, firefox: 121, safari: "15.4" } }
+  - { id: focus-visible, genre: selecteur, motif: ":focus-visible", depuis: { chrome: 86, firefox: 85, safari: "15.4" } }
+  - { id: details-content, genre: selecteur, motif: "::details-content", depuis: { chrome: 131, firefox: 143, safari: "18.4" } }
+  - { id: container-queries, genre: propriete, motif: "\\bcontainer(-type|-name)?:", depuis: { chrome: 105, firefox: 110, safari: "16" } }
+  - { id: subgrid, genre: propriete, motif: "\\bsubgrid\\b", depuis: { chrome: 117, firefox: 71, safari: "16" } }
+  - { id: text-wrap-balance, genre: propriete, motif: "^text-wrap:.*balance", depuis: { chrome: 114, firefox: 121, safari: "17.5" } }
+  - { id: text-box, genre: propriete, motif: "\\btext-box(-trim|-edge)?:", depuis: { chrome: 133, firefox: 154, safari: "18.2" } }
+  - { id: scroll-driven-animations, genre: propriete, motif: "\\banimation-(timeline|range)[a-z-]*:", depuis: { chrome: 115, firefox: 159, safari: "26" } }
+  - { id: scrollbar-gutter, genre: propriete, motif: "\\bscrollbar-gutter:", depuis: { chrome: 94, firefox: 97, safari: "18.2" } }
+  - { id: scrollbar-width, genre: propriete, motif: "\\bscrollbar-width:", depuis: { chrome: 121, firefox: 64, safari: "18.2" } }
+  - { id: backdrop-filter, genre: propriete, motif: "\\bbackdrop-filter:", depuis: { chrome: 76, firefox: 103, safari: "18" } }
+  - { id: cascade-layers, genre: regle-at, motif: "^@layer\\b", depuis: { chrome: 99, firefox: 97, safari: "15.4" } }
+  - { id: scope, genre: regle-at, motif: "^@scope\\b", depuis: { chrome: 143, firefox: 146, safari: "26.4" } }
+  - { id: nesting, genre: regle-at, motif: "^&", depuis: { chrome: 120, firefox: 117, safari: "17.2" } }
+  - { id: dialog, genre: element, motif: "<dialog\\b", depuis: { chrome: 37, firefox: 98, safari: "15.4" } }

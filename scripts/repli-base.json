@@ -1,0 +1,65 @@
+{
+  "$comment": "Cliquet de check-repli.mjs : techniques sans repli par dépôt (sources). Ne peut que baisser. Décision humaine du 2026-12-22 (D3) : le kit descend à zéro au jalon de fin ; les dépôts gelés gardent leur compte jusqu'au dégel.",
+  "fin": {
+    "depot": "lowdit-kit",
+    "jalon": "J6",
+    "statut": "à confirmer par l'humain (proposition : seul jalon encore ouvert de plans/ETAT.yaml)"
+  },
+  "depots": {
+    "lowdit-kit": {
+      "variables": 6,
+      "declarations": 27,
+      "selecteurs": 3
+    },
+    "minigo": {
+      "variables": 0,
+      "declarations": 0,
+      "selecteurs": 0
+    },
+    "repogo": {
+      "variables": 0,
+      "declarations": 8,
+      "selecteurs": 0
+    },
+    "resugo": {
+      "variables": 0,
+      "declarations": 2,
+      "selecteurs": 0
+    },
+    "sligo": {
+      "variables": 1,
+      "declarations": 14,
+      "selecteurs": 4
+    },
+    "fromago": {
+      "variables": 0,
+      "declarations": 4,
+      "selecteurs": 0
+    },
+    "pedago": {
+      "variables": 0,
+      "declarations": 0,
+      "selecteurs": 0
+    },
+    "quizago": {
+      "variables": 0,
+      "declarations": 3,
+      "selecteurs": 1
+    },
+    "lowdit-brand": {
+      "variables": 0,
+      "declarations": 0,
+      "selecteurs": 0
+    },
+    "lowdit-site": {
+      "variables": 0,
+      "declarations": 23,
+      "selecteurs": 0
+    },
+    "accessibility-courses": {
+      "variables": 0,
+      "declarations": 0,
+      "selecteurs": 0
+    }
+  }
+}
