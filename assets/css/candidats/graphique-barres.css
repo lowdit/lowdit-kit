@@ -114,13 +114,14 @@
   white-space: nowrap;
 }
 
-/* La piste : la longueur de la barre à 100 %. Son bord gauche est l'axe du zéro. */
+/* La piste : un contour, la longueur de la barre à 100 %. Son bord gauche est l'axe du zéro. Pas d'aplat : un rôle
+   de fond ne suit pas toujours le thème sombre, un contour de `line-control` si (contraste.yaml). */
 .lowdit-graphique__piste {
   grid-area: piste;
   display: block;
   block-size: var(--lowdit-space-4);
+  border: 1px solid var(--lowdit-color-line-control);
   border-inline-start: 2px solid var(--lowdit-color-text);
-  background: var(--lowdit-color-line);
 }
 
 .lowdit-graphique__barre {
@@ -132,16 +133,12 @@
   background: var(--lowdit-color-accent);
 }
 
-/* Zéro : une mesure, pas une absence. Pas de barre ; la valeur « 0 » est écrite. */
-.lowdit-graphique__ligne[data-etat="zero"] .lowdit-graphique__piste {
-  background: none;
-}
+/* Zéro : une mesure, pas une absence. Pas de barre, piste pleine et continue ; la valeur « 0 » est écrite. */
 
 /* Absente : pas de mesure. Piste en pointillés, texte en italique, et surtout « Donnée absente » écrit. */
 .lowdit-graphique__ligne[data-etat="absente"] .lowdit-graphique__piste {
-  border: 1px dashed var(--lowdit-color-line-control);
+  border-style: dashed;
   border-inline-start: 2px solid var(--lowdit-color-text);
-  background: none;
 }
 
 .lowdit-graphique__ligne[data-etat="absente"] .lowdit-graphique__valeur {
@@ -177,8 +174,7 @@
 
 @media (forced-colors: active) {
   .lowdit-graphique__piste {
-    border: 1px solid CanvasText;
-    border-inline-start-width: 2px;
+    border-color: CanvasText;
   }
 
   .lowdit-graphique__barre {

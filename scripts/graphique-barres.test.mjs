@@ -297,7 +297,7 @@ test("les barres sont proportionnelles à la valeur, départ à zéro", { skip: 
     return [...fig('usage').querySelectorAll('.lowdit-graphique__ligne')].map((l) => {
       const part = parseFloat(l.style.getPropertyValue('--lowdit-graphique-part'));
       const piste = l.querySelector('.lowdit-graphique__piste'); const cadre = piste.getBoundingClientRect();
-      const interieur = cadre.width - parseFloat(getComputedStyle(piste).borderInlineStartWidth);
+      const cs = getComputedStyle(piste); const interieur = cadre.width - parseFloat(cs.borderInlineStartWidth) - parseFloat(cs.borderInlineEndWidth);
       const barre = l.querySelector('.lowdit-graphique__barre')?.getBoundingClientRect();
       return { part, rapport: barre ? barre.width / interieur : 0 };
     });
