@@ -1,12 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { spawnSync } from "node:child_process";
 import { findChrome, launchBrowser, emulate } from "./banc/lib/cdp.mjs";
-import { servir } from "./lib/rendu.mjs";
-import { KIT, hugoAbsent } from "./lib/hugo-fixture.mjs";
+import { hugoAbsent } from "./lib/hugo-fixture.mjs";
+import { siteJetable } from "./lib/site-jetable.mjs";
 
 // Accueil du catalogue (layouts/catalogue/accueil.html) : trois cartes, chacune avec un spécimen posé sur un plateau.
 // Défaut constaté à 1280 px sur Brand : le texte du spécimen « Éléments » et les boutons de « Composants » passaient une lettre par ligne,
@@ -56,24 +52,15 @@ const MESURE = `(() => {
 const sansChrome = !findChrome();
 
 test("accueil du catalogue : les spécimens des trois cartes tiennent dans leur plateau à 320, 390, 768, 1280 et 1440 px", { skip: (sansChrome && "Chrome absent") || hugoAbsent }, async () => {
-  const dir = mkdtempSync(join(tmpdir(), "accueil-cartes-"));
-  let srv, browser;
+  let site, browser;
   try {
-    const site = join(dir, "site");
-    mkdirSync(join(site, "content"), { recursive: true });
-    writeFileSync(join(site, "go.mod"), "module example.org/accueil\n\ngo 1.27\n");
-    writeFileSync(join(dir, "go.work"), `go 1.27\n\nuse ${KIT}\n`);
-    writeFileSync(join(site, "hugo.toml"), 'baseURL = ""\ntheme = ["github.com/lowdit/lowdit-kit"]\ndefaultContentLanguage = "fr"\ndisableKinds = ["taxonomy", "term", "rss", "sitemap"]\n');
-    writeFileSync(join(site, "content", "_index.md"), ACCUEIL);
-    const b = spawnSync("hugo", ["--noBuildLock", "-d", join(dir, "out")], { cwd: site, encoding: "utf8", env: { ...process.env, HUGO_MODULE_WORKSPACE: join(dir, "go.work") } });
-    assert.equal(b.status, 0, b.stdout + b.stderr);
-    srv = await servir(join(dir, "out"));
+    site = await siteJetable({ "_index.md": ACCUEIL });
     browser = await launchBrowser();
     const defauts = [];
     for (const w of [320, 390, 768, 1280, 1440]) {
       const page = await browser.newPage();
       await emulate(page, { width: w, height: 900, scheme: "light", reducedMotion: true });
-      await page.goto(`http://127.0.0.1:${srv.address().port}/`, 300);
+      await page.goto(`${site.base}/`, 300);
       const cartes = await page.evaluate(MESURE);
       assert.equal(cartes.length, 3, `${w} px : trois cartes attendues`);
       for (const c of cartes) {
@@ -85,5 +72,5 @@ test("accueil du catalogue : les spécimens des trois cartes tiennent dans leur 
       await page.close?.();
     }
     assert.deepEqual(defauts, [], defauts.join("\n"));
-  } finally { await browser?.close(); srv?.close(); rmSync(dir, { recursive: true, force: true }); }
+  } finally { await browser?.close(); site?.fermer(); }
 });

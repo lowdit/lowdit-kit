@@ -129,7 +129,8 @@
 
 /* Liens secondaires dans une tuile (au-dessus du ::after du titre). */
 .lowdit-card__body a,
-.lowdit-card__summary a {
+.lowdit-card__summary a,
+.lowdit-card__meta a {
   position: relative;
   z-index: 1;
 }

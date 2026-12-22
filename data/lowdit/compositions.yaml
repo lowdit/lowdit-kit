@@ -13,7 +13,7 @@ compositions:
         <h2>Une donnée devient une page</h2>
         <p>La pile espace ses enfants ; ni le titre ni les paragraphes n'écrivent de marge.</p>
         <p>Un deuxième paragraphe, pour juger l'écart entre deux blocs de texte.</p>
-        <p><a href="#">Un lien d'action</a></p>
+        <p><button type="button" class="lowdit-btn lowdit-btn--ghost">Une action</button></p>
       </div>
   - nom: Colonnes
     ancre: colonnes

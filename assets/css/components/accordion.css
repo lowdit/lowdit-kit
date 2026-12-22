@@ -43,7 +43,7 @@
   gap: var(--lowdit-space-3);
 }
 
-.lowdit-accordion > summary :is(h2, h3, h4, h5) {
+.lowdit-accordion > summary :is(h2, h3, h4, h5, h6) {
   margin: 0;
   font: inherit;
   line-height: inherit;
@@ -70,17 +70,6 @@
 
 .lowdit-accordion[open] > summary::before {
   transform: rotate(90deg);
-}
-
-@supports selector(::details-content) {
-  @media (prefers-reduced-motion: no-preference) {
-    .lowdit-accordion::details-content {
-      overflow: clip;
-      transition:
-        height var(--lowdit-duration-ui, 200ms) var(--lowdit-ease-out, ease-out),
-        opacity var(--lowdit-duration-ui, 200ms) var(--lowdit-ease-out, ease-out);
-    }
-  }
 }
 
 .lowdit-accordion > summary:focus-visible {
