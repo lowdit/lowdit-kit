@@ -33,12 +33,17 @@
   border-radius: var(--lowdit-radius-sm, 4px);
 }
 
-.lowdit-doc__nav a:hover,
-.lowdit-doc__nav a:focus-visible {
+.lowdit-doc__nav a:is(:hover, :focus-visible) {
   color: var(--lowdit-color-link-hover);
   text-decoration: underline;
   text-underline-offset: 0.2em;
-  background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+  background: var(--lowdit-color-line);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-doc__nav a:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+  }
 }
 
 .lowdit-doc__nav a:focus-visible {

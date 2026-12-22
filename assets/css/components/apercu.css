@@ -60,7 +60,13 @@
 /* Survol : un fond léger et la couleur de lien (l'état n'était pas dessiné, maquette menu-etats). */
 .lowdit-apercu__largeur label:hover:not(:has(:checked)) {
   color: var(--lowdit-color-link-hover);
-  background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+  background: var(--lowdit-color-line);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-apercu__largeur label:hover:not(:has(:checked)) {
+    background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+  }
 }
 
 .lowdit-apercu__largeur label + label {
