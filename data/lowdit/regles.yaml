@@ -130,8 +130,8 @@ regles:
     regle: "Donne un repli à toute technique absente d'au moins un navigateur de la cible (`data/lowdit/cible-navigateurs.yaml`), au plus petit niveau qui suffit : variable, déclaration, bloc, feuille, page."
     pourquoi: "Lowdit sert des navigateurs de 5 ans : des téléphones restent bloqués sur un vieux système et doivent garder une page utilisable."
     reference: every-layout
-    bon: "`border-color: var(--lowdit-color-line); border-color: color-mix(in srgb, var(--lowdit-color-text) 20%, transparent);`"
-    mauvais: "`--lowdit-shadow-sm: 0 1px 2px color-mix(…);` hors `@supports` : l'ombre disparaît sur Chrome 96."
+    bon: "`.carte { border-color: var(--lowdit-color-line); } @supports (color: color-mix(in srgb, red, blue)) { .carte { border-color: color-mix(in srgb, var(--lowdit-color-text) 20%, transparent); } }`"
+    mauvais: "`.carte { border-color: var(--lowdit-color-line); border-color: color-mix(in srgb, var(--lowdit-color-text) 20%, transparent); }` : avec `var()`, Chrome 96 perd les deux lignes."
     controle: "scripts/check-repli.mjs"
     ecart: "Cliquet (`scripts/repli-base.json`), à zéro pour le kit au jalon J6. Niveau feuille : `check-css-budget` refuse `@layer`. Niveaux bloc et page : pas encore de contrôle."
   - id: css.important

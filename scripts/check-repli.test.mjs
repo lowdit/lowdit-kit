@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { readYaml } from "./lib/yaml-mini.mjs";
 import { avant, compter, ecarts, juger, lireCible, manque, mesurer } from "./check-repli.mjs";
 
 const KIT = fileURLToPath(new URL("..", import.meta.url));
@@ -41,6 +42,20 @@ test("déclaration : rouge sans valeur simple avant, vert avec", () => {
   assert.deepEqual(genres("a { color: color-mix(in srgb, red, blue); color: red; }"), ["declarations:color-mix"]);
   assert.deepEqual(genres("a { color: red; color: color-mix(in srgb, red, blue); }"), []);
   assert.deepEqual(genres("a { color: red; } b { color: color-mix(in srgb, red, blue); }"), ["declarations:color-mix"]);
+});
+
+test("déclaration avec var() : la valeur simple du même bloc ne sauve rien, @supports oui", () => {
+  const mix = "color: color-mix(in srgb, var(--t) 20%, transparent);";
+  assert.deepEqual(genres(`a { color: red; ${mix} }`), ["declarations:color-mix"]);
+  assert.deepEqual(genres(`a { color: var(--l); ${mix} }`), ["declarations:color-mix"]);
+  assert.deepEqual(genres(`a { color: var(--l); } @supports (color: color-mix(in srgb, red, blue)) { a { ${mix} } }`), []);
+  assert.deepEqual(genres("a { height: calc(var(--n) * 1em); height: 1lh; }"), [], "var() dans la valeur simple ne gêne pas");
+});
+
+test("la règle : son exemple « bon » passe le contrôle, un repli dans le même bloc non", () => {
+  const regle = readYaml(join(KIT, "data/lowdit/regles.yaml")).regles.find((r) => r.id === "css.repli-cinq-niveaux");
+  assert.deepEqual(genres(regle.bon.replaceAll("`", "")), []);
+  assert.deepEqual(genres(regle.mauvais.match(/`([^`]+)`/)[1]), ["declarations:color-mix"]);
 });
 
 test("les techniques que le brouillon oubliait sont vues : contenu alternatif, lh, clip", () => {

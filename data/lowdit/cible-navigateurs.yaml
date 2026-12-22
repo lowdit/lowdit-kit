@@ -7,6 +7,7 @@
 # motif (expression régulière). Qui ne comprend pas se déduit de `depuis` et de `versions` : ce n'est pas répété.
 # Genres contrôlés par scripts/check-repli.mjs :
 #   valeur    : `motif` testé sur « propriété: valeur » ; il faut une valeur simple avant, dans le même bloc ;
+#               si la valeur contient `var()`, ce bloc ne suffit pas : la technique va dans un `@supports` ;
 #   selecteur : `motif` testé sur le sélecteur ; il ne se mélange pas à un sélecteur compris dans une même liste.
 # Genres listés, sans contrôle ici : propriete, regle-at, element (ignorés sans dégât, ou niveaux bloc et feuille).
 evaluation: 2026-12

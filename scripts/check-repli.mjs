@@ -5,6 +5,8 @@
  *
  *   variables     --x: color-mix(…)                      : rien ne sauve une variable, sa valeur doit être simple
  *   declarations  border-color: color-mix(…) seul        : il manque une valeur simple plus haut dans le même bloc
+ *                 color-mix(… var(--x) …)                : la valeur simple du même bloc ne sauve rien, il faut `@supports`
+ *                 (avec `var()`, la ligne est acceptée à la lecture, efface la précédente, puis tombe au calcul)
  *   selecteurs    a:hover, a:focus-visible { … }         : un sélecteur inconnu fait tomber toute la liste
  *
  * Hors compte : ce qui est dans un `@supports` (ou `@container`…) que seuls comprennent des navigateurs qui
@@ -106,7 +108,7 @@ export function ecarts(css, cible) {
       const t = valeurs.find((v) => v.re.test(`${nom}: ${val}`) && !protege(portes, v));
       if (!t) { if (!valeurs.some((v) => v.re.test(`${nom}: ${val}`))) simples.add(nom); continue; }
       if (nom.startsWith("--")) out.push({ genre: "variables", id: t.id, ou: `${sel} { ${nom} }` });
-      else if (!simples.has(nom)) out.push({ genre: "declarations", id: t.id, ou: `${sel} { ${nom} }` });
+      else if (!simples.has(nom) || /\bvar\(/i.test(val)) out.push({ genre: "declarations", id: t.id, ou: `${sel} { ${nom} }` });
     }
   };
   visite(arbre(css), [], "");
