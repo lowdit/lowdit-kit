@@ -98,6 +98,9 @@
   align-items: center;
   gap: var(--lowdit-space-1) var(--lowdit-space-3);
   margin: 0;
+  /* Part de la piste, de 0 à 1 : le gabarit l'écrit en style sur chaque ligne. Ce défaut évite une variable lue mais
+     définie nulle part (contrôle F2). */
+  --lowdit-graphique-part: 0;
 }
 
 .lowdit-graphique__libelle {
@@ -127,7 +130,7 @@
 .lowdit-graphique__barre {
   display: block;
   box-sizing: border-box;
-  inline-size: calc(var(--lowdit-graphique-part, 0) * 100%);
+  inline-size: calc(var(--lowdit-graphique-part) * 100%);
   block-size: 100%;
   border: 1px solid var(--lowdit-color-text);
   background: var(--lowdit-color-accent);

@@ -178,6 +178,11 @@ test("la feuille est servie à cette page seulement", { skip: hugoAbsent }, () =
 });
 function readFileSyncSafe(p) { try { return readFileSync(p, "utf8"); } catch { return ""; } }
 
+test("frontières du kit (F1 à F8) : la variable lue par la feuille est déclarée dans le dépôt", { skip: hugoAbsent }, () => {
+  const r = spawnSync("node", [join(KIT, "scripts/check-frontieres.mjs"), KIT], { encoding: "utf8" });
+  assert.equal(r.status, 0, (r.stdout + r.stderr).slice(-600));
+});
+
 /* Refus des données fausses : jamais « faux en silence ». */
 const page = (id) => `---\ntitle: Essai\n---\n\n{{< graphique-barres jeu="${id}" >}}\n`;
 const jeu = (corps) => `titre: Essai\nretenir: Une phrase assez longue pour dire quoi retenir ici.\nunite: "%"\nfictif: true\n${corps}`;
