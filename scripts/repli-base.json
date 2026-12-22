@@ -8,7 +8,7 @@
   "depots": {
     "lowdit-kit": {
       "variables": 0,
-      "declarations": 27,
+      "declarations": 22,
       "selecteurs": 3
     },
     "minigo": {
