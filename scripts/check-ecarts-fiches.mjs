@@ -8,7 +8,7 @@
  *   carte E1   réglages publics --lowdit-card-* (sauf -line, voir card.css) : chacun agit, et sans eux le rendu du kit est inchangé
  *   carte E2   le <li> de la grille est un conteneur ; le texte reste entier à toute largeur (plus de coupe à 3 lignes sous 24rem : décision de l'humain, 2026-12-22)
  *   node scripts/check-ecarts-fiches.mjs      (code 77 si aucun Chrome : IGNORÉ)
- * Règles : css.repli-d-abord, css.valeurs-en-jetons, css.bordure-arrondie, css.rayons-concentriques ; guide principes 2 et 11. */
+ * Règles : css.repli-cinq-niveaux, css.valeurs-en-jetons, css.bordure-arrondie, css.rayons-concentriques ; guide principes 2 et 11. */
 import { readFileSync, writeFileSync, mkdtempSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";

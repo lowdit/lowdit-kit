@@ -18,6 +18,7 @@ absentes:
   - { id: oklab, genre: valeur, motif: "\\bokl(ab|ch)\\(", depuis: { chrome: 111, firefox: 113, safari: "15.4" } }
   - { id: light-dark, genre: valeur, motif: "light-dark\\(", depuis: { chrome: 123, firefox: 120, safari: "17.5" } }
   - { id: lh, genre: valeur, motif: "\\d(lh|rlh)\\b", depuis: { chrome: 109, firefox: 120, safari: "16.4" } }
+  - { id: round-mod-rem, genre: valeur, motif: "\\b(round|mod|rem)\\(", depuis: { chrome: 125, firefox: 118, safari: "17.2" } }
   - { id: overflow-clip, genre: valeur, motif: "^overflow(-[a-z]+)?:.*\\bclip\\b", depuis: { chrome: 90, firefox: 81, safari: "16" } }
   - { id: alt-text-generated-content, genre: valeur, motif: "^content:.*/\\s*(\"|'|attr|counter)", depuis: { chrome: 77, firefox: 128, safari: "17.4" } }
   - { id: has, genre: selecteur, motif: ":has\\(", depuis: { chrome: 105, firefox: 121, safari: "15.4" } }
