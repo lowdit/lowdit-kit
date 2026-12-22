@@ -2,8 +2,7 @@
    .lowdit-card = coque ; le lien du titre est étendu à toute la carte (::after).
    Réglages publics (BR2, fiche carte §3), tous lus avec repli = valeur du kit :
    --lowdit-card-padding, -gap, -radius, -surface, -shadow, -title-size, -title-weight.
-   (pas de -line : une couleur libre sur une bordure arrondie contredit css.bordure-arrondie, décision à l'humain)
-   La carte répond à la place qu'elle occupe : le <li> de la grille est son conteneur (@container). */
+   (pas de -line : une couleur libre sur une bordure arrondie contredit css.bordure-arrondie, décision à l'humain) */
 
 .lowdit-cards {
   display: grid;
@@ -51,7 +50,6 @@
 
 .lowdit-cards > li {
   margin: 0;
-  container: lowdit-card / inline-size;
 }
 
 .lowdit-card {
