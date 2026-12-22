@@ -117,6 +117,7 @@
 .suite > li > * { margin: 0; }
 
 .suite > li::before {
+  content: counter(suite, decimal-leading-zero); /* repli : navigateurs sans texte alternatif CSS */
   content: counter(suite, decimal-leading-zero) / "";
   margin-block-end: var(--lowdit-space-3);
   font-size: var(--lowdit-type-3xl);

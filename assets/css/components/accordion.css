@@ -61,6 +61,7 @@
   /* Boîte d'une hauteur de ligne, glyphe centré : alignée sur la 1re ligne du titre. */
   display: inline-flex;
   align-items: center;
+  block-size: calc(var(--lowdit-line-body, 1.55) * 1em); /* repli : navigateurs sans lh */
   block-size: 1lh;
   font-weight: 400;
   color: var(--lowdit-color-link);
