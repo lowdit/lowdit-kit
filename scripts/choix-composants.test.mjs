@@ -111,6 +111,19 @@ test("E3 : page exacte = aria-current=page, rubrique ancêtre = true, jamais deu
       const signes = [vrai.graisse > repos.graisse, vrai.souligne && (!repos.souligne || vrai.epaisseur > repos.epaisseur)].filter(Boolean).length;
       assert.equal(signes, 2, `${nom} : ${signes} signe(s) hors couleur au lieu de 2 (${JSON.stringify(vrai)} contre ${JSON.stringify(repos)})`);
     }
+
+    // Sur petit écran, menu replié ouvert, en clair comme en sombre : la rubrique ancêtre garde ses deux signes hors couleur.
+    for (const scheme of ["light", "dark"]) {
+      await emulate(page, { width: 390, height: 800, scheme, reducedMotion: true });
+      await page.goto(`${site.base}/rub/sous/feuille/`, 300);
+      await page.evaluate(`document.querySelector('.nav-toggle').click()`);
+      const m = await page.evaluate(LIRE_NAV);
+      const vrai = m.styles.principal, repos = m.styles.repos;
+      assert.ok(vrai && repos, `${scheme} 390 px : lien de rubrique ou de repos absent`);
+      const signes = [vrai.graisse > repos.graisse, vrai.souligne && !repos.souligne].filter(Boolean).length;
+      assert.equal(signes, 2, `${scheme} 390 px, menu ouvert : ${signes} signe(s) hors couleur au lieu de 2 (${JSON.stringify(vrai)} contre ${JSON.stringify(repos)})`);
+      assert.equal(await page.evaluate(`document.querySelector('#main-nav a[aria-current="true"]').checkVisibility()`), true, `${scheme} : la rubrique courante n'est pas visible dans le menu ouvert`);
+    }
   } finally { await browser.close(); site.fermer(); }
 });
 

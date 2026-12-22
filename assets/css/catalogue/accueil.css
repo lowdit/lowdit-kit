@@ -78,9 +78,11 @@
   overflow-wrap: normal;
 }
 
-/* La carte a déjà sa marge (space-5) : le plateau garde la sienne plus petite, sinon une carte de 310 px laisse 75 px au spécimen. */
+/* La carte a déjà sa marge (space-5) : le plateau garde la sienne, mais jamais plus de 12 % de la largeur de la carte (un pourcentage de
+   marge se mesure sur la largeur du bloc parent), sinon une carte de 310 px laisse 75 px au spécimen. Dans une carte large, la marge
+   reste space-5 : le rendu ne change pas. */
 .lowdit-accueil__entrees .plateau {
-  padding: var(--lowdit-space-3);
+  padding: min(var(--lowdit-space-5), 12%);
 }
 
 [data-specimen="elements"] {
@@ -113,13 +115,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-self: stretch;
   max-inline-size: calc(var(--lowdit-space-unit) * 56);
-  gap: var(--lowdit-space-2);
+  gap: min(var(--lowdit-space-4), 12%);
   align-items: end;
 }
 
 [data-forme] {
   display: grid;
-  gap: calc(var(--lowdit-space-unit) * 0.5);
+  gap: min(var(--lowdit-space-1), 16%);
 }
 
 [data-forme] > i {
