@@ -12,7 +12,8 @@
  * Par page, à 400 % (fenêtre de 1280 px zoomée à 400 % = 320 px CSS, vers le bas seulement) :
  *   reflow-400    pas de défilement horizontal, pas de texte rogné
  * Par composant (page /composants/<nom>/ ; la navigation sur la page « / »), au doigt (Input.dispatchTouchEvent) et au clavier :
- *   navigation    le bouton du menu : toucher ouvre, toucher referme ; Entrée ouvre, Échap referme et rend le focus au bouton ; cibles du menu ouvert
+ *   navigation    le bouton du menu : toucher ouvre, toucher referme ; Entrée ouvre, Échap referme et rend le focus au bouton ; cibles du menu ouvert ;
+ *                 Tab et Maj+Tab qui sortent de l'en-tête referment le menu (le premier élément atteint n'est pas recouvert) ; l'ouverture au toucher tient
  *   accordeon     toucher, Entrée et Espace ouvrent et ferment un bloc
  *   disclosure    idem
  *   bouton        toucher, Entrée et Espace déclenchent le bouton ; un bouton désactivé ne déclenche rien
@@ -34,12 +35,13 @@ const TOUCHES = {
   Tab: { key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 }, Enter: { key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" },
   Space: { key: " ", code: "Space", windowsVirtualKeyCode: 32, text: " " }, Escape: { key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 },
   ArrowRight: { key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39 },
+  "Maj+Tab": { key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers: 8 },
 };
 
 async function appuyer(page, nom) {
   const t = TOUCHES[nom];
   await page.send("Input.dispatchKeyEvent", { type: t.text ? "keyDown" : "rawKeyDown", ...t });
-  await page.send("Input.dispatchKeyEvent", { type: "keyUp", key: t.key, code: t.code, windowsVirtualKeyCode: t.windowsVirtualKeyCode });
+  await page.send("Input.dispatchKeyEvent", { type: "keyUp", key: t.key, code: t.code, windowsVirtualKeyCode: t.windowsVirtualKeyCode, modifiers: t.modifiers ?? 0 });
   await pause(70);
 }
 /** Centre d'un élément (après l'avoir amené à l'écran), en coordonnées de la fenêtre. */
@@ -123,6 +125,28 @@ const SCENARIOS = {
     await appuyer(page, "Escape");
     const d = !(await ouvert()), f = await etat(page, "document.activeElement === document.querySelector('.nav-toggle')");
     ok("navigation-clavier", c && d && f, [!c && "Entrée n'ouvre pas le menu", !d && "Échap ne referme pas le menu", !f && "le focus ne revient pas au bouton"].filter(Boolean).join(" ; "));
+    // Sortie du focus (WCAG 2.4.11) : un menu ouvert flotte sur la page ; quand Tab ou Maj+Tab sort de l'en-tête, il se referme, et
+    // le premier élément atteint n'est pas recouvert. Au toucher, le focus d'ouverture peut manquer (relatedTarget nul) : le menu reste ouvert.
+    const dansEntete = "document.activeElement && !!document.activeElement.closest('.lowdit-header')";
+    for (const [nom, touche] of [["Tab", "Tab"], ["Maj+Tab", "Maj+Tab"]]) {
+      // Départ d'un état connu (menu fermé), même si Échap n'a pas fermé le menu au scénario précédent.
+      await page.evaluate("(() => { const b = document.querySelector('.nav-toggle'); if (b.getAttribute('aria-expanded') === 'true') b.click(); b.focus() })()");
+      await appuyer(page, "Enter");
+      const avant = await ouvert();
+      let pas = 0, recouvert = null;
+      for (; pas < 20 && await etat(page, dansEntete); pas++) await appuyer(page, touche);
+      const hors = !(await etat(page, dansEntete));
+      const ferme = !(await ouvert());
+      if (hors) recouvert = await page.evaluate(`(() => { const e = document.activeElement, r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && t !== e && !e.contains(t) && !t.contains(e) ? t.tagName.toLowerCase() : null })()`);
+      ok(`navigation-sortie-${nom === "Tab" ? "tab" : "maj-tab"}`, avant && hors && ferme && !recouvert, [!avant && "Entrée n'ouvre pas le menu", !hors && `le focus ne sort pas de l'en-tête en ${pas} pas`, hors && !ferme && `le menu reste ouvert quand ${nom} sort de l'en-tête`, recouvert && `le premier élément atteint est recouvert par ${recouvert}`].filter(Boolean).join(" ; "));
+      if (!ferme) await appuyer(page, "Escape");
+    }
+    await page.evaluate("document.activeElement && document.activeElement.blur()");
+    await toucher(page, await centre(page, ".nav-toggle"));
+    await pause(300);
+    const t1 = await ouvert();
+    await toucher(page, await centre(page, ".nav-toggle"));
+    ok("navigation-tactile-ouverture", t1, t1 ? "" : "le toucher n'ouvre pas le menu, ou un focus sans relatedTarget le referme");
   },
   async accordeon(page, ok) { await details(page, ok, "accordeon", ".lowdit-accordion"); },
   async disclosure(page, ok) { await details(page, ok, "disclosure", "details.lowdit-disclosure"); },

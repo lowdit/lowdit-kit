@@ -47,11 +47,12 @@ const HEAD = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta n
 const STYLE_SAIN = `<style>body{margin:0;font:16px sans-serif}summary,button,a.b{display:block;min-width:44px;min-height:44px;margin:4px}*:focus-visible{outline:3px solid #00c}
 .nav-toggle{display:none}.lowdit-nav{display:block}@media (max-width:48rem){.nav-toggle{display:inline-block;min-width:44px;min-height:44px}.lowdit-nav{display:none}.is-open .lowdit-nav{display:block}}
 .lowdit-card{position:relative;border:1px solid #888;padding:12px;margin:8px}.lowdit-card a::after{content:"";position:absolute;inset:0}</style>`;
-const NAV = `<header id="h"><button class="nav-toggle" type="button" aria-expanded="false" hidden>Menu</button><nav class="lowdit-nav"><a class="b" href="/a">A</a></nav></header>`;
-const NAV_JS = (escape) => `<script>var b=document.querySelector('.nav-toggle'),h=document.getElementById('h');b.hidden=false;
+const NAV = `<a class="b" href="#m">Aller au contenu</a><header id="h" class="lowdit-header"><button class="nav-toggle" type="button" aria-expanded="false" hidden>Menu</button><nav class="lowdit-nav"><a class="b" href="/a">A</a></nav></header>`;
+const NAV_JS = (escape, sortie = true) => `<script>var b=document.querySelector('.nav-toggle'),h=document.getElementById('h');b.hidden=false;
 function set(o){b.setAttribute('aria-expanded',String(o));h.classList.toggle('is-open',o)}b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
-${escape ? "document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus()}});" : ""}</script>`;
-const page = (corps, style = STYLE_SAIN, js = "") => `${HEAD}${style}</head><body>${NAV}<main>${corps}</main>${js}</body></html>`;
+${escape ? "document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus()}});" : ""}
+${sortie ? "h.addEventListener('focusout',function(e){if(e.relatedTarget&&!h.contains(e.relatedTarget))set(false)});" : ""}</script>`;
+const page = (corps, style = STYLE_SAIN, js = "") => `${HEAD}${style}</head><body>${NAV}<main id="m">${corps}</main>${js}</body></html>`;
 const ACCORDEON = (bloque) => `<details class="lowdit-accordion"><summary>Un</summary><div>texte</div></details><details class="lowdit-accordion"><summary>Deux</summary><div>texte</div></details>${bloque ? `<script>document.querySelectorAll('summary').forEach(function(s){s.addEventListener('click',function(e){e.preventDefault()})})</script>` : ""}`;
 const CARTE = (etendue) => `<article class="lowdit-card"><h3><a href="/c" ${etendue ? "" : 'style="position:static"'}>Titre</a></h3><p>Texte de la carte, assez long pour la remplir.</p></article>${etendue ? "" : "<style>.lowdit-card a::after{display:none}</style>"}`;
 
@@ -67,7 +68,7 @@ async function jouer(pages, liste) {
 const rouges = (r) => r.filter((x) => !x.ok).map((x) => x.controle).sort();
 
 test("check-mobile : des pages saines (menu, accordéon, carte) sont vertes", { skip: sansChrome }, async () => {
-  const r = await jouer({ "": page("<p>Bonjour</p>", STYLE_SAIN, NAV_JS(true)), "composants/accordeon": page(ACCORDEON(false)), "composants/carte": page(CARTE(true)) },
+  const r = await jouer({ "": page('<p>Bonjour <a class="b" href="/z">suite</a></p>', STYLE_SAIN, NAV_JS(true)), "composants/accordeon": page(ACCORDEON(false)), "composants/carte": page(CARTE(true)) },
     ["/", "/composants/accordeon/", "/composants/carte/"]);
   assert.deepEqual(rouges(r), [], JSON.stringify(r.filter((x) => !x.ok)));
   assert.ok(r.some((x) => x.controle === "navigation-clavier" && x.ok) && r.some((x) => x.controle === "accordeon" && x.ok) && r.some((x) => x.controle === "carte" && x.ok));
@@ -81,10 +82,16 @@ test("check-mobile : une page cassée donne rouge au débordement, aux cibles, a
 });
 
 test("check-mobile : un menu qui ne se ferme pas à Échap, un accordéon bloqué et une carte non étendue sont rouges", { skip: sansChrome }, async () => {
-  const r = await jouer({ "": page("<p>Bonjour</p>", STYLE_SAIN, NAV_JS(false)), "composants/accordeon": page(ACCORDEON(true)), "composants/carte": page(CARTE(false)) },
+  const r = await jouer({ "": page('<p>Bonjour <a class="b" href="/z">suite</a></p>', STYLE_SAIN, NAV_JS(false)), "composants/accordeon": page(ACCORDEON(true)), "composants/carte": page(CARTE(false)) },
     ["/", "/composants/accordeon/", "/composants/carte/"]);
   const ko = r.filter((x) => !x.ok).map((x) => x.controle).sort();
   assert.deepEqual(ko, ["accordeon", "carte", "navigation-clavier"], JSON.stringify(r.filter((x) => !x.ok)));
+});
+
+test("check-mobile : un menu qui reste ouvert quand le focus sort de l'en-tête (Tab, Maj+Tab) est rouge, et Échap seul ne suffit pas", { skip: sansChrome }, async () => {
+  const r = await jouer({ "": page('<p>Bonjour <a class="b" href="/z">suite</a></p>', STYLE_SAIN, NAV_JS(true, false)) }, ["/"]);
+  assert.deepEqual(rouges(r), ["navigation-sortie-maj-tab", "navigation-sortie-tab"], JSON.stringify(r.filter((x) => !x.ok)));
+  assert.ok(r.some((x) => x.controle === "navigation-clavier" && x.ok), "Échap ferme bien le menu : seul le focus sortant est en cause");
 });
 
 // --- Le kit lui-même : son site de démonstration, à 320 et 390 px ----------------------------------------------------
@@ -102,7 +109,7 @@ test("check-mobile : les composants du kit (accordéon, bouton, disclosure, cart
     const r = await controler(`http://127.0.0.1:${srv.address().port}/`, { pages: PAGES, largeurs: [320, 390], browser });
     assert.deepEqual(r.filter((x) => !x.ok), [], r.filter((x) => !x.ok).map((x) => `${x.controle} ${x.largeur} ${x.page} : ${x.detail}`).join("\n"));
     // Rien n'a été sauté : 5 contrôles généraux ou composants par page et largeur, plus le reflow.
-    for (const n of ["debordement", "cibles", "clavier", "navigation-tactile", "navigation-clavier", "accordeon", "disclosure", "bouton", "carte", "apercu", "reflow-400"])
+    for (const n of ["debordement", "cibles", "clavier", "navigation-tactile", "navigation-clavier", "navigation-sortie-tab", "navigation-sortie-maj-tab", "navigation-tactile-ouverture", "accordeon", "disclosure", "bouton", "carte", "apercu", "reflow-400"])
       assert.ok(r.some((x) => x.controle === n), `contrôle « ${n} » absent`);
   } finally { await browser.close(); srv.close(); rmSync(dir, { recursive: true, force: true }); }
 });
