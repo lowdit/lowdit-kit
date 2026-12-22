@@ -54,17 +54,6 @@
   container: lowdit-card / inline-size;
 }
 
-/* Sous 24rem de place (fiche carte §4, palier --lowdit-cq-sm) : le texte s'abrège à 3 lignes. */
-@container lowdit-card (max-width: 24rem) {
-  .lowdit-card__body {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    overflow: hidden;
-  }
-}
-
 .lowdit-card {
   position: relative;
   min-block-size: 7.5rem;

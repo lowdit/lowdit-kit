@@ -6,7 +6,7 @@
  *   bouton E3  bordure de repos du bouton plein : transparente (css.bordure-arrondie, rayon posé)
  *   case  A    case ou radio d'un libellé (aperçu) alignée sur la première ligne : écart de centre ≤ 1 px, libellé court et sur 3 lignes
  *   carte E1   réglages publics --lowdit-card-* (sauf -line, voir card.css) : chacun agit, et sans eux le rendu du kit est inchangé
- *   carte E2   le <li> de la grille est un conteneur ; le texte long s'abrège à 3 lignes sous 24rem de place, pas au-delà
+ *   carte E2   le <li> de la grille est un conteneur ; le texte reste entier à toute largeur (plus de coupe à 3 lignes sous 24rem : décision de l'humain, 2026-12-22)
  *   node scripts/check-ecarts-fiches.mjs      (code 77 si aucun Chrome : IGNORÉ)
  * Règles : css.repli-d-abord, css.valeurs-en-jetons, css.bordure-arrondie, css.rayons-concentriques ; guide principes 2 et 11. */
 import { readFileSync, writeFileSync, mkdtempSync, existsSync } from "node:fs";
@@ -84,7 +84,7 @@ for (const [v, val, qui, prop, att] of [
 }
 { const { li } = carte(""); test("carte E2 le <li> de la grille est un conteneur", cs(li,"containerType")==="inline-size", "container-type = " + cs(li,"containerType")); }
 { const etroit = carte("", 300), large = carte("", 1000);
-  test("carte E2 texte abrégé à 3 lignes sous 24rem de place", cs(etroit.p,"webkitLineClamp")==="3", "line-clamp = " + cs(etroit.p,"webkitLineClamp"));
+  test("carte E2 texte entier sous 24rem de place (plus de coupe)", cs(etroit.p,"webkitLineClamp")==="none", "line-clamp = " + cs(etroit.p,"webkitLineClamp"));
   test("carte E2 texte entier au-delà de 24rem", cs(large.p,"webkitLineClamp")==="none", "line-clamp = " + cs(large.p,"webkitLineClamp")); }
 document.getElementById("out").textContent = "RESULT" + JSON.stringify(R) + "END";
 </script>`;

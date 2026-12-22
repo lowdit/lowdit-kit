@@ -113,3 +113,24 @@ test("E3 : page exacte = aria-current=page, rubrique ancêtre = true, jamais deu
     }
   } finally { await browser.close(); site.fermer(); }
 });
+
+// --- E5 : plus de coupe du texte de la carte dans une grille étroite --------------------------------------------------------
+const LONG = "Un texte de carte assez long pour tenir sur bien plus de trois lignes dans une colonne de vingt rem : il décrit la page, son contexte, ce que le lecteur y trouvera, et il ne doit pas être coupé après la troisième ligne, sinon la suite n'est lisible nulle part ailleurs que sur la page cible.";
+
+test("E5 : le texte d'une carte dans une grille étroite (sous 24 rem) n'est pas coupé à 3 lignes", { skip: AIDE }, async () => {
+  const site = await siteJetable({ "x/_index.md": `---\ntitle: Carte\ndescription: "${LONG}"\n---\n` }, "", {
+    "layouts/x/list.html": '{{ define "main" }}<ul class="lowdit-cards" style="max-width:19rem;margin-inline:0"><li>{{ partial "catalog/card.html" (dict "page" . "heading" "h2") }}</li></ul>{{ end }}',
+  });
+  const browser = await launchBrowser();
+  try {
+    const page = await browser.newPage();
+    await emulate(page, { width: 320, height: 900, scheme: "light", reducedMotion: true });
+    await page.goto(`${site.base}/x/`, 300);
+    const m = await page.evaluate(`(() => { const p = document.querySelector('.lowdit-card__body'), s = getComputedStyle(p), lh = parseFloat(s.lineHeight);
+      return { clamp: s.webkitLineClamp, lignes: Math.round(p.getBoundingClientRect().height / lh), coupe: p.scrollHeight > p.clientHeight + 1, largeurLi: Math.round(p.closest('li').getBoundingClientRect().width) }; })()`);
+    assert.ok(m.largeurLi < 24 * 16, `la grille d'essai doit être sous 24 rem (${m.largeurLi} px)`);
+    assert.equal(m.clamp, "none", "line-clamp ne doit plus s'appliquer");
+    assert.ok(m.lignes > 3, `le texte doit occuper plus de 3 lignes dans une colonne étroite (${m.lignes})`);
+    assert.equal(m.coupe, false, "du texte est caché par overflow");
+  } finally { await browser.close(); site.fermer(); }
+});
