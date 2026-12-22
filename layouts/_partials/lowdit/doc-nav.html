@@ -13,7 +13,8 @@
   <p class="lowdit-doc__label">{{ $titre }}</p>
   <ul>
     {{- range $pages }}
-    <li><a href="{{ .RelPermalink }}"{{ if or (eq .RelPermalink $page.RelPermalink) (and .IsSection (hasPrefix $page.RelPermalink .RelPermalink)) }} aria-current="{{ if eq .RelPermalink $page.RelPermalink }}page{{ else }}true{{ end }}"{{ end }}>{{ .Title }}</a></li>
+    {{- $current := partial "lowdit/aria-current.html" (dict "courant" $page.RelPermalink "cible" .RelPermalink) }}
+    <li><a href="{{ .RelPermalink }}"{{ with $current }} aria-current="{{ . }}"{{ end }}>{{ .Title }}</a></li>
     {{- end }}
   </ul>
 </nav>

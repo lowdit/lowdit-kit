@@ -20,7 +20,7 @@
   font-weight: 700;
 }
 
-.lowdit-doc [aria-current="page"] {
+.lowdit-doc :is([aria-current="page"], [aria-current="true"]) {
   font-weight: 700;
 }
 
@@ -44,6 +44,13 @@
 .lowdit-doc__nav a:focus-visible {
   outline: 2px solid var(--lowdit-color-focus);
   outline-offset: 3px;
+}
+
+/* Rubrique ancêtre (aria-current="true") : graisse (ci-dessus) et soulignement, sans la pilule de la page exacte. */
+.lowdit-doc__nav a[aria-current="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
 }
 
 .lowdit-doc__nav a[aria-current="page"] {

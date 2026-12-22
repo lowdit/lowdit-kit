@@ -43,9 +43,17 @@
   border-radius: var(--lowdit-radius-sm, 4px);
 }
 
+/* Rubrique courante (aria-current="true" : la page affichée est plus bas dans cette rubrique) : graisse et soulignement,
+   sans la pilule pleine de la page exacte. Deux signes, pas seulement la couleur (décision de l'humain, 2026-12-22). */
+.lowdit-nav a[aria-current="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
 /* La graisse de la page courante pèse comme `.lowdit-nav a` (:where) : la feuille d'un site qui règle
    la graisse des liens du menu l'emporte, comme avant l'aplatissement des couches (D2). */
-.lowdit-nav a:where([aria-current="page"]) {
+.lowdit-nav a:where([aria-current="page"], [aria-current="true"]) {
   font-weight: 700;
 }
 
@@ -153,7 +161,7 @@
   outline-offset: 3px;
 }
 
-.lowdit-nav-secondaire a[aria-current="page"] {
+.lowdit-nav-secondaire a:is([aria-current="page"], [aria-current="true"]) {
   color: var(--lowdit-color-link);
   font-weight: 700;
   text-decoration: underline;

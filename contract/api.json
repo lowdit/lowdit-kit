@@ -67,6 +67,7 @@
     "catalog/card"
   ],
   "internal": [
+    "lowdit/aria-current",
     "lowdit/marque",
     "lowdit/marque-contraste",
     "lowdit/marque-hex",
