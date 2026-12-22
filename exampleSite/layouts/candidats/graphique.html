@@ -1,0 +1,22 @@
+{{- /* Gabarit de page du candidat « graphique en barres » (front matter : layout: graphique).
+       Même contenu que _default/single.html du kit (titre, description, corps, régions), avec une différence : l'enfant
+       direct de <main> est une boîte du kit (`stack`), comme le demande la règle des boîtes (scripts/check-boites.mjs,
+       html.regions) : une page est une pile de boîtes. Le cliquet n'est pas touché, il reste à 19.
+       Ce fichier est le gabarit de CETTE page ; il ne remplace aucun fichier du kit (autre chemin) et ne change pas
+       la page du compteur roulant, qui garde single.html. */ -}}
+{{ define "main" }}
+<article class="stack">
+  <header class="lowdit-page-header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lowdit-desc">{{ . }}</p>
+    {{- end }}
+    {{- partial "lowdit/region.html" (dict "name" "ouverture" "page" .) }}
+  </header>
+  <div class="lowdit-body">
+    {{ .Content }}
+    {{- partial "lowdit/region.html" (dict "name" "corps" "page" .) }}
+  </div>
+</article>
+{{- partial "lowdit/region.html" (dict "name" "marge" "page" .) }}
+{{ end }}

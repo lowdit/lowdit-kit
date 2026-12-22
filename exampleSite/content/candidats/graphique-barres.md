@@ -1,6 +1,7 @@
 ---
 title: "Candidat — graphique en barres accessible"
 description: "Une donnée entre dans un gabarit et devient une figure : titre, phrase à retenir, barres horizontales avec la valeur écrite, tableau de données. Sans JavaScript (essai candidat, demande de l'humain du 2026-12-22)."
+layout: graphique
 lowdit:
   feuilles: [candidats/graphique-barres]
 ---

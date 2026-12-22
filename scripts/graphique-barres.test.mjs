@@ -167,6 +167,13 @@ test("aucun JavaScript dans la page ni dans les figures", { skip: hugoAbsent }, 
   assert.deepEqual([...clair.html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]), ["/js/nav-toggle.min.js"], "seul script chargé : celui de la coque");
 });
 
+test("règle des boîtes : la page de démonstration n'ajoute aucun enfant de <main> hors boîte (le cliquet ne monte pas)", { skip: hugoAbsent }, () => {
+  const r = spawnSync("node", [join(KIT, "scripts/check-boites.mjs"), "--site", clair.out], { encoding: "utf8" });
+  const lignes = (r.stdout + r.stderr).split("\n").filter((l) => l.includes(PAGE));
+  assert.deepEqual(lignes, [], "enfant(s) de main hors boîte sur la page de démonstration");
+  assert.match(clair.html, /<main\b[^>]*>\s*<article class="stack"/, "la page est une pile de boîtes : <article class=\"stack\"> dans <main>");
+});
+
 test("la feuille est servie à cette page seulement", { skip: hugoAbsent }, () => {
   const css = (b, page) => [...(readFileSyncSafe(join(b.out, page)).matchAll(/href="([^"]+\.css)"/g))].map((m) => m[1]);
   const lien = css(clair, PAGE);
