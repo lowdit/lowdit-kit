@@ -104,6 +104,13 @@
   color: var(--lowdit-color-text);
 }
 
+/* Le texte part de son mot le plus long et grandit jusqu'à une ligne par terme : il reste à côté de « Aa » tant qu'il tient,
+   et les titres des trois cartes restent alignés. */
+[data-specimen="elements"] > :last-child {
+  flex: 1 1 min-content;
+  max-inline-size: max-content;
+}
+
 [data-specimen="composants"] {
   display: grid;
   gap: var(--lowdit-space-3);
@@ -121,7 +128,8 @@
 
 [data-forme] {
   display: grid;
-  gap: min(var(--lowdit-space-1), 16%);
+  /* Pourcentage en largeur seulement : en hauteur, il se calcule après la mise en page et fait déborder la pile vers le bas. */
+  gap: var(--lowdit-space-1) min(var(--lowdit-space-1), 16%);
 }
 
 [data-forme] > i {

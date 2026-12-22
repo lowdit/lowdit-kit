@@ -66,7 +66,7 @@
       <article class="lowdit-card" data-entree="{{ .specimen }}">
         <div class="plateau" data-mouvement="soulever" inert aria-hidden="true">
           {{- if eq .specimen "elements" }}
-          <p data-specimen="elements"><span>Aa</span><span>Titres<br>Paragraphes<br>Listes, tableaux</span></p>
+          <p data-specimen="elements"><span>Aa</span><span>Titres<br> Paragraphes<br> Listes, tableaux</span></p>
           {{- else if eq .specimen "composants" }}
           <p data-specimen="composants">
             {{ partial "components/button.html" (dict "text" "Envoyer") }}
