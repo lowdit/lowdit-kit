@@ -113,7 +113,13 @@
   margin-block-end: var(--lowdit-space-1);
   font-size: var(--lowdit-type-xs);
   font-weight: 700;
-  color: color-mix(in srgb, var(--lowdit-color-text) 62%, var(--lowdit-color-text-subtle));
+  color: var(--lowdit-color-text-muted);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-card__kicker {
+    color: color-mix(in srgb, var(--lowdit-color-text) 62%, var(--lowdit-color-text-subtle));
+  }
 }
 
 /* Liens secondaires dans une tuile (au-dessus du ::after du titre). */
@@ -134,9 +140,15 @@
    après, l'emporte de nouveau. */
 @media (hover: hover) and (pointer: fine) {
   .lowdit-card:where(:has(:is(h2, h3, h4) a)):hover {
-    border-color: color-mix(in srgb, var(--lowdit-color-accent) 45%, var(--lowdit-color-line));
+    border-color: var(--lowdit-color-accent);
     box-shadow: var(--lowdit-shadow-md);
     transform: translateY(-1px);
+  }
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .lowdit-card:where(:has(:is(h2, h3, h4) a)):hover {
+      border-color: color-mix(in srgb, var(--lowdit-color-accent) 45%, var(--lowdit-color-line));
+    }
   }
 
   .lowdit-card :where(h2, h3, h4) a:hover {
@@ -149,7 +161,13 @@
 
 .lowdit-card:focus-within:where(:has(:focus-visible)) {
   border-color: var(--lowdit-color-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lowdit-color-accent) 28%, transparent);
+  box-shadow: 0 0 0 3px var(--lowdit-color-line);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-card:focus-within:where(:has(:focus-visible)) {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lowdit-color-accent) 28%, transparent);
+  }
 }
 
 .lowdit-card :where(h2, h3, h4) a:focus-visible {
