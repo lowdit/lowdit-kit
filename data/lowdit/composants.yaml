@@ -55,7 +55,7 @@ composants:
     contrat:
       - "HTML : `<a class=\"lowdit-btn lowdit-btn--primary\" href>` si `href` est donné, sinon `<button type=\"button\" class=\"lowdit-btn lowdit-btn--primary\">`."
       - "Paramètres : `text`, `variant` (`primary` par défaut, `ghost`), `href`, `type`, `disabled`, `external` (ajoute « (nouvelle fenêtre) » au libellé), `download`, `supplement`, `class`."
-      - "États : survol (pointeur fin seulement), appui `:active`, `:focus-visible`, désactivé (`disabled`, ou lien sans `href` avec `aria-disabled=\"true\"`)."
+      - "États : survol (pointeur fin seulement), appui `:active`, `:focus-visible`, désactivé (`disabled`, ou lien sans `href` avec `role=\"link\"` et `aria-disabled=\"true\"`)."
     quand:
       oui:
         - "Une action (`button`) ou une navigation (`a href`) à mettre en avant"
@@ -68,7 +68,7 @@ composants:
       - { touche: "Entrée", effet: "Active le bouton ou suit le lien" }
       - { touche: "Espace", effet: "Active le bouton (pas le lien)" }
     limites:
-      - "Un lien désactivé (`aria-disabled`) reste cliquable à la souris : décision de design en attente."
+      - "Un lien désactivé n'a pas d'`href` : il n'est ni cliquable ni dans l'ordre de tabulation. `role=\"link\"` et `aria-disabled=\"true\"` le font annoncer « lien, indisponible » (test : `scripts/choix-composants.test.mjs`). Un bouton `disabled` natif sort aussi du Tab : dire la raison près du bouton, le kit ne le fait pas."
     parametres:
       - { nom: "text", type: "texte", role: "Libellé du bouton" }
       - { nom: "variant", type: "`primary` ou `ghost`", role: "Apparence, `primary` par défaut" }
