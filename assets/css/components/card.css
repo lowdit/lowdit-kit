@@ -138,14 +138,18 @@
   margin-bottom: 0;
 }
 
+/* États de la carte : :where() les tient à la spécificité de `.lowdit-card` + une pseudo-classe, comme avant l'aplatissement des
+   couches (D2). Une règle de module ou de site qui redéfinit la bordure, l'ombre ou le lien de la carte (`.lowdit-card-grid .lowdit-card`,
+   `.model-thinktank .lowdit-card`) l'emportait alors sur ces états ; à spécificité égale, la feuille d'un module ou d'un site, posée
+   après, l'emporte de nouveau. */
 @media (hover: hover) and (pointer: fine) {
-  .lowdit-card:has(:is(h2, h3, h4) a):hover {
+  .lowdit-card:where(:has(:is(h2, h3, h4) a)):hover {
     border-color: color-mix(in srgb, var(--lowdit-color-accent) 45%, var(--lowdit-color-line));
     box-shadow: var(--lowdit-shadow-md);
     transform: translateY(-1px);
   }
 
-  .lowdit-card :is(h2, h3, h4) a:hover {
+  .lowdit-card :where(h2, h3, h4) a:hover {
     color: var(--lowdit-color-link-hover);
     text-decoration: underline;
     text-decoration-thickness: 0.08em;
@@ -153,12 +157,12 @@
   }
 }
 
-.lowdit-card:focus-within:has(:focus-visible) {
+.lowdit-card:focus-within:where(:has(:focus-visible)) {
   border-color: var(--lowdit-color-accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--lowdit-color-accent) 28%, transparent);
 }
 
-.lowdit-card :is(h2, h3, h4) a:focus-visible {
+.lowdit-card :where(h2, h3, h4) a:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.14em;
@@ -167,7 +171,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lowdit-card:has(:is(h2, h3, h4) a):hover {
+  .lowdit-card:where(:has(:is(h2, h3, h4) a)):hover {
     transform: none;
   }
 }

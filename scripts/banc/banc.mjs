@@ -21,6 +21,13 @@
 // moindre écart. On change le rendu volontairement, on lit la liste des écarts, puis on refige. La capture
 // dépend du navigateur et des polices de la machine : la refaire si l'un des deux change.
 //
+// États (lot « états », 2026-12-22) : `--etats survol,focus,menu,ouvert,sombre,impression` (ou `tous`) relève, au lieu de
+// l'état par défaut, les styles calculés après une action : souris sur chaque élément interactif, touche Tab de proche en
+// proche, menu replié ouvert, <details> ouverts, thème sombre, média « print » (794 px). Même comparaison avant/après,
+// même sortie. Chaque côté écrit aussi `defauts-<côté>.txt` : les éléments dont le focus clavier ne change rien à
+// l'écran, quel que soit le côté (ce qui existait déjà avant le changement comparé). Voir scripts/banc/etats-snapshot.mjs.
+// Incompatible avec --figer et --contre (la capture figée est celle de l'état par défaut).
+//
 // `--exclure F` : fichier de pages écartées du relevé, une par ligne `site|/chemin/|raison` (`#` = commentaire).
 // Une page n'y entre que pour une cause établie et écrite (ex. mise en page changeant avec une iframe chargée à la demande).
 //
@@ -49,8 +56,9 @@ import path from 'node:path'
 import zlib from 'node:zlib'
 import { launchBrowser } from './lib/cdp.mjs'
 import { diffSnapshots, formatDiff, snapshot } from './style-snapshot.mjs'
+import { lireEtats, snapshotEtats } from './etats-snapshot.mjs'
 
-const USAGE = 'Usage : banc.mjs [--avant K=V] [--apres K=V] [--figer D | --contre D] [--exclure F] [--pages N] [--largeurs 390,1280] [--parallele P] [--dossier D] [--json F] [--reference F] <dossier-site>...'
+const USAGE = 'Usage : banc.mjs [--avant K=V] [--apres K=V] [--figer D | --contre D] [--etats survol,focus,…|tous] [--exclure F] [--pages N] [--largeurs 390,1280] [--parallele P] [--dossier D] [--json F] [--reference F] <dossier-site>...'
 
 const args = process.argv.slice(2)
 const opt = { avant: [], apres: [], pages: 60, largeurs: '390,1280', parallele: 3 }
@@ -62,7 +70,7 @@ for (let i = 0; i < args.length; i++) {
     return args[++i]
   }
   if (a === '--avant' || a === '--apres') opt[a.slice(2)].push(val())
-  else if (['--pages', '--largeurs', '--parallele', '--dossier', '--json', '--reference', '--figer', '--contre', '--exclure'].includes(a)) opt[a.slice(2)] = val()
+  else if (['--pages', '--largeurs', '--parallele', '--dossier', '--json', '--reference', '--figer', '--contre', '--exclure', '--etats'].includes(a)) opt[a.slice(2)] = val()
   else if (a === '-h' || a === '--help') { console.log(USAGE); process.exit(0) }
   else if (a.startsWith('--')) { console.error(`option inconnue : ${a}\n${USAGE}`); process.exit(2) }
   else sites.push(path.resolve(a))
@@ -70,6 +78,9 @@ for (let i = 0; i < args.length; i++) {
 if (!sites.length) { console.error(USAGE); process.exit(2) }
 if (opt.figer && opt.contre) { console.error(`--figer et --contre s'excluent\n${USAGE}`); process.exit(2) }
 const capture = Boolean(opt.figer || opt.contre)
+if (opt.etats && capture) { console.error(`--etats s'exclut avec --figer et --contre\n${USAGE}`); process.exit(2) }
+let ETATS_BANC = null
+if (opt.etats) { try { ETATS_BANC = lireEtats(opt.etats) } catch (e) { console.error(`${e.message}\n${USAGE}`); process.exit(2) } }
 if (!opt.apres.length && !capture) opt.apres.push('HUGO_PARAMS_LOWDIT_CASCADE=couches')
 const envOf = (list) => Object.fromEntries(list.map((kv) => {
   const j = kv.indexOf('=')
@@ -173,12 +184,14 @@ async function measure(name, site) {
   fs.writeFileSync(path.join(dir, 'pages.txt'), pages.join('\n') + '\n')
   const browser = await launchBrowser()
   const warnings = []
-  const snaps = {}
+  const snaps = {}, defauts = {}, couv = {}
   try {
     for (const side of sides) {
       const srv = await serve(path.join(dir, side))
       try {
-        snaps[side] = await snapshot(srv.url, pages, { widths, browser, warn: (m) => warnings.push(`${side} ${m}`) })
+        const warn = (m) => warnings.push(`${side} ${m}`)
+        if (ETATS_BANC) ({ snap: snaps[side], defauts: defauts[side], couverture: couv[side] } = await snapshotEtats(srv.url, pages, { widths, browser, etats: ETATS_BANC, warn }))
+        else snaps[side] = await snapshot(srv.url, pages, { widths, browser, warn })
       } finally { srv.close() }
     }
   } finally { await browser.close() }
@@ -194,13 +207,19 @@ async function measure(name, site) {
     snaps.avant = JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString('utf8'))
     for (const k of Object.keys(snaps.avant)) if (EXCLUS.has(`${name}|${k.slice(k.indexOf('|') + 1)}`)) delete snaps.avant[k]
   }
-  const d = diffSnapshots(snaps.avant, snaps.apres)
+  const d = diffSnapshots(snaps.avant, snaps.apres, { presence: Boolean(ETATS_BANC) })
   fs.writeFileSync(path.join(dir, 'diff.txt'), formatDiff(d) + '\n')
   if (warnings.length) fs.writeFileSync(path.join(dir, 'ignores.txt'), warnings.join('\n') + '\n')
+  let defautsSortie = {}
+  if (ETATS_BANC) {
+    for (const side of sides) fs.writeFileSync(path.join(dir, `defauts-${side}.txt`), defauts[side].join('\n') + (defauts[side].length ? '\n' : ''))
+    const avant = new Set(defauts.avant)
+    defautsSortie = { defauts: { avant: defauts.avant.length, apres: defauts.apres.length, nouveaux: defauts.apres.filter((d) => !avant.has(d)).length }, couverture: couv.apres }
+  }
   if (keep) for (const side of ['avant', 'apres']) fs.writeFileSync(path.join(dir, `${side}.json`), JSON.stringify(snaps[side]))
   else for (const side of sides) fs.rmSync(path.join(dir, side), { recursive: true, force: true })
   return { ecarts: d.rows.length, dom: d.structural, pages: pages.length, vues: Object.keys(snaps.avant).length, dossier: rel,
-    ...(warnings.length ? { ignores: warnings.length } : {}) }
+    ...(warnings.length ? { ignores: warnings.length } : {}), ...defautsSortie }
 }
 
 const REF = opt.reference ? JSON.parse(fs.readFileSync(opt.reference, 'utf8')).sites ?? {} : {}
@@ -232,7 +251,7 @@ const out = {
   outil: 'lowdit-kit scripts/banc/banc.mjs',
   date: new Date().toISOString(),
   avant: ENV.avant, apres: ENV.apres,
-  pages: maxPages, largeurs: widths,
+  pages: maxPages, largeurs: widths, ...(ETATS_BANC ? { etats: ETATS_BANC } : {}),
   total: Object.values(ordered).reduce((s, r) => s + (r.ecarts ?? 0), 0),
   sites: ordered,
 }

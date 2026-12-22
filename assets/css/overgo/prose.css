@@ -105,7 +105,10 @@ a {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.lowdit-body, .lowdit-intro, .doc-body) a:not([class]):hover {
+  /* Même poids que la règle de base juste au-dessus (`a:where(:not([class]))`, une classe et un élément) : la règle de la carte
+     (components/card.css) et celle d'un site (`.lowdit-intro a`) l'emportent sur le survol, comme avant l'aplatissement des
+     couches (D2) où `base` passait après `composants` et `site`. */
+  :where(.lowdit-body, .lowdit-intro, .doc-body) a:where(:not([class])):hover {
     color: var(--lowdit-color-link-hover);
     text-decoration-thickness: 0.12em;
     text-underline-offset: 0.23em;

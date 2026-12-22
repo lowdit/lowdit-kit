@@ -100,12 +100,13 @@
     background: var(--lowdit-color-surface);
     border-block-end: 1px solid var(--lowdit-color-line-control);
   }
+  /* Les entrées gardent `align-items: center` (liste) et `display: inline-flex` (lien) de lowdit-shell.css, comme
+     avant l'aplatissement des couches (D2) : la couche `patterns` battait ici `composants`, et les déclarations
+     `align-items: stretch` et `display: block` qui étaient écrites ici ne s'appliquaient jamais. */
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav__list {
     flex-direction: column;
-    align-items: stretch;
   }
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav a {
-    display: block;
     padding: var(--lowdit-space-2) var(--lowdit-space-1);
   }
 }
