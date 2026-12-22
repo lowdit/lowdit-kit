@@ -1,0 +1,217 @@
+/* ============================================================================
+   CANDIDAT — graphique en barres accessible
+   ============================================================================
+   Statut : candidat — du code qui tourne sur un site (exampleSite), pas encore
+   une règle ni un composant du kit. Demande explicite de l'humain du
+   2026-12-22 (point 9, « asseoir et étendre »). Chargé par la seule page qui le
+   demande (front matter lowdit.feuilles ; déclaration dans
+   exampleSite/data/lowdit/modules/graphique.yaml). Assemblage : feuille de
+   page, couche modeles. Gabarit : exampleSite/layouts/_shortcodes/
+   graphique-barres.html. Aucun JavaScript, aucune bibliothèque.
+
+   Source : fiche accessibility-courses « Un graphique accessible par défaut
+   dispense-t-il de tester vos données ? » (2026-11-12) : le tableau équivalent,
+   le nom et la phrase à retenir sont à la charge de l'appelant, pas du dessin.
+
+   Principe : la figure est d'abord du texte. Chaque ligne s'écrit
+   « libellé, valeur » ; la barre n'est qu'un décor (piste et barre masquées aux
+   lecteurs d'écran), proportionnel à la valeur (--lowdit-graphique-part, de 0
+   à 1, écrit par le gabarit), départ à zéro. Le tableau de données est le même
+   contenu, replié dans un <details> : un lecteur d'écran ne le lit pas deux
+   fois sauf si on l'ouvre.
+
+   Choix :
+   - la barre reçoit un contour de la couleur du texte : sa forme se lit sans
+     remplissage (impression sans fonds, couleurs forcées, daltonisme), donc
+     l'information ne dépend jamais de la seule couleur ;
+   - le remplissage est le rôle `accent` : il est mesuré à 4,5:1 sur le fond
+     et la surface dans les deux schémas, et il suit la surface « nuit » ;
+     `data-1…6` restent sur les surfaces claires (marque.yaml) et serviront à
+     un graphique à plusieurs séries ;
+   - zéro n'a pas de barre mais s'écrit « 0 » ; une valeur absente s'écrit
+     « Donnée absente » dans une piste en pointillés : ce n'est pas zéro ;
+   - mise en page par requête de conteneur (la figure), pas par largeur de
+     fenêtre : elle suit le reflux du zoom et la colonne réelle ;
+   - rien n'est animé ; pas de color-mix().
+
+   À valider avant promotion : nom (composant `lowdit-graphique` ?), place du
+   gabarit (shortcode de site ou partial du kit), textes (« Donnée absente »,
+   « À retenir », « Tableau de données ») à passer par i18n, graphique à
+   plusieurs séries, barres verticales, valeurs négatives (refusées ici).
+   ============================================================================ */
+
+.lowdit-graphique {
+  container-type: inline-size;
+  margin-block: var(--lowdit-space-4);
+  padding: var(--lowdit-space-4);
+  border: 1px solid var(--lowdit-color-line-control);
+  border-radius: var(--lowdit-radius-md);
+  background: var(--lowdit-color-surface);
+  color: var(--lowdit-color-text);
+}
+
+/* Le figcaption du kit est un petit texte discret (overgo/elements.css) ; ici il porte le titre et la phrase à retenir :
+   texte courant. Seule la note (fictif, source) reste discrète. */
+.lowdit-graphique__legende {
+  display: grid;
+  gap: var(--lowdit-space-2);
+  margin-block-start: 0;
+  color: var(--lowdit-color-text);
+  font-size: var(--lowdit-type-base);
+}
+
+.lowdit-graphique__legende > * {
+  margin: 0;
+}
+
+.lowdit-graphique__titre {
+  font-size: var(--lowdit-type-md);
+  line-height: var(--lowdit-line-tight);
+  text-wrap: balance;
+}
+
+.lowdit-graphique__retenir {
+  max-inline-size: var(--lowdit-measure);
+}
+
+.lowdit-graphique__note {
+  color: var(--lowdit-color-text-subtle);
+  font-size: var(--lowdit-type-sm);
+}
+
+/* --- Les lignes : libellé au-dessus, piste et valeur dessous (étroit) ----- */
+
+.lowdit-graphique__barres {
+  display: grid;
+  gap: var(--lowdit-space-3);
+  margin: var(--lowdit-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lowdit-graphique__ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "libelle libelle"
+    "piste valeur";
+  align-items: center;
+  gap: var(--lowdit-space-1) var(--lowdit-space-3);
+  margin: 0;
+}
+
+.lowdit-graphique__libelle {
+  grid-area: libelle;
+  /* Un libellé long revient à la ligne, il n'est jamais coupé ni tronqué. */
+  overflow-wrap: anywhere;
+}
+
+.lowdit-graphique__valeur {
+  grid-area: valeur;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* La piste : la longueur de la barre à 100 %. Son bord gauche est l'axe du zéro. */
+.lowdit-graphique__piste {
+  grid-area: piste;
+  display: block;
+  block-size: var(--lowdit-space-4);
+  border-inline-start: 2px solid var(--lowdit-color-text);
+  background: var(--lowdit-color-line);
+}
+
+.lowdit-graphique__barre {
+  display: block;
+  box-sizing: border-box;
+  inline-size: calc(var(--lowdit-graphique-part, 0) * 100%);
+  block-size: 100%;
+  border: 1px solid var(--lowdit-color-text);
+  background: var(--lowdit-color-accent);
+}
+
+/* Zéro : une mesure, pas une absence. Pas de barre ; la valeur « 0 » est écrite. */
+.lowdit-graphique__ligne[data-etat="zero"] .lowdit-graphique__piste {
+  background: none;
+}
+
+/* Absente : pas de mesure. Piste en pointillés, texte en italique, et surtout « Donnée absente » écrit. */
+.lowdit-graphique__ligne[data-etat="absente"] .lowdit-graphique__piste {
+  border: 1px dashed var(--lowdit-color-line-control);
+  border-inline-start: 2px solid var(--lowdit-color-text);
+  background: none;
+}
+
+.lowdit-graphique__ligne[data-etat="absente"] .lowdit-graphique__valeur {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* --- Large : libellé | piste | valeur sur une ligne ------------------------ */
+
+@container (min-inline-size: 36rem) {
+  .lowdit-graphique__ligne {
+    grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr) minmax(5rem, auto);
+    grid-template-areas: "libelle piste valeur";
+    gap: var(--lowdit-space-3);
+  }
+
+  .lowdit-graphique__piste {
+    block-size: var(--lowdit-space-5);
+  }
+}
+
+/* --- Tableau de données : la boîte disclosure et le tableau du kit --------- */
+
+.lowdit-graphique__tableau {
+  margin-block-start: var(--lowdit-space-4);
+}
+
+.lowdit-graphique__tableau table {
+  margin-block: 0;
+}
+
+/* --- Couleurs forcées : les fonds sont retirés, on dessine en couleurs système ------ */
+
+@media (forced-colors: active) {
+  .lowdit-graphique__piste {
+    border: 1px solid CanvasText;
+    border-inline-start-width: 2px;
+  }
+
+  .lowdit-graphique__barre {
+    background-color: CanvasText;
+    border-color: CanvasText;
+  }
+}
+
+/* --- Impression : le fond de la barre n'est pas toujours imprimé, son contour l'est ---- */
+
+@media print {
+  .lowdit-graphique {
+    break-inside: avoid;
+    border-color: var(--lowdit-color-text);
+    background: none;
+  }
+
+  .lowdit-graphique__barre {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Démonstration (cette page seulement) : une figure posée sur la surface « nuit ».
+   --------------------------------------------------------------------------- */
+
+.candidat-graphique-demo-nuit {
+  margin-block: var(--lowdit-space-4);
+  padding: var(--lowdit-space-4);
+  border-radius: var(--lowdit-radius-md);
+}
+
+.candidat-graphique-demo-nuit > .lowdit-graphique {
+  margin-block: 0;
+}

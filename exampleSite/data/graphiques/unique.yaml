@@ -1,0 +1,10 @@
+# DONNÉES FICTIVES (démonstration). Cas : une seule donnée. Sans `max`, la barre serait toujours pleine, donc sans
+# sens : le jeu donne le total visé, la barre en montre la part.
+titre: "Pages corrigées par l'équipe Nord"
+retenir: "L'équipe Nord a corrigé 48 des 60 pages prévues, soit quatre cinquièmes."
+unite: pages
+colonne: Équipe
+max: 60
+fictif: true
+lignes:
+  - { libelle: Nord, valeur: 48 }

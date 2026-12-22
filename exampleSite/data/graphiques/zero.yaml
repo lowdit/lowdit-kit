@@ -1,0 +1,11 @@
+# DONNÉES FICTIVES (démonstration). Cas : une valeur vaut zéro. Zéro est une mesure : « 0 » est écrit, sans barre.
+titre: "Anomalies restantes par équipe"
+retenir: "L'équipe Nord n'a plus aucune anomalie ; les trois autres en gardent entre 3 et 5."
+unite: anomalies
+colonne: Équipe
+fictif: true
+lignes:
+  - { libelle: Nord, valeur: 0 }
+  - { libelle: Ouest, valeur: 3 }
+  - { libelle: Sud, valeur: 5 }
+  - { libelle: Est, valeur: 4 }

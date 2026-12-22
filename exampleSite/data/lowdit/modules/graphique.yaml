@@ -1,0 +1,6 @@
+# Inscription du candidat « graphique en barres accessible » (regles.yaml, css.feuille-declaree) : feuille chargée par la
+# seule page qui la demande (content/candidats/graphique-barres.md). Fichier à part : il n'ajoute rien à demo.yaml.
+nom: graphique
+feuilles:
+  - feuille: candidats/graphique-barres
+    quand: { demande: true }

@@ -1,0 +1,11 @@
+# DONNÉES FICTIVES, inventées pour la démonstration du candidat « graphique en barres ». Aucune mesure réelle.
+titre: "Pages corrigées par équipe, au premier trimestre"
+retenir: "L'équipe Nord a corrigé deux fois plus de pages que l'équipe Est."
+unite: pages
+colonne: Équipe
+fictif: true
+lignes:
+  - { libelle: Nord, valeur: 48 }
+  - { libelle: Ouest, valeur: 31 }
+  - { libelle: Sud, valeur: 27 }
+  - { libelle: Est, valeur: 24 }

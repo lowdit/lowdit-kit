@@ -1,0 +1,13 @@
+# DONNÉES FICTIVES (démonstration). Cas : une valeur n'a pas été mesurée (`valeur: null`). Ce n'est pas zéro :
+# le texte dit « Donnée absente », la ligne n'a pas de barre et le tableau n'a pas de cellule vide.
+titre: "Part de pages conformes par équipe"
+retenir: "Le taux de l'équipe Sud n'est pas connu ; il ne vaut pas zéro. Les trois autres sont entre 64 % et 82 %."
+unite: "%"
+colonne: Équipe
+max: 100
+fictif: true
+lignes:
+  - { libelle: Nord, valeur: 82 }
+  - { libelle: Ouest, valeur: 64 }
+  - { libelle: Sud, valeur: null }
+  - { libelle: Est, valeur: 71 }

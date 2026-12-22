@@ -1,0 +1,10 @@
+# DONNÉES FICTIVES (démonstration). Même forme que « usage », posée sur la surface « nuit » du kit.
+titre: "Pages corrigées par équipe, sur fond nuit"
+retenir: "Sur la surface nuit, les barres et les valeurs gardent leur contraste : Nord reste en tête."
+unite: pages
+colonne: Équipe
+fictif: true
+lignes:
+  - { libelle: Nord, valeur: 48 }
+  - { libelle: Ouest, valeur: 31 }
+  - { libelle: Sud, valeur: 27 }

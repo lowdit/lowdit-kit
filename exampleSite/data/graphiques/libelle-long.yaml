@@ -1,0 +1,10 @@
+# DONNÉES FICTIVES (démonstration). Cas : un libellé de plus de cent signes. Il revient à la ligne, il n'est pas coupé.
+titre: "Demandes traitées par service"
+retenir: "Le service du portail d'inscription traite le plus de demandes, devant l'accueil."
+unite: demandes
+colonne: Service
+fictif: true
+lignes:
+  - { libelle: "Équipe chargée de la refonte du portail d'inscription des familles, y compris les formulaires, les messages d'erreur et les pièces jointes", valeur: 120 }
+  - { libelle: Accueil, valeur: 75 }
+  - { libelle: Archives, valeur: 40 }

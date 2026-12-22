@@ -1,0 +1,123 @@
+{{- /*
+  CANDIDAT — graphique en barres accessible. Une donnée entre, une figure sort.
+  Appel : {{< graphique-barres jeu="usage" niveau="3" >}}   (niveau : titre h2…h6, 3 par défaut)
+  Donnée : data/graphiques/<jeu>.yaml
+    titre, retenir      obligatoires : le nom de la figure, la phrase qui dit quoi en retenir
+    unite               texte après la valeur (« % », « pages »)
+    colonne             entête de la première colonne du tableau (défaut « Catégorie »)
+    max                 total visé : la piste vaut `max`. Sans lui, la plus grande valeur remplit la piste
+    fictif: true        affiche « Données fictives » ; sinon `source` est obligatoire
+    lignes[]            { libelle, valeur } ; `valeur` absente ou null = donnée absente (≠ 0)
+  Refus (la construction s'arrête, message en français) : jeu inconnu, titre ou retenir vide, aucune ligne, libellé vide,
+  valeur négative, valeur qui n'est pas un nombre, max inférieur à une valeur. Jamais un graphique faux en silence.
+  Lecture : la liste « libellé, valeur » est ce que lit un lecteur d'écran ; la piste et la barre sont un décor
+  (aria-hidden). Le tableau est le même contenu, replié : il ne se lit pas deux fois sauf si on l'ouvre.
+*/ -}}
+{{- $jeu := .Get "jeu" -}}
+{{- $fichier := printf "data/graphiques/%s.yaml" $jeu -}}
+{{- $d := index (hugo.Data.graphiques | default dict) $jeu -}}
+{{- if not $d -}}
+  {{- errorf "Graphique : jeu de données « %s » introuvable (%s) — page %s" $jeu $fichier .Page.File.Path -}}
+{{- end -}}
+{{- range slice "titre" "retenir" -}}
+  {{- if not (index $d .) -}}
+    {{- errorf "Graphique %s : le champ « %s » est obligatoire (%s). Une figure sans titre ni phrase à retenir n'est pas livrée." $jeu . $fichier -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $d.lignes -}}
+  {{- errorf "Graphique %s : « lignes » est vide (%s)." $jeu $fichier -}}
+{{- end -}}
+{{- if and (not $d.fictif) (not $d.source) -}}
+  {{- errorf "Graphique %s : une donnée réelle porte sa « source » (%s) ; une donnée inventée porte « fictif: true »." $jeu $fichier -}}
+{{- end -}}
+{{- $niveau := int (.Get "niveau" | default 3) -}}
+{{- if or (lt $niveau 2) (gt $niveau 6) -}}
+  {{- errorf "Graphique %s : niveau de titre %d hors de 2 à 6." $jeu $niveau -}}
+{{- end -}}
+
+{{- /* 1. Contrôle des valeurs et plus grande valeur. */ -}}
+{{- $plus := 0 -}}
+{{- range $i, $l := $d.lignes -}}
+  {{- if not $l.libelle -}}
+    {{- errorf "Graphique %s : la ligne %d n'a pas de « libelle » (%s)." $jeu (add $i 1) $fichier -}}
+  {{- end -}}
+  {{- $v := index $l "valeur" -}}
+  {{- if ne $v nil -}}
+    {{- $type := printf "%T" $v -}}
+    {{- if not (in (slice "int" "int64" "uint64" "float64") $type) -}}
+      {{- errorf "Graphique %s : la valeur de « %s » n'est pas un nombre (« %v », %s). Écris un nombre, ou rien pour une donnée absente." $jeu $l.libelle $v $fichier -}}
+    {{- end -}}
+    {{- if lt $v 0 -}}
+      {{- errorf "Graphique %s : la valeur de « %s » est négative (%v). Ce graphique en barres ne gère que des valeurs de zéro ou plus ; une valeur négative ne se dessine pas sans fausser l'échelle (%s)." $jeu $l.libelle $v $fichier -}}
+    {{- end -}}
+    {{- if gt $v $plus }}{{ $plus = $v }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $max := $plus -}}
+{{- with $d.max -}}
+  {{- if lt . $plus -}}
+    {{- errorf "Graphique %s : « max » (%v) est inférieur à la plus grande valeur (%v) (%s)." $jeu . $plus $fichier -}}
+  {{- end -}}
+  {{- $max = . -}}
+{{- end -}}
+
+{{- $unite := $d.unite | default "" -}}
+<figure class="lowdit-graphique" data-graphique="{{ $jeu }}">
+  <figcaption class="lowdit-graphique__legende">
+    <h{{ $niveau }} class="lowdit-graphique__titre">{{ $d.titre }}</h{{ $niveau }}>
+    <p class="lowdit-graphique__retenir"><strong>À retenir :</strong> {{ $d.retenir }}</p>
+    <p class="lowdit-graphique__note">
+      {{- if $d.fictif }}<strong>Données fictives</strong>, inventées pour la démonstration.
+      {{- else }}Source : {{ $d.source }}.{{ end -}}
+    </p>
+  </figcaption>
+  <ul class="lowdit-graphique__barres" role="list">
+    {{- range $d.lignes }}
+    {{- $v := index . "valeur" }}
+    {{- $texte := "Donnée absente" }}
+    {{- $etat := "absente" }}
+    {{- $part := 0.0 }}
+    {{- if ne $v nil }}
+      {{- $etat = "" }}
+      {{- if eq (float $v) 0.0 }}{{ $etat = "zero" }}{{ end }}
+      {{- if gt $max 0 }}{{ $part = div (float $v) (float $max) }}{{ end }}
+      {{- $decimales := cond (eq (float $v) (math.Floor (float $v))) 0 1 }}
+      {{- $texte = lang.FormatNumber $decimales $v }}
+      {{- with $unite }}{{ $texte = printf "%s\u00a0%s" $texte . }}{{ end }}
+    {{- end }}
+    <li class="lowdit-graphique__ligne"{{ with $etat }} data-etat="{{ . }}"{{ end }}{{ if ne $v nil }} style="--lowdit-graphique-part: {{ printf "%.4f" $part }}"{{ end }}>
+      <span class="lowdit-graphique__libelle">{{ .libelle }}</span>
+      <span class="lowdit-graphique__valeur">{{ $texte }}</span>
+      <span class="lowdit-graphique__piste" aria-hidden="true">
+        {{- if and (ne $v nil) (gt (float $v) 0.0) }}<span class="lowdit-graphique__barre"></span>{{ end -}}
+      </span>
+    </li>
+    {{- end }}
+  </ul>
+  <details class="lowdit-disclosure lowdit-graphique__tableau">
+    <summary>Tableau de données</summary>
+    <div data-defile tabindex="0" role="region" aria-label="Tableau de données : {{ $d.titre }}">
+      <table>
+        <caption>{{ $d.titre }}{{ with $unite }} (en {{ . }}){{ end }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ $d.colonne | default "Catégorie" }}</th>
+            <th scope="col" data-align="right">Valeur</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $d.lignes }}
+          {{- $v := index . "valeur" }}
+          <tr>
+            <th scope="row">{{ .libelle }}</th>
+            <td data-align="right">
+              {{- if eq $v nil }}Donnée absente
+              {{- else }}{{ lang.FormatNumber (cond (eq (float $v) (math.Floor (float $v))) 0 1) $v }}{{ end -}}
+            </td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
