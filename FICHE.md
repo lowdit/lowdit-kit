@@ -15,6 +15,7 @@ Depuis `lowdit-kit` :
 
 ## Vérifier
 - `node --test scripts/` : 29 tests, 0 échec.
+- `node scripts/check-mobile.mjs <dossier-construit>` : le kit à 320 et 390 px dans Chrome (débordement, reflow 400 %, cibles 24 px, clavier, toucher) ; `docs/MOBILE.md`.
 - `node scripts/banc/banc.mjs --etats tous --avant … --apres … <sites>` : le banc de rendu dans les états survol, focus, menu ouvert, `<details>` ouverts, thème sombre, impression (`docs/ETATS-APLATISSEMENT.md`).
 - `node scripts/check-css-layers.mjs`, `check-component-contract.mjs`, `check-fluid-scale.mjs`, `check-layout-templates.mjs`, `check-public-api.mjs`, `check-cascade-baseof.mjs` : chacun écrit `OK` et sort 0.
 - Sur un site construit : `node scripts/check-coque.mjs <dossier-construit>` écrit « 0 manque(s) ».
