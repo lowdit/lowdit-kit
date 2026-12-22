@@ -69,12 +69,25 @@
   color: var(--lowdit-color-text-muted);
 }
 
-/* Spécimens : de vraies pièces, inertes, posées sur un plateau. */
-[data-specimen] { margin: 0; }
+/* Spécimens : de vraies pièces, inertes, posées sur un plateau.
+   Un spécimen est un <p> : la base lui donne `overflow-wrap: anywhere`, qui ramène sa largeur minimale à une lettre. Dans un plateau étroit
+   (carte de 310 px, deux marges de 58 px), le flex ou la grille l'écrasait alors à une lettre par ligne. Les mots restent entiers ici ;
+   ce qui ne tient pas passe à la ligne entre les mots (Éléments) ou occupe toute la place offerte (Compositions). */
+[data-specimen] {
+  margin: 0;
+  overflow-wrap: normal;
+}
+
+/* La carte a déjà sa marge (space-5) : le plateau garde la sienne plus petite, sinon une carte de 310 px laisse 75 px au spécimen. */
+.lowdit-accueil__entrees .plateau {
+  padding: var(--lowdit-space-3);
+}
 
 [data-specimen="elements"] {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--lowdit-space-4);
   font-size: var(--lowdit-type-sm);
   color: var(--lowdit-color-text-muted);
@@ -98,14 +111,15 @@
 [data-specimen="compositions"] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  inline-size: min(100%, calc(var(--lowdit-space-unit) * 56));
-  gap: var(--lowdit-space-4);
+  justify-self: stretch;
+  max-inline-size: calc(var(--lowdit-space-unit) * 56);
+  gap: var(--lowdit-space-2);
   align-items: end;
 }
 
 [data-forme] {
   display: grid;
-  gap: var(--lowdit-space-1);
+  gap: calc(var(--lowdit-space-unit) * 0.5);
 }
 
 [data-forme] > i {
