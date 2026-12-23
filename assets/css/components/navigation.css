@@ -30,11 +30,23 @@
   }
 }
 
+/* Appui (souris ou doigt) : fond plus marqué que le survol et soulignement épaissi. */
+.lowdit-nav a:active:not([aria-current="page"]):not([aria-current="location"]) {
+  text-decoration: underline;
+  color: var(--lowdit-color-text);
+  text-decoration-thickness: 3px;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-nav a:active:not([aria-current="page"]):not([aria-current="location"]) {
+    background: color-mix(in srgb, var(--lowdit-color-text) 14%, transparent);
+  }
+}
+
 .lowdit-nav a:focus-visible {
   transition: none;
   outline: 2px solid var(--lowdit-color-focus);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 /* Page courante : pilule pleine (fond du texte, texte du fond), graisse et soulignement épais —
@@ -119,6 +131,11 @@
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav__list {
     flex-direction: column;
   }
+  /* Menu ouvert : toute la largeur de la ligne se touche, pas seulement le mot. */
+  .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav__list li,
+  .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav a {
+    inline-size: 100%;
+  }
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav a {
     padding: var(--lowdit-space-2) var(--lowdit-space-1);
   }
@@ -137,7 +154,7 @@
 .lowdit-nav-secondaire ul {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--lowdit-space-2) var(--lowdit-space-5);
+  gap: var(--lowdit-space-1) var(--lowdit-space-3);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -146,8 +163,12 @@
 .lowdit-nav-secondaire a {
   display: inline-flex;
   align-items: center;
-  min-block-size: 44px;
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding-inline: var(--lowdit-space-2);
   color: inherit;
+  border-radius: var(--lowdit-radius-sm, 4px);
 }
 
 /* Mêmes états que le menu principal (traitement pilule, 2026-12-18) : couleur et soulignement au
@@ -157,12 +178,19 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
   background: var(--lowdit-color-line);
-  border-radius: var(--lowdit-radius-sm, 4px);
+}
+
+.lowdit-nav-secondaire a:active:not([aria-current="page"]) {
+  color: var(--lowdit-color-text);
+  text-decoration-thickness: 3px;
 }
 
 @supports (color: color-mix(in srgb, red, blue)) {
   .lowdit-nav-secondaire a:is(:hover, :focus-visible):not([aria-current="page"]) {
     background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+  }
+  .lowdit-nav-secondaire a:active:not([aria-current="page"]) {
+    background: color-mix(in srgb, var(--lowdit-color-text) 14%, transparent);
   }
 }
 
@@ -172,9 +200,14 @@
 }
 
 .lowdit-nav-secondaire a:is([aria-current="page"], [aria-current="true"]) {
-  color: var(--lowdit-color-link);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
+}
+
+/* Page exacte : pilule pleine, comme le menu principal ; la rubrique garde graisse et soulignement seuls. */
+.lowdit-nav-secondaire a[aria-current="page"] {
+  color: var(--lowdit-color-background);
+  background: var(--lowdit-color-text);
 }
