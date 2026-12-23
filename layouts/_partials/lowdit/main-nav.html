@@ -6,7 +6,7 @@
       {{- if not $install -}}
       {{- $url := .URL | relLangURL -}}
       {{- $current := partial "lowdit/aria-current.html" (dict "courant" $.RelPermalink "cible" $url "menu" ($.IsMenuCurrent "main" .)) -}}
-    <li><a href="{{ $url }}"{{ with $current }} aria-current="{{ . }}"{{ end }}>{{ .Name }}</a></li>
+    <li><a href="{{ $url }}"{{ with $current }} aria-current="{{ . }}"{{ end }} data-libelle="{{ .Name }}">{{ .Name }}</a></li>
       {{- end -}}
     {{- end -}}
     {{- range . -}}
@@ -14,7 +14,7 @@
       {{- if $install -}}
       {{- $url := .URL | relLangURL -}}
       {{- $current := partial "lowdit/aria-current.html" (dict "courant" $.RelPermalink "cible" $url "menu" ($.IsMenuCurrent "main" .)) }}
-    <li class="lowdit-nav__item--installation"><a href="{{ $url }}"{{ with $current }} aria-current="{{ . }}"{{ end }}>{{ .Name }}</a></li>
+    <li class="lowdit-nav__item--installation"><a href="{{ $url }}"{{ with $current }} aria-current="{{ . }}"{{ end }} data-libelle="{{ .Name }}">{{ .Name }}</a></li>
       {{- end -}}
     {{- end -}}
   </ul>

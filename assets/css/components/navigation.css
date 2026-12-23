@@ -74,6 +74,17 @@
   font-weight: 700;
 }
 
+/* Le gras ne déplace rien : chaque lien réserve la largeur de son libellé en gras (copie invisible, sans hauteur,
+   absente de l'arbre d'accessibilité). Le lien garde la même largeur, courant ou non (demande de l'humain, 2026-12-23).
+   Un gabarit sans `data-libelle` ne réserve rien. */
+:is(.lowdit-nav, .lowdit-nav-secondaire) a[data-libelle]::after {
+  content: attr(data-libelle);
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+}
+
 /* Menu replié sur petit écran (≤ 48rem). L'affichage ou le masquage de la navigation est dans lowdit-shell.css
    (même couche que `.lowdit-nav { display: flex }`). Le bouton est posé par le gabarit de
    base avec `hidden` ; js/nav-toggle.js l'affiche et ajoute `.has-nav-toggle`
@@ -162,6 +173,7 @@
 
 .lowdit-nav-secondaire a {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-inline-size: 2.75rem;
