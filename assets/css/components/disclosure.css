@@ -83,6 +83,77 @@
   background: var(--lowdit-color-surface);
 }
 
+/* Un trait relie le titre au contenu (choix de l'humain, 2026-12-23). */
+.lowdit-disclosure > div {
+  position: relative;
+  padding-inline-start: calc(var(--lowdit-space-3) * 2);
+}
+
+.lowdit-disclosure > div::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--lowdit-space-3);
+  inset-inline-start: var(--lowdit-space-3);
+  inline-size: 3px;
+  background: var(--lowdit-color-accent);
+  transform-origin: top;
+}
+
 .lowdit-disclosure[open] > summary {
   border-radius: var(--lowdit-radius-md, 6px) var(--lowdit-radius-md, 6px) 0 0;
+}
+
+/* Ouverture : le panneau se déroule, le trait se trace, la flèche dépasse un peu et revient. Durée : 1,5 pas du rythme
+   (300 ms), car la page bouge avec lui. Un navigateur ancien dévoile le panneau sans animer la hauteur. */
+@media (prefers-reduced-motion: no-preference) {
+  .lowdit-disclosure > summary::before {
+    transition: transform calc(var(--lowdit-duration-ui) * 1.5) cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+
+  .lowdit-disclosure[open] > div {
+    animation: lowdit-volet-derouler calc(var(--lowdit-duration-ui) * 1.5) var(--lowdit-ease-out);
+  }
+
+  .lowdit-disclosure[open] > div::before {
+    animation: lowdit-volet-tracer calc(var(--lowdit-duration-ui) * 1.5) var(--lowdit-ease-out);
+  }
+
+  .lowdit-disclosure[open] > div > * {
+    animation: lowdit-volet-poser calc(var(--lowdit-duration-ui) * 1.5) var(--lowdit-ease-out);
+  }
+
+  /* Navigateur récent : la hauteur s'anime vraiment, à l'ouverture et à la fermeture ; la page suit sans sauter. */
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    .lowdit-disclosure {
+      interpolate-size: allow-keywords;
+    }
+
+    .lowdit-disclosure::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size calc(var(--lowdit-duration-ui) * 1.5) var(--lowdit-ease-out),
+        content-visibility calc(var(--lowdit-duration-ui) * 1.5) allow-discrete;
+    }
+
+    .lowdit-disclosure[open]::details-content {
+      block-size: auto;
+    }
+
+    .lowdit-disclosure[open] > div {
+      animation: none;
+    }
+  }
+
+  @keyframes lowdit-volet-derouler {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes lowdit-volet-tracer {
+    from { transform: scaleY(0); }
+  }
+
+  @keyframes lowdit-volet-poser {
+    from { opacity: 0; transform: translateY(-12px); }
+  }
 }
