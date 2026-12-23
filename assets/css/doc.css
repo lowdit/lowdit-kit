@@ -20,14 +20,23 @@
   font-weight: 700;
 }
 
+/* Le titre s'aligne sur le texte des liens, décalé par leur marge intérieure. */
+.lowdit-doc__nav .lowdit-doc__label {
+  padding-inline: var(--lowdit-space-2);
+}
+
 .lowdit-doc :is([aria-current="page"], [aria-current="true"]) {
   font-weight: 700;
 }
 
 /* Navigation de la doc : mêmes états que le menu principal (traitement pilule, maquette menu-etats,
    choix de l'humain 2026-12-18) ; la page courante est une pilule pleine, les ancêtres en graisse. */
+/* Zone cliquable : toute la largeur de la colonne, 44 px de haut au moins. */
 .lowdit-doc__nav a {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: var(--lowdit-space-1) var(--lowdit-space-2);
   color: inherit;
   text-decoration: none;
   border-radius: var(--lowdit-radius-sm, 4px);
@@ -44,6 +53,15 @@
   .lowdit-doc__nav a:is(:hover, :focus-visible) {
     background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
   }
+  .lowdit-doc__nav a:active {
+    background: color-mix(in srgb, var(--lowdit-color-text) 14%, transparent);
+  }
+}
+
+/* Appui : fond plus marqué (ci-dessus) et soulignement épaissi. */
+.lowdit-doc__nav a:active {
+  color: var(--lowdit-color-text);
+  text-decoration-thickness: 3px;
 }
 
 .lowdit-doc__nav a:focus-visible {
