@@ -74,7 +74,7 @@ roles:
   text-muted: "#4a5c75"
   text-subtle: "neutral-700"
   link: "night"
-  link-hover: "repogo-700"
+  link-hover: "turquoise-900"
   accent: "violet"
   brand: "turquoise"
   action: "sage-800"
