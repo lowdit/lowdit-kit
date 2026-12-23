@@ -24,7 +24,6 @@
   border: solid transparent;
   border-width: var(--lowdit-button-border-width, 2px);
   border-radius: var(--lowdit-button-radius, var(--lowdit-radius-md));
-  transition: var(--lowdit-transition-control);
 }
 
 @supports (text-box-trim: trim-both) {
@@ -34,79 +33,59 @@
   }
 }
 
+/* Remplissage (choix de l'humain, 2026-12-23) : au survol, l'encre entre par la gauche ; elle repart par la droite.
+   Au repos, elle est là, de largeur nulle. Le texte garde sa couleur et reste lisible sur le fond comme sur l'encre,
+   donc à chaque instant du passage : encre foncée sous un texte clair, pâle sous un texte foncé. */
 .lowdit-btn--primary {
-  background: var(--lowdit-button-bg, var(--lowdit-color-action));
+  --lowdit-button-encre: var(--lowdit-color-text);
+  --lowdit-button-fond: var(--lowdit-button-bg, var(--lowdit-color-action));
   color: var(--lowdit-button-fg, var(--lowdit-color-action-foreground));
   /* Bouton arrondi : la couleur d'action passe par le fond, la bordure reste neutre (css.bordure-arrondie). */
   border-color: var(--lowdit-button-border, transparent);
 }
 
 .lowdit-btn--ghost {
+  --lowdit-button-encre: var(--lowdit-color-line);
+  --lowdit-button-fond: var(--lowdit-button-bg, var(--lowdit-color-surface));
   border-color: var(--lowdit-button-border, var(--lowdit-color-line-control));
   color: var(--lowdit-button-fg, var(--lowdit-color-text));
-  background: var(--lowdit-button-bg, var(--lowdit-color-surface));
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-btn--ghost {
+    --lowdit-button-encre: color-mix(in srgb, var(--lowdit-color-action) 30%, var(--lowdit-color-surface));
+  }
+}
+
+:is(.lowdit-btn--primary, .lowdit-btn--ghost) {
+  background: linear-gradient(var(--lowdit-button-encre), var(--lowdit-button-encre)) 100% 0 / 0 100% no-repeat border-box var(--lowdit-button-fond);
 }
 
 /* --- Survol (pointeur fin uniquement) ----------------------------------- */
 
 @media (hover: hover) and (pointer: fine) {
-  .lowdit-btn--primary:not(:disabled, [aria-disabled="true"]):hover {
-    background: var(--lowdit-color-surface);
-    color: var(--lowdit-color-action);
-    border-color: var(--lowdit-color-action);
-    box-shadow: inset 0 0 0 1px var(--lowdit-color-action);
+  :is(.lowdit-btn--primary, .lowdit-btn--ghost):not(:disabled, [aria-disabled="true"]):hover {
+    background: linear-gradient(var(--lowdit-button-encre), var(--lowdit-button-encre)) 0 0 / 100% 100% no-repeat border-box var(--lowdit-button-fond);
   }
 
   .lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):hover {
     border-color: var(--lowdit-color-action);
-    background: var(--lowdit-color-line);
-    color: var(--lowdit-color-text);
-    box-shadow: 0 0 0 1px var(--lowdit-color-action);
-  }
-
-  @supports (color: color-mix(in srgb, red, blue)) {
-    .lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):hover {
-      background: color-mix(in srgb, var(--lowdit-color-action) 14%, var(--lowdit-color-surface));
-    }
-  }
-}
-
-/* Le grossissement n'est posé que si le mouvement est permis : pas de reset à battre. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .lowdit-btn:not(:disabled, [aria-disabled="true"]):hover {
-    transform: scale(1.03);
   }
 }
 
 /* --- Appui -------------------------------------------------------------- */
 
-.lowdit-btn--primary:not(:disabled, [aria-disabled="true"]):active {
-  background: var(--lowdit-color-action-hover);
-  color: var(--lowdit-color-action-foreground);
-  border-color: var(--lowdit-color-text);
-  box-shadow: none;
-}
-
-@supports (color: color-mix(in srgb, red, blue)) {
-  .lowdit-btn--primary:not(:disabled, [aria-disabled="true"]):active {
-    background: color-mix(in srgb, var(--lowdit-color-action) 88%, var(--lowdit-color-text));
-  }
-}
-
-.lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):active {
-  background: var(--lowdit-color-line);
-  box-shadow: none;
-}
-
-@supports (color: color-mix(in srgb, red, blue)) {
-  .lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):active {
-    background: color-mix(in srgb, var(--lowdit-color-text) 10%, var(--lowdit-color-surface));
-  }
+:is(.lowdit-btn--primary, .lowdit-btn--ghost):not(:disabled, [aria-disabled="true"]):active {
+  background: linear-gradient(var(--lowdit-button-encre), var(--lowdit-button-encre)) 0 0 / 100% 100% no-repeat border-box var(--lowdit-button-fond);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .lowdit-btn {
+    transition: var(--lowdit-transition-control), background-size calc(var(--lowdit-duration-ui) * 1.2) var(--lowdit-ease-out);
+  }
+
   .lowdit-btn:active:not(:disabled, [aria-disabled="true"]) {
-    transform: translateY(1px);
+    transform: scale(0.96);
   }
 }
 
