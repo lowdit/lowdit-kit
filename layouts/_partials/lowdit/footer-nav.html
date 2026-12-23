@@ -11,7 +11,7 @@
     {{- range . -}}
     {{- $url := .URL | relLangURL -}}
     {{- $current := partial "lowdit/aria-current.html" (dict "courant" $.RelPermalink "cible" $url "menu" ($.IsMenuCurrent "footer" .)) }}
-    <li><a href="{{ $url }}"{{ with $current }} aria-current="{{ . }}"{{ end }}>{{ .Name }}</a></li>
+    <li><a href="{{ $url }}"{{ with $current }} aria-current="{{ . }}"{{ end }} data-libelle="{{ .Name }}">{{ .Name }}</a></li>
     {{- end }}
   </ul>
 </nav>
