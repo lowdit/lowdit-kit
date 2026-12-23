@@ -18,10 +18,18 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--lowdit-color-background) 88%, var(--lowdit-color-surface));
-  border-bottom: 1px solid color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--lowdit-color-surface) 60%, transparent);
+  background: var(--lowdit-color-background);
+  border-bottom: 1px solid var(--lowdit-color-line);
+  box-shadow: 0 1px 0 var(--lowdit-color-surface);
   padding-block: var(--lowdit-space-3);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-header {
+    background: color-mix(in srgb, var(--lowdit-color-background) 88%, var(--lowdit-color-surface));
+    border-bottom: 1px solid color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--lowdit-color-surface) 60%, transparent);
+  }
 }
 
 @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
@@ -152,13 +160,20 @@
   padding: var(--lowdit-space-1);
   border-radius: var(--lowdit-radius-md, 8px);
   background: var(--lowdit-color-surface);
-  border: 1px solid color-mix(in srgb, var(--lowdit-color-text) 12%, transparent);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--lowdit-color-surface) 80%, transparent),
-    0 0.35rem 1rem color-mix(in srgb, var(--lowdit-color-brand) 18%, transparent);
+  border: 1px solid var(--lowdit-color-line);
+  box-shadow: 0 0 0 1px var(--lowdit-color-surface), 0 0.35rem 1rem var(--lowdit-color-line);
   object-fit: contain;
   vertical-align: middle;
   flex: none;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-logo__mark {
+    border: 1px solid color-mix(in srgb, var(--lowdit-color-text) 12%, transparent);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--lowdit-color-surface) 80%, transparent),
+      0 0.35rem 1rem color-mix(in srgb, var(--lowdit-color-brand) 18%, transparent);
+  }
 }
 
 /* Titre du site (texte issu du partial lowdit/logo.html) :
@@ -199,7 +214,7 @@
 }
 
 /* Largeur par vue : voir css/views/*.css (priorité sur cette coque) */
-body:is([class^="model-"], [class*=" model-"]) .lowdit-main {
+:where(body:is([class^="model-"], [class*=" model-"])) .lowdit-main {
   max-width: var(--lowdit-main-max, var(--lowdit-width-large));
 }
 

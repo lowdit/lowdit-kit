@@ -1,0 +1,11 @@
+{{- /* Valeur d'aria-current d'un lien de navigation, la même dans le menu principal, le menu de pied et la navigation de doc
+       (décision de l'humain du 2026-12-22, « séparer les deux ») : « page » pour l'adresse exacte de la page affichée ; « true »
+       pour une rubrique ancêtre (la page affichée est plus bas dans son arborescence) ; rien sinon. Le style de `true` ne repose
+       pas sur la couleur seule (navigation.css, doc.css).
+       Arguments (dict) : courant (RelPermalink de la page affichée), cible (adresse du lien), menu (facultatif, booléen : le menu
+       du site déclare déjà ce lien comme la page courante, IsMenuCurrent). Renvoie « page », « true » ou la chaîne vide. */ -}}
+{{- $cible := strings.TrimSuffix "/" .cible -}}
+{{- $courant := strings.TrimSuffix "/" .courant -}}
+{{- $r := "" -}}
+{{- if or .menu (eq $courant $cible) }}{{ $r = "page" }}{{ else if and $cible (hasPrefix $courant (printf "%s/" $cible)) }}{{ $r = "true" }}{{ end -}}
+{{- return $r -}}

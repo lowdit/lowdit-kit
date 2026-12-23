@@ -20,7 +20,7 @@
       <p>Pour le designer : le composant en situation d'abord, puis quand l'utiliser.</p>
       <h3 id="variantes">En situation</h3>
 
-      {{ partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h3") }}
+      {{ partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h4") }}
       <h3 id="quand">Quand l'utiliser</h3>
       <div class="stack" data-space="1">
         <div>
@@ -38,7 +38,7 @@
     <section aria-labelledby="integrer">
       <h2 id="integrer">Intégrer</h2>
       <p>Pour l'intégrateur : le composant dans un cadre à la largeur de votre choix (Bureau, Tablette, Téléphone), puis le HTML qu'il produit.</p>
-      {{- $html := partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h3") }}
+      {{- $html := partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h4") }}
       {{ partial "components/apercu.html" (dict "src" $apercu.RelPermalink "titre" $c.nom "id" (printf "largeur-%s" $c.ancre) "code" $html) }}
       <h3 id="accessibilite">Accessibilité</h3>
       <div data-defile tabindex="0" role="region" aria-labelledby="accessibilite">
@@ -84,7 +84,7 @@
     <section aria-labelledby="ia">
       <h2 id="ia">Donner à l'IA</h2>
       <p>Pour une IA : le texte à lui donner tel quel. Il dit quoi lire, quoi copier et quel contrôle dit oui ou non.</p>
-      {{- $classe := index (findRE `class="(lowdit-[a-z0-9_-]+)` (partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h3")) 1) 0 | strings.TrimPrefix `class="` }}
+      {{- $classe := index (findRE `class="(lowdit-[a-z0-9_-]+)` (partial "lowdit/demonstration.html" (dict "composant" $c "heading" "h4")) 1) 0 | strings.TrimPrefix `class="` }}
       <div data-defile tabindex="0" role="region" aria-label="Texte à donner à l'IA">
 <pre><code>Tâche : poser le composant « {{ $c.nom }} » dans une page d'un site Lowdit.
 Lis d'abord : AGENTS.md (racine), lowdit-kit/data/lowdit/regles.yaml, lowdit-kit/data/lowdit/composants.yaml (entrée « {{ $c.ancre }} »).

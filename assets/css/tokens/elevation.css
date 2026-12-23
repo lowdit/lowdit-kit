@@ -1,11 +1,27 @@
+/* Repli : la couleur de trait, opaque. Le mélange, plus fin, seulement là où il est compris
+   (css.repli-cinq-niveaux, niveau variable). */
 :root {
-  --lowdit-shadow-sm: 0 1px 2px color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
+  --lowdit-shadow-sm: 0 1px 2px var(--lowdit-color-line);
   --lowdit-shadow-card:
-    0 1px 2px color-mix(in srgb, var(--lowdit-color-text) 6%, transparent),
-    0 10px 30px color-mix(in srgb, var(--lowdit-color-text) 6%, transparent);
-  --lowdit-shadow-md: 0 0.35rem 1.25rem color-mix(in srgb, var(--lowdit-color-text) 12%, transparent);
-  --lowdit-shadow-lg: 0 1rem 2.5rem color-mix(in srgb, var(--lowdit-color-text) 16%, transparent);
-  --lowdit-shadow-glow: 0 0 0 1px color-mix(in srgb, var(--lowdit-color-accent) 25%, transparent),
-    0 0.5rem 2rem color-mix(in srgb, var(--lowdit-color-accent) 18%, transparent);
-  --lowdit-shadow-signature: 0 1.25rem 3rem color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
+    0 1px 2px var(--lowdit-color-line),
+    0 10px 30px var(--lowdit-color-line);
+  --lowdit-shadow-md: 0 0.35rem 1.25rem var(--lowdit-color-line);
+  --lowdit-shadow-lg: 0 1rem 2.5rem var(--lowdit-color-line);
+  --lowdit-shadow-glow: 0 0 0 1px var(--lowdit-color-line),
+    0 0.5rem 2rem var(--lowdit-color-line);
+  --lowdit-shadow-signature: 0 1.25rem 3rem var(--lowdit-color-line);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --lowdit-shadow-sm: 0 1px 2px color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
+    --lowdit-shadow-card:
+      0 1px 2px color-mix(in srgb, var(--lowdit-color-text) 6%, transparent),
+      0 10px 30px color-mix(in srgb, var(--lowdit-color-text) 6%, transparent);
+    --lowdit-shadow-md: 0 0.35rem 1.25rem color-mix(in srgb, var(--lowdit-color-text) 12%, transparent);
+    --lowdit-shadow-lg: 0 1rem 2.5rem color-mix(in srgb, var(--lowdit-color-text) 16%, transparent);
+    --lowdit-shadow-glow: 0 0 0 1px color-mix(in srgb, var(--lowdit-color-accent) 25%, transparent),
+      0 0.5rem 2rem color-mix(in srgb, var(--lowdit-color-accent) 18%, transparent);
+    --lowdit-shadow-signature: 0 1.25rem 3rem color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
+  }
 }

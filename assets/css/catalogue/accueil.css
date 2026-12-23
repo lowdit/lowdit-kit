@@ -69,12 +69,27 @@
   color: var(--lowdit-color-text-muted);
 }
 
-/* Spécimens : de vraies pièces, inertes, posées sur un plateau. */
-[data-specimen] { margin: 0; }
+/* Spécimens : de vraies pièces, inertes, posées sur un plateau.
+   Un spécimen est un <p> : la base lui donne `overflow-wrap: anywhere`, qui ramène sa largeur minimale à une lettre. Dans un plateau étroit
+   (carte de 310 px, deux marges de 58 px), le flex ou la grille l'écrasait alors à une lettre par ligne. Les mots restent entiers ici ;
+   ce qui ne tient pas passe à la ligne entre les mots (Éléments) ou occupe toute la place offerte (Compositions). */
+[data-specimen] {
+  margin: 0;
+  overflow-wrap: normal;
+}
+
+/* La carte a déjà sa marge (space-5) : le plateau garde la sienne, mais jamais plus de 12 % de la largeur de la carte (un pourcentage de
+   marge se mesure sur la largeur du bloc parent), sinon une carte de 310 px laisse 75 px au spécimen. Dans une carte large, la marge
+   reste space-5 : le rendu ne change pas. */
+.lowdit-accueil__entrees .plateau {
+  padding: min(var(--lowdit-space-5), 12%);
+}
 
 [data-specimen="elements"] {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--lowdit-space-4);
   font-size: var(--lowdit-type-sm);
   color: var(--lowdit-color-text-muted);
@@ -89,6 +104,13 @@
   color: var(--lowdit-color-text);
 }
 
+/* Le texte part de son mot le plus long et grandit jusqu'à une ligne par terme : il reste à côté de « Aa » tant qu'il tient,
+   et les titres des trois cartes restent alignés. */
+[data-specimen="elements"] > :last-child {
+  flex: 1 1 min-content;
+  max-inline-size: max-content;
+}
+
 [data-specimen="composants"] {
   display: grid;
   gap: var(--lowdit-space-3);
@@ -98,14 +120,16 @@
 [data-specimen="compositions"] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  inline-size: min(100%, calc(var(--lowdit-space-unit) * 56));
-  gap: var(--lowdit-space-4);
+  justify-self: stretch;
+  max-inline-size: calc(var(--lowdit-space-unit) * 56);
+  gap: min(var(--lowdit-space-4), 12%);
   align-items: end;
 }
 
 [data-forme] {
   display: grid;
-  gap: var(--lowdit-space-1);
+  /* Pourcentage en largeur seulement : en hauteur, il se calcule après la mise en page et fait déborder la pile vers le bas. */
+  gap: var(--lowdit-space-1) min(var(--lowdit-space-1), 16%);
 }
 
 [data-forme] > i {

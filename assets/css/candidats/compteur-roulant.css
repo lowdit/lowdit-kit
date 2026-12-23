@@ -36,8 +36,7 @@
 
    À valider avant promotion : nom du composant, place (un composant
    `lowdit-compteur` ? une composition ?), écriture de la valeur lisible
-   par le gabarit (aujourd'hui à la charge de l'appelant), et relevé des
-   supports `round()`/`mod()` sur les cibles navigateurs de l'univers.
+   par le gabarit (aujourd'hui à la charge de l'appelant).
    ============================================================================ */
 
 /* La variable doit être enregistrée pour que le navigateur sache
@@ -64,46 +63,68 @@
   }
 }
 
-/* La rangée des chiffres : c'est un décor, la valeur est lue plus haut. */
-.lowdit-compteur__chiffres {
-  display: inline-flex;
-  gap: 0;
+/* Le décor a besoin de round(), mod() et lh. Sans eux (cible de l'univers : Chrome 96, Firefox 95,
+   Safari 15.2), il s'efface et la valeur lisible se montre : même nombre, sans roulement
+   (css.repli-cinq-niveaux, niveau bloc). */
+@supports not (translate: 0 calc(mod(1, 1) * -1lh)) {
+  .lowdit-compteur__chiffres,
+  .candidat-compteur-demo__legende {
+    display: none;
+  }
+
+  .lowdit-compteur > .visually-hidden {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
 }
 
-.lowdit-compteur__chiffre,
-.lowdit-compteur__separateur {
-  /* Une position disparaît tant que la valeur ne l'atteint pas. Le max()
-     garde l'unité visible quand la valeur vaut 0. */
-  --lowdit-compteur-atteint: max(var(--lowdit-compteur-valeur), 1) - var(--lowdit-compteur-place) + 1;
-  --lowdit-compteur-visible: clamp(0, var(--lowdit-compteur-atteint), 1);
-  max-inline-size: calc(var(--lowdit-compteur-visible) * 1ch);
-  opacity: var(--lowdit-compteur-visible);
+@supports (translate: 0 calc(mod(1, 1) * -1lh)) {
+  /* La rangée des chiffres : c'est un décor, la valeur est lue plus haut. */
+  .lowdit-compteur__chiffres {
+    display: inline-flex;
+    gap: 0;
+  }
+
+  .lowdit-compteur__chiffre,
+  .lowdit-compteur__separateur {
+    /* Une position disparaît tant que la valeur ne l'atteint pas. Le max()
+       garde l'unité visible quand la valeur vaut 0. */
+    --lowdit-compteur-atteint: max(var(--lowdit-compteur-valeur), 1) - var(--lowdit-compteur-place) + 1;
+    --lowdit-compteur-visible: clamp(0, var(--lowdit-compteur-atteint), 1);
+    max-inline-size: calc(var(--lowdit-compteur-visible) * 1ch);
+    opacity: var(--lowdit-compteur-visible);
+  }
+
+  .lowdit-compteur__chiffre {
+    display: inline-flex;
+    block-size: 1lh;
+    overflow: clip;
+  }
+
+  .lowdit-compteur__chiffre::before {
+    content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0";
+    /* Second rideau : un texte alternatif vide retire la colonne de l'arbre,
+       même si le conteneur venait à ne plus être masqué. */
+    content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0" / "";
+    white-space: pre;
+    --lowdit-compteur-colonne: round(down, var(--lowdit-compteur-valeur) / var(--lowdit-compteur-place));
+    --lowdit-compteur-reste: mod(var(--lowdit-compteur-valeur), var(--lowdit-compteur-place));
+    --lowdit-compteur-retenue: max(0, var(--lowdit-compteur-reste) - var(--lowdit-compteur-place) + 1);
+    --lowdit-compteur-lignes: calc(mod(var(--lowdit-compteur-colonne), 10) + var(--lowdit-compteur-retenue));
+    translate: 0 calc(var(--lowdit-compteur-lignes) * -1lh);
+  }
+
+  .lowdit-compteur__separateur {
+    display: inline-flex;
+    block-size: 1lh;
+    overflow: clip;
+  }
 }
 
-.lowdit-compteur__chiffre {
-  display: inline-flex;
-  block-size: 1lh;
-  overflow: clip;
-}
-
-.lowdit-compteur__chiffre::before {
-  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0";
-  /* Second rideau : un texte alternatif vide retire la colonne de l'arbre,
-     même si le conteneur venait à ne plus être masqué. */
-  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0" / "";
-  white-space: pre;
-  --lowdit-compteur-colonne: round(down, var(--lowdit-compteur-valeur) / var(--lowdit-compteur-place));
-  --lowdit-compteur-reste: mod(var(--lowdit-compteur-valeur), var(--lowdit-compteur-place));
-  --lowdit-compteur-retenue: max(0, var(--lowdit-compteur-reste) - var(--lowdit-compteur-place) + 1);
-  --lowdit-compteur-lignes: calc(mod(var(--lowdit-compteur-colonne), 10) + var(--lowdit-compteur-retenue));
-  translate: 0 calc(var(--lowdit-compteur-lignes) * -1lh);
-}
-
-.lowdit-compteur__separateur {
-  display: inline-flex;
-  block-size: 1lh;
-  overflow: clip;
-}
 /* ---------------------------------------------------------------------------
    Démonstration (cette page seulement) : la valeur vient du HTML, le script
    ne fait que la poser, comme le ferait une application.

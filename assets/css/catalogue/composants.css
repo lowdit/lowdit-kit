@@ -27,7 +27,9 @@
   align-content: start;
 }
 
-.lowdit-composants__texte > * { margin: 0; }
+/* Classe doublée : pèse plus que la prose (`:is(.lowdit-body…) pre`), qui la battait à tort une fois
+   les couches aplaties (D2) ; avant, la couche `modeles` suffisait. */
+.lowdit-composants__texte.lowdit-composants__texte > * { margin: 0; }
 
 .lowdit-composants__appel h2 { font-size: var(--lowdit-type-lg); }
 

@@ -21,8 +21,10 @@ export const PROPS = [
   'border-left-width', 'border-radius', 'min-height', 'text-align',
 ]
 
-const COLLECT = `(() => {
-  const props = ${JSON.stringify(PROPS)}
+/** Expression qui relève, pour chaque élément visible de <body>, les propriétés `props` (défaut : PROPS).
+ *  `racines` : relève aussi <html> et <body> (clés « html », « body ») ; le banc de base les laisse de côté. */
+export const collecter = (props = PROPS, racines = false) => `(() => {
+  const props = ${JSON.stringify(props)}
   const key = (el) => {
     const parts = []
     for (let n = el; n && n !== document.body; n = n.parentElement) {
@@ -32,22 +34,25 @@ const COLLECT = `(() => {
     return parts.join('>')
   }
   const out = {}
-  for (const el of document.body.querySelectorAll('*')) {
+  const els = [...document.body.querySelectorAll('*')]
+  if (${racines}) els.unshift(document.documentElement, document.body)
+  for (const el of els) {
     if (['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT'].includes(el.tagName)) continue
     if (!el.checkVisibility()) continue // non rendu : dialog fermé, display:none hérité
     const cs = getComputedStyle(el)
     const sig = el.tagName.toLowerCase() + [...el.classList].map((c) => '.' + c).join('')
     const v = {}
     for (const p of props) v[p] = cs.getPropertyValue(p)
-    out[key(el)] = { sig, v }
+    out[el === document.body ? 'body' : el === document.documentElement ? 'html' : key(el)] = { sig, v }
   }
   return out
 })()`
+const COLLECT = collecter()
 
 // Attend que la page se stabilise : un script différé (pedago.js, reveal.js…) peut encore
 // poser des classes ou déplacer `main` après l'événement load. Signature relevée toutes les
 // 60 ms ; trois relevés identiques de suite, au plus 2 s (sinon on relève quand même).
-const SETTLE = `(async () => {
+export const SETTLE = `(async () => {
   const sig = () => {
     const m = document.querySelector('main')?.getBoundingClientRect()
     return [document.documentElement.className, document.body.className, document.documentElement.scrollHeight,
@@ -90,16 +95,21 @@ export async function snapshot(base, pages, { widths = [390, 1280], browser, war
   return snap
 }
 
-/** Écarts groupés par signature et propriété : { rows: [[groupe, {n, view}]], structural }. */
-export function diffSnapshots(a, b, { rename } = {}) {
+/** Écarts groupés par signature et propriété : { rows: [[groupe, {n, view}]], structural }.
+ *  `presence` (relevés d'états) : un élément visible d'un seul côté est un écart (propriété « présence »), pas une différence de DOM :
+ *  le DOM est le même, c'est le CSS qui montre ou cache. */
+export function diffSnapshots(a, b, { rename, presence = false } = {}) {
   const [from, to] = rename ? rename.split('=') : [null, null]
   const sigOf = (s) => (from ? [...new Set(s.split(from).join(to).split('.'))].join('.') : s)
   const groups = new Map()
   let structural = 0
-  for (const view of Object.keys(a)) {
+  for (const view of new Set([...Object.keys(a), ...(presence ? Object.keys(b) : [])])) {
     const A = a[view] ?? {}
     const B = b[view] ?? {}
+    const ajoute = (g) => { const e = groups.get(g) ?? { n: 0, view }; e.n++; groups.set(g, e) }
+    if (presence) for (const k of Object.keys(B)) if (!A[k]) ajoute(`${B[k].sig} · présence : absent → visible`)
     for (const k of Object.keys(A)) {
+      if (presence && !B[k]) { ajoute(`${A[k].sig} · présence : visible → absent`); continue }
       if (!B[k] || sigOf(B[k].sig) !== sigOf(A[k].sig)) { structural++; continue }
       for (const p of Object.keys(A[k].v)) {
         if (A[k].v[p] === B[k].v[p]) continue

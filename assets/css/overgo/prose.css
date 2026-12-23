@@ -105,7 +105,10 @@ a {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.lowdit-body, .lowdit-intro, .doc-body) a:not([class]):hover {
+  /* Même poids que la règle de base juste au-dessus (`a:where(:not([class]))`, une classe et un élément) : la règle de la carte
+     (components/card.css) et celle d'un site (`.lowdit-intro a`) l'emportent sur le survol, comme avant l'aplatissement des
+     couches (D2) où `base` passait après `composants` et `site`. */
+  :where(.lowdit-body, .lowdit-intro, .doc-body) a:where(:not([class])):hover {
     color: var(--lowdit-color-link-hover);
     text-decoration-thickness: 0.12em;
     text-underline-offset: 0.23em;
@@ -172,8 +175,14 @@ a {
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) table:where(:not([class])) thead th {
-  background: color-mix(in srgb, var(--lowdit-color-text) 5%, transparent);
+  background: var(--lowdit-color-line);
   font-weight: 700;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  :is(.lowdit-body, .lowdit-intro, .doc-body) table:where(:not([class])) thead th {
+    background: color-mix(in srgb, var(--lowdit-color-text) 5%, transparent);
+  }
 }
 
 /* Légende de tableau : le HTML natif porte le caption, pas une classe. */
@@ -196,9 +205,15 @@ a {
 :is(.lowdit-body, .lowdit-intro, .doc-body) :not(pre) > code:where(:not([class])) {
   font-family: var(--lowdit-font-mono);
   font-size: 0.9em;
-  background: color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
+  background: var(--lowdit-color-line);
   padding: 0.12em 0.4em;
   border-radius: var(--lowdit-radius-sm);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  :is(.lowdit-body, .lowdit-intro, .doc-body) :not(pre) > code:where(:not([class])) {
+    background: color-mix(in srgb, var(--lowdit-color-text) 8%, transparent);
+  }
 }
 
 /* Bloc de code : `pre` nu, ou `pre` Chroma logé dans le cadre `.highlight`. */
@@ -212,7 +227,14 @@ a {
   overflow-x: auto;
   border: 1px solid var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-md, 0.5rem);
-  background: color-mix(in srgb, var(--lowdit-color-text) 5%, transparent);
+  background: var(--lowdit-color-line);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  :is(.lowdit-body, .lowdit-intro, .doc-body) pre:where(:not([class])),
+  :is(.lowdit-body, .lowdit-intro, .doc-body) .highlight pre {
+    background: color-mix(in srgb, var(--lowdit-color-text) 5%, transparent);
+  }
 }
 
 :is(.lowdit-body, .lowdit-intro, .doc-body) .highlight {

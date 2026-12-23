@@ -63,6 +63,7 @@
      la première ligne du titre, même quand il passe sur plusieurs lignes. */
   display: inline-flex;
   align-items: center;
+  block-size: calc(var(--lowdit-line-body, 1.55) * 1em); /* repli : navigateurs sans lh */
   block-size: 1lh;
   color: var(--lowdit-color-link);
   transition: var(--lowdit-transition-disclosure-icon, transform 150ms ease);

@@ -15,14 +15,19 @@
 
 /* Survol et focus : changement de couleur ET soulignement, plus un fond léger (RGAA 10.7 ; la couleur
    seule ne suffit pas). Traitement « pilule » décidé par l'humain (2026-12-18, maquette menu-etats). */
-.lowdit-nav a:hover:not([aria-current="page"]):not([aria-current="location"]),
-.lowdit-nav a:focus-visible:not([aria-current="page"]):not([aria-current="location"]) {
+.lowdit-nav a:is(:hover, :focus-visible):not([aria-current="page"]):not([aria-current="location"]) {
   color: var(--lowdit-color-link-hover);
   text-decoration: underline;
   text-decoration-thickness: 0.12em;
   text-underline-offset: 0.2em;
-  background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+  background: var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-sm, 4px);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-nav a:is(:hover, :focus-visible):not([aria-current="page"]):not([aria-current="location"]) {
+    background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+  }
 }
 
 .lowdit-nav a:focus-visible {
@@ -37,11 +42,24 @@
 .lowdit-nav a[aria-current="page"] {
   color: var(--lowdit-color-background);
   background: var(--lowdit-color-text);
-  font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
   border-radius: var(--lowdit-radius-sm, 4px);
+}
+
+/* Rubrique courante (aria-current="true" : la page affichée est plus bas dans cette rubrique) : graisse et soulignement,
+   sans la pilule pleine de la page exacte. Deux signes, pas seulement la couleur (décision de l'humain, 2026-12-22). */
+.lowdit-nav a[aria-current="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* La graisse de la page courante pèse comme `.lowdit-nav a` (:where) : la feuille d'un site qui règle
+   la graisse des liens du menu l'emporte, comme avant l'aplatissement des couches (D2). */
+.lowdit-nav a:where([aria-current="page"], [aria-current="true"]) {
+  font-weight: 700;
 }
 
 /* Menu replié sur petit écran (≤ 48rem). L'affichage ou le masquage de la navigation est dans lowdit-shell.css
@@ -57,9 +75,6 @@
   }
 }
 @media (max-width: 48rem) {
-  .lowdit-header.has-nav-toggle {
-    position: relative;
-  }
   .lowdit-header.has-nav-toggle .nav-toggle {
     display: inline-flex;
     align-items: center;
@@ -98,12 +113,13 @@
     background: var(--lowdit-color-surface);
     border-block-end: 1px solid var(--lowdit-color-line-control);
   }
+  /* Les entrées gardent `align-items: center` (liste) et `display: inline-flex` (lien) de lowdit-shell.css, comme
+     avant l'aplatissement des couches (D2) : la couche `patterns` battait ici `composants`, et les déclarations
+     `align-items: stretch` et `display: block` qui étaient écrites ici ne s'appliquaient jamais. */
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav__list {
     flex-direction: column;
-    align-items: stretch;
   }
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav a {
-    display: block;
     padding: var(--lowdit-space-2) var(--lowdit-space-1);
   }
 }
@@ -136,13 +152,18 @@
 
 /* Mêmes états que le menu principal (traitement pilule, 2026-12-18) : couleur et soulignement au
    survol et au focus clavier, hors page courante ; contour du kit au focus. */
-.lowdit-nav-secondaire a:hover:not([aria-current="page"]),
-.lowdit-nav-secondaire a:focus-visible:not([aria-current="page"]) {
+.lowdit-nav-secondaire a:is(:hover, :focus-visible):not([aria-current="page"]) {
   color: var(--lowdit-color-link-hover);
   text-decoration: underline;
   text-underline-offset: 0.2em;
-  background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+  background: var(--lowdit-color-line);
   border-radius: var(--lowdit-radius-sm, 4px);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-nav-secondaire a:is(:hover, :focus-visible):not([aria-current="page"]) {
+    background: color-mix(in srgb, var(--lowdit-color-text) 7%, transparent);
+  }
 }
 
 .lowdit-nav-secondaire a:focus-visible {
@@ -150,7 +171,7 @@
   outline-offset: 3px;
 }
 
-.lowdit-nav-secondaire a[aria-current="page"] {
+.lowdit-nav-secondaire a:is([aria-current="page"], [aria-current="true"]) {
   color: var(--lowdit-color-link);
   font-weight: 700;
   text-decoration: underline;

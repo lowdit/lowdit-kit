@@ -10,7 +10,7 @@
   (lowdit/feuilles-liens).
   dict "page" . "which" "base"|"page"|"feuilles"
 */ -}}
-{{- $sheets := partial "lowdit/css-sheets.html" (dict "which" .which "page" .page "order" (eq .which "base") "bundle" true) -}}
+{{- $sheets := partial "lowdit/css-sheets.html" (dict "which" .which "page" .page "bundle" true) -}}
 {{- with $sheets -}}
   {{- if eq $.which "feuilles" -}}
     {{- $r := false -}}

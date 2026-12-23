@@ -59,9 +59,15 @@
 
   .lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):hover {
     border-color: var(--lowdit-color-action);
-    background: color-mix(in srgb, var(--lowdit-color-action) 14%, var(--lowdit-color-surface));
+    background: var(--lowdit-color-line);
     color: var(--lowdit-color-text);
     box-shadow: 0 0 0 1px var(--lowdit-color-action);
+  }
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):hover {
+      background: color-mix(in srgb, var(--lowdit-color-action) 14%, var(--lowdit-color-surface));
+    }
   }
 }
 
@@ -75,15 +81,27 @@
 /* --- Appui -------------------------------------------------------------- */
 
 .lowdit-btn--primary:not(:disabled, [aria-disabled="true"]):active {
-  background: color-mix(in srgb, var(--lowdit-color-action) 88%, var(--lowdit-color-text));
+  background: var(--lowdit-color-action-hover);
   color: var(--lowdit-color-action-foreground);
   border-color: var(--lowdit-color-text);
   box-shadow: none;
 }
 
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-btn--primary:not(:disabled, [aria-disabled="true"]):active {
+    background: color-mix(in srgb, var(--lowdit-color-action) 88%, var(--lowdit-color-text));
+  }
+}
+
 .lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):active {
-  background: color-mix(in srgb, var(--lowdit-color-text) 10%, var(--lowdit-color-surface));
+  background: var(--lowdit-color-line);
   box-shadow: none;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .lowdit-btn--ghost:not(:disabled, [aria-disabled="true"]):active {
+    background: color-mix(in srgb, var(--lowdit-color-text) 10%, var(--lowdit-color-surface));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

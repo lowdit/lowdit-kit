@@ -244,8 +244,14 @@ samp {
 
 strong, b { font-weight: 700; }
 mark {
-  background: color-mix(in srgb, var(--lowdit-color-accent) 18%, transparent);
+  background: var(--lowdit-color-line);
   color: inherit;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  mark {
+    background: color-mix(in srgb, var(--lowdit-color-accent) 18%, transparent);
+  }
 }
 
 abbr[title] {
