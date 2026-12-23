@@ -47,7 +47,7 @@
       <a class="lowdit-logo" href="{{ "" | relLangURL }}">{{ partial "lowdit/logo.html" . }}</a>
       {{- /* Menu replié sur petit écran : le bouton n'apparaît que si le script
              tourne (sans JS, la navigation reste visible). */}}
-      <button class="nav-toggle" type="button" hidden aria-expanded="false" aria-controls="main-nav" aria-label="{{ i18n "nav-menu" }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="nav-toggle" type="button" hidden aria-expanded="false" aria-controls="main-nav" aria-label="{{ i18n "nav-menu" }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
       {{ partial "lowdit/main-nav.html" . }}
       {{ partial "lowdit/region.html" (dict "name" "en-tete" "page" .) }}
     </div>

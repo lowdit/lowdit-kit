@@ -13,6 +13,32 @@
   );
 }
 
+/* Le soulignement monte vers le mot (choix de l'humain, 2026-12-23) : il existe au repos, transparent et plus bas ; le survol,
+   le focus et l'appui le colorent et le remontent. Écrit en propriétés séparées : Safari 15 ignore `text-decoration: underline
+   transparent`. En couleurs forcées, un trait transparent redevient visible : il est retiré au repos. */
+:is(.lowdit-nav, .lowdit-nav-secondaire) a:not([aria-current="page"], [aria-current="location"], [aria-current="true"]) {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.55em;
+}
+
+@media (forced-colors: active) {
+  :is(.lowdit-nav, .lowdit-nav-secondaire) a:not([aria-current="page"], [aria-current="location"], [aria-current="true"]) {
+    text-decoration-line: none;
+  }
+}
+
+:is(.lowdit-nav, .lowdit-nav-secondaire) a:is(:hover, :focus-visible, :active) {
+  text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.lowdit-nav, .lowdit-nav-secondaire) a:active:not([aria-current="page"], [aria-current="location"]) {
+    transform: translateY(1px);
+  }
+}
+
 /* Survol et focus : changement de couleur ET soulignement, plus un fond léger (RGAA 10.7 ; la couleur
    seule ne suffit pas). Traitement « pilule » décidé par l'humain (2026-12-18, maquette menu-etats). */
 .lowdit-nav a:is(:hover, :focus-visible):not([aria-current="page"]):not([aria-current="location"]) {
@@ -121,6 +147,21 @@
     stroke-linecap: round;
     fill: none;
   }
+  /* Trois barres au repos, une croix quand le menu est ouvert. `path + path` : un gabarit de site qui garde
+     l'ancienne icône (un seul tracé) n'est pas touché. */
+  .nav-toggle path {
+    transform-origin: 12px 12px;
+  }
+  .nav-toggle[aria-expanded="true"] path:first-child:not(:last-child) {
+    transform: rotate(45deg) translateY(5px);
+  }
+  .nav-toggle[aria-expanded="true"] path + path {
+    opacity: 0;
+  }
+  .nav-toggle[aria-expanded="true"] path + path + path {
+    opacity: 1;
+    transform: rotate(-45deg) translateY(-5px);
+  }
   .nav-toggle:focus-visible {
     outline: 2px solid var(--lowdit-color-focus);
     outline-offset: 2px;
@@ -149,6 +190,19 @@
   }
   .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav a {
     padding: var(--lowdit-space-2) var(--lowdit-space-1);
+  }
+}
+
+/* Le menu descend en apparaissant ; il se ferme tout de suite, sans faire attendre. */
+@media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .nav-toggle path {
+    transition: transform var(--lowdit-duration-ui) var(--lowdit-ease-out), opacity var(--lowdit-duration-micro) ease-out;
+  }
+  .lowdit-header.has-nav-toggle.is-nav-open .lowdit-nav {
+    animation: lowdit-menu-descendre var(--lowdit-duration-ui) var(--lowdit-ease-out);
+  }
+  @keyframes lowdit-menu-descendre {
+    from { opacity: 0; transform: translateY(-8px); }
   }
 }
 
@@ -181,6 +235,7 @@
   padding-inline: var(--lowdit-space-2);
   color: inherit;
   border-radius: var(--lowdit-radius-sm, 4px);
+  transition: var(--lowdit-transition-control);
 }
 
 /* Mêmes états que le menu principal (traitement pilule, 2026-12-18) : couleur et soulignement au

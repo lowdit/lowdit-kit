@@ -70,7 +70,7 @@ const LAYOUT_NAVDOC = '{{ define "main" }}<div class="lowdit-doc">{{ partial "lo
 const LIRE_NAV = `(() => {
   const val = (sel) => { const a = document.querySelector(sel); return a ? a.getAttribute('aria-current') : 'absent'; };
   const style = (sel) => { const a = document.querySelector(sel); if (!a) return null; const s = getComputedStyle(a);
-    return { graisse: +s.fontWeight, souligne: s.textDecorationLine.includes('underline'), epaisseur: parseFloat(s.textDecorationThickness) || 0 }; };
+    return { graisse: +s.fontWeight, souligne: s.textDecorationLine.includes('underline') && !/^rgba\\(.*, 0\\)$|^transparent$/.test(s.textDecorationColor), /* un trait transparent ne se voit pas */ epaisseur: parseFloat(s.textDecorationThickness) || 0 }; };
   return {
     principal: [...document.querySelectorAll('#main-nav a')].map((a) => [a.textContent.trim(), a.getAttribute('aria-current')]),
     pied: [...document.querySelectorAll('.lowdit-nav-secondaire a')].map((a) => [a.textContent.trim(), a.getAttribute('aria-current')]),
