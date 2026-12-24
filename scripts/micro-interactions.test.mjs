@@ -60,23 +60,22 @@ test("bouton : l'encre remplit au survol, le texte ne change pas de couleur, plu
   }
 }));
 
-test("volet : la hauteur passe par des valeurs intermédiaires, à l'ouverture et à la fermeture", { skip: AIDE }, () => avecPage({ width: 1280, reducedMotion: false }, async ({ page }) => {
-  // Transitions vingt fois plus lentes, puis arrêtées en chemin : la mesure ne dépend pas de la vitesse de la machine.
-  await page.send("Animation.enable");
-  await page.send("Animation.setPlaybackRate", { playbackRate: 0.05 });
-  const basculer = () => page.evaluate(`(async () => {
-    const d = document.querySelector('.lowdit-disclosure'), h = () => d.getBoundingClientRect().height, avant = h();
-    d.open = !d.open;
-    await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
-    const t = document.getAnimations().find((x) => x.transitionProperty === 'block-size' || x.transitionProperty === 'height');
-    if (!t) return { avant, milieu: null, apres: h() };
-    t.pause(); t.currentTime = t.effect.getTiming().duration / 5; const milieu = h();
-    document.getAnimations().forEach((x) => x.finish()); return { avant, milieu, apres: h() };
-  })()`);
+test("volet : la hauteur passe par des valeurs intermédiaires, à l'ouverture et à la fermeture", { skip: AIDE }, () => avecPage({ width: 1280, reducedMotion: false }, async ({ page, pause }) => {
+  // Au ralenti (3 s au lieu de 0,3 s, par le pas du rythme) : la mesure en chemin ne dépend pas de la vitesse de la machine.
+  const hauteur = () => page.evaluate(`document.querySelector('.lowdit-disclosure').getBoundingClientRect().height`);
+  await page.evaluate(`document.documentElement.style.setProperty('--lowdit-duration-ui', '2s')`); await pause(100);
+  const basculer = async () => {
+    const avant = await hauteur();
+    await page.evaluate(`(() => { const d = document.querySelector('.lowdit-disclosure'); d.open = !d.open })()`);
+    await pause(400);
+    const milieu = await hauteur();
+    await pause(3200);
+    return { avant, milieu, apres: await hauteur() };
+  };
   for (const sens of ["ouverture", "fermeture"]) {
     const { avant, milieu, apres } = await basculer();
     assert.ok(Math.abs(apres - avant) > 20, `${sens} : le volet ne change pas de hauteur (${avant} → ${apres})`);
-    assert.ok(milieu !== null && milieu > Math.min(avant, apres) + 5 && milieu < Math.max(avant, apres) - 5, `${sens} : la hauteur saute (${avant} → ${milieu} → ${apres})`);
+    assert.ok(milieu > Math.min(avant, apres) + 5 && milieu < Math.max(avant, apres) - 5, `${sens} : la hauteur saute (${avant} → ${milieu} → ${apres})`);
   }
 }));
 
